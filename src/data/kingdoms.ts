@@ -338,7 +338,7 @@ export const kingdoms: KingdomData[] = [
           label: "Encruzilhada da Kalunga Pequena / Cruzos Internos e Portão do Cemitério",
           category: "Territórios Físicos & Solos",
           badge: "CAMPO SANTO / CALUNGA",
-          description: "Alamedas de terra e ruas de pedra que se cruzam no interior do cemitério, ou o cruzo de chão diante do portão de ferro principal (interpenetração com o Reino do Cemitério e das Almas). Território de Exu Porteira, Exu Tranca Ruas das Almas e Exu Sete Caveiras. Rege o corte cirúrgico e irrevogável de amarras, anulação de magias necromânticas, desmancho definitivo de nós e encaminhamento de eguns."
+          description: "Alamedas de terra e ruas de pedra que se cruzam no interior do cemitério, ou o cruzo de chão diante do portão de ferro principal (interpenetração com o Reino do Cemitério e das Almas). Território de Exu Porteira, Exu Tranca Ruas das Almas e Exu Sete Caveiras. Rege o corte cirúrgico e irrevogável de amarras, anulação de magias necromânticas, desmancho definitivo de nós e afastamento de espíritos obsessores."
         },
         {
           label: "Encruzilhada da Praia / Kalunga Grande / Encontro de Areia, Mar e Manguezais",
@@ -548,7 +548,7 @@ export const kingdoms: KingdomData[] = [
     peoples49: [
       { name: "Povo/Legião dos Cruzeiros da Estrada/Rua", rulers: "Exu Tranca Tudo e Pombogira dos Sete Cruzeiros", description: "Sentinelas dos grandes cruzamentos urbanos e vias principais. Trabalham com firmeza e autoridade na quebra de magias lançadas nas ruas." },
       { name: "Povo/Legião dos Cruzeiros da Lira", rulers: "Exu Sete Cruzeiros da Lira e Pombogira dos Sete Cruzeiros da Lira", description: "Regem os espaços abertos de comércio e boemia, praças e feiras. Promovem atração de clientes e domínio sobre o fluxo de dinheiro." },
-      { name: "Povo/Legião dos Cruzeiros das Almas", rulers: "Exu Tranca Ruas das Almas e Maria Padilha das Almas", description: "Atuam nos cruzeiros centrais dos cemitérios (Cruzeiro das Almas), onde se firmam pactos e se encaminham eguns sob forte autoridade." },
+      { name: "Povo/Legião dos Cruzeiros das Almas", rulers: "Exu Tranca Ruas das Almas e Maria Padilha das Almas", description: "Atuam nos cruzeiros centrais dos cemitérios (Cruzeiro das Almas), onde se firmam pactos e se afastam espíritos obsessores sob forte autoridade." },
       { name: "Povo/Legião dos Cruzeiros das Matas", rulers: "Exu Figueira e Pombogira da Figueira", description: "Sentinelas dos troncos cortados e espaços abertos na floresta. Trabalham com a feitiçaria de raízes e troncos para amarração ou defesa." },
       { name: "Povo/Legião dos Cruzeiros da Kalunga Pequena", rulers: "Exu dos Sete Cruzeiros e Maria Mulambo do Cruzeiro", description: "Guardiões da porta e do cruzeiro mestre do cemitério. Responsáveis pelo peso e ordem no campo santo, barrando invasões no espaço dos mortos." },
       { name: "Povo/Legião dos Cruzeiros da Praça", rulers: "Exu Kirombó e Pombogira do Cruzeiro da Praça", description: "Atuam em largos e praças centrais das cidades, influenciando multidões, boatos, popularidade e a política local." },
@@ -782,7 +782,7 @@ export const kingdoms: KingdomData[] = [
           { key: "Núcleo", value: "Psique profunda, radical, seletiva e avessa a superficialidades. O consulente enxerga o esqueleto das coisas: percebe rapidamente quando uma promessa, amizade ou estrutura já está podre por dentro. Possui imensa capacidade de cortar no osso, suportar perdas severas e renascer das próprias cinzas." },
           { key: "Maioral +", value: "Lucidez implacável diante da realidade, desapego do que é inútil, autoridade silenciosa, sangue-frio em crises extremas e poder de transmutação pessoal." },
           { key: "Maioral −", value: "Frieza defensiva, amargura acumulada, pessimismo crônico, tendência a sepultar os próprios sentimentos em vida ou insistência mórbida em carregar cadáveres emocionais do passado." },
-          { key: "Cara", value: "Mediunidade densa e profunda de Kalunga Pequena: mão para descarrego pesado, percepção imediata de miasmas e eguns, e proteção severa dos guardiões das catacumbas e caveiras." },
+          { key: "Cara", value: "Mediunidade densa e profunda de Kalunga Pequena: mão para descarrego pesado, percepção imediata de cargas pesadas e espíritos obsessores, e proteção severa dos guardiões das catacumbas e caveiras." },
           { key: "Coroa", value: "Personalidade cirúrgica e resolutiva no mundo material: excelente para reestruturar crises, liquidar pendências, gerenciar riscos e cortar excessos sem sentimentalismo." },
           { key: "Arquétipo de Conduta", value: "O Senhor do Corte e da Transmutação — sua força é saber encerrar o que morreu; sua armadilha é endurecer o coração até secar a própria fonte." },
           { key: "Conselho", value: "Use sua foice para cortar o que apodreceu no caminho, mas não enterre sua vontade de viver junto com o que terminou." },
@@ -818,7 +818,7 @@ export const kingdoms: KingdomData[] = [
         title: "4ª Caída: Saúde e Espiritualidade",
         items: [
           { key: "Positivo", value: "Eliminação definitiva de foco infeccioso ou padrão nocivo, sucesso em procedimentos cirúrgicos/erradicadores e limpeza profunda de larvas e miasmas astrais." },
-          { key: "Negativo", value: "Queda severa de vitalidade, estados depressivos, luto somatizado no corpo, rigidez articular/óssea ou vampirização por encostos e eguns." },
+          { key: "Negativo", value: "Queda severa de vitalidade, estados depressivos, luto somatizado no corpo, rigidez articular/óssea ou vampirização por espíritos obsessores." },
           { key: "Cara", value: "Alerta máximo na Kalunga Pequena: carga mortuária, feitiço de cemitério ou obsessor acoplado drenando o tônus vital; exige sacudimento e ebó de troca/descarrego." },
           { key: "Coroa", value: "Atenção médica imediata a processos crônicos, ossos, dentes, imunidade e exaustão física acumulada por negligência." },
           { key: "Conselho", value: "Trate o corpo e o espírito com seriedade absoluta: descarregue a terra fria acumulada e busque acompanhamento médico rigoroso." },
@@ -996,7 +996,7 @@ export const kingdoms: KingdomData[] = [
         title: "4ª Caída: Saúde e Espiritualidade",
         items: [
           { key: "Positivo", value: "Amparo direto das falanges de cura espiritual (Povo dos Hospitais e das Almas), diagnóstico certeiro de problema antigo e fortalecimento da paz mental." },
-          { key: "Negativo", value: "Sofrimento psicossomático, angústia no peito, insônia noturna, choro sem causa aparente, absorção de dores alheias (mediunidade esponja) ou encosto de alma sofredora." },
+          { key: "Negativo", value: "Sofrimento psicossomático, angústia no peito, insônia noturna, choro sem causa aparente, absorção de dores alheias (mediunidade esponja) ou influência de espírito obsessor." },
           { key: "Cara", value: "Mediunidade cobrando educação e doutrina: espíritos sofredores ou parentes falecidos encostados no campo áurico buscando luz ou socorro." },
           { key: "Coroa", value: "Atenção a doenças hereditárias/genéticas da família, sistema nervoso, depressão pós-luto e desgaste emocional prolongado." },
           { key: "Conselho", value: "Separe o que é dor sua do que é carga espiritual alheia; faça defumação de benjoim/mirra e banhos de alívio na força das Almas." },
@@ -1807,7 +1807,7 @@ export const kingdomCombinations21: KingdomCombination[] = [
     tension: "Luto patológico, obsessão pelo que se perdeu, vampirismo energético ou influência de espíritos desencarnados perturbados.",
     love: "Uma relação que já morreu na matéria continua assombrando a mente como lembrança obsessiva; hora de soltar.",
     financial: "Pendências de herança, cobranças de dívidas de falecidos ou necessidade de fechar de vez livros contábeis antigos.",
-    spiritual: "Obrigação solene aos Eguns e Bakulu; respeito estrito aos preceitos da Kalunga para apaziguamento da casa.",
+    spiritual: "Obrigação solene aos Antepassados (Bakulu); respeito estrito aos preceitos da Kalunga para apaziguamento da casa.",
     personalityImpact: "Espírito profundamente maduro e destemido, que enxerga além das aparências e compreende os mistérios da vida e da morte.",
     ancestralImpact: "Chamado ancestral supremo na Kalunga e nas Almas: exige separar o reino dos mortos do reino dos vivos com preceito e honra."
   },

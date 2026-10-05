@@ -167,7 +167,7 @@ export const CAIDA_FOUR_STATE_MATRIX: Record<number, CaidaFourStateMatrix> = {
     plusCoroa:
       "COMANDO PRÁTICO E PULSO FIRME (+ COROA): Mente fria, estratégica e lúcida no mundo físico. O consulente está com a rédea da própria vida nas mãos, tomando decisões concretas acertadas e impondo respeito pela postura.",
     minusCara:
-      "PERTURBAÇÃO ASTRAL NA CABEÇA (− CARA): Há fumaça espiritual, projeção de feitiço sobre o juízo, olho-gordo ou encosto soprando confusão, insônia, medo e pensamentos repetitivos que não pertencem ao consulente.",
+      "PERTURBAÇÃO ASTRAL NA CABEÇA (− CARA): Há fumaça espiritual, projeção de feitiço sobre o juízo, olho-gordo ou espírito obsessor soprando confusão, insônia, medo e pensamentos repetitivos que não pertencem ao consulente.",
     minusCoroa:
       "AUTOSSABOTAGEM E ERRO DE CONDUTA (− COROA): O trancamento nasce da própria cabeça do consulente na matéria — teimosia, impulsividade, boca aberta antes da hora, desorganização ou insistência num erro prático."
   },
@@ -197,7 +197,7 @@ export const CAIDA_FOUR_STATE_MATRIX: Record<number, CaidaFourStateMatrix> = {
     plusCoroa:
       "VIGOR FÍSICO E RECUPERAÇÃO ORGÂNICA (+ COROA): Corpo resistente, sangue forte e excelente resposta a tratamentos físicos, exercícios e cuidados de saúde no plano terreno.",
     minusCara:
-      "DRENAGEM VITAL E CARGA NO CORPO (− CARA): Miasma espiritual, encosto ou feitiço desceu para a carne — causando exaustão súbita, peso na nuca e costas, insônia ou dores que os exames clínicos não explicam. Exige Troca Vital no chão.",
+      "DRENAGEM VITAL E CARGA NO CORPO (− CARA): Miasma espiritual, espírito obsessor ou feitiço desceu para a carne — causando exaustão súbita, peso na nuca e costas, insônia ou dores que os exames clínicos não explicam. Exige Troca Vital no chão.",
     minusCoroa:
       "DESGASTE BIOLÓGICO E ALERTA ORGÂNICO (− COROA): O corpo físico está cobrando no plano material — estresse acumulado, inflamação, negligência com a saúde ou falta de descanso. Exige cuidado médico imediato aliado ao banho de recomposição."
   },
@@ -427,12 +427,13 @@ export function generateCompleteCaidaExamination(
     ? `Exame específico para "${customQuestion.trim()}" na ${def.title}: ${sectorSpecificText}`
     : `${sectorSpecificText}`;
 
+  const cleanConselho = caidaConselhoItem ? caidaConselhoItem.replace(/\.+$/, '') : '';
   const diretrizPraticaConsulente = `${
-    caidaConselhoItem ? `${caidaConselhoItem}. ` : ''
-  }No plano prático (${isCara ? 'cuidando da guarda espiritual e do sigilo' : 'agindo diretamente na conduta e nas decisões materiais'}), ${
+    cleanConselho ? `${cleanConselho}. ` : ''
+  }Na conduta diária (${isCara ? 'guardando absoluto sigilo espiritual' : 'agindo com firmeza prática e decisão'}), ${
     isPos
-      ? `sustente o movimento do ${originKingdom.name} rumo ao ${targetKingdom.name} sem hesitação e sem abrir seus planos a terceiros.`
-      : `interrompa imediatamente o padrão de tensão (${originCatalog?.whenTension?.slice(0, 2).join(' e ') || 'desgaste e exposição'}) e execute o corte antes de dar novo passo.`
+      ? `aproveite a força aberta do ${originKingdom.name} caminhando para o ${targetKingdom.name} sem hesitar e sem expor seus planos a ninguém.`
+      : `corte imediatamente os pontos de vulnerabilidade (${originCatalog?.whenTension?.slice(0, 2).map((t) => t.toLowerCase()).join(' e ') || 'desgaste e exposição'}) e aguarde a limpeza espiritual antes de dar novos passos.`
   }`;
 
   const ordemSacerdotalTata = `${prescription.atoLiturgico} Riscar/ativar o selo Ypykuéra ${ypykueraSeal.name} (${ypykueraSeal.subtitle}) cruzado com ${secondarySeal.name} sob a regência de ${activeEntity.name}.`;

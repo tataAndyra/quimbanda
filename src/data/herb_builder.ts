@@ -96,7 +96,7 @@ export function normalizeHerbReinos(
   // Infer natural kingdoms from liturgical traits if missing or single after deduplication
   const inferSecondary = (): string => {
     if (
-      /kalunga|cemitério|tumba|caveira|osso|morte|egun|kiumba|desobsess|exorcism/.test(lower) ||
+      /kalunga|cemitério|tumba|caveira|osso|morte|obsessor|kiumba|desobsess|exorcism/.test(lower) ||
       planeta === "Saturno"
     ) {
       return mapped.includes("Reino da Kalunga Pequena (Cemitério)")

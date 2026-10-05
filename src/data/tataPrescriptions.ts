@@ -235,7 +235,7 @@ export const TATA_KINGDOM_DETAILS: Record<
       '7 ou 9 Ovos caipiras quebrados no alguidar para estourar o miasma',
       'Vela de sebo ou cera preta'
     ],
-    diaSemana: 'Sábado (Saturno / Itá-Kûara — Kalunga Pequena e Encerramento Kármico) e Segunda-feira (Lua / Îasy — Almas e Mortos)',
+    diaSemana: 'Sábado (Saturno / Itá-Kûara — Kalunga Pequena e Encerramento de Ciclos) e Segunda-feira (Lua / Îasy — Almas e Mortos)',
     luaPositiva: 'Lua Cheia (Jasy Guasu — apenas para firmeza de guarda de iniciados) ou Lua Minguante (fechamento de corpo e proteção)',
     luaNegativa: 'Lua Minguante (Jasy Kañy — Luvemba) ou Lua Nova (Jasy Pyahu — Kala): sepultamento de demandas, vícios, doenças e obsessores',
     sacrificioExu: 'Menga de confirmação (Exu de Kalunga): 1 Galo preto de bico e pés escuros.',
@@ -250,7 +250,7 @@ export const TATA_KINGDOM_DETAILS: Record<
     banhoPositivo:
       'Banho de Manjericão-Roxo, Alecrim e Alfazema do pescoço para baixo para fechamento de corpo e pacificação após ritos de Kalunga.',
     banhoNegativo:
-      'Banho forte de descarrego do pescoço para baixo com Aroeira, Losna, Arruda e Pinhão-Roxo para arrancar miasmas cadavéricos e encostos.',
+      'Banho forte de descarrego do pescoço para baixo com Aroeira, Losna, Arruda e Pinhão-Roxo para arrancar cargas pesadas e espíritos obsessores.',
     defumacaoPositiva:
       'Resina de Mirra pura, Cipreste, Terra de Cemitério consagrada, Café torrado e Petum para blindagem da tronqueira.',
     defumacaoNegativa:
@@ -298,7 +298,7 @@ export const TATA_KINGDOM_DETAILS: Record<
     banhoPositivo:
       'Banho de Rosa Branca, Alfazema e Alecrim em infusão/maceração morna para paz de espírito, clareza mediúnica e proteção dos antigos.',
     banhoNegativo:
-      'Banho de descarrego do pescoço para baixo com Arruda, Losna e Guiné para limpar melancolia, choro sem causa e encosto de alma errante.',
+      'Banho de descarrego do pescoço para baixo com Arruda, Losna e Guiné para limpar melancolia, choro sem causa e influência de espírito obsessor.',
     defumacaoPositiva:
       'Mirra, Benjoim, Alfazema, Sândalo e fumaça suave de Petum para elevação ancestral e harmonia da coroa.',
     defumacaoNegativa:
@@ -538,26 +538,49 @@ export function getTataPrescriptionForCaida(
     }
   };
 
+  const HOT_HERB_KEYWORDS = [
+    'arruda',
+    'guine',
+    'aroeira',
+    'espada',
+    'pinhao',
+    'losna',
+    'urtiga',
+    'mamona',
+    'alho',
+    'cebola',
+    'pimenta',
+    'fogo',
+    'cipreste',
+    'fedegoso',
+    'comigo',
+    'mil homens',
+    'chumbo',
+    'picao',
+    'quebra',
+    'vence demanda',
+    'fumo',
+    'bambu',
+    'moura',
+    'tiririca',
+    'cacto',
+    'chorao',
+  ];
+
+  const isHotCuttingHerb = (rawName: string) => {
+    const norm = normalizeHerbKey(rawName);
+    return HOT_HERB_KEYWORDS.some((kw) => norm.includes(kw));
+  };
+
   data.ervasQuentes.forEach((h) => addHerbClean(quentesMap, h));
   data.ervasMornas.forEach((h) => addHerbClean(mornasMap, h));
 
   const entityHerbsList = fullEntity?.herbs || extra?.chosenEntityDetails?.herbs || [];
   entityHerbsList.forEach((hName) => {
-    const clean = hName.toLowerCase().trim();
-    const matchedHerb = herbsData.find(
-      (cat) =>
-        cat.nomePopular.toLowerCase().includes(clean) ||
-        clean.includes(cat.nomePopular.toLowerCase().split(' ')[0]) ||
-        cat.outrosNomes.some((o) => o.toLowerCase().includes(clean))
-    );
-    if (matchedHerb && matchedHerb.classificacaoEnergia.toLowerCase().includes('quente')) {
+    if (isHotCuttingHerb(hName)) {
       addHerbClean(quentesMap, hName);
-    } else if (matchedHerb) {
-      addHerbClean(mornasMap, hName);
-    } else if (isPos) {
-      addHerbClean(mornasMap, hName);
     } else {
-      addHerbClean(quentesMap, hName);
+      addHerbClean(mornasMap, hName);
     }
   });
 

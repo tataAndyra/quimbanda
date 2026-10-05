@@ -566,7 +566,7 @@ export const sacredPigments7: SacredPigment[] = [
     badgeClass: "bg-purple-950/60 text-purple-300 border-purple-500/60",
     materialOrigin: "Pigmentos minerais violáceos, sumo de frutos escuros e resinas aromáticas de mirra e benjoim.",
     spiritualEssence:
-      "Rege o mistério do casulo de Ysoko e a autoridade kármica do Cruzeiro: a transmutação profunda da dor em poder, a magia mental elevada, a feitiçaria das Pombagiras de Almas e o corte de obsessores.",
+      "Rege o mistério do casulo de Ysoko e a autoridade espiritual do Cruzeiro: a transmutação profunda da dor em poder, a magia mental elevada, a feitiçaria das Pombagiras de Almas e o corte de obsessores.",
     whenToUse:
       "Rituais de mudança radical de destino, libertação de vícios e depressões espirituais, trabalhos no Cruzeiro e chamadas de Pombagira Rainha das Almas, Maria Mulambo e Rosa Caveira.",
     rulingKingdoms: "Reino dos Cruzeiros, Reino das Almas e Kalunga Pequena.",
@@ -1335,9 +1335,9 @@ export const pontoRiscadoElements: PontoRiscadoElement[] = [
     id: "cruzeiro-almas",
     name: "A Cruz do Cruzeiro e do Calvário",
     category: "Cruzes & Estrelas",
-    subtitle: "O Eixo da Fé, do Julgamento Kármico, das Almas e da Kalunga",
+    subtitle: "O Eixo da Fé, do Julgamento Espiritual, das Almas e da Kalunga",
     meaning:
-      "Diferente da encruzilhada de braços iguais, a Cruz Latina (haste vertical mais longa que o braço horizontal, frequentemente apoiada sobre uma base de 3 degraus ou cúpula) representa o Cruzeiro — o marco sagrado das praças, das igrejas antigas, das estradas e do centro do cemitério. É o símbolo do encontro entre os vivos e os espíritos desencarnados (Almas/Eguns).",
+      "Diferente da encruzilhada de braços iguais, a Cruz Latina (haste vertical mais longa que o braço horizontal, frequentemente apoiada sobre uma base de 3 degraus ou cúpula) representa o Cruzeiro — o marco sagrado das praças, das igrejas antigas, das estradas e do centro do cemitério. É o símbolo do encontro entre os vivos e os espíritos desencarnados (Almas dos Mortos).",
     howToIdentify:
       "Uma ou mais cruzes verticais no ponto riscado indicam imediatamente que a entidade opera sob o Reino dos Cruzeiros, o Reino das Almas ou o Reino da Kalunga Pequena (Cemitério).",
     kingdomsAndEntities:
@@ -1748,7 +1748,7 @@ export const kingdomSignatureArchetypes7: KingdomSignatureArchetype[] = [
     id: "ponto-matriz-cruzeiro",
     kingdomId: "cruzeiro",
     kingdomName: "2. Reino dos Cruzeiros",
-    signatureTitle: "Ponto de Julgamento Kármico, Fé e Comando dos Sete Cruzeiros",
+    signatureTitle: "Ponto de Julgamento Espiritual, Fé e Comando dos Sete Cruzeiros",
     subtitle: "Matriz gráfica de Exu Rei dos Sete Cruzeiros, Exu Meia-Noite, Exu Kaminaloá e Pombagira Rainha dos Cruzeiros",
     rulingPair: "Exu Rei dos 7 Cruzeiros & Pombagira Rainha dos 7 Cruzeiros",
     geometryBreakdown: [
@@ -1760,7 +1760,7 @@ export const kingdomSignatureArchetypes7: KingdomSignatureArchetype[] = [
     activationProtocol:
       "Riscar com Pemba Branca e Roxa (ou Preta); acender velas roxas, pretas e brancas nos degraus da cruz; alimentar com vinho tinto seco ou cachaça de alambique e defumar com mirra, benjoim e petum.",
     magicalPurpose:
-      "Quebra de feitiços kármicos e maldições antigas, justiça espiritual severa contra caluniadores, proteção na madrugada e fortalecimento da autoridade do sacerdote.",
+      "Quebra de feitiços antigos e maldições antigas, justiça espiritual severa contra caluniadores, proteção na madrugada e fortalecimento da autoridade do sacerdote.",
     svgPaths: [
       "M 6 32 A 26 26 0 1 0 58 32 A 26 26 0 1 0 6 32 Z",
       "M 32 10 L 32 44",

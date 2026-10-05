@@ -246,7 +246,7 @@ export const herbsPart11: Herb[] = [
     classificacaoEnergia: "Planta Quente",
     elementos: ["Fogo", "Terra"],
     planetaRegente: "Saturno",
-    usosEspirituais: "Grandioso e temido eliminador de eguns obsedantes e obsessores violentos de kalunga que sugam a mente humana por vinganças antigas.",
+    usosEspirituais: "Grandioso e temido eliminador de espíritos obsessores violentos de kalunga que sugam a mente humana por vinganças antigas.",
     usosMagicos: "Folhas secas misturadas com resina de pinho dão defumações cortantes que desfazem feituras sepulcrais pesadas em cantos de cômodos.",
     usosMedicinaisTridicionais: "Potente diurético, vermífugo nobre de estômagos tradicionais, tônico hepático e febrífugo brando tradicional na roça.",
     usosAfroBrasileiros: "De elevado fundamento litúrgico em ebós de desobsessão pesada de Exu das Almas e Exus de Cemitérios de combate da quimbanda.",

@@ -699,7 +699,7 @@ export const CAIDA_RITUAL_SPECIFICS: Record<
     positiveMaterial:
       '1ª Caída (Cabeça & Personalidade) em Coroa (Matéria): Toque as 7 moedas na fronte e nas palmas das mãos antes de depositá-las no padê, firmando clareza estratégica, comando de palavra e pulso firme nas decisões.',
     negativeSpiritual:
-      '1ª Caída (Cabeça & Personalidade) em Cara (Invisível): Há nuvem astral, feitiço sobre o juízo ou encosto perturbando os pensamentos. Passe as bolas de farinha e os ovos especialmente ao redor da cabeça e nuca (sem derramar bebida alcoólica no topo da coroa) para arrancar a confusão mental.',
+      '1ª Caída (Cabeça & Personalidade) em Cara (Invisível): Há nuvem astral, feitiço sobre o juízo ou espírito obsessor perturbando os pensamentos. Passe as bolas de farinha e os ovos especialmente ao redor da cabeça e nuca (sem derramar bebida alcoólica no topo da coroa) para arrancar a confusão mental.',
     negativeMaterial:
       '1ª Caída (Cabeça & Personalidade) em Coroa (Matéria): O bloqueio nasce de impulsividade, teimosia ou autossabotagem prática. Ao arriar o trabalho de corte, declare em voz firme o hábito, vício ou indecisão que está sendo cortado naquele chão.'
   },
@@ -729,7 +729,7 @@ export const CAIDA_RITUAL_SPECIFICS: Record<
     positiveMaterial:
       '4ª Caída (Saúde & Vitalidade) em Coroa (Matéria): Peça sustentação para o sangue, nervos e órgãos físicos, aliando a firmeza ritual ao cuidado médico e fortalecimento do vigor diário.',
     negativeSpiritual:
-      '4ª Caída (Saúde & Vitalidade) em Cara (Invisível): Carga espiritual densa ou encosto drenando a vitalidade física (dores sem causa clínica, exaustão súbita, insônia). O bife/miúdo e os ovos do trabalho atuam como "troca vital" no chão do Reino: o miasma sai da carne do consulente e fica preso na matéria entregue.',
+      '4ª Caída (Saúde & Vitalidade) em Cara (Invisível): Carga espiritual densa ou espírito obsessor drenando a vitalidade física (dores sem causa clínica, exaustão súbita, insônia). O bife/miúdo e os ovos do trabalho atuam como "troca vital" no chão do Reino: o miasma sai da carne do consulente e fica preso na matéria entregue.',
     negativeMaterial:
       '4ª Caída (Saúde & Vitalidade) em Coroa (Matéria): Alerta de desgaste orgânico real, inflamação ou somatização severa. Execute o sacudimento do pescoço aos pés para aliviar o peso corporal e busque acompanhamento clínico sem negligência.'
   },
@@ -988,13 +988,21 @@ export function generateCrossedTableSynthesis(
   const guardiansNames = `${resolvedExuName} e ${resolvedPombagiraName}`;
 
   if (sameRootAsHead && sameRootAsDestiny) {
-    ancestralCrownEcho.analysis = `CONFIRMAÇÃO TRIPLA DE COROA: O Reino da 7ª Caída (${k7.name} ➔ ${k7Target.name}) repete-se tanto na 1ª Caída (Personalidade) quanto na 6ª Caída (Destino). Isso é o sinal mais forte da tábua Ypykuéra: ${guardiansNames} estão na frente da cabeça e do destino do consulente. ${c7.maioral === 'positive' ? 'A linhagem está abençoando e abrindo a estrada.' : 'A cobrança ou herança familiar precisa ser apaziguada imediatamente para liberar todo o destino.'}`;
+    ancestralCrownEcho.analysis = `CONFIRMAÇÃO TRIPLA DE COROA: O movimento da 7ª Caída (${k7.name} ➔ ${k7Target.name}) conecta-se diretamente tanto à 1ª Caída (Cabeça em ${k1.name}) quanto à 6ª Caída (Destino em ${k6.name}). Isso indica na tábua Ypykuéra que ${guardiansNames} estão conduzindo diretamente a mente e o destino do consulente. ${c7.maioral === 'positive' ? 'A linhagem ancestral está abençoando e abrindo a estrada.' : 'A pendência ou herança familiar precisa ser apaziguada para liberar todo o destino.'}`;
   } else if (sameRootAsHead) {
-    ancestralCrownEcho.analysis = `ESPELHAMENTO DE CABEÇA E RAIZ: A 7ª Caída (${k7.name}) compartilha o mesmo fundamento da 1ª Caída (Personalidade). A personalidade atual do consulente está sendo diretamente moldada pela presença de ${guardiansNames}. ${c7.maioral === 'positive' ? 'Firme sua vela e marafo para manter essa sintonia.' : 'Limpe as dores herdadas do sangue (7ª Caída em −) para que sua mente recupere a paz.'}`;
+    const connectionExplain =
+      c7.openCowries === c1.openCowries
+        ? `A 7ª Caída e a 1ª Caída responderam no mesmo Reino (${k7.name})`
+        : `A 7ª Caída (${k7.name}) aponta seu Tridente diretamente para o Reino da 1ª Caída (${k1.name})`;
+    ancestralCrownEcho.analysis = `LIGAÇÃO ENTRE CABEÇA E RAIZ ANCESTRAL: ${connectionExplain}. Isso mostra que a mente e a intuição atual do consulente estão sendo diretamente influenciadas pela sua ancestralidade e pela guarda de ${guardiansNames}. ${c7.maioral === 'positive' ? 'Mantenha sua conexão e respeito aos seus Guardiões para sustentar essa clareza.' : 'É preciso limpar as dores herdadas do sangue familiar (7ª Caída em −) para que sua mente recupere a paz.'}`;
   } else if (sameRootAsDestiny) {
-    ancestralCrownEcho.analysis = `CONVERGÊNCIA DE DESTINO E ANCESTRALIDADE: O futuro apontado na 6ª Caída (${k6.name}) está sob a tutela direta da 7ª Caída (${k7.name} — ${guardiansNames}). O próximo ciclo da vida do consulente é um resgate de missão ancestral.`;
+    const connectionExplain =
+      c7.openCowries === c6.openCowries
+        ? `A 7ª Caída e a 6ª Caída responderam no mesmo Reino (${k7.name})`
+        : `A 7ª Caída (${k7.name}) aponta seu Tridente para o Reino do Destino na 6ª Caída (${k6.name})`;
+    ancestralCrownEcho.analysis = `CONVERGÊNCIA DE DESTINO E ANCESTRALIDADE: ${connectionExplain}, sob a tutela direta de ${guardiansNames}. O próximo ciclo da vida do consulente é um cumprimento e resgate de missão ancestral.`;
   } else {
-    ancestralCrownEcho.analysis = `A 7ª Caída revela que a raiz espiritual repousa no cruzamento de ${k7.name} com ${k7Target.name}, sob a regência de ${guardiansNames}. ${c7.maioral === 'positive' ? 'Os mortos da linhagem (Bakulu) e os Guardiões de Coroa dão sustentação firme à caminhada.' : 'A 7ª Caída em Negativo (−) adverte que há pendências ancestrais, promessas antigas ou padrões familiares não resolvidos que precisam de trabalho de limpeza e firmeza na raiz.'}`;
+    ancestralCrownEcho.analysis = `A 7ª Caída revela que a raiz espiritual repousa no cruzamento de ${k7.name} com ${k7Target.name}, sob a regência de ${guardiansNames}. ${c7.maioral === 'positive' ? 'Os antepassados da linhagem (Bakulu) e os Guardiões de Coroa dão sustentação firme à caminhada.' : 'A 7ª Caída em Negativo (−) adverte que há pendências ancestrais, promessas antigas ou padrões familiares não resolvidos que precisam de trabalho de limpeza e firmeza na raiz.'}`;
   }
 
   // 6. Ordem de Prioridade Litúrgica (3 Passos)

@@ -965,7 +965,7 @@ export const ancestralNumerology: NumerologyVibration[] = [
   {
     number: 8,
     name: "A Balança de Caramenguá, a Justiça e o Infinito",
-    subtitle: "Colheita Kármica, Riqueza e Poder Material",
+    subtitle: "Colheita de Destino, Riqueza e Poder Material",
     tupiConcept: "Oito Caminhos da Roda de Fortuna e Lei",
     astrologicalLink: "Saturno (♄) · O Tempo, a Pedra (Itá) e a Justiça",
     planetKey: "Saturno",

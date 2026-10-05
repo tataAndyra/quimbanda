@@ -207,7 +207,7 @@ export const herbsPart9: Herb[] = [
     usosEspirituais: "Grandioso banidor mecânico contra feitiços de amarração direcionados, quebra de pragas de sotaques de vizinhos.",
     usosMagicos: "Galas ou cascas de troncos secas queimadas em brasas rústicas expelem carga no mesmo instante.",
     usosMedicinaisTridicionais: "Rica em compostos de enxofre voláteis, antigripal potente, curador dérmico de sarna e micose.",
-    usosAfroBrasileiros: "De elevadíssimo fundamento em Exus Guerreiros e Eguns, limpando com violência e rapidez corrente espiritual imundas.",
+    usosAfroBrasileiros: "De elevadíssimo fundamento em Exus Guerreiros e combate a espíritos obsessores, limpando com violência e rapidez corrente espiritual imundas.",
     associacoes: {
       reinos: ["Reino das Encruzilhadas", "Reino do Cemitério (Kalunga Pequena)"],
     }
@@ -714,7 +714,7 @@ export const herbsPart9: Herb[] = [
     usosEspirituais: "Grandioso rompedor de amarras parasitárias mentais severas colocadas no mental do médium, quebrando magias.",
     usosMagicos: "As ramas cozidas em banhos rústicos do pescoço para baixo na minguante desprendem kiumbas parasitários de costas.",
     usosMedicinaisTridicionais: "Potente fitoterapêutico expectorante contra tosses asmáticas crônicas, sob decocção tradicional tradicional.",
-    usosAfroBrasileiros: "Ligada à Quimbanda de combate e Eguns de senzalas, desprendendo dores de cativeiros silenciosos.",
+    usosAfroBrasileiros: "Ligada à Quimbanda de combate e Almas do Cativeiro, desprendendo dores de cativeiros silenciosos.",
     associacoes: {
       reinos: ["Reino do Cemitério (Kalunga Pequena)", "Reino das Encruzilhadas"],
     }
