@@ -18,6 +18,9 @@ export default defineConfig(() => {
           'pwa-512x512.png',
           'pwa-maskable-512x512.png',
           'flaming_seven_star.jpg',
+          'tata.jpeg',
+          'tata_andyra.jpg',
+          'rosa_kibolongonyo.jpeg',
         ],
         manifest: {
           id: '/',
@@ -55,6 +58,9 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
+          skipWaiting: true,
+          clientsClaim: true,
+          cleanupOutdatedCaches: true,
           maximumFileSizeToCacheInBytes: 15 * 1024 * 1024,
           globPatterns: ['**/*.{js,css,html,ico,png,svg,jpg,jpeg,woff,woff2}'],
           runtimeCaching: [

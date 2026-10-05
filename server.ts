@@ -2,6 +2,7 @@ import express, { Request, Response } from 'express';
 import { createServer as createViteServer } from 'vite';
 import { GoogleGenAI } from '@google/genai';
 import path from 'path';
+import fs from 'fs';
 import dotenv from 'dotenv';
 import { fileURLToPath } from 'url';
 
@@ -37,6 +38,99 @@ app.get('/api/health', (_req: Request, res: Response) => {
     hasGeminiKey: isValidKey,
     timestamp: new Date().toISOString(),
   });
+});
+
+// Cloud Sync and Photo Upload Endpoints for Quimbanda Ypykuéra
+const SYNC_FILE_PATH = path.resolve(__dirname, 'sync-data.json');
+
+// Ensure sync file exists
+if (!fs.existsSync(SYNC_FILE_PATH)) {
+  fs.writeFileSync(SYNC_FILE_PATH, JSON.stringify({}, null, 2), 'utf-8');
+}
+
+// Bulk Get Synced Data
+app.get('/api/sync/bulk-get', async (_req: Request, res: Response) => {
+  try {
+    let data = {};
+    if (fs.existsSync(SYNC_FILE_PATH)) {
+      const raw = await fs.promises.readFile(SYNC_FILE_PATH, 'utf-8');
+      data = JSON.parse(raw || '{}');
+    }
+    return res.json({ success: true, data });
+  } catch (err: any) {
+    console.error('Error in bulk-get:', err);
+    return res.status(500).json({ error: 'Erro ao carregar dados sincronizados.', details: err.message });
+  }
+});
+
+// Bulk Save Synced Data
+app.post('/api/sync/bulk-save', async (req: Request, res: Response) => {
+  try {
+    const payload = req.body; // Expect key-value object
+    if (!payload || typeof payload !== 'object') {
+      return res.status(400).json({ error: 'Payload must be an object' });
+    }
+
+    let currentData: Record<string, any> = {};
+    if (fs.existsSync(SYNC_FILE_PATH)) {
+      const raw = await fs.promises.readFile(SYNC_FILE_PATH, 'utf-8');
+      currentData = JSON.parse(raw || '{}');
+    }
+
+    // Merge or overwrite keys
+    for (const [key, value] of Object.entries(payload)) {
+      currentData[key] = value;
+    }
+
+    await fs.promises.writeFile(SYNC_FILE_PATH, JSON.stringify(currentData, null, 2), 'utf-8');
+    return res.json({ success: true, message: 'Dados sincronizados com a nuvem Ka\'auna!' });
+  } catch (err: any) {
+    console.error('Error in bulk-save:', err);
+    return res.status(500).json({ error: 'Erro ao salvar dados na nuvem Ka\'auna.', details: err.message });
+  }
+});
+
+// Photo Upload Endpoint (Base64 decode to static binary files)
+app.post('/api/upload-photo', async (req: Request, res: Response) => {
+  try {
+    const { image, type } = req.body; // base64 string and "tata" or "rosa"
+    if (!image || !type) {
+      return res.status(400).json({ error: 'Image data and type (tata/rosa) are required' });
+    }
+
+    const matches = image.match(/^data:image\/([A-Za-z\-+]+);base64,(.+)$/);
+    if (!matches || matches.length !== 3) {
+      return res.status(400).json({ error: 'Formato de imagem inválido' });
+    }
+
+    const imageBuffer = Buffer.from(matches[2], 'base64');
+    const extension = matches[1] === 'jpeg' ? 'jpg' : matches[1];
+    const fileName = `custom_photo_${type}.${extension}`;
+
+    const publicDir = path.resolve(__dirname, 'public');
+    const distDir = path.resolve(__dirname, 'dist');
+
+    if (!fs.existsSync(publicDir)) {
+      fs.mkdirSync(publicDir, { recursive: true });
+    }
+
+    // Write to /public for development
+    const publicPath = path.join(publicDir, fileName);
+    await fs.promises.writeFile(publicPath, imageBuffer);
+
+    // Also write to /dist if it exists for production
+    if (fs.existsSync(distDir)) {
+      const distPath = path.join(distDir, fileName);
+      await fs.promises.writeFile(distPath, imageBuffer);
+    }
+
+    // Return the clean static asset URL
+    const relativeUrl = `/${fileName}?v=${Date.now()}`;
+    return res.json({ success: true, url: relativeUrl });
+  } catch (err: any) {
+    console.error('Error in upload-photo:', err);
+    return res.status(500).json({ error: 'Erro ao processar upload da foto.', details: err.message });
+  }
 });
 
 // Gemini AI Consultation Advice Endpoint

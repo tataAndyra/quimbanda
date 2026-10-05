@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import tataAndyraBundled from "../assets/tata_andyra.jpg";
+import tataAndyraBundled from "../assets/tata.jpeg";
 import rosaKibolongonyoBundled from "../assets/rosa_kibolongonyo.jpeg";
 import {
   Sparkles,
@@ -43,7 +43,7 @@ interface PriesthoodCustomContent {
   rosaWhatsappNumber: string;
 }
 
-const STORAGE_KEY = "qmb_priesthood_attendance_v2";
+const STORAGE_KEY = "qmb_priesthood_attendance_v3";
 
 const DEFAULT_CONTENT: PriesthoodCustomContent = {
   headerBadge: "CÚPULA SACERDOTAL • FAMÍLIA KA'AUNA • QUIMBANDA YPYKUÉRA",
@@ -106,6 +106,19 @@ export const PriesthoodAttendanceSection: React.FC<PriesthoodAttendanceSectionPr
     setDraft(content);
   }, [content]);
 
+  useEffect(() => {
+    const handleSyncComplete = () => {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          setContent((prev) => ({ ...DEFAULT_CONTENT, ...prev, ...JSON.parse(saved) }));
+        }
+      } catch (e) {}
+    };
+    window.addEventListener("ka-auna-sync-complete", handleSyncComplete);
+    return () => window.removeEventListener("ka-auna-sync-complete", handleSyncComplete);
+  }, []);
+
   const baseUrl = ((import.meta as any).env?.BASE_URL || "/").replace(/\/+$/, "/");
   const resolveAsset = (path: string) => {
     if (!path) return "";
@@ -120,15 +133,21 @@ export const PriesthoodAttendanceSection: React.FC<PriesthoodAttendanceSectionPr
 
   const tataImageSrc = content.tataCustomPhotoUrl
     ? resolveAsset(content.tataCustomPhotoUrl)
-    : (tataAndyraBundled || resolveAsset("/tata_andyra.jpg"));
+    : (tataAndyraBundled || resolveAsset("/tata.jpeg"));
 
   const handleSave = () => {
     setContent(draft);
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(draft));
+      // Sincroniza imediatamente com a nuvem
+      fetch("/api/sync/bulk-save", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ [STORAGE_KEY]: draft })
+      }).catch(console.error);
     } catch (e) {}
     setIsEditing(false);
-    setSaveToast("Textos e configurações do Sacerdócio salvos com sucesso!");
+    setSaveToast("Textos e configurações do Sacerdócio salvos e sincronizados!");
     setTimeout(() => setSaveToast(null), 3000);
   };
 
@@ -137,6 +156,12 @@ export const PriesthoodAttendanceSection: React.FC<PriesthoodAttendanceSectionPr
     setContent(DEFAULT_CONTENT);
     try {
       localStorage.removeItem(STORAGE_KEY);
+      // Apaga também na nuvem salvando o padrão
+      fetch("/api/sync/bulk-save", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ [STORAGE_KEY]: DEFAULT_CONTENT })
+      }).catch(console.error);
     } catch (e) {}
     setIsEditing(false);
     setSaveToast("Textos restaurados para o padrão original.");
@@ -150,23 +175,45 @@ export const PriesthoodAttendanceSection: React.FC<PriesthoodAttendanceSectionPr
     reader.onload = () => {
       const result = typeof reader.result === "string" ? reader.result : "";
       if (!result) return;
-      if (target === "tata") {
-        const updated = { ...content, tataCustomPhotoUrl: result };
-        setContent(updated);
-        setDraft(updated);
-        try {
+      
+      setSaveToast(`Enviando foto de ${target === "tata" ? "Tata Andyrá" : "Rosa Kibolongonyo"}...`);
+      
+      // Envia a imagem base64 para decodificação e armazenamento estático seguro no servidor
+      fetch("/api/upload-photo", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ image: result, type: target })
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.success && data.url) {
+          const updated = { 
+            ...content, 
+            [target === "tata" ? "tataCustomPhotoUrl" : "rosaCustomPhotoUrl"]: data.url 
+          };
+          setContent(updated);
+          setDraft(updated);
           localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-        } catch (err) {}
-      } else {
-        const updated = { ...content, rosaCustomPhotoUrl: result };
-        setContent(updated);
-        setDraft(updated);
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-        } catch (err) {}
-      }
-      setSaveToast(`Foto de ${target === "tata" ? "Tata Andyrá" : "Rosa Kibolongonyo"} atualizada!`);
-      setTimeout(() => setSaveToast(null), 3000);
+          
+          // Sincroniza a configuração atualizada na nuvem
+          fetch("/api/sync/bulk-save", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ [STORAGE_KEY]: updated })
+          }).catch(console.error);
+          
+          setSaveToast(`Foto de ${target === "tata" ? "Tata Andyrá" : "Rosa Kibolongonyo"} salva com sucesso na nuvem!`);
+        } else {
+          throw new Error(data.error || "Erro no upload");
+        }
+      })
+      .catch(err => {
+        console.error("Erro ao subir imagem:", err);
+        setSaveToast("Erro ao salvar foto na nuvem. Limite de tamanho excedido ou falha de conexão.");
+      })
+      .finally(() => {
+        setTimeout(() => setSaveToast(null), 3000);
+      });
     };
     reader.readAsDataURL(file);
   };

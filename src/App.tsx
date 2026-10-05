@@ -477,6 +477,118 @@ export default function App() {
     };
   }, [subscription]);
 
+  // Master Cloud Sync System: Nuvem Ka'auna
+  const [isCloudSyncing, setIsCloudSyncing] = useState(false);
+  const [cloudSyncStatus, setCloudSyncStatus] = useState<"idle" | "success" | "error">("idle");
+
+  const syncAllDataWithCloud = async () => {
+    setIsCloudSyncing(true);
+    try {
+      const res = await fetch("/api/sync/bulk-get");
+      const result = await res.json();
+      if (!result.success || !result.data) {
+        throw new Error("Erro na resposta da nuvem");
+      }
+
+      const cloudData = result.data;
+      const localUpdates: Record<string, any> = {};
+
+      // 1. Sincronizar Configurações do Sacerdócio (custom texts, bios, whatsapps, photos)
+      const priesthoodKey = "qmb_priesthood_attendance_v3";
+      const cloudPriesthood = cloudData[priesthoodKey];
+      const localPriesthoodRaw = localStorage.getItem(priesthoodKey);
+      const localPriesthood = localPriesthoodRaw ? JSON.parse(localPriesthoodRaw) : null;
+      if (cloudPriesthood) {
+        localStorage.setItem(priesthoodKey, JSON.stringify(cloudPriesthood));
+      } else if (localPriesthood) {
+        localUpdates[priesthoodKey] = localPriesthood;
+      }
+
+      // 2. Sincronizar Consultas do Tata (Mesclagem Inteligente de Prontuários por ID)
+      const consultationsKey = "ypykuera-tata-consultations";
+      const cloudConsultations: any[] = cloudData[consultationsKey] || [];
+      const localConsultationsRaw = localStorage.getItem(consultationsKey);
+      const localConsultations: any[] = localConsultationsRaw ? JSON.parse(localConsultationsRaw) : [];
+
+      const mergedConsultationsMap = new window.Map<string, any>();
+      localConsultations.forEach(c => {
+        if (c && c.id) mergedConsultationsMap.set(c.id, c);
+      });
+      cloudConsultations.forEach(cc => {
+        if (cc && cc.id) {
+          const existing = mergedConsultationsMap.get(cc.id);
+          if (!existing || new Date(cc.timestamp || 0) > new Date(existing.timestamp || 0)) {
+            mergedConsultationsMap.set(cc.id, cc);
+          }
+        }
+      });
+      const mergedConsultations = Array.from(mergedConsultationsMap.values())
+        .sort((a: any, b: any) => new Date(b.timestamp || 0).getTime() - new Date(a.timestamp || 0).getTime());
+
+      localStorage.setItem(consultationsKey, JSON.stringify(mergedConsultations));
+      localUpdates[consultationsKey] = mergedConsultations;
+
+      // 3. Sincronizar Histórico de Leituras Salvas (Para estudo / visitantes)
+      const readingsKey = "ypykuera-readings";
+      const cloudReadings: any[] = cloudData[readingsKey] || [];
+      const localReadingsRaw = localStorage.getItem(readingsKey);
+      const localReadings: any[] = localReadingsRaw ? JSON.parse(localReadingsRaw) : [];
+      const mergedReadingsMap = new window.Map<string, any>();
+      localReadings.forEach(r => { if (r && r.timestamp) mergedReadingsMap.set(r.timestamp, r); });
+      cloudReadings.forEach(cr => { if (cr && cr.timestamp) mergedReadingsMap.set(cr.timestamp, cr); });
+      const mergedReadings = Array.from(mergedReadingsMap.values())
+        .sort((a: any, b: any) => new Date(b.timestamp || 0).getTime() - new Date(a.timestamp || 0).getTime());
+      localStorage.setItem(readingsKey, JSON.stringify(mergedReadings));
+      setPastReadings(mergedReadings);
+      localUpdates[readingsKey] = mergedReadings;
+
+      // 4. Sincronizar Chaves de Clientes Geradas pelo Tata (Admin)
+      const licensesKey = "qmb_issued_licenses_v5";
+      const cloudLicenses: any[] = cloudData[licensesKey] || [];
+      const localLicensesRaw = localStorage.getItem(licensesKey);
+      const localLicenses: any[] = localLicensesRaw ? JSON.parse(localLicensesRaw) : [];
+      const mergedLicensesMap = new window.Map<string, any>();
+      localLicenses.forEach(l => { if (l && l.id) mergedLicensesMap.set(l.id, l); });
+      cloudLicenses.forEach(cl => { if (cl && cl.id) mergedLicensesMap.set(cl.id, cl); });
+      const mergedLicenses = Array.from(mergedLicensesMap.values());
+      localStorage.setItem(licensesKey, JSON.stringify(mergedLicenses));
+      localUpdates[licensesKey] = mergedLicenses;
+
+      // 5. Sincronizar Chaves Revogadas
+      const revokedKey = "qmb_revoked_licenses_v5";
+      const cloudRevoked: any[] = cloudData[revokedKey] || [];
+      const localRevokedRaw = localStorage.getItem(revokedKey);
+      const localRevoked: any[] = localRevokedRaw ? JSON.parse(localRevokedRaw) : [];
+      const mergedRevoked = Array.from(new Set([...localRevoked, ...cloudRevoked]));
+      localStorage.setItem(revokedKey, JSON.stringify(mergedRevoked));
+      localUpdates[revokedKey] = mergedRevoked;
+
+      // Se houver atualizações locais pendentes ou novos dados fundidos, envia de volta para atualizar o servidor
+      if (Object.keys(localUpdates).length > 0) {
+        await fetch("/api/sync/bulk-save", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(localUpdates)
+        });
+      }
+
+      setCloudSyncStatus("success");
+      window.dispatchEvent(new CustomEvent("ka-auna-sync-complete"));
+      setTimeout(() => setCloudSyncStatus("idle"), 4000);
+    } catch (err) {
+      console.error("Erro na sincronizacao Ka'auna Cloud:", err);
+      setCloudSyncStatus("error");
+      setTimeout(() => setCloudSyncStatus("idle"), 4000);
+    } finally {
+      setIsCloudSyncing(false);
+    }
+  };
+
+  // Sincroniza dados com a nuvem automaticamente na inicialização da página
+  useEffect(() => {
+    syncAllDataWithCloud();
+  }, []);
+
   const [welcomeBanner, setWelcomeBanner] = useState<string | null>(null);
 
   // URL parameter cleanup (No automatic URL bypass without email + key authentication)
@@ -928,6 +1040,23 @@ export default function App() {
               </>
             )}
             <button
+              onClick={syncAllDataWithCloud}
+              disabled={isCloudSyncing}
+              className="px-3 py-1 bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/50 text-amber-300 font-bold rounded-lg text-[11px] transition-colors flex items-center gap-1.5 cursor-pointer"
+              title="Sincronizar consultas e configurações com a nuvem"
+            >
+              <RotateCw className={`w-3.5 h-3.5 ${isCloudSyncing ? "animate-spin" : ""}`} />
+              <span>
+                {isCloudSyncing 
+                  ? "Sincronizando..." 
+                  : cloudSyncStatus === "success" 
+                  ? "Nuvem Sincronizada! ✓" 
+                  : cloudSyncStatus === "error" 
+                  ? "Erro Sinc. ✕" 
+                  : "Sincronizar Nuvem"}
+              </span>
+            </button>
+            <button
               onClick={() => setIsSubscriptionModalOpen(true)}
               className="px-3 py-1 bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 rounded-lg font-semibold text-[11px] transition-colors"
             >
@@ -944,6 +1073,15 @@ export default function App() {
             </span>
           </div>
           <div className="flex items-center gap-3">
+            <button
+              onClick={syncAllDataWithCloud}
+              disabled={isCloudSyncing}
+              className="px-3.5 py-1 bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-bold rounded-lg text-[11px] transition-colors flex items-center gap-1.5 cursor-pointer"
+              title="Sincronizar consultas e configurações com a nuvem"
+            >
+              <RotateCw className={`w-3.5 h-3.5 ${isCloudSyncing ? "animate-spin" : ""}`} />
+              <span>{isCloudSyncing ? "Sincronizando..." : "Sincronizar Nuvem"}</span>
+            </button>
             <button
               onClick={() => setIsSubscriptionModalOpen(true)}
               className="px-3.5 py-1 bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white font-bold rounded-lg text-[11px] shadow-md transition-all flex items-center gap-1.5"

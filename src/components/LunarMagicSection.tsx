@@ -421,11 +421,15 @@ export const LunarMagicSection: React.FC<LunarMagicSectionProps> = ({
                     {planetaryState.currentSlot.period} #{planetaryState.currentSlot.hourNumber}
                   </span>
                 </div>
-                <div className="text-lg font-serif font-bold text-amber-300">
+                <div className="text-base sm:text-lg font-serif font-bold text-amber-300">
                   {planetaryState.currentSlot.meaning.symbol} {planetaryState.currentSlot.meaning.title}
                 </div>
-                <p className="text-xs text-stone-300 font-serif line-clamp-2">
+                <p className="text-xs text-stone-200 font-serif leading-relaxed">
                   {planetaryState.currentSlot.meaning.vibration}
+                </p>
+                <p className="text-[11px] text-emerald-300 font-serif leading-relaxed bg-emerald-950/30 border border-emerald-800/40 rounded-lg px-2.5 py-1.5">
+                  <strong className="font-mono uppercase text-[10px] text-emerald-400">✓ Favorável agora:</strong>{" "}
+                  {planetaryState.currentSlot.meaning.bestFor}
                 </p>
                 {/* Barra de Progresso Automática da Hora Planetária */}
                 <div className="space-y-1 pt-1">
@@ -472,7 +476,7 @@ export const LunarMagicSection: React.FC<LunarMagicSectionProps> = ({
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 flex-1">
                 {lunarState.nextPhases.map((np, i) => (
                   <div key={i} className="bg-zinc-950/90 border border-zinc-800/80 rounded-xl px-2.5 py-1.5 text-center">
-                    <span className="text-[9px] font-mono uppercase text-amber-400 block truncate">
+                    <span className="text-[9px] font-mono uppercase text-amber-400 block leading-tight">
                       {np.phase}
                     </span>
                     <span className="text-[11px] font-mono font-bold text-stone-200">
@@ -691,41 +695,72 @@ export const LunarMagicSection: React.FC<LunarMagicSectionProps> = ({
                   {/* 12 Diurnal Hours */}
                   <div className="space-y-3">
                     <h4 className="text-sm font-mono uppercase tracking-wider text-amber-400 font-bold flex items-center gap-2">
-                      <Sun className="w-4 h-4" />
-                      <span>12 Horas Diurnas (06:00 às 18:00) — Clique em qualquer hora</span>
+                      <Sun className="w-4 h-4 shrink-0" />
+                      <span>12 Horas Diurnas (06:00 às 18:00) — Toque na hora para abrir tudo</span>
                     </h4>
-                    <div className="space-y-2">
+                    <div className="space-y-2.5">
                       {planetaryState.diurnalHours.filter(filterSlotMatch).map((slot) => {
                         const isSelected = inspectedSlot.globalIndex === slot.globalIndex;
                         return (
-                          <button
+                          <div
                             key={slot.globalIndex}
                             onClick={() => setSelectedHourSlot(slot)}
-                            className={`w-full text-left p-3 rounded-xl border flex items-center justify-between gap-3 text-xs cursor-pointer transition-all ${
+                            role="button"
+                            tabIndex={0}
+                            className={`w-full text-left p-3.5 rounded-2xl border flex flex-col gap-1.5 text-xs cursor-pointer transition-all ${
                               slot.isCurrent
-                                ? "bg-amber-500/20 border-amber-400 text-stone-100 font-bold shadow-md"
+                                ? "bg-amber-500/20 border-amber-400 text-stone-100 shadow-md animate-pulse"
                                 : isSelected
                                 ? "bg-zinc-900 border-amber-500/60 text-stone-100"
                                 : "bg-black/60 border-zinc-800/80 text-stone-300 hover:border-zinc-700"
                             }`}
                           >
-                            <div className="flex items-center gap-2.5">
-                              <span className="font-mono text-stone-400">
-                                {slot.startHourFormatted}-{slot.endHourFormatted}
-                              </span>
-                              <span className={`font-bold ${slot.meaning.colorClass}`}>
-                                {slot.meaning.symbol} {slot.planet}
-                              </span>
-                              {slot.isCurrent && (
-                                <span className="text-[9px] font-mono uppercase bg-amber-500 text-black px-1.5 py-0.5 rounded font-bold">
-                                  AGORA
+                            <div className="flex flex-wrap items-center justify-between gap-2 w-full">
+                              <div className="flex flex-wrap items-center gap-2">
+                                <span className="font-mono text-amber-200 bg-black/70 px-2 py-0.5 rounded border border-zinc-800 font-bold">
+                                  {slot.startHourFormatted} às {slot.endHourFormatted}
                                 </span>
-                              )}
+                                <span className={`font-bold text-sm ${slot.meaning.colorClass}`}>
+                                  {slot.meaning.symbol} {slot.planet}
+                                </span>
+                                {slot.isCurrent && (
+                                  <span className="text-[9px] font-mono uppercase bg-amber-500 text-black px-2 py-0.5 rounded-full font-bold">
+                                    ⚡ AGORA
+                                  </span>
+                                )}
+                              </div>
+                              <span className="text-[10px] font-mono text-amber-400/90">
+                                {isSelected ? "▲ Detalhes abertos" : "▼ Ver detalhes"}
+                              </span>
                             </div>
-                            <span className="text-[11px] font-serif text-stone-400 truncate max-w-[220px]">
+
+                            <p className="text-xs font-serif text-stone-200 leading-relaxed">
                               {slot.meaning.vibration}
-                            </span>
-                          </button>
+                            </p>
+
+                            {isSelected && (
+                              <div className="mt-1.5 pt-2 border-t border-zinc-800/90 space-y-1.5 text-[11px] font-serif">
+                                <div className="text-emerald-200">
+                                  <strong className="text-emerald-400 font-mono uppercase text-[10px]">
+                                    ✓ Trabalhos Favoráveis:{" "}
+                                  </strong>
+                                  {slot.meaning.bestFor}
+                                </div>
+                                <div className="text-amber-100">
+                                  <strong className="text-amber-400 font-mono uppercase text-[10px]">
+                                    🕯️ Elementos:{" "}
+                                  </strong>
+                                  {slot.meaning.ritualElements}
+                                </div>
+                                <div className="text-red-200">
+                                  <strong className="text-red-400 font-mono uppercase text-[10px]">
+                                    ⚠️ Cautela:{" "}
+                                  </strong>
+                                  {slot.meaning.caution}
+                                </div>
+                              </div>
+                            )}
+                          </div>
                         );
                       })}
                     </div>
@@ -734,41 +769,72 @@ export const LunarMagicSection: React.FC<LunarMagicSectionProps> = ({
                   {/* 12 Nocturnal Hours */}
                   <div className="space-y-3">
                     <h4 className="text-sm font-mono uppercase tracking-wider text-purple-400 font-bold flex items-center gap-2">
-                      <Moon className="w-4 h-4" />
-                      <span>12 Horas Noturnas (18:00 às 06:00) — Clique em qualquer hora</span>
+                      <Moon className="w-4 h-4 shrink-0" />
+                      <span>12 Horas Noturnas (18:00 às 06:00) — Toque na hora para abrir tudo</span>
                     </h4>
-                    <div className="space-y-2">
+                    <div className="space-y-2.5">
                       {planetaryState.nocturnalHours.filter(filterSlotMatch).map((slot) => {
                         const isSelected = inspectedSlot.globalIndex === slot.globalIndex;
                         return (
-                          <button
+                          <div
                             key={slot.globalIndex}
                             onClick={() => setSelectedHourSlot(slot)}
-                            className={`w-full text-left p-3 rounded-xl border flex items-center justify-between gap-3 text-xs cursor-pointer transition-all ${
+                            role="button"
+                            tabIndex={0}
+                            className={`w-full text-left p-3.5 rounded-2xl border flex flex-col gap-1.5 text-xs cursor-pointer transition-all ${
                               slot.isCurrent
-                                ? "bg-amber-500/20 border-amber-400 text-stone-100 font-bold shadow-md"
+                                ? "bg-amber-500/20 border-amber-400 text-stone-100 shadow-md animate-pulse"
                                 : isSelected
                                 ? "bg-zinc-900 border-purple-500/60 text-stone-100"
                                 : "bg-black/60 border-zinc-800/80 text-stone-300 hover:border-zinc-700"
                             }`}
                           >
-                            <div className="flex items-center gap-2.5">
-                              <span className="font-mono text-stone-400">
-                                {slot.startHourFormatted}-{slot.endHourFormatted}
-                              </span>
-                              <span className={`font-bold ${slot.meaning.colorClass}`}>
-                                {slot.meaning.symbol} {slot.planet}
-                              </span>
-                              {slot.isCurrent && (
-                                <span className="text-[9px] font-mono uppercase bg-amber-500 text-black px-1.5 py-0.5 rounded font-bold">
-                                  AGORA
+                            <div className="flex flex-wrap items-center justify-between gap-2 w-full">
+                              <div className="flex flex-wrap items-center gap-2">
+                                <span className="font-mono text-purple-200 bg-black/70 px-2 py-0.5 rounded border border-zinc-800 font-bold">
+                                  {slot.startHourFormatted} às {slot.endHourFormatted}
                                 </span>
-                              )}
+                                <span className={`font-bold text-sm ${slot.meaning.colorClass}`}>
+                                  {slot.meaning.symbol} {slot.planet}
+                                </span>
+                                {slot.isCurrent && (
+                                  <span className="text-[9px] font-mono uppercase bg-amber-500 text-black px-2 py-0.5 rounded-full font-bold">
+                                    ⚡ AGORA
+                                  </span>
+                                )}
+                              </div>
+                              <span className="text-[10px] font-mono text-purple-300/90">
+                                {isSelected ? "▲ Detalhes abertos" : "▼ Ver detalhes"}
+                              </span>
                             </div>
-                            <span className="text-[11px] font-serif text-stone-400 truncate max-w-[220px]">
+
+                            <p className="text-xs font-serif text-stone-200 leading-relaxed">
                               {slot.meaning.vibration}
-                            </span>
-                          </button>
+                            </p>
+
+                            {isSelected && (
+                              <div className="mt-1.5 pt-2 border-t border-zinc-800/90 space-y-1.5 text-[11px] font-serif">
+                                <div className="text-emerald-200">
+                                  <strong className="text-emerald-400 font-mono uppercase text-[10px]">
+                                    ✓ Trabalhos Favoráveis:{" "}
+                                  </strong>
+                                  {slot.meaning.bestFor}
+                                </div>
+                                <div className="text-amber-100">
+                                  <strong className="text-amber-400 font-mono uppercase text-[10px]">
+                                    🕯️ Elementos:{" "}
+                                  </strong>
+                                  {slot.meaning.ritualElements}
+                                </div>
+                                <div className="text-red-200">
+                                  <strong className="text-red-400 font-mono uppercase text-[10px]">
+                                    ⚠️ Cautela:{" "}
+                                  </strong>
+                                  {slot.meaning.caution}
+                                </div>
+                              </div>
+                            )}
+                          </div>
                         );
                       })}
                     </div>

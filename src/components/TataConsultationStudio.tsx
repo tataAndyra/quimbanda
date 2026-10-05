@@ -224,7 +224,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
     setTimeout(() => setToastMessage(null), 3500);
   };
 
-  useEffect(() => {
+  const loadAndCleanConsultations = () => {
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
       if (stored) {
@@ -268,6 +268,15 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
     } catch (e) {
       console.error('Erro ao ler consultas:', e);
     }
+  };
+
+  useEffect(() => {
+    loadAndCleanConsultations();
+  }, []);
+
+  useEffect(() => {
+    window.addEventListener("ka-auna-sync-complete", loadAndCleanConsultations);
+    return () => window.removeEventListener("ka-auna-sync-complete", loadAndCleanConsultations);
   }, []);
 
   // Caída atualmente selecionada (1 a 7)
@@ -588,7 +597,13 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
     setSavedConsultations(updatedList);
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedList));
-      showToast(`✅ Consulta de "${finalConsultantName}" salva com sucesso!`);
+      // Backup imediato para a nuvem
+      fetch("/api/sync/bulk-save", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ [STORAGE_KEY]: updatedList })
+      }).catch(console.error);
+      showToast(`✅ Consulta de "${finalConsultantName}" salva e sincronizada na nuvem!`);
     } catch (e) {
       console.error('Erro ao salvar no banco local:', e);
       showToast('❌ Erro ao salvar consulta.');
@@ -616,8 +631,16 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
     e.stopPropagation();
     const updated = savedConsultations.filter((c) => c.id !== id);
     setSavedConsultations(updated);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-    showToast('Consulta excluída do prontuário.');
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+      // Sincroniza exclusão na nuvem
+      fetch("/api/sync/bulk-save", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ [STORAGE_KEY]: updated })
+      }).catch(console.error);
+    } catch (err) {}
+    showToast('Consulta excluída e sincronizada com a nuvem.');
   };
 
   // Limpar Mesa / Nova Consulta
@@ -3152,64 +3175,65 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
                           </div>
 
                           <div
-                            className="flex flex-wrap items-center gap-1.5"
+                            className="grid grid-cols-2 gap-1.5 w-full sm:flex sm:flex-wrap sm:items-center sm:gap-1.5 sm:w-auto"
                             onClick={(e) => e.stopPropagation()}
                           >
                             <button
                               type="button"
                               onClick={() => handleExportPdfReport('client', rec)}
-                              className="px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-amber-500 to-yellow-500 hover:brightness-110 text-black text-[11px] font-bold flex items-center gap-1 cursor-pointer shadow-sm"
+                              className="px-2 py-1.5 sm:px-2.5 sm:py-1.5 rounded-lg bg-gradient-to-r from-amber-500 to-yellow-500 hover:brightness-110 text-black text-[10px] sm:text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer shadow-sm"
                               title="Baixar PDF Organizado e Legível para o Cliente"
                             >
-                              <Download className="w-3 h-3 text-black" />
+                              <Download className="w-3 h-3 text-black shrink-0" />
                               <span>PDF Cliente</span>
                             </button>
 
                             <button
                               type="button"
                               onClick={() => handleCopyWhatsAppReport(false, rec)}
-                              className="px-2.5 py-1.5 rounded-lg bg-emerald-800/80 hover:bg-emerald-700 text-white text-[11px] font-bold flex items-center gap-1 cursor-pointer"
+                              className="px-2 py-1.5 sm:px-2.5 sm:py-1.5 rounded-lg bg-emerald-800/80 hover:bg-emerald-700 text-white text-[10px] sm:text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer"
                               title="Copiar Cópia Organizada para o Cliente"
                             >
-                              <Send className="w-3 h-3" />
+                              <Send className="w-3 h-3 shrink-0" />
                               <span>Cópia Cliente</span>
                             </button>
 
                             <button
                               type="button"
                               onClick={() => handleCopyWhatsAppReport(true, rec)}
-                              className="px-2.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-amber-500/40 text-amber-300 text-[11px] font-bold flex items-center gap-1 cursor-pointer"
+                              className="px-2 py-1.5 sm:px-2.5 sm:py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-amber-500/40 text-amber-300 text-[10px] sm:text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer"
                               title="Copiar Prontuário Completo para o Tata"
                             >
-                              <Copy className="w-3 h-3" />
+                              <Copy className="w-3 h-3 shrink-0" />
                               <span>Cópia Tata</span>
                             </button>
 
                             <button
                               type="button"
                               onClick={() => handleOpenCopyPreview('client', rec)}
-                              className="px-2.5 py-1.5 rounded-lg bg-black/80 hover:bg-zinc-800 border border-zinc-700 text-stone-300 text-[11px] font-medium cursor-pointer"
+                              className="px-2 py-1.5 sm:px-2.5 sm:py-1.5 rounded-lg bg-black/80 hover:bg-zinc-800 border border-zinc-700 text-stone-300 text-[10px] sm:text-[11px] font-medium flex items-center justify-center gap-1 cursor-pointer"
                               title="Visualizar e revisar as 2 cópias desta consulta"
                             >
-                              Ver Textos
+                              <span>Ver Textos</span>
                             </button>
 
                             <button
                               type="button"
                               onClick={() => handleLoadConsultation(rec)}
-                              className="px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-200 text-[11px] font-bold cursor-pointer"
+                              className="px-2 py-1.5 sm:px-2.5 sm:py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-200 text-[10px] sm:text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer"
                               title="Carregar esta consulta na mesa"
                             >
-                              Abrir
+                              <span>Abrir</span>
                             </button>
 
                             <button
                               type="button"
                               onClick={(e) => handleDeleteConsultation(rec.id, e)}
-                              className="p-1.5 rounded-lg hover:bg-red-950/60 text-stone-400 hover:text-red-400 transition-colors cursor-pointer"
+                              className="px-2 py-1.5 sm:px-2.5 sm:py-1.5 rounded-lg bg-red-950/40 hover:bg-red-900 border border-red-800/40 text-red-200 text-[10px] sm:text-[11px] font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                               title="Excluir consulta"
                             >
-                              <Trash2 className="w-4 h-4" />
+                              <Trash2 className="w-3.5 h-3.5 text-red-400 shrink-0" />
+                              <span>Deletar</span>
                             </button>
                           </div>
                         </div>

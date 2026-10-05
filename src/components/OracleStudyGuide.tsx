@@ -33,7 +33,7 @@ export const OracleStudyGuide: React.FC<OracleStudyGuideProps> = ({
   const [searchTerm, setSearchTerm] = useState<string>("");
 
   const activeCaida =
-    caidasDefinitions.find((c) => c.number === selectedCaidaNumber) ||
+    caidasDefinitions.find((c) => c.id === selectedCaidaNumber) ||
     caidasDefinitions[0];
 
   const activeCombo = getKingdomCombinationByKeys(studyK1, studyK2);
@@ -88,11 +88,11 @@ export const OracleStudyGuide: React.FC<OracleStudyGuideProps> = ({
 
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
           {caidasDefinitions.map((caida) => {
-            const isSelected = caida.number === selectedCaidaNumber;
+            const isSelected = caida.id === selectedCaidaNumber;
             return (
               <button
-                key={caida.number}
-                onClick={() => setSelectedCaidaNumber(caida.number)}
+                key={caida.id}
+                onClick={() => setSelectedCaidaNumber(caida.id)}
                 className={`p-3 rounded-xl border text-left transition-all cursor-pointer space-y-1 ${
                   isSelected
                     ? "bg-amber-500/20 border-amber-500 text-amber-200 shadow-lg"
@@ -100,10 +100,10 @@ export const OracleStudyGuide: React.FC<OracleStudyGuideProps> = ({
                 }`}
               >
                 <span className="text-[10px] font-mono uppercase text-amber-400 font-bold block">
-                  {caida.number}ª Caída
+                  {caida.id}ª Caída
                 </span>
                 <span className="text-xs font-serif font-bold block leading-snug line-clamp-2">
-                  {caida.title.replace(`${caida.number}ª Caída: `, "")}
+                  {caida.title.replace(`${caida.id}ª Caída: `, "")}
                 </span>
               </button>
             );
@@ -114,13 +114,13 @@ export const OracleStudyGuide: React.FC<OracleStudyGuideProps> = ({
         <div className="bg-black/80 border border-zinc-800 rounded-2xl p-6 space-y-5">
           <div className="border-b border-zinc-800 pb-4">
             <span className="text-xs font-mono text-amber-400 uppercase font-bold">
-              Porta {activeCaida.number} de 7
+              Porta {activeCaida.id} de 7
             </span>
             <h4 className="text-xl md:text-2xl font-serif font-bold text-stone-100 mt-0.5">
               {activeCaida.title}
             </h4>
             <p className="text-xs md:text-sm text-amber-200/90 font-serif italic mt-1">
-              {activeCaida.subtitle}
+              {activeCaida.theme}
             </p>
           </div>
 
@@ -132,20 +132,20 @@ export const OracleStudyGuide: React.FC<OracleStudyGuideProps> = ({
             <div className="bg-emerald-950/20 border border-emerald-800/40 rounded-xl p-4 space-y-1.5">
               <span className="text-xs font-mono uppercase text-emerald-400 font-bold flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4" />
-                Ngunzo Positivo (+) • Caminho Aberto:
+                Foco Espiritual / Invisível:
               </span>
               <p className="text-xs md:text-sm text-stone-200 font-serif leading-relaxed">
-                {activeCaida.positiveGuidance}
+                {activeCaida.spiritualFocus}
               </p>
             </div>
 
             <div className="bg-rose-950/20 border border-rose-800/40 rounded-xl p-4 space-y-1.5">
               <span className="text-xs font-mono uppercase text-rose-400 font-bold flex items-center gap-1.5">
                 <ShieldCheck className="w-4 h-4" />
-                Ngunzo Negativo (−) • Trancamento / Demanda:
+                Foco Material / Prático:
               </span>
               <p className="text-xs md:text-sm text-stone-200 font-serif leading-relaxed">
-                {activeCaida.negativeGuidance}
+                {activeCaida.materialFocus}
               </p>
             </div>
           </div>
@@ -169,9 +169,9 @@ export const OracleStudyGuide: React.FC<OracleStudyGuideProps> = ({
               onChange={(e) => setStudyK1(e.target.value)}
               className="w-full bg-black border border-zinc-800 rounded-xl px-4 py-2.5 text-sm text-stone-200 focus:outline-none focus:border-amber-500"
             >
-              {oracleKingdoms.map((k) => (
-                <option key={k.id} value={k.key}>
-                  {k.id}. {k.name}
+              {Object.values(oracleKingdoms).map((k) => (
+                <option key={k.id} value={k.id}>
+                  {k.number}. {k.name}
                 </option>
               ))}
             </select>
@@ -186,9 +186,9 @@ export const OracleStudyGuide: React.FC<OracleStudyGuideProps> = ({
               onChange={(e) => setStudyK2(e.target.value)}
               className="w-full bg-black border border-zinc-800 rounded-xl px-4 py-2.5 text-sm text-stone-200 focus:outline-none focus:border-amber-500"
             >
-              {oracleKingdoms.map((k) => (
-                <option key={k.id} value={k.key}>
-                  {k.id}. {k.name}
+              {Object.values(oracleKingdoms).map((k) => (
+                <option key={k.id} value={k.id}>
+                  {k.number}. {k.name}
                 </option>
               ))}
             </select>
