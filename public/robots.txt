@@ -1,0 +1,26 @@
+User-agent: *
+Allow: /
+
+# Permitir indexação máxima nos motores de busca tradicionais e de Inteligência Artificial
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://oraculoquimbanda.vercel.app/sitemap.xml

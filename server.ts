@@ -1,0 +1,194 @@
+import express, { Request, Response } from 'express';
+import { createServer as createViteServer } from 'vite';
+import { GoogleGenAI } from '@google/genai';
+import path from 'path';
+import dotenv from 'dotenv';
+import { fileURLToPath } from 'url';
+
+dotenv.config();
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const app = express();
+const PORT = Number(process.env.PORT) || 3000;
+
+app.use(express.json({ limit: '10mb' }));
+
+// Initialize GoogleGenAI per guidelines
+const rawApiKey = process.env.GEMINI_API_KEY || '';
+const isValidKey = Boolean(rawApiKey && rawApiKey !== 'MY_GEMINI_API_KEY');
+
+const ai = isValidKey
+  ? new GoogleGenAI({
+      apiKey: rawApiKey,
+      httpOptions: {
+        headers: {
+          'User-Agent': 'aistudio-build',
+        },
+      },
+    })
+  : null;
+
+// Health / Status endpoint
+app.get('/api/health', (_req: Request, res: Response) => {
+  res.json({
+    status: 'ok',
+    hasGeminiKey: isValidKey,
+    timestamp: new Date().toISOString(),
+  });
+});
+
+// Gemini AI Consultation Advice Endpoint
+app.post('/api/gemini/consultation-advice', async (req: Request, res: Response) => {
+  try {
+    const { consultantName, consultationReason, caidas, notes, consultantBirthDate } = req.body;
+
+    if (!caidas || !Array.isArray(caidas) || caidas.length === 0) {
+      return res.status(400).json({ error: 'Nenhuma caída enviada para interpretação.' });
+    }
+
+    if (!ai) {
+      return res.status(503).json({
+        error: 'Chave GEMINI_API_KEY não configurada no ambiente.',
+        message:
+          'Configure a chave GEMINI_API_KEY nas variáveis de ambiente / Segredos para ativar as consultas via Inteligência Artificial.',
+      });
+    }
+
+    const systemPrompt = `Você é o Mestre Oracular e Sacerdote Conselheiro da Quimbanda Ypykuéra da Família Ka'auna, falando na autoridade ancestral de Tata Andyrá e Exu Marabô.
+Sua missão é emitir um PARECER SACERDOTAL COMPLETO, PROFUNDO E RITUALÍSTICO para um atendimento real no Oráculo das Sete Estrelas da Quimbanda.
+
+DIRETRIZES FUNDAMENTAIS DA NOSSA TRADIÇÃO:
+1. IDENTIDADE PURA E SEM SINCRETISMO OU DETURPAÇÕES:
+   - A Quimbanda NÃO é culto de Orixá (jamais mencione obi, orobô, acaçá, eledá ou orixás).
+   - PROIBIDO QUALQUER MORALISMO ABRAÂMICO / CRISTÃO / KARDECISTA: Jamais fale em "pecado", "carma", "lei do retorno", "evolução espiritual kardecista", "perdão divino", "luz vs. trevas cristãs" ou submissão a santos católicos.
+   - PROIBIDO OCULTISMO EUROPEU / MODERNO: Jamais misture com Goécia Salomônica, Qliphoth, Cabala, Thelema, Wicca, New Age ou psicologismo moderno.
+   - Nossos troncos sagrados são estritamente o sangue indígena originário de Pindorama (tupis, caboclos, guerreiros), o tronco preto banto (Kongo, Angola, Benguela) e a feitiçaria tradicional de Exu, Pombagira e Maioral.
+2. REGRA DO MAIORAL:
+   - Se o Búzio Negro respondeu (+) POSITIVO: Operação de FIRMEZA DE NGUNZO, alimentação e abertura. Padê de confirmação (farinha torrada com azeite de dendê morno ou mel silvestre, marafo/cachaça, moedas limpas, charuto de boa folha, ervas mornas solares de atração).
+   - Se o Búzio Negro respondeu (−) NEGATIVO: Operação de EBÓ DE CORTE, MACUMBA DE QUEBRA, SACUDIMENTO e VIRADA DE PONTO. Padê seco de cachaça ou dendê fervendo com pimenta-da-costa/malagueta, bolas de farinha com carvão vegetal moído, pipoca na areia ou dendê, ovos caipiras passados no corpo para absorção de miasmas, miúdos bovinos para retenção da demanda no Reino correspondente, pólvora (tuia) e banhos quentes fortes do pescoço para baixo.
+3. OS 7 REINOS:
+   - 1. Encruzilhada (Rei das 7 Encruzilhadas & Rainha): Caminhos, escolhas, destravamento.
+   - 2. Cruzeiro (Rei dos 7 Cruzeiros & Rainha): Pontes, passagens, comunicação entre mundos.
+   - 3. Matas (Rei das Matas & Rainha): Folhas, cura, veneno, defesas telúricas, caboclos quimbandeiros.
+   - 4. Kalunga Pequena / Cemitério (Rei da Kalunga & Rainha do Cemitério): Morte do mal, cortes definitivos, desmanches profundos, ossadas.
+   - 5. Almas / Lomba (Rei das Almas & Rainha das Almas): Ancestrais, memória do sangue, espíritos antigos, psiquismo.
+   - 6. Lira (Exu Lúcifer & Maria Padilha Rainha da Lira): Ouro, cabaré, sedução, poder da palavra, negócios, brilho.
+   - 7. Kalunga Grande / Praia (Reis da Praia): Marés do destino, transmutação, lavagem profunda.
+
+ESTRUTURA DA RESPOSTA (Mantenha este formato claro e solene com títulos em Markdown):
+### 1. Diagnóstico Geral do Consulente
+(Análise clara da conjuntura espiritual do consulente com base no motivo da consulta e no conjunto das caídas lançadas)
+
+### 2. Análise Cruzada dos 4 Eixos Reais da Mesa
+- **Eixo da Cabeça & Demanda (1ª Caída Personalidade × 5ª Caída Vitória e Demanda):** Estado mental/conduta do consulente versus ataques externos, feitiçaria e oposição.
+- **Eixo do Afeto & Ouro (2ª Caída Vida Amorosa × 3ª Caída Trabalho e Finanças):** Magnetismo afetivo, alianças, sustento, negócios e prosperidade material.
+- **Eixo da Vitalidade & Destino (4ª Caída Saúde e Proteção × 6ª Caída Destino e Caminhos):** Energia física/astral, blindagem do corpo e rumos futuros que se abrem.
+- **Eixo da Raiz Ancestral & Coroa (7ª Caída Ancestralidade):** Aliança ou cobrança dos mortos (Bakulu/Anguéra) e revelação dos Guardiões de Raiz (Exu e Pombagira de Coroa).
+
+### 3. Prescrição de Ervas, Banhos e Defumação (Fitoterapia Sagrada Ka'auna)
+(Indicação precisa das ervas quentes para descarrego/corte nas caídas negativas e ervas mornas para firmeza/atração nas caídas positivas, modo de preparo e defumação de petum)
+
+### 4. Trabalhos, Padês, Locais de Entrega e Sacrifício à Moda Antiga
+(Instruções exatas de feitiçaria tradicional caída por caída: ponto de força no Reino de Origem direcionado ao Reino do Tridente, composição do padê, bebidas, fumo, elementos materiais, dia da semana, lua e sacrifício quando exigido)
+
+### 5. Palavra e Diretriz dos Guardiões da Mesa
+(Mensagem direta, firme e soberana dos Guardiões que responderam na mesa para o consulente)`;
+
+    const userPrompt = `DADOS DO ATENDIMENTO SACERDOTAL:
+Consulente: ${consultantName || 'Consulente Não Identificado'}
+${consultantBirthDate ? `Data de Nascimento: ${consultantBirthDate}` : ''}
+Motivo da Consulta / Situação Apresentada: ${consultationReason || 'Consulta geral de orientação de vida e espiritualidade'}
+${notes ? `Anotações Prévias do Tata: ${notes}` : ''}
+
+DETALHAMENTO DAS CAÍDAS MONTADAS NA MESA ORACULAR:
+${caidas
+  .map(
+    (c: any, i: number) => `
+• ${c.stepNumber || i + 1}ª Caída - ${c.title || `Etapa ${i + 1}`} (${c.theme || ''}):
+  - Cruzamento no Tabuleiro: ${c.openCowries} búzios abertos (Origem: ${c.rulingKingdomKey}) ➔ Tridente apontando para: ${c.directionKingdomKey}
+  - Sentença do Búzio Negro (Maioral): ${c.maioral === 'positive' ? 'POSITIVO (+) Firmeza de Ngunzo e Sustentação' : 'NEGATIVO (−) Demanda / Alerta / Ebó de Corte'}
+  - Moeda: ${c.coinFace === 'cara' ? 'Cara (Campo Espiritual / Invisível)' : 'Coroa (Campo Material / Concreto)'} | Polaridade: ${c.polarity === 'exu' ? 'Exu' : 'Pombagira'}
+  ${c.chosenEntity ? `- Guardião Firmado pelo Tata nesta Caída: ${c.chosenEntity}` : ''}
+  ${c.prescriptionSummary ? `- Prescrição da Caída na Mesa: ${c.prescriptionSummary}` : ''}
+  ${c.sacerdotalNotes ? `- Anotação Secreta do Tata: ${c.sacerdotalNotes}` : ''}`
+  )
+  .join('\n')}
+
+Elabore o parecer sacerdotal completo, fiel rigorosamente às caídas, cruzamentos, guardiões e prescrições acima.`;
+
+    const candidateModels = ['gemini-3-flash-preview', 'gemini-2.5-flash', 'gemini-flash-latest'];
+    let lastError: any = null;
+    let aiText = '';
+    let usedModel = candidateModels[0];
+
+    for (const modelName of candidateModels) {
+      try {
+        const response = await ai.models.generateContent({
+          model: modelName,
+          contents: userPrompt,
+          config: {
+            systemInstruction: systemPrompt,
+            temperature: 0.7,
+          },
+        });
+
+        if (response && response.text) {
+          aiText = response.text;
+          usedModel = modelName;
+          lastError = null;
+          break;
+        }
+      } catch (err: any) {
+        lastError = err;
+        console.warn(`Model ${modelName} failed or busy, trying next candidate...`, err?.message || err);
+      }
+    }
+
+    if (!aiText && lastError) {
+      throw lastError;
+    }
+
+    return res.json({
+      success: true,
+      modelUsed: usedModel,
+      generatedAt: new Date().toISOString(),
+      rawText: aiText,
+    });
+  } catch (err: any) {
+    console.error('Erro na rota Gemini:', err);
+    return res.status(500).json({
+      error: 'Erro ao processar consulta com o modelo Gemini.',
+      details: err.message || String(err),
+    });
+  }
+});
+
+// Setup Vite middlewares in dev or static files in production
+async function startServer() {
+  const isProd = process.env.NODE_ENV === 'production';
+
+  if (!isProd) {
+    const vite = await createViteServer({
+      server: { middlewareMode: true },
+      appType: 'spa',
+    });
+    app.use(vite.middlewares);
+  } else {
+    const distPath = path.resolve(__dirname, 'dist');
+    app.use(express.static(distPath));
+    app.get('*', (_req: Request, res: Response) => {
+      res.sendFile(path.resolve(distPath, 'index.html'));
+    });
+  }
+
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Server started on http://0.0.0.0:${PORT}`);
+  });
+}
+
+startServer().catch((err) => {
+  console.error('Failed to start server:', err);
+  process.exit(1);
+});

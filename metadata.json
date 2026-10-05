@@ -1,0 +1,8 @@
+{
+  "name": "Remix Quimbanda Ypykuera",
+  "description": "uma plataforma completa a mais completa do mundo sobre quimbanda\u003e Grimório e Oráculo Sagrado da Família Ka\u0027auna. Um tratado interativo sobre história, fundamentos, ervas, magia lunar, línguas tradicionais dos povos originarios do brasil, e povos trazidos escravizados aqui, como os o tronco bantu, kongo kikongo e tudo mais, alem dos male eu o proprio criador do site aqui tenho dna magrebe e mande mandinka, entao temos sempre muita pesquisa e coisa seria, cosmologia propria quimbanda brasileira.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

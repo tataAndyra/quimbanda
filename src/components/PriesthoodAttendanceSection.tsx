@@ -1,0 +1,731 @@
+import React, { useState, useEffect } from "react";
+import tataAndyraBundled from "../assets/tata_andyra.jpg";
+import rosaKibolongonyoBundled from "../assets/rosa_kibolongonyo.jpeg";
+import {
+  Sparkles,
+  Flame,
+  ShieldCheck,
+  MessageCircle,
+  Award,
+  CheckCircle2,
+  Edit3,
+  Save,
+  RotateCcw,
+  Upload,
+  ScrollText,
+  Crown,
+} from "lucide-react";
+
+interface PriesthoodAttendanceSectionProps {
+  isAdmin?: boolean;
+  onOpenTataStudio?: () => void;
+}
+
+interface PriesthoodCustomContent {
+  headerBadge: string;
+  headerTitle: string;
+  headerSubtitle: string;
+  manifestoQuote: string;
+  manifestoBody: string;
+  tataName: string;
+  tataRole: string;
+  tataLineage: string;
+  tataBio: string;
+  tataSpecialties: string[];
+  tataCustomPhotoUrl: string;
+  tataWhatsappNumber: string;
+  rosaName: string;
+  rosaRole: string;
+  rosaLineage: string;
+  rosaBio: string;
+  rosaSpecialties: string[];
+  rosaCustomPhotoUrl: string;
+  rosaWhatsappNumber: string;
+}
+
+const STORAGE_KEY = "qmb_priesthood_attendance_v2";
+
+const DEFAULT_CONTENT: PriesthoodCustomContent = {
+  headerBadge: "CÚPULA SACERDOTAL • FAMÍLIA KA'AUNA • QUIMBANDA YPYKUÉRA",
+  headerTitle: "Tata Quimbanda Andyrá & Rosa Kibolongonyo",
+  headerSubtitle:
+    "Sacerdócio Tradicional, Oráculo Sagrado das 7 Caídas, Diagnóstico Espiritual e Trabalhos nos 7 Reinos",
+  manifestoQuote:
+    "“Na Quimbanda Ypykuéra da Família Ka'auna, nenhum passo é dado no escuro: antes de qualquer ritual, o Oráculo fala, a Raiz Ancestral revela a verdade e os Soberanos dos 7 Reinos determinam o caminho.”",
+  manifestoBody:
+    "Nosso atendimento une a sabedoria herdada das raízes originárias da terra (Pajelança e Tronco Tupi), a força ancestral do tronco Kongo/Bantu e Kimbundu, e a ciência litúrgica tradicional dos 7 Reinos da Quimbanda Brasileira. Cada consulente é atendido com seriedade absoluta, sigilo sacerdotal e diagnóstico cirúrgico através da Mesa do Oráculo Sagrado das 7 Caídas, recebendo seu Prontuário Espiritual detalhado diretamente no WhatsApp.",
+  tataName: "Tata Quimbanda Andyrá",
+  tataRole: "Sacerdote Mestre • Dirigente da Família Ka'auna & Guardião do Tratado Ypykuéra",
+  tataLineage: "Raiz Originária Ka'auna • Tradição Afro-Indígena, Bantu/Kikongo & Quimbanda Tradicional",
+  tataBio:
+    "Sacerdote dirigente, oraculista e sistematizador do Tratado e Grimório Sagrado Quimbanda Ypykuéra da Família Ka'auna. Com herança ancestral profunda e pesquisa rigorosa nas tradições de terra, fogo e sangue do Brasil, conduz pessoalmente o Oráculo Sagrado das 7 Caídas, a revelação de Exus e Pombagiras de Coroa (7ª Caída de Raiz Ancestral), bem como a execução de firmezas, cortes de demanda, pactos de prosperidade e trabalhos de alta magia nos 7 Reinos do Maioral.",
+  tataSpecialties: [
+    "Jogo Completo no Oráculo Sagrado das 7 Caídas (Moeda, Tridente & 7 Búzios)",
+    "Revelação da 7ª Caída: Raiz Ancestral, Herança de Sangue e Guardiões de Coroa (Exu & Pombagira)",
+    "Diagnóstico e Quebra de Demandas, Feitiçarias, Trancamentos e Perseguições Espirituais",
+    "Trabalhos de Abertura de Caminhos, Prosperidade Material, Proteção e Domínio nos 7 Reinos",
+    "Direcionamento Iniciático, Assentamentos, Firmezas e Mentoria na Tradição Ypykuéra",
+  ],
+  tataCustomPhotoUrl: "",
+  tataWhatsappNumber: "5551995749630",
+  rosaName: "Rosa Kibolongonyo",
+  rosaRole: "Sacerdotisa & Oraculista Oficial • Atendimento Oracular & Aconselhamento Litúrgico",
+  rosaLineage: "Sacerdócio da Família Ka'auna • Mesa Oracular, Força Matriarcal & Ervas Sagradas",
+  rosaBio:
+    "Sacerdotisa consagrada na tradição da Família Ka'auna, Rosa Kibolongonyo atua diretamente no atendimento com o Oráculo Sagrado de Quimbanda, trazendo leitura precisa, olhar cirúrgico e acolhimento firme para quem busca respostas reais. Especialista na leitura das caídas para decisões de vida, caminhos amorosos e afetivos, destrancamento financeiro, proteção familiar e prescrição de banhos de folhas sagradas (Ka'ayîera), defumações (Îenitinga) e firmezas de equilíbrio espiritual.",
+  rosaSpecialties: [
+    "Consultas Individuais com o Oráculo Sagrado (Leitura Completa de Caminhos e Alertas)",
+    "Orientação Espiritual para Amor, Relacionamentos, Magnetismo Pessoal e Força Feminina",
+    "Diagnóstico de Bloqueios Emocionais, Inveja, Olho Grande e Estagnação Financeira",
+    "Prescrição Litúrgica de Banhos de Ervas (Ka'ayîera), Defumações e Rituais de Limpeza",
+    "Acompanhamento Próximo do Consulente Antes, Durante e Após o Jogo Oracular",
+  ],
+  rosaCustomPhotoUrl: "",
+  rosaWhatsappNumber: "5551996836128",
+};
+
+export const PriesthoodAttendanceSection: React.FC<PriesthoodAttendanceSectionProps> = ({
+  isAdmin = false,
+  onOpenTataStudio,
+}) => {
+  const [content, setContent] = useState<PriesthoodCustomContent>(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        return { ...DEFAULT_CONTENT, ...JSON.parse(saved) };
+      }
+    } catch (e) {}
+    return DEFAULT_CONTENT;
+  });
+
+  const [isEditing, setIsEditing] = useState(false);
+  const [draft, setDraft] = useState<PriesthoodCustomContent>(content);
+  const [saveToast, setSaveToast] = useState<string | null>(null);
+
+  useEffect(() => {
+    setDraft(content);
+  }, [content]);
+
+  const baseUrl = ((import.meta as any).env?.BASE_URL || "/").replace(/\/+$/, "/");
+  const resolveAsset = (path: string) => {
+    if (!path) return "";
+    if (path.startsWith("data:") || path.startsWith("http")) return path;
+    const clean = path.replace(/^\/+/, "");
+    return `${baseUrl}${clean}`;
+  };
+
+  const rosaImageSrc = content.rosaCustomPhotoUrl
+    ? resolveAsset(content.rosaCustomPhotoUrl)
+    : (rosaKibolongonyoBundled || resolveAsset("/rosa_kibolongonyo.jpeg"));
+
+  const tataImageSrc = content.tataCustomPhotoUrl
+    ? resolveAsset(content.tataCustomPhotoUrl)
+    : (tataAndyraBundled || resolveAsset("/tata_andyra.jpg"));
+
+  const handleSave = () => {
+    setContent(draft);
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(draft));
+    } catch (e) {}
+    setIsEditing(false);
+    setSaveToast("Textos e configurações do Sacerdócio salvos com sucesso!");
+    setTimeout(() => setSaveToast(null), 3000);
+  };
+
+  const handleResetDefault = () => {
+    setDraft(DEFAULT_CONTENT);
+    setContent(DEFAULT_CONTENT);
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch (e) {}
+    setIsEditing(false);
+    setSaveToast("Textos restaurados para o padrão original.");
+    setTimeout(() => setSaveToast(null), 3000);
+  };
+
+  const handlePhotoUpload = (target: "tata" | "rosa", e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = typeof reader.result === "string" ? reader.result : "";
+      if (!result) return;
+      if (target === "tata") {
+        const updated = { ...content, tataCustomPhotoUrl: result };
+        setContent(updated);
+        setDraft(updated);
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+        } catch (err) {}
+      } else {
+        const updated = { ...content, rosaCustomPhotoUrl: result };
+        setContent(updated);
+        setDraft(updated);
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+        } catch (err) {}
+      }
+      setSaveToast(`Foto de ${target === "tata" ? "Tata Andyrá" : "Rosa Kibolongonyo"} atualizada!`);
+      setTimeout(() => setSaveToast(null), 3000);
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const cleanTataWa = (content.tataWhatsappNumber || "5551995749630").replace(/\D/g, "");
+  const cleanRosaWa = (content.rosaWhatsappNumber || "5551996836128").replace(/\D/g, "");
+
+  const tataWhatsappLink = `https://wa.me/${cleanTataWa}?text=${encodeURIComponent(
+    "Olá Tata Andyrá! Vim pelo site oficial Quimbanda Ypykuéra e desejo agendar um Atendimento / Jogo no Oráculo Sagrado das 7 Caídas."
+  )}`;
+  const rosaWhatsappLink = `https://wa.me/${cleanRosaWa}?text=${encodeURIComponent(
+    "Olá Rosa Kibolongonyo! Vim pelo site oficial Quimbanda Ypykuéra e desejo agendar uma Consulta com o Oráculo Sagrado."
+  )}`;
+
+  return (
+    <div id="tab-priesthood-attendance" className="space-y-12 animate-fadeIn">
+      {saveToast && (
+        <div className="fixed bottom-6 right-6 z-50 bg-emerald-950 border border-emerald-500 text-emerald-100 px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5 text-xs font-bold">
+          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+          <span>{saveToast}</span>
+        </div>
+      )}
+
+      {/* Hero Banner */}
+      <div className="relative bg-gradient-to-b from-red-950/40 via-zinc-950 to-black border border-amber-500/40 rounded-3xl p-6 sm:p-10 md:p-14 shadow-2xl overflow-hidden">
+        <div className="absolute -top-24 -left-24 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-red-600/10 rounded-full blur-3xl pointer-events-none" />
+
+        {isAdmin && (
+          <div className="relative z-20 flex flex-wrap items-center justify-end gap-2 mb-6 pb-4 border-b border-zinc-800/80">
+            <button
+              onClick={() => setIsEditing(!isEditing)}
+              className="px-4 py-2 bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/50 rounded-xl text-xs font-bold text-amber-300 flex items-center gap-2 cursor-pointer transition-all"
+            >
+              <Edit3 className="w-3.5 h-3.5" />
+              <span>{isEditing ? "Fechar Editor de Textos" : "✏️ Editar Textos e Bio (Modo Tata)"}</span>
+            </button>
+            {onOpenTataStudio && (
+              <button
+                onClick={onOpenTataStudio}
+                className="px-4 py-2 bg-gradient-to-r from-amber-500 to-yellow-500 hover:brightness-110 text-black font-bold rounded-xl text-xs flex items-center gap-1.5 cursor-pointer shadow-md"
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Abrir Gabinete de Jogo do Tata</span>
+              </button>
+            )}
+          </div>
+        )}
+
+        <div className="relative z-10 text-center max-w-4xl mx-auto space-y-5">
+          <span className="inline-flex items-center gap-2 text-[10px] sm:text-xs font-mono uppercase tracking-widest text-amber-300 font-bold bg-amber-500/15 px-4 py-1.5 rounded-full border border-amber-500/40 shadow-[0_0_20px_rgba(245,158,11,0.2)]">
+            <Crown className="w-3.5 h-3.5 text-amber-400" />
+            {content.headerBadge}
+          </span>
+
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-amber-200 tracking-wide leading-tight">
+            {content.headerTitle}
+          </h2>
+
+          <p className="text-sm sm:text-base md:text-lg text-amber-100/90 font-serif italic max-w-3xl mx-auto">
+            {content.headerSubtitle}
+          </p>
+
+          <div className="bg-black/70 border border-amber-500/30 rounded-2xl p-5 md:p-7 max-w-3xl mx-auto space-y-3 shadow-inner">
+            <p className="text-sm sm:text-base font-serif italic text-amber-300 leading-relaxed">
+              {content.manifestoQuote}
+            </p>
+            <p className="text-xs sm:text-sm text-stone-300 leading-relaxed font-sans">
+              {content.manifestoBody}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <a
+              href={tataWhatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-6 py-3.5 bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-600 hover:brightness-110 text-black font-black text-xs sm:text-sm uppercase tracking-wider rounded-2xl shadow-xl shadow-amber-500/20 flex items-center gap-2.5 transition-all cursor-pointer"
+            >
+              <MessageCircle className="w-4 h-4 fill-black/15" />
+              <span>WhatsApp Tata Andyrá • (51) 99574-9630</span>
+            </a>
+            <a
+              href={rosaWhatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-6 py-3.5 bg-gradient-to-r from-purple-700 via-purple-600 to-amber-600 hover:brightness-110 text-white font-black text-xs sm:text-sm uppercase tracking-wider rounded-2xl shadow-xl shadow-purple-900/30 flex items-center gap-2.5 transition-all cursor-pointer"
+            >
+              <MessageCircle className="w-4 h-4 fill-white/15" />
+              <span>WhatsApp Rosa Kibolongonyo • (51) 99683-6128</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* Admin Live Text Editor Panel */}
+      {isAdmin && isEditing && (
+        <div className="bg-zinc-950 border-2 border-amber-500/60 rounded-3xl p-6 md:p-8 space-y-6 shadow-2xl">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 pb-4">
+            <div>
+              <h3 className="text-lg font-serif font-bold text-amber-300 flex items-center gap-2">
+                <Edit3 className="w-5 h-5 text-amber-400" />
+                Editor Sacerdotal da Página (Tata Andyrá & Rosa Kibolongonyo)
+              </h3>
+              <p className="text-xs text-stone-400">
+                Personalize qualquer texto, título, especialidade ou WhatsApp de cada sacerdote.
+              </p>
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={handleResetDefault}
+                className="px-3 py-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-stone-300 rounded-xl text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+              >
+                <RotateCcw className="w-3.5 h-3.5" /> Restaurar Padrão
+              </button>
+              <button
+                onClick={handleSave}
+                className="px-5 py-2 bg-emerald-500 hover:bg-emerald-400 text-black font-bold rounded-xl text-xs uppercase tracking-wider flex items-center gap-1.5 cursor-pointer shadow-lg"
+              >
+                <Save className="w-4 h-4" /> Salvar Alterações
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Tata Editor Column */}
+            <div className="space-y-4 bg-zinc-900/50 p-4 rounded-2xl border border-zinc-800">
+              <h4 className="text-xs font-mono uppercase tracking-wider text-amber-400 font-bold">
+                1. Perfil de Tata Quimbanda Andyrá
+              </h4>
+              <div>
+                <label className="text-[11px] text-stone-400 block mb-1">Nome / Título Sacerdotal:</label>
+                <input
+                  type="text"
+                  value={draft.tataName}
+                  onChange={(e) => setDraft({ ...draft, tataName: e.target.value })}
+                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-stone-100"
+                />
+              </div>
+              <div>
+                <label className="text-[11px] text-stone-400 block mb-1">WhatsApp do Tata (com DDI 55):</label>
+                <input
+                  type="text"
+                  value={draft.tataWhatsappNumber}
+                  onChange={(e) => setDraft({ ...draft, tataWhatsappNumber: e.target.value })}
+                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-stone-100 font-mono"
+                />
+              </div>
+              <div>
+                <label className="text-[11px] text-stone-400 block mb-1">Cargo / Função:</label>
+                <input
+                  type="text"
+                  value={draft.tataRole}
+                  onChange={(e) => setDraft({ ...draft, tataRole: e.target.value })}
+                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-stone-100"
+                />
+              </div>
+              <div>
+                <label className="text-[11px] text-stone-400 block mb-1">Biografia & Apresentação do Tata:</label>
+                <textarea
+                  rows={5}
+                  value={draft.tataBio}
+                  onChange={(e) => setDraft({ ...draft, tataBio: e.target.value })}
+                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-stone-100 leading-relaxed"
+                />
+              </div>
+              <div>
+                <label className="text-[11px] text-stone-400 block mb-1">
+                  Especialidades do Tata (1 por linha):
+                </label>
+                <textarea
+                  rows={5}
+                  value={draft.tataSpecialties.join("\n")}
+                  onChange={(e) =>
+                    setDraft({
+                      ...draft,
+                      tataSpecialties: e.target.value.split("\n").filter((l) => l.trim().length > 0),
+                    })
+                  }
+                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-stone-100"
+                />
+              </div>
+            </div>
+
+            {/* Rosa Editor Column */}
+            <div className="space-y-4 bg-zinc-900/50 p-4 rounded-2xl border border-zinc-800">
+              <h4 className="text-xs font-mono uppercase tracking-wider text-amber-400 font-bold">
+                2. Perfil de Rosa Kibolongonyo
+              </h4>
+              <div>
+                <label className="text-[11px] text-stone-400 block mb-1">Nome / Título Sacerdotal:</label>
+                <input
+                  type="text"
+                  value={draft.rosaName}
+                  onChange={(e) => setDraft({ ...draft, rosaName: e.target.value })}
+                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-stone-100"
+                />
+              </div>
+              <div>
+                <label className="text-[11px] text-stone-400 block mb-1">WhatsApp da Rosa (com DDI 55):</label>
+                <input
+                  type="text"
+                  value={draft.rosaWhatsappNumber}
+                  onChange={(e) => setDraft({ ...draft, rosaWhatsappNumber: e.target.value })}
+                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-stone-100 font-mono"
+                />
+              </div>
+              <div>
+                <label className="text-[11px] text-stone-400 block mb-1">Cargo / Função Oracular:</label>
+                <input
+                  type="text"
+                  value={draft.rosaRole}
+                  onChange={(e) => setDraft({ ...draft, rosaRole: e.target.value })}
+                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-stone-100"
+                />
+              </div>
+              <div>
+                <label className="text-[11px] text-stone-400 block mb-1">Biografia & Apresentação da Rosa:</label>
+                <textarea
+                  rows={5}
+                  value={draft.rosaBio}
+                  onChange={(e) => setDraft({ ...draft, rosaBio: e.target.value })}
+                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-stone-100 leading-relaxed"
+                />
+              </div>
+              <div>
+                <label className="text-[11px] text-stone-400 block mb-1">
+                  Especialidades da Rosa (1 por linha):
+                </label>
+                <textarea
+                  rows={5}
+                  value={draft.rosaSpecialties.join("\n")}
+                  onChange={(e) =>
+                    setDraft({
+                      ...draft,
+                      rosaSpecialties: e.target.value.split("\n").filter((l) => l.trim().length > 0),
+                    })
+                  }
+                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-stone-100"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+            <div>
+              <label className="text-[11px] text-stone-400 block mb-1">Frase Manifesto de Abertura:</label>
+              <textarea
+                rows={2}
+                value={draft.manifestoQuote}
+                onChange={(e) => setDraft({ ...draft, manifestoQuote: e.target.value })}
+                className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-stone-100"
+              />
+            </div>
+            <div>
+              <label className="text-[11px] text-stone-400 block mb-1">Texto de Introdução do Atendimento:</label>
+              <textarea
+                rows={2}
+                value={draft.manifestoBody}
+                onChange={(e) => setDraft({ ...draft, manifestoBody: e.target.value })}
+                className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-stone-100"
+              />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Dual Profiles Grid: Tata Quimbanda Andyrá & Rosa Kibolongonyo */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+        {/* CARD 1: TATA QUIMBANDA ANDYRÁ */}
+        <div className="bg-gradient-to-b from-zinc-900/90 via-zinc-950 to-black border-2 border-amber-500/50 rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col justify-between space-y-6 relative overflow-hidden group">
+          <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-red-700 via-amber-500 to-red-700" />
+
+          <div className="space-y-6">
+            {/* Portrait Frame (Clean Full Portrait - Unobstructed) */}
+            <div className="relative rounded-2xl overflow-hidden border-2 border-amber-500/50 bg-zinc-950 shadow-[0_0_40px_rgba(245,158,11,0.22)] aspect-[2/3] max-w-[420px] mx-auto w-full flex items-center justify-center">
+              <img
+                src={tataImageSrc}
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full object-cover object-center blur-2xl opacity-35 scale-110 pointer-events-none select-none"
+              />
+              <img
+                src={tataImageSrc}
+                alt={content.tataName}
+                className="relative z-10 w-full h-full object-contain object-center select-none hover:scale-[1.01] transition-transform duration-700"
+              />
+
+              {isAdmin && (
+                <div className="absolute top-3 right-3 z-20">
+                  <label
+                    className="px-3 py-1.5 rounded-xl text-[10px] font-mono uppercase font-bold bg-black/85 hover:bg-black border border-amber-500/60 text-amber-300 flex items-center gap-1.5 cursor-pointer backdrop-blur-md shadow-lg"
+                    title="Subir ou trocar foto de Tata Andyrá"
+                  >
+                    <Upload className="w-3.5 h-3.5 text-amber-400" /> Trocar Foto
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={(e) => handlePhotoUpload("tata", e)}
+                      className="hidden"
+                    />
+                  </label>
+                </div>
+              )}
+            </div>
+
+            {/* Name & Lineage Plaque Below Portrait (Never covers the photo) */}
+            <div className="bg-gradient-to-r from-zinc-950 via-red-950/30 to-zinc-950 border border-amber-500/40 rounded-2xl p-4 sm:p-5 text-center space-y-1.5 shadow-inner">
+              <span className="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-amber-400 font-bold block">
+                ✦ {content.tataLineage}
+              </span>
+              <h3 className="text-2xl sm:text-3xl font-serif font-bold text-amber-200 drop-shadow">
+                {content.tataName}
+              </h3>
+              <p className="text-xs sm:text-sm text-stone-300 font-serif italic">
+                {content.tataRole}
+              </p>
+            </div>
+
+            {/* Bio */}
+            <div className="bg-black/60 border border-zinc-800/90 rounded-2xl p-5 space-y-3">
+              <h4 className="text-xs font-mono uppercase tracking-widest text-amber-400 font-bold flex items-center gap-2">
+                <Flame className="w-4 h-4 text-red-500" />
+                Fundamento, Linhagem & Direção Espiritual
+              </h4>
+              <p className="text-sm sm:text-base text-stone-200 leading-relaxed font-serif text-justify">
+                {content.tataBio}
+              </p>
+            </div>
+
+            {/* Specialties */}
+            <div className="space-y-3">
+              <h4 className="text-xs font-mono uppercase tracking-widest text-stone-300 font-bold flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-amber-500" />
+                Atuação Direta com Tata Quimbanda Andyrá:
+              </h4>
+              <ul className="space-y-2">
+                {content.tataSpecialties.map((spec, idx) => (
+                  <li
+                    key={idx}
+                    className="flex items-start gap-2.5 bg-zinc-950/90 border border-zinc-800/80 p-3 rounded-xl text-xs sm:text-sm text-stone-200"
+                  >
+                    <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                    <span>{spec}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="pt-4 border-t border-zinc-800/80">
+            <a
+              href={tataWhatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full py-4 px-5 bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-600 hover:brightness-110 text-black font-black text-xs sm:text-sm uppercase tracking-wider rounded-2xl shadow-xl shadow-amber-500/20 flex items-center justify-center gap-2.5 transition-all cursor-pointer"
+            >
+              <MessageCircle className="w-5 h-5 fill-black/15" />
+              <span>Falar com Tata Andyrá • (51) 99574-9630</span>
+            </a>
+          </div>
+        </div>
+
+        {/* CARD 2: ROSA KIBOLONGONYO */}
+        <div className="bg-gradient-to-b from-zinc-900/90 via-zinc-950 to-black border-2 border-purple-500/50 rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col justify-between space-y-6 relative overflow-hidden group">
+          <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-purple-700 via-amber-400 to-purple-700" />
+
+          <div className="space-y-6">
+            {/* Portrait Frame (Clean Full Portrait - Unobstructed) */}
+            <div className="relative rounded-2xl overflow-hidden border-2 border-purple-500/50 bg-zinc-950 shadow-[0_0_40px_rgba(168,85,247,0.22)] aspect-[2/3] max-w-[420px] mx-auto w-full flex items-center justify-center">
+              <img
+                src={rosaImageSrc}
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full object-cover object-center blur-2xl opacity-35 scale-110 pointer-events-none select-none"
+              />
+              <img
+                src={rosaImageSrc}
+                alt={content.rosaName}
+                className="relative z-10 w-full h-full object-cover object-center select-none hover:scale-[1.01] transition-transform duration-700"
+              />
+
+              {isAdmin && (
+                <div className="absolute top-3 right-3 z-20">
+                  <label
+                    className="px-3 py-1.5 rounded-xl text-[10px] font-mono uppercase font-bold bg-black/85 hover:bg-black border border-purple-400/60 text-purple-200 flex items-center gap-1.5 cursor-pointer backdrop-blur-md shadow-lg"
+                    title="Trocar foto de Rosa Kibolongonyo"
+                  >
+                    <Upload className="w-3.5 h-3.5 text-purple-400" /> Trocar Foto
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={(e) => handlePhotoUpload("rosa", e)}
+                      className="hidden"
+                    />
+                  </label>
+                </div>
+              )}
+            </div>
+
+            {/* Name & Lineage Plaque Below Portrait (Never covers the photo) */}
+            <div className="bg-gradient-to-r from-zinc-950 via-purple-950/30 to-zinc-950 border border-purple-500/40 rounded-2xl p-4 sm:p-5 text-center space-y-1.5 shadow-inner">
+              <span className="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-purple-300 font-bold block">
+                ✦ {content.rosaLineage}
+              </span>
+              <h3 className="text-2xl sm:text-3xl font-serif font-bold text-amber-200 drop-shadow">
+                {content.rosaName}
+              </h3>
+              <p className="text-xs sm:text-sm text-stone-300 font-serif italic">
+                {content.rosaRole}
+              </p>
+            </div>
+
+            {/* Bio */}
+            <div className="bg-black/60 border border-zinc-800/90 rounded-2xl p-5 space-y-3">
+              <h4 className="text-xs font-mono uppercase tracking-widest text-purple-300 font-bold flex items-center gap-2">
+                <Sparkles className="w-4 h-4 text-purple-400" />
+                Mesa de Oráculo, Aconselhamento & Força Ancestral
+              </h4>
+              <p className="text-sm sm:text-base text-stone-200 leading-relaxed font-serif text-justify">
+                {content.rosaBio}
+              </p>
+            </div>
+
+            {/* Specialties */}
+            <div className="space-y-3">
+              <h4 className="text-xs font-mono uppercase tracking-widest text-stone-300 font-bold flex items-center gap-2">
+                <Award className="w-4 h-4 text-purple-400" />
+                Atendimento Oracular com Rosa Kibolongonyo:
+              </h4>
+              <ul className="space-y-2">
+                {content.rosaSpecialties.map((spec, idx) => (
+                  <li
+                    key={idx}
+                    className="flex items-start gap-2.5 bg-zinc-950/90 border border-zinc-800/80 p-3 rounded-xl text-xs sm:text-sm text-stone-200"
+                  >
+                    <CheckCircle2 className="w-4 h-4 text-purple-400 shrink-0 mt-0.5" />
+                    <span>{spec}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="pt-4 border-t border-zinc-800/80">
+            <a
+              href={rosaWhatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full py-4 px-5 bg-gradient-to-r from-purple-700 via-purple-600 to-amber-600 hover:brightness-110 text-white font-black text-xs sm:text-sm uppercase tracking-wider rounded-2xl shadow-xl shadow-purple-900/30 flex items-center justify-center gap-2.5 transition-all cursor-pointer"
+            >
+              <MessageCircle className="w-5 h-5 fill-white/15" />
+              <span>Falar com Rosa Kibolongonyo • (51) 99683-6128</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* Como Funciona Nosso Atendimento & As 7 Caídas */}
+      <div className="bg-zinc-900/70 border border-zinc-800 rounded-3xl p-6 sm:p-10 space-y-8 shadow-2xl">
+        <div className="text-center max-w-3xl mx-auto space-y-2">
+          <span className="text-[10px] font-mono uppercase tracking-widest text-amber-400 font-bold bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/30">
+            METODOLOGIA TRADICIONAL DA FAMÍLIA KA'AUNA
+          </span>
+          <h3 className="text-2xl sm:text-3xl font-serif font-bold text-stone-100">
+            Como Funciona o Nosso Atendimento & Consulta no Oráculo
+          </h3>
+          <p className="text-xs sm:text-sm text-stone-400">
+            Entenda as etapas do diagnóstico espiritual realizado por Tata Quimbanda Andyrá e Rosa Kibolongonyo
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="bg-zinc-950 border border-zinc-800/90 rounded-2xl p-5 space-y-3">
+            <div className="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-amber-400 font-mono font-bold">
+              01
+            </div>
+            <h4 className="text-base font-serif font-bold text-amber-300">
+              Abertura & As 7 Caídas Sagradas
+            </h4>
+            <p className="text-xs text-stone-300 leading-relaxed">
+              Na mesa ritual, lançamos os 7 Búzios, a Moeda Sagrada e o Tridente de Ferro para mapear: (1) A força que chega no seu caminho, (2) O que favorece, (3) O que tranca ou demanda, (4) O que deve ser cortado, (5) O que deve ser firmado e (6) O desfecho real.
+            </p>
+          </div>
+
+          <div className="bg-zinc-950 border border-zinc-800/90 rounded-2xl p-5 space-y-3">
+            <div className="w-10 h-10 rounded-xl bg-purple-500/15 border border-purple-500/40 flex items-center justify-center text-purple-300 font-mono font-bold">
+              02
+            </div>
+            <h4 className="text-base font-serif font-bold text-purple-300">
+              7ª Caída: Raiz Ancestral & Coroa
+            </h4>
+            <p className="text-xs text-stone-300 leading-relaxed">
+              Investigamos a sua 7ª Caída para identificar sua Raiz Espiritual (Indígena/Cabocla, Africana/Bantu, Feiticeira ou Mista) e revelar qual Exu e qual Pombagira caminham na sua coroa e guardam o seu destino.
+            </p>
+          </div>
+
+          <div className="bg-zinc-950 border border-zinc-800/90 rounded-2xl p-5 space-y-3">
+            <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-300 font-mono font-bold">
+              03
+            </div>
+            <h4 className="text-base font-serif font-bold text-emerald-300">
+              Prescrição de Ervas, Banhos & Ritos
+            </h4>
+            <p className="text-xs text-stone-300 leading-relaxed">
+              Com base nas caídas, indicamos as ervas exatas de descarrego ou atração (Ka'ayîera), defumações (Îenitinga), preceitos de força e, quando necessário, os trabalhos espirituais específicos nos Reinos correspondentes.
+            </p>
+          </div>
+
+          <div className="bg-zinc-950 border border-zinc-800/90 rounded-2xl p-5 space-y-3">
+            <div className="w-10 h-10 rounded-xl bg-red-500/15 border border-red-500/40 flex items-center justify-center text-red-300 font-mono font-bold">
+              04
+            </div>
+            <h4 className="text-base font-serif font-bold text-red-300">
+              Prontuário Oficial no WhatsApp
+            </h4>
+            <p className="text-xs text-stone-300 leading-relaxed">
+              Ao final do atendimento, você recebe diretamente no seu WhatsApp o registro estruturado da sua consulta caída por caída, para ler, guardar e seguir todas as orientações com clareza e segurança.
+            </p>
+          </div>
+        </div>
+
+        {/* Bottom CTA Box with both WhatsApp numbers */}
+        <div className="bg-gradient-to-r from-amber-950/50 via-black to-purple-950/50 border border-amber-500/40 rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row items-center justify-between gap-6">
+          <div className="space-y-1.5 text-center lg:text-left">
+            <span className="text-[10px] font-mono uppercase tracking-widest text-amber-400 font-bold flex items-center justify-center lg:justify-start gap-1.5">
+              <ScrollText className="w-3.5 h-3.5" />
+              ATENDIMENTO DIRETO COM OS SACERDOTES • SEM INTERMEDIÁRIOS
+            </span>
+            <h4 className="text-xl sm:text-2xl font-serif font-bold text-stone-100">
+              Agende sua Consulta no Oráculo Sagrado pelo WhatsApp
+            </h4>
+            <p className="text-xs sm:text-sm text-stone-300">
+              Escolha abaixo com quem deseja falar diretamente para agendar seu jogo ou atendimento espiritual:
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
+            <a
+              href={tataWhatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-5 py-3.5 bg-amber-500 hover:bg-amber-400 text-black font-black text-xs uppercase tracking-wider rounded-2xl shadow-xl flex items-center gap-2 transition-all cursor-pointer"
+            >
+              <MessageCircle className="w-4 h-4 fill-black/20" />
+              <span>Tata Andyrá: (51) 99574-9630</span>
+            </a>
+            <a
+              href={rosaWhatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-5 py-3.5 bg-purple-600 hover:bg-purple-500 text-white font-black text-xs uppercase tracking-wider rounded-2xl shadow-xl flex items-center gap-2 transition-all cursor-pointer"
+            >
+              <MessageCircle className="w-4 h-4 fill-white/20" />
+              <span>Rosa Kibolongonyo: (51) 99683-6128</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
