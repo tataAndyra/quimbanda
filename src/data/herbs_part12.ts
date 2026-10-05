@@ -626,7 +626,7 @@ export const herbsPart12: Herb[] = [
     planetaRegente: "Marte",
     usosEspirituais: "Poderosíssimo escudo energético que drena e queima instantaneamente carga grudados no corpo de médiuns e terreiros, paralisando investidas trevosas de obsessores violentos.",
     usosMagicos: "Utilizado cruzes em sacudimentos desobsessivos para desmanchar demandas de feto ou inveja crônica. Seus ramos são batidos perto de fogueiras rituais nos terreiros para libertação imediata de feitiçarias.",
-    usosMedicinaisTridicionais: "As raízes cozidas tradicionalmente servem de estimulantes renais caipiras, e suas folhas maceradas ajudam em fricções contra fortes dores musculares (sob rigoroso cuidado tradicional).",
+    usosMedicinaisTridicionais: "As raízes cozidas tradicionalmente servem de estimulantes renais tradicionais, e suas folhas maceradas ajudam em fricções contra fortes dores musculares (sob rigoroso cuidado tradicional).",
     usosAfroBrasileiros: "Planta de altíssimo fundamento e fogo consagrada a Exu de Quebra-Demanda e Ogum. Impede fofocas ou traições judiciais no andamento dos trabalhos.",
     associacoes: {
       reinos: ["Reino das Encruzilhadas", "Reino das Encruzilhadas"],
@@ -647,7 +647,7 @@ export const herbsPart12: Herb[] = [
     planetaRegente: "Saturno",
     usosEspirituais: "Exímia absorvedora de cargas e negatividades densas de ambientes. Suas folhas agem como esponjas magnéticas, sugando discórdias e resíduos de mágoas e as fixando no solo.",
     usosMagicos: "As folhas grandes são estendidas no chão para receber padês e oferendas aos Exus das Almas, ou amarradas na sola dos pés de médiuns exaustos para chupar a quentura de fadigas espirituais persistentes.",
-    usosMedicinaisTridicionais: "O famoso óleo de rícino (purga) é tradicionalmente usado para evacuações e purificações hepáticas caipiras. As folhas frescas aquecidas com azeite combatem inflamações de articulações em rezas do interior.",
+    usosMedicinaisTridicionais: "O famoso óleo de rícino (purga) é tradicionalmente usado para evacuações e purificações hepáticas tradicionais. As folhas frescas aquecidas com azeite combatem inflamações de articulações em rezas do interior.",
     usosAfroBrasileiros: "Indispensável na Quimbanda de Almas, de Caminhos e nos assentamentos originais de Exu e Pomba Gira. O óleo de mamona ilumina as lamparinas das tronqueiras, providenciando chama firme que protege o castelo invisível do médium contra assaltos astrais.",
     associacoes: {
       reinos: ["Reino das Almas", "Reino das Encruzilhadas"],

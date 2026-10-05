@@ -138,7 +138,7 @@ export const herbsPart4: Herb[] = [
  magiaNegativa: {
  banimento: "Expulsão pacífica mansa de espíritos errantes melancólicos que geravam choros domésticos.",
  banhos: "Permitido banho da cabeça aos pés em águas mornas preparadas com cascas doces resinadas d'ouro.",
- defumacoes: "Defumação das cascas secas com mirra chamando carinho e harmonia de salas do lar caipira.",
+ defumacoes: "Defumação das cascas secas com mirra chamando carinho e harmonia de salas do lar tradicional.",
  amuletos: "Semente alada seca guardada na carteira garantindo moedas fartas no mês calmo.",
  pos: "Pó das sementes queimadas com sândalo soprado ao leste chamando acordos de ventos pacíficos.",
  oleos: "Inexistente comercialmente de modo rústico artesanal provincial d'esta caatinga seca.",
@@ -203,8 +203,8 @@ export const herbsPart4: Herb[] = [
  explicacao: "A Pariparoba se destaca por sua sua tremenda força de regeneração hepática sob Mercúrio-Água. Ela transmuta fúrias podres em calmas conformidades físicas.",
  },
  magiaPositiva: {
- aberturaCaminhos: "Acalma medos intelectuais de provas abrindo visões de novos empregos de roças.",
- protecao: "Garante barreira esmeralda que desmana as calúnias e fofocas no invisível do lar caipira.",
+ aberturaCaminhos: "Fortalece a clareza de pensamento, a firmeza da palavra e a abertura de caminhos profissionais e materiais.",
+ protecao: "Garante barreira esmeralda que desmana as calúnias e fofocas no invisível do lar tradicional.",
  prosperidade: "Atrai calmas farturas comerciais nas carteiras mansas afastando consumos de pânicos.",
  amor: "Traz reconciliação mansa de desgastes severos no matrimônio e laços afetivos.",
  justica: "Oferece calma racional lúcida para argumentar depoimentos justificados perante tabeliães cíveis.",
@@ -284,7 +284,7 @@ export const herbsPart4: Herb[] = [
  },
  magiaPositiva: {
  aberturaCaminhos: "Abre de forma mansa novos caminhos de terra de empregos de lavouras.",
- protecao: "Garante barreira hercúlea áspera que desmana as calúnias e fofocas no invisível do lar caipira.",
+ protecao: "Garante barreira hercúlea áspera que desmana as calúnias e fofocas no invisível do lar tradicional.",
  prosperidade: "Atrai com constância farturas na carteira através do ânimo feliz de novos trabalhos.",
  amor: "Traz reconciliação mansa e conformidade conjugal eliminando as intrigas domésticas.",
  justica: "Oferece calma racional de argumentos ponderados sinceros em tribunais cíveis.",
@@ -303,7 +303,7 @@ export const herbsPart4: Herb[] = [
  pos: "Pó das folhas queimadas com sândalo soprado ao leste chamando brisas limpas terrestres.",
  oleos: "Inexistente comercialmente de modo rústico artesanal provincial d'esta caatinga litorânea.",
  incensos: "Incenso comercial contendo eflúvios de baleeiras que purificam salas terapêuticas cinzas.",
- garrafadas: "Tradicionais mezinhas de feiras contra tosses crônicas e inflamações renais de idosos caipiras.",
+ garrafadas: "Tradicionais mezinhas de feiras contra tosses crônicas e inflamações renais de idosos tradicionais.",
  chas: "Consumo morno gostoso de folhas por infusão de panelas quentes muito terapêuticos.",
  },
  precaucoes: {
@@ -378,11 +378,11 @@ export const herbsPart4: Herb[] = [
  magiaNegativa: {
  banimento: "Expulsão violenta imediata de kiumbas parasitas e obsessores de mentes que atacavam o cofre.",
  banhos: "Não usar na cabeça quente. Tomar do pescoço para baixo em minguantes de terças ou sextas.",
- defumacoes: "Defumação de folhas secas em carvão contra demandas rudes de vias rasteiras do lar caipira.",
+ defumacoes: "Defumação de folhas secas em carvão contra demandas rudes de vias rasteiras do lar tradicional.",
  amuletos: "Três frutos esféricos verdes em saquinho vermelho levados no bolso garantindo proteções de vias.",
  pos: "Pó das raízes secas queimadas com cedro relvado soprado ao leste chamando acordos de ventos.",
  oleos: "Inexistente comercialmente de modo rústico artesanal provincial d'esta caatinga seca.",
- incensos: "Inexistente devido ao teor amargo resinoso bagulhento sementudo caipira de difícil manufatura.",
+ incensos: "Inexistente devido ao teor amargo resinoso bagulhento sementudo tradicional de difícil manufatura.",
  garrafadas: "Tradicionais mezinhas de fígados de feiras de ervas indicadas contra ressacas e enfartamentos.",
  chas: "Consumo moderado de raízes amargas por decocção prolongada tomados morno muito digestivos.",
  },
@@ -397,7 +397,7 @@ export const herbsPart4: Herb[] = [
  mitos: "Para os velhos curandeiros de caatingas, a jurubeba possui as cascas de armadura amargas de reis.",
  lendas: "Diz a lenda popular sertaneja que plantar jurubeba na porteira afugenta invejas de olhos caídos.",
  folclore: "O costume dita que benzer as pernas doloridas com cachaça de jurubeba estanca reumatismos.",
- curiosidades: "As pequenas bagas verdes são usadas na culinária tradicional caipira curtidas em conservas doces.",
+ curiosidades: "As pequenas bagas verdes são usadas na culinária tradicional tradicional curtidas em conservas doces.",
  referenciasHistoricas: "Documentada nos cadernos botânicos imperial em 1850 pelo valor febrífugo hepático.",
  },
  },
@@ -524,7 +524,7 @@ export const herbsPart4: Herb[] = [
  },
  magiaPositiva: {
  aberturaCaminhos: "Abre de forma equilibrada caminhos de empregos tirando as invejas no invisível.",
- protecao: "Garante barreira cinza de feltro que desmana as calúnias e fofocas no invisível do lar caipira.",
+ protecao: "Garante barreira cinza de feltro que desmana as calúnias e fofocas no invisível do lar tradicional.",
  prosperidade: "Atrai com constância farturas na carteira através do ânimo feliz de novos trabalhos.",
  amor: "Traz reconciliação mansa e conformidade conjugal eliminando as intrigas domésticas.",
  justica: "Oferece clareza de argumentos ponderados sinceros em tribunais cíveis de leis.",
@@ -543,7 +543,7 @@ export const herbsPart4: Herb[] = [
  pos: "Pó das cascas queimadas com sândalo soprado ao leste chamando brisas limpas terrestres.",
  oleos: "Inexistente comercialmente de modo rústico artesanal provincial d'esta bacia Amazônica seca.",
  incensos: "Incenso comercial contendo eflúvios de uxiramarelo que purificam salas comerciais de vendas.",
- garrafadas: "Tradicionais mezinhas com unha-de-gato contra cistos e inflamações renais de idosas caipiras.",
+ garrafadas: "Tradicionais mezinhas com unha-de-gato contra cistos e inflamações renais de idosas tradicionais.",
  chas: "Consumo moderado de cascas por decocção prolongada de panelas quentes muito terapêuticos.",
  },
  precaucoes: {
@@ -604,7 +604,7 @@ export const herbsPart4: Herb[] = [
  },
  magiaPositiva: {
  aberturaCaminhos: "Abre de forma forçada caminhos de novos empregos tirando calúnias ruins.",
- protecao: "Garante barreira verde alada áspera que desmana as calúnias e fofocas no invisível do lar caipira.",
+ protecao: "Garante barreira verde alada áspera que desmana as calúnias e fofocas no invisível do lar tradicional.",
  prosperidade: "Atrai calmas farturas comerciais nas carteiras mansas afastando consumos de pânicos.",
  amor: "Traz discernimento íntimo e altivez conjugal impedindo que se submetam a submissão e humilhação.",
  justica: "Oferece calma racional de argumentos ponderados sinceros em tribunais cíveis.",
@@ -618,7 +618,7 @@ export const herbsPart4: Herb[] = [
  magiaNegativa: {
  banimento: "Expulsão agressiva imediata de kiumbas parasitas e obsessores de mentes que atacavam o cofre.",
  banhos: "Não usar na cabeça quente. Tomar do pescoço para baixo em terças de minguantes de tarde frias.",
- defumacoes: "Defumação de caules secos com enxofre em brasa forte contra demandas rudes do lar caipira.",
+ defumacoes: "Defumação de caules secos com enxofre em brasa forte contra demandas rudes do lar tradicional.",
  amuletos: "Talo cortado guardado no bolso esquerdo blindando o corpo físico no emprego comercial.",
  pos: "Pó dos caules secos queimados com sândalo soprado ao leste chamando acordos de ventos.",
  oleos: "Inexistente comercialmente de modo rústico artesanal provincial d'esta caatinga.",
@@ -634,7 +634,7 @@ export const herbsPart4: Herb[] = [
  riscoParaGestantes: "Totalmente contraindicada na gestação por efeito eminente emenagogo uterotônico e abortivo.",
  },
  simbolismo: {
- mitos: "Para os velhos curandeiros caipiras, a carqueja possui as asas verdes de falange curadores.",
+ mitos: "Para os velhos curandeiros tradicionais, a carqueja possui as asas verdes de falange curadores.",
  lendas: "Diz a lenda popular sertaneja que plantar carqueja ao redor impediam as cascavéis de quintais.",
  folclore: "O costume dita que benzer com fumaça de carqueja esmaga as calunias de vizinhos rudes.",
  curiosidades: "É considerada vassoura e pasto de pastagens fustigadas, resistindo intacta a grandes secas.",

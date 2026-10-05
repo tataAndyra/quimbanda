@@ -246,10 +246,10 @@ export const herbsPart10: Herb[] = [
     classificacaoEnergia: "Planta Morna",
     elementos: ["Terra", "Água"],
     planetaRegente: "Saturno",
-    usosEspirituais: "Grandioso depurativo de poeiras de demandas escuros familiares de senzalas, trazendo a conformidade manceba.",
+    usosEspirituais: "Grandioso depurativo de poeiras de demandas escuros familiares de senzalas, trazendo a firmeza espiritual.",
     usosMagicos: "Banhos das raizes cozidas sagram as correntes sutis na quaresma contra pragas e fofocas agressivas.",
     usosMedicinaisTridicionais: "Potentíssimo depurativo do sangue em eczemas, sarnas severas crônicas de peles, antirreumático.",
-    usosAfroBrasileiros: "Companheira constante de Obaluaê de curas e Pretos Velhos na Quimbanda caipira tradicional.",
+    usosAfroBrasileiros: "Companheira constante de Obaluaê de curas e Pretos Velhos na Quimbanda tradicional tradicional.",
     associacoes: {
       reinos: ["Reino das Almas", "Reino do Cemitério (Kalunga Pequena)"],
     }
@@ -459,7 +459,7 @@ export const herbsPart10: Herb[] = [
     usosEspirituais: "Grandioso amansador de kiumbas hostis fúteis e cortador de carga e poeiras de quebrantos infantis.",
     usosMagicos: "Banhos do pescoço para baixo na minguante à noite purificam barracões tensos de discusses fúteis.",
     usosMedicinaisTridicionais: "Anestésico local sob rezas antigas, anti-inflamatório brônquico expectorante e diurético.",
-    usosAfroBrasileiros: "Companheira constante de Exu Curador e Pretos Velhos na Pajelança caipira, benzer quebrantos.",
+    usosAfroBrasileiros: "Companheira constante de Exu Curador e Pretos Velhos na Pajelança tradicional, benzer quebrantos.",
     associacoes: {
       reinos: ["Reino das Encruzilhadas", "Reino das Almas"],
     }
@@ -477,7 +477,7 @@ export const herbsPart10: Herb[] = [
     classificacaoEnergia: "Planta Morna",
     elementos: ["Fogo", "Ar"],
     planetaRegente: "Sol",
-    usosEspirituais: "Grandioso dilatador áurico, sintoniza a mente com farturas douradas e estabilidade manceba de moedas.",
+    usosEspirituais: "Grandioso dilatador áurico, sintoniza a mente com farturas douradas e estabilidade firme de moedas.",
     usosMagicos: "As flores e cascas cozidas dão banhos rituais que rejuvenescem o ânimo de feirantes cansados.",
     usosMedicinaisTridicionais: "Adstringente bucal, anti-inflamatório local ginecológico tradicional de beira de poço.",
     usosAfroBrasileiros: "Consagrada a Xangô de leis e Oxum das riquezas, trazendo farturas e lei nos lares.",
@@ -522,7 +522,7 @@ export const herbsPart10: Herb[] = [
     usosEspirituais: "Dreno de carga de perdedores e invejas escolares diárias, quebrando demandas de fofocas contras.",
     usosMagicos: "Banhos do pescoço para baixo nas quintas-feiras à tarde murcham pragas no invisível doméstico.",
     usosMedicinaisTridicionais: "Anestésico local brando de pancadas e compressas cicatrizantes tradicionais rústicas.",
-    usosAfroBrasileiros: "Companheira constante de Exu do Ouro e Pretos Velhos em Minas caipiras de terras.",
+    usosAfroBrasileiros: "Companheira constante de Exu do Ouro e Pretos Velhos em Minas tradicionais de terras.",
     associacoes: {
       reinos: ["Reino das Encruzilhadas", "Reino das Matas"],
     }
@@ -647,7 +647,7 @@ export const herbsPart10: Herb[] = [
     planetaRegente: "Saturno",
     usosEspirituais: "O guardião absoluto dos sete portões do sutil, de imenso poder de repelir cobradores no invisível.",
     usosMagicos: "Sete folhas secas em saquinhos brancos de algodão (patuás) na carteira de deitar garantem moedas salvas.",
-    usosMedicinaisTridicionais: "Compressas das folhas cozidas contra inflamações graves cutâneas locais caipiras.",
+    usosMedicinaisTridicionais: "Compressas das folhas cozidas contra inflamações graves cutâneas locais tradicionais.",
     usosAfroBrasileiros: "Indispensável sob comando de Exu Porteira das Sete Chaves nos muros protetores rurais, repelindo fiascos.",
     associacoes: {
       reinos: ["Reino das Encruzilhadas", "Reino das Encruzilhadas"],
@@ -733,7 +733,7 @@ export const herbsPart10: Herb[] = [
     usosEspirituais: "Restabelece as conexões intuitivas de médiuns cansados de longos atendimentos calejantes sutil.",
     usosMagicos: "Banhos ritos das folhas tenras na minguante à noite protegem as juntas de inflamações.",
     usosMedicinaisTridicionais: "Compressas cicatrizantes externas excelentes de machucaduras musculares de cavalos.",
-    usosAfroBrasileiros: "Companheira constante de Caboclos Médicos nas estâncias caipiras, rezas curativas mansas.",
+    usosAfroBrasileiros: "Companheira constante de Caboclos Médicos nas estâncias tradicionais, rezas curativas mansas.",
     associacoes: {
       reinos: ["Reino das Matas"],
     }
@@ -753,7 +753,7 @@ export const herbsPart10: Herb[] = [
     planetaRegente: "Saturno",
     usosEspirituais: "Dreno de invejas acumulados em peito e campo vital e laríngeo, incentivando caminhos livres e mancebos de rezas bravas.",
     usosMagicos: "Três folhas tenras no interior de sapatos de couro blindam os pés do operário contra larvas.",
-    usosMedicinaisTridicionais: "Anestésico de dentes em rezas do interior tradicional caipira de Minas.",
+    usosMedicinaisTridicionais: "Anestésico de dentes em rezas do interior tradicional tradicional de Minas.",
     usosAfroBrasileiros: "Pertence ao fundamento de Caboclos das Matas e Mestres de Catimbó, curas e descargas rústicas.",
     associacoes: {
       reinos: ["Reino das Matas", "Reino das Encruzilhadas"],
@@ -773,7 +773,7 @@ export const herbsPart10: Herb[] = [
     elementos: ["Ar", "Fogo"],
     planetaRegente: "Saturno",
     usosEspirituais: "Grandiosa ativadora de canais mentais, higieniza os pulmões etéricos de poeiras de fofocas de lutos.",
-    usosMagicos: "As acículas perfumadas secas com resina de breu dão defumações de alta harmonia de lares caipiras.",
+    usosMagicos: "As acículas perfumadas secas com resina de breu dão defumações de alta harmonia de lares tradicionais.",
     usosMedicinaisTridicionais: "Potente antisséptico brônquico inalatório expectorante, tônico gástrico sob banhos caridosos.",
     usosAfroBrasileiros: "Pertence ao axé de Oxóssi de matas e Caboclos de Quimbanda de curas, dissipando desespero.",
     associacoes: {

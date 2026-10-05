@@ -753,7 +753,7 @@ export const herbsPart1: Herb[] = [
  explicacao: "A Artemísia traz formidáveis sua forte vibração mental reguladora hormonal sob a Lua-Água. Fortalece o canal de visões do oraculista etérico.",
  },
  magiaPositiva: {
- aberturaCaminhos: "Acalma medos intelectuais de provas abrindo caminhos de estudos brilhantes claros.",
+ aberturaCaminhos: "Fortalece a clareza de pensamento, a firmeza da palavra e a abertura de caminhos profissionais e materiais.",
  protecao: "Garante barreira esmeralda prateada que rebate as visíveis fofocas de vizinhos ruins.",
  prosperidade: "Atrai corrente espiritual de transações tranquilas comerciais abençoando o lar de comércios.",
  amor: "Traz clareza íntima para que mulheres não se submetam a ilusões e enganos nas relações.",
@@ -786,7 +786,7 @@ export const herbsPart1: Herb[] = [
  simbolismo: {
  mitos: "Consagrada à Deusa Artemis de caçadas na Grécia Antiga como a protetora de partos femininos.",
  lendas: "Diz a lenda popular que os viajantes que portavam artemísias nos pés não sentiam cansaços na trilha.",
- folclore: "O costume caipira ensina que benzer a barriga dolorida com folhas dela estanca refluxos menstruais.",
+ folclore: "O costume tradicional ensina que benzer a barriga dolorida com folhas dela estanca refluxos menstruais.",
  curiosidades: "Seus versos foliares prateados brilham à firmeza da lua, mimetizando a prata lunar nos matos secos.",
  referenciasHistoricas: "Documentada na expedição botânica de Dioscórides no século I como o elixir de ventres de mães.",
  },

@@ -29,7 +29,7 @@ export const herbsPart7: Herb[] = [
  },
  usosEspirituais: "Grandioso clareador e limpador de mentes angustiadas por pensamentos obsessivos repetitivos, dreno de melancolias e dores do baço-fígado de médiuns e abertura de vitalidade.",
  usosMagicos: "Banhos rituais de folhas ou cascas moídas dão firmeza de caminhos e brilham o campo espiritual contra calunias rudes. Cascas secas em garrafadas rituais dam proteções de feiras.",
- usosMedicinaisTridicionais: "Potentíssimo antioxidante celular ativo (casca do fruto), tônico pulmonar consagrado contra asmas rústicas de invernos, e regulador intestinal contra diarreias graves caipiras.",
+ usosMedicinaisTridicionais: "Potentíssimo antioxidante celular ativo (casca do fruto), tônico pulmonar consagrado contra asmas rústicas de invernos, e regulador intestinal contra diarreias graves tradicionais.",
  usosIndigenas: "Milenarmente cultuada por pajés guaranis (Yvapuru - 'fruto que brota com som ou água') que usavam as decocções de cascas secas contra anginas e tosses de aldeias.",
  usosAfroBrasileiros: "De elevado fundamento na Umbanda de caridade dedicada a Oxum, Iemanjá e Cosmes. Erva doce para banhos doces tranquilizadores de cabeças rituais em terreiros.",
  usosPopulares: "Esfregar raspas de cascas cozidas em panelas e passar em articulações sofridas de pernas cambas.",
@@ -43,7 +43,7 @@ export const herbsPart7: Herb[] = [
  explicacao: "A Jabuticaba se destaca por sua sua imensa capacidade de doçura e geração de polpas ricas sobre o garganta (fala) sob a Lua-Água. Traz o axé de mansa fartura.",
  },
  magiaPositiva: {
- aberturaCaminhos: "Acalma medos intelectuais abrindo caminhos de falas límpidas em oradores civis.",
+ aberturaCaminhos: "Fortalece a clareza de pensamento, a firmeza da palavra e a abertura de caminhos profissionais e materiais.",
  protecao: "Garante manto lilás suave que desconcerta as invejas e fofocas agressivas de rivais ruins.",
  prosperidade: "Atrai calmas farturas comerciais através do carinho honesto nas palavras do comércio.",
  amor: "Traz reconciliação e mansa afeição conjugal eliminando as intrigas domésticas.",
@@ -223,7 +223,7 @@ export const herbsPart7: Herb[] = [
  pos: "Pó das cascas queimadas com sândalo soprado ao leste chamando acordos de ventos pacíficos.",
  oleos: "Inexistente de modo artesanal tradicional regional d'esta caatinga e cerrados secos rochosos.",
  incensos: "Incenso comercial contendo eflúvios de embaúbas que purificam salas de atendimentos infantis.",
- garrafadas: "Tradicionais mezinhas de fígados indica contra tosses crônicas e asmas de idosas caipiras.",
+ garrafadas: "Tradicionais mezinhas de fígados indica contra tosses crônicas e asmas de idosas tradicionais.",
  chas: "Consumo moderado de caules por decocção prolongada de panelas quentes muito terapêuticos.",
  },
  precaucoes: {
@@ -236,7 +236,7 @@ export const herbsPart7: Herb[] = [
  simbolismo: {
  mitos: "Para os pajés antigos de florestas litorâneas, a embaúba representa o tubo do sono divino.",
  lendas: "Diz a lenda popular deitada que plantar embaúba plantada no portão afasta cobras e invejas.",
- folclore: "O costume rege que banhar as pernas com embaúba estanca cansaços de estradas caipiras.",
+ folclore: "O costume rege que banhar as pernas com embaúba estanca cansaços de estradas tradicionais.",
  curiosidades: "Os caules ocos servem tradicionalmente de moradia simbiótica de formigas do gênero Azteca.",
  referenciasHistoricas: "Documentada nos cadernos botânicos de Frei Vellozo no século XVIII por valor béquico.",
  },
@@ -288,7 +288,7 @@ export const herbsPart7: Herb[] = [
  prosperidade: "Atrai com constância farturas na carteira através do ânimo feliz de novos trabalhos.",
  amor: "Traz firmeza conjugal impedindo que se submetam a desgastes e humilhações no lar.",
  justica: "Oferece muralha de leis para defender a verdade moral com integridade imparcial de leis.",
- cura: "O rei dos xaropes caipiras para curar as asmas e bronquites rebeldes de idosos .",
+ cura: "O rei dos xaropes tradicionais para curar as asmas e bronquites rebeldes de idosos .",
  mediunidade: "Aterra fortemente o plexo esplênico do médium impedindo possessões falsas.",
  ancestralidade: "Conecta com antepassados pioneiros livres de terras que lavou fogueiras sob sóis frios.",
  sonhos: "Afasta terrores de cabeceiras pondo semente sob a fronha de dormir na noite.",
@@ -378,12 +378,12 @@ export const herbsPart7: Herb[] = [
  magiaNegativa: {
  banimento: "Expulsão pacífica mansa de espíritos errantes melancólicos que geravam choros domésticos.",
  banhos: "Permitido banho da cabeça aos pés em águas mornas preparadas com raízes pretas cozidas.",
- defumacoes: "Defumação do pó ceroso em carvão chamando carinho e harmonia de salas do lar caipira.",
+ defumacoes: "Defumação do pó ceroso em carvão chamando carinho e harmonia de salas do lar tradicional.",
  amuletos: "Lasca de caroço na carteira ou bolsa garantindo moedas fartas no mês calmo.",
  pos: "Pó das cascas queimadas com sândalo soprado ao leste chamando acordos de ventos pacíficos.",
  oleos: "Inexistente comercialmente de modo rústico artesanal provincial d'esta caatinga Nordestina.",
  incensos: "Incenso comercial contendo cera de carnaúba que exala fumaça densa aromática .",
- garrafadas: "Tradicionais mezinhas de fígados indica contra asmas e tosses de velhos do interior caipiras.",
+ garrafadas: "Tradicionais mezinhas de fígados indica contra asmas e tosses de velhos do interior tradicionais.",
  chas: "Consumo moderado de raízes por decocção prolongada de panelas muito terapêuticos.",
  },
  precaucoes: {
@@ -443,7 +443,7 @@ export const herbsPart7: Herb[] = [
  explicacao: "O Babaçu se destaca por sua sua imensa capacidade de doçura e cura do estômago sob a Lua-Água. Traz o axé de mansa fartura e vidas perenes.",
  },
  magiaPositiva: {
- aberturaCaminhos: "Acalma medos intelectuais abrindo caminhos de falas límpidas em oradores civis.",
+ aberturaCaminhos: "Fortalece a clareza de pensamento, a firmeza da palavra e a abertura de caminhos profissionais e materiais.",
  protecao: "Garante manto lilás suave que desconcerta as invejas e fofocas agressivas de rivais ruins.",
  prosperidade: "Atrai calmas farturas comerciais através do carinho honesto nas palavras do comércio.",
  amor: "Traz reconciliação e mansa afeição conjugal eliminando as intrigas domésticas.",
@@ -523,7 +523,7 @@ export const herbsPart7: Herb[] = [
  explicacao: "A Juçara se destaca por sua sua imensa capacidade de doçura e cura do sangue sob a Lua-Água. Traz o axé de mansa fartura e vidas perenes .",
  },
  magiaPositiva: {
- aberturaCaminhos: "Acalma medos intelectuais abrindo caminhos de falas límpidas em oradores civis.",
+ aberturaCaminhos: "Fortalece a clareza de pensamento, a firmeza da palavra e a abertura de caminhos profissionais e materiais.",
  protecao: "Garante manto lilás suave que desconcerta as invejas e fofocas agressivas de rivais ruins.",
  prosperidade: "Atrai calmas farturas comerciais através do carinho honesto nas palavras do comércio.",
  amor: "Traz reconciliação e mansa afeição conjugal eliminando as intrigas domésticas.",

@@ -1091,20 +1091,102 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
       }
     });
 
-    // Explicação das ervas selecionadas para o cliente (sem repetição)
+    // Explicação autêntica de Bate-Folha de Quimbanda para cada folha do jogo (sem textos genéricos)
+    const QUIMBANDA_BATE_FOLHA_MAP: Record<string, string> = {
+      'arruda': 'Folha quente de quebra de olho-gordo, inveja pesada e miasma espiritual; corta pragas lançadas e limpa o corpo de cargas negativas.',
+      'guiné': 'Erva de corte e proteção espiritual; desmancha feitiçaria rasteira, afasta encostos e cria um escudo contra mau-olhado.',
+      'aroeira': 'Folha de fogo e guerra; usada para sacudimento pesado, quebra de demanda brava, afastamento de espíritos cobradores e fechamento de corpo.',
+      'espada-de-são-jorge': 'Folha de corte reto e defesa ativa; rasga larvas espirituais, corta demandas enviadas e protege o corpo e a entrada da casa.',
+      'espada de são jorge': 'Folha de corte reto e defesa ativa; rasga larvas espirituais, corta demandas enviadas e protege o corpo e a entrada da casa.',
+      'pinhão-roxo': 'Folha de força drástica contra feitiços, amarrações e vampirismo espiritual; neutraliza ataques ocultos e estanca perseguições.',
+      'pinhão roxo': 'Folha de força drástica contra feitiços, amarrações e vampirismo espiritual; neutraliza ataques ocultos e estanca perseguições.',
+      'casca de alho': 'Elemento de descarrego e cegamento de inimigos; repele obsessores, corta inveja sobre o dinheiro e limpa ambientes carregados.',
+      'cebola roxa': 'Puxa para fora traições, fofocas, intrigas e cargas de feitiçaria lançadas contra o relacionamento ou comércio.',
+      'folha de fogo': 'Folha quente de resposta rápida; queima amarrações, devolve demandas à origem e reativa a força de reação do corpo.',
+      'pimenta-da-costa': 'Semente de comando e fogo na Quimbanda; esquenta o sangue espiritual, desperta a guarda e corta olho-gordo na hora.',
+      'urtiga': 'Folha brava de defesa e contra-ataque; chicoteia e afasta espíritos parasitas e pessoas que tentam sugar sua força vital.',
+      'raiz de urtiga': 'Raiz de corte severo e defesa; arranca pela base vínculos de vampirismo espiritual e afasta inimigos ocultos.',
+      'mamona roxa': 'Folha tradicional de puxada de ebó; funciona como uma esponja que suga o carrego pesado e o feitiço grudado no corpo.',
+      'bambu': 'Quebra demandas de vento, afasta espíritos errantes e cria uma barreira firme que não deixa o ataque inimigo derrubar você.',
+      'folha de bambu': 'Quebra demandas de vento, afasta espíritos errantes e cria uma barreira firme que não deixa o ataque inimigo derrubar você.',
+      'folha de chorão': 'Desata laços de tristeza profunda, luto antigo, abandono e choro acumulado no peito.',
+      'cipó-chumbo': 'Corta amarrações afetivas ou espirituais e desfaz nós que prendem a vida da pessoa no mesmo lugar.',
+      'picão-preto': 'Limpa o rastro dos pés e destranca caminhos terrestres que foram fechados por inveja ou praga.',
+      'erva-tostão': 'Descarrega o peso que desce para as pernas e o ventre, renovando a vitalidade física após desgastes pesados.',
+      'cipó-mil-homens': 'Raiz e cipó de alto poder na Quimbanda; afasta kiumbas e espíritos obsessores violentos, puxando toda carga para a terra.',
+      'jurema-preta': 'Árvore sagrada de raiz e encantaria; firma a coroa espiritual, fortalece a intuição e conecta você à força da Mata e dos antepassados.',
+      'vence-demanda': 'Folha de vitória em disputas; quebra forças contrárias no trabalho, na justiça e na vida pessoal, colocando você por cima da oposição.',
+      'quebra-demanda': 'Desmancha trabalhos feitos contra seus caminhos e rompe bloqueios que travam seus negócios e sua paz.',
+      'eucalipto': 'Limpa o cansaço espiritual, alivia o peso no peito e varre correntes de doença e tristeza do corpo.',
+      'samambaia': 'Folha da mata fechada que esconde e protege o seu rastro contra os olhos de inimigos e invejosos.',
+      'tiririca': 'Erva de resistência e corte de intriga; afasta pessoas interesseiras e protege o seu território.',
+      'folha de fumo': 'Folha sagrada dos Guardiões (Petum); limpa miasmas densos, alimenta a força de Exu e Pombagira e impõe respeito no mundo invisível.',
+      'cipó-caboclo': 'Desamarra caminhos trancados e limpa o corpo de cargas adquiridas na rua ou no trabalho.',
+      'dente-de-leão': 'Levanta o ânimo abatido, limpa o amargor de decepções passadas e abre espaço para novas oportunidades.',
+      'erva-moura': 'Folha de Kalunga para esfriar feitiços quentes, puxar inflamações espirituais e limpar cargas de doença.',
+      'fedegoso': 'Erva forte de cemitério e encruzilhada para afastar cobranças espirituais, pragas rogadas e encostos de atraso.',
+      'losna': 'Erva amarga de Pombagira e da Kalunga; corta ilusões, rompe laços com ex-parceiros ou amores tóxicos e aguça a visão espiritual.',
+      'comigo-ninguém-pode': 'Folha de guarda implacável; barra a entrada de inveja, feitiço e traição na sua casa e no seu caminho.',
+      'barba-de-velho': 'Limpa mágoas familiares antigas e traz sabedoria e paciência na condução do destino.',
+      'cipó-cruz': 'Fecha o corpo contra feitiçaria enviada e protege o sangue contra perdas de vitalidade.',
+      'gengibre': 'Raiz quente de movimento e dinheiro; esquenta os caminhos frios, desperta a coragem e acelera a entrada de negócios.',
+      'hortelã-pimenta': 'Refresca a cabeça cansada, clareia as ideias para tomar decisões certas e movimenta a sorte financeira.',
+      'abre-caminho': 'Folha clássica para destrancar portas de emprego, comércio, clientes e novas oportunidades materiais.',
+      'levante': 'Erva para levantar quem está caído; recupera a força do corpo, o ânimo moral e a disposição para vencer.',
+      'elevante': 'Erva para levantar quem está caído; recupera a força do corpo, o ânimo moral e a disposição para vencer.',
+      'manjericão roxo': 'Folha de equilíbrio, realeza e firmeza da coroa; traz paz para a cabeça, afasta confusão e fortalece o vínculo com seus Guardiões.',
+      'manjericão-roxo': 'Folha de equilíbrio, realeza e firmeza da coroa; traz paz para a cabeça, afasta confusão e fortalece o vínculo com seus Guardiões.',
+      'manjericão branco': 'Folha de pacificação da coroa espiritual, clareza de pensamento e proteção do lar.',
+      'manjericão': 'Folha de equilíbrio, realeza e firmeza da coroa; traz paz para a cabeça e fortalece o vínculo com seus Guardiões.',
+      'louro': 'Folha de triunfo, ouro e prestígio; atrai dinheiro, vitória comercial, reconhecimento e respeito profissional.',
+      'alecrim': 'Erva de clareza, saúde e prosperidade; limpa a tristeza, afasta o cansaço mental e abre caminhos com firmeza.',
+      'vence-tudo': 'Folha de confirmação de vitória para superar obstáculos difíceis no trabalho, na justiça e na vida financeira.',
+      'folha da fortuna': 'Ímã de fartura material, retenção de dinheiro e multiplicação de ganhos honestos.',
+      'alfazema': 'Erva de pacificação e limpeza suave; acalma o coração angustiado, melhora o sono e traz harmonia para dentro de casa.',
+      'rosas vermelhas': 'Flor de poder, encanto, sedução e paixão das Pombagiras; desperta o magnetismo pessoal, o amor-próprio e a atração afetiva.',
+      'rosa vermelha': 'Flor de poder, encanto, sedução e paixão das Pombagiras; desperta o magnetismo pessoal, o amor-próprio e a atração afetiva.',
+      'rosas brancas': 'Flor de paz, respeito ancestral e limpeza do coração; acalma conflitos, honra a linhagem e traz serenidade à cabeça.',
+      'rosa branca': 'Flor de paz, respeito ancestral e limpeza do coração; acalma conflitos, honra a linhagem e traz serenidade à cabeça.',
+      'jasmim': 'Flor de encanto e sedução; atrai olhares favoráveis, adoça relacionamentos e abre portas pela simpatia e diplomacia.',
+      'macela': 'Acalma os nervos desgastados, devolve o sono tranquilo e alivia o aperto no peito causado por preocupações.',
+      'algodoeiro': 'Folha de prosperidade firme e proteção da família, cobrindo o corpo com paz e estabilidade.',
+      'canela': 'Especiaria quente de ouro e paixão; esquenta a vida amorosa, chama clientes, movimenta vendas e atrai dinheiro rápido.',
+      'cravo-da-índia': 'Atrai dinheiro, firma a palavra nos negócios e corta a inveja de quem olha para o seu progresso.',
+      'anis-estrelado': 'Aguça a intuição, avisa em sonhos sobre traições ou oportunidades e traz sorte em negociações.',
+      'erva-doce': 'Adoça o gênio, acalma brigas dentro de casa e atrai convivência harmoniosa no amor e na família.',
+      'malva-rosa': 'Folha de encanto afetivo, carinho e reconciliação; suaviza mágoas e fortalece o poder de atração.',
+      'dama-da-noite': 'Flor de mistério e magnetismo noturno das Pombagiras; desperta o poder de sedução e o domínio emocional.',
+      'patchouli': 'Erva de magnetismo sexual, atração amorosa e chamada de ouro no Reino da Lira.',
+      'hibisco': 'Flor quente que tira a vida amorosa e financeira do marasmo, despertando desejo, movimento e atitude.',
+      'amora': 'Folha que corta a amargura afetiva e ajuda a encerrar ciclos de sofrimento no amor.',
+      'pitanga': 'Folha de movimento e direção; abre os olhos para enxergar boas oportunidades e afasta a estagnação.',
+      'baunilha': 'Elemento de sedução e doçura que atrai prosperidade, clientes e harmonia afetiva.',
+      'poejo': 'Limpa o cansaço acumulado no corpo e traz leveza para atravessar fases de pressão.',
+      'sálvia': 'Folha de limpeza profunda e sabedoria; corta energias paradas e traz firmeza de pensamento.',
+      'camomila': 'Acalma a agitação nervosa, esfria cabeças quentes e restaura a paz no ambiente familiar.',
+      'verbena': 'Erva de encanto, sorte e abertura de portas sociais e amorosas.',
+      'mirra': 'Resina sagrada de proteção ancestral e limpeza pesada; afasta espíritos perturbadores e consagra o ambiente.',
+      'benjoim': 'Resina de purificação e atração de prosperidade, limpando o rastro de tristeza dentro do lar.',
+      'folha de laranjeira': 'Acalma o coração aflito, tira a insônia e traz leveza para a mente e para o lar.',
+      'noz-moscada': 'Semente de sorte, proteção de carteira e abertura de visão estratégica nos negócios.',
+      'peregum': 'Folha sagrada de sacudimento e vitória; limpa o corpo de demandas e firma a presença dos Guardiões.',
+      'folha de mangueira': 'Folha de cobertura e fartura; protege a casa e sustenta a estabilidade material da família.',
+      'oriri': 'Folha de refrigério e calma para a coroa espiritual, tirando dores de cabeça e agitação mental.',
+      'colônia': 'Folha de proteção da cabeça e pacificação emocional após grandes conflitos ou choques.',
+    };
+
     const explainHerbsForClient = (herbNames: string[], isPositiveBath: boolean) => {
-      return herbNames.slice(0, 5).map((hName) => {
+      return herbNames.slice(0, 6).map((hName) => {
         const clean = hName.toLowerCase().trim();
-        const matchedHerb = herbsData.find(
-          (cat) =>
-            cat.nomePopular.toLowerCase().includes(clean) ||
-            clean.includes(cat.nomePopular.toLowerCase().split(' ')[0]) ||
-            cat.outrosNomes.some((o) => o.toLowerCase().includes(clean))
-        );
-        if (matchedHerb) {
-          return `  ◦ *${matchedHerb.nomePopular}:* ${matchedHerb.usosEspirituais}`;
+        const exactOrPartial =
+          QUIMBANDA_BATE_FOLHA_MAP[clean] ||
+          Object.entries(QUIMBANDA_BATE_FOLHA_MAP).find(
+            ([k]) => clean.includes(k) || k.includes(clean)
+          )?.[1];
+        if (exactOrPartial) {
+          return `  ◦ *${hName}:* ${exactOrPartial}`;
         }
-        return `  ◦ *${hName}:* Erva tradicional para ${isPositiveBath ? 'abertura de caminhos, atração e fortalecimento espiritual' : 'descarrego, quebra de inveja e limpeza de peso espiritual'}.`;
+        return `  ◦ *${hName}:* Folha ritual para ${isPositiveBath ? 'abertura de caminhos, atração de prosperidade e fortalecimento da guarda' : 'descarrego pesado, quebra de inveja e limpeza de peso espiritual'}.`;
       });
     };
 

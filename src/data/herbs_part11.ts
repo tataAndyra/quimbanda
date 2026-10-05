@@ -59,7 +59,7 @@ export const herbsPart11: Herb[] = [
     planetaRegente: "Marte",
     usosEspirituais: "Força purificadora violenta que rasga mofo espiritual, larvas parasitárias densas da kalunga e rompe amarrações de sentimentos destrutivos.",
     usosMagicos: "Macerado em cachaça escura por sete dias, é utilizado para descarregar ambientes infestados por corrente espiritual de vícios e luxúria podre.",
-    usosMedicinaisTridicionais: "Tradicional antiofídico no folclore caipira, emenagogo forte, carminativo e estimulante da circulação capilar periférica.",
+    usosMedicinaisTridicionais: "Tradicional antiofídico no folclore tradicional, emenagogo forte, carminativo e estimulante da circulação capilar periférica.",
     usosAfroBrasileiros: "Grande planta de fundamento de Exu de Tronqueira e caboclos de combate, atuando como um aríete mágico na quebra de magias negras.",
     associacoes: {
       reinos: ["Reino das Encruzilhadas", "Reino do Cemitério (Kalunga Pequena)"],
@@ -164,7 +164,7 @@ export const herbsPart11: Herb[] = [
     planetaRegente: "Marte",
     usosEspirituais: "Couraça mística de altíssima resiliência material. O Marmeleiro absorve impactos de magias invejosas de vizinhanças secas de afeto, transformando em fortaleza interior.",
     usosMagicos: "Suas folhas secas ou ramos batem sacudimentos rústicos de descarrego pesado sob o sol da tarde nos terreiros sertanejos.",
-    usosMedicinaisTridicionais: "Antisséptico de peles caipiras feridas por galhos de espinhos, cicatrizante geral e calmante estomacal brando de raças.",
+    usosMedicinaisTridicionais: "Antisséptico de peles tradicionais feridas por galhos de espinhos, cicatrizante geral e calmante estomacal brando de raças.",
     usosAfroBrasileiros: "Erva fundamental sob domínio de Exu do Nordeste e Caboclos Guerreiros de couros de espinho na quimbanda de sertões.",
     associacoes: {
       reinos: ["Reino das Encruzilhadas", "Reino das Matas"],
@@ -248,7 +248,7 @@ export const herbsPart11: Herb[] = [
     planetaRegente: "Saturno",
     usosEspirituais: "Grandioso e temido eliminador de eguns obsedantes e obsessores violentos de kalunga que sugam a mente humana por vinganças antigas.",
     usosMagicos: "Folhas secas misturadas com resina de pinho dão defumações cortantes que desfazem feituras sepulcrais pesadas em cantos de cômodos.",
-    usosMedicinaisTridicionais: "Potente diurético, vermífugo nobre de estômagos caipiras, tônico hepático e febrífugo brando tradicional na roça.",
+    usosMedicinaisTridicionais: "Potente diurético, vermífugo nobre de estômagos tradicionais, tônico hepático e febrífugo brando tradicional na roça.",
     usosAfroBrasileiros: "De elevado fundamento litúrgico em ebós de desobsessão pesada de Exu das Almas e Exus de Cemitérios de combate da quimbanda.",
     associacoes: {
       reinos: ["Reino do Cemitério (Kalunga Pequena)", "Reino das Encruzilhadas"],
@@ -268,7 +268,7 @@ export const herbsPart11: Herb[] = [
     elementos: ["Terra", "Ar"],
     planetaRegente: "Mercúrio",
     usosEspirituais: "Excelente varredor mecânico e etérico de resíduos energéticos estagnados ao nível do chão, limpando as pegadas psíquicas ruins de visitas mal-intencionadas.",
-    usosMagicos: "O feixe de galhos verdes é utilizado caipiramente para varrer as porteiras do terreiro e espantar maus agouros da morada.",
+    usosMagicos: "O feixe de galhos verdes é utilizado tradicionalmente para varrer as porteiras do terreiro e espantar maus agouros da morada.",
     usosMedicinaisTridicionais: "Utilizada externamente para lavar sarnas cutâneas, pruridos, assaduras crônicas e acalmar reumatismos dolorosos.",
     usosAfroBrasileiros: "Erva muito rústica sob comando de Exu Cisqueiro e Exu Sete Chaves, desobstruindo as entradas de chácaras e tronqueiras costeiras.",
     associacoes: {
@@ -288,7 +288,7 @@ export const herbsPart11: Herb[] = [
     classificacaoEnergia: "Planta Fria",
     elementos: ["Água"],
     planetaRegente: "Lua",
-    usosEspirituais: "Extraordinário reequilibrador de corrente espiritual mediúnicas desorganizadas, trazendo o refrigério de mansa água doce ao espírito desesperado por fofocas.",
+    usosEspirituais: "Folha de refrigério e equilíbrio da coroa espiritual, acalmando a mente e protegendo contra intrigas e inveja.",
     usosMagicos: "Os banhos com as folhas aquecidas em água silenciosamente trazem profunda estabilidade no adormecer.",
     usosMedicinaisTridicionais: "Excelente hipotensor arterial de eficácia reconhecida, depurativo cardíaco, diurético e calmante do sistema nervoso central.",
     usosAfroBrasileiros: "Regida por Iemanjá e Oxum em nações de terreiros, atuando no apaziguamento de coroa e amaci de médiuns de paz.",
@@ -332,7 +332,7 @@ export const herbsPart11: Herb[] = [
     planetaRegente: "Sol",
     usosEspirituais: "Abertura de horizontes existenciais obscuros, trazendo a firmeza Solar de esperança a médiuns vitimizados por deprimentes pensamentos repetitivos.",
     usosMagicos: "A água banhada na energia do Sol da manhã com suas folhas frescas de chuva-de-ouro imanta a pessoa de autoestima vigorosa.",
-    usosMedicinaisTridicionais: "Conhecido laxante suave tradicional por decocção de polpas de sementes pretas, depurativo geral e febrífugo brando caipira.",
+    usosMedicinaisTridicionais: "Conhecido laxante suave tradicional por decocção de polpas de sementes pretas, depurativo geral e febrífugo brando tradicional.",
     usosAfroBrasileiros: "Pertence ao fundamento de Oxum de águas ricas e caboclas douradas, trazendo a mansa atração de alegrias cotidianas de raça.",
     associacoes: {
       reinos: ["Reino da Lira", "Reino das Matas"],
@@ -374,7 +374,7 @@ export const herbsPart11: Herb[] = [
     planetaRegente: "Mercúrio",
     usosEspirituais: "Proteção contra interferências de obsessores mentais disfarçados de falsos mestres, restabelecendo a firmeza meditativa do médium na roça.",
     usosMagicos: "As folhas cozidas dão banhos mornos do pescoco para baixo para acalmar reumatismos fluídicos que doem nas cruzes das costas.",
-    usosMedicinaisTridicionais: "Potente anti-inflamatório do estômago reconhecido, cicatrizante de úlceras de estômago, cicatrizante de úlceras dérmicas caipiras e diurético.",
+    usosMedicinaisTridicionais: "Potente anti-inflamatório do estômago reconhecido, cicatrizante de úlceras de estômago, cicatrizante de úlceras dérmicas tradicionais e diurético.",
     usosAfroBrasileiros: "Muito associada a Pretos Velhos benzedores e caboclas erveiras de orlas de florestas úmidas de chácaras costeiras.",
     associacoes: {
       reinos: ["Reino das Matas", "Reino das Encruzilhadas"],

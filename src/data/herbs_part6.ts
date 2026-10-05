@@ -44,7 +44,7 @@ export const herbsPart6: Herb[] = [
  },
  magiaPositiva: {
  aberturaCaminhos: "Abre de forma mansa novos caminhos profissionais tirando calúnias ruins de vias.",
- protecao: "Garante barreira áspera que repele poeiras psíquicas e fofocas no invisível do lar caipira.",
+ protecao: "Garante barreira áspera que repele poeiras psíquicas e fofocas no invisível do lar tradicional.",
  prosperidade: "Atrai calmas farturas comerciais nas carteiras mansas afastando consumos de pânicos.",
  amor: "Traz reconciliação mansa e conformidade conjugal eliminando as intrigas domésticas.",
  justica: "Oferece calma racional de argumentos ponderados sinceros em tribunais cíveis de leis.",
@@ -68,7 +68,7 @@ export const herbsPart6: Herb[] = [
  },
  precaucoes: {
  toxicidade: "Os frutos verdes pretos pequenos são tóxicos e causam graves dores gástricas em crianças.",
- contraindicacoes: "Evitar o consumo excessivo continuo sob chás por segurança gástrica do fígado caipira.",
+ contraindicacoes: "Evitar o consumo excessivo continuo sob chás por segurança gástrica do fígado tradicional.",
  riscoParaAnimais: "Altamente tóxica se cães pequenos ou gado mascarem os ramos verdes de jardins e pastos.",
  riscoParaCriancas: "Extremo perigo! Mantenha frutos pretos esféricos longe de crianças pequenas de quintais.",
  riscoParaGestantes: "Contraindicado todo uso interno na gestação por efeito eminente uterotônico uterino.",
@@ -204,7 +204,7 @@ export const herbsPart6: Herb[] = [
  },
  magiaPositiva: {
  aberturaCaminhos: "Abre de forma forçada caminhos comerciais de lucros honestos de lojas rurais.",
- protecao: "Garante barreira férrea dura que desmana as calúnias e fofocas no invisível do lar caipira.",
+ protecao: "Garante barreira férrea dura que desmana as calúnias e fofocas no invisível do lar tradicional.",
  prosperidade: "Atrai com constância farturas na carteira através do ânimo feliz de novos trabalhos.",
  amor: "Traz firmeza e maturidade conjugal impedindo que se arrastem por falsidades brutais.",
  justica: "Oferece muralha de leis para defender a verdade moral com integridade imparcial severa de leis.",
@@ -218,12 +218,12 @@ export const herbsPart6: Herb[] = [
  magiaNegativa: {
  banimento: "Expulsão agressiva imediata de kiumbas parasitas e obsessores de mentes que atacavam o cofre.",
  banhos: "Estritamente proibidas corporais na cabeça quente. Tomar do pescoço para baixo.",
- defumacoes: "Defumação de cascas secas em carvão contra demandas rudes de vias rasteiras do lar caipira.",
+ defumacoes: "Defumação de cascas secas em carvão contra demandas rudes de vias rasteiras do lar tradicional.",
  amuletos: "Lasca de casca de jucá no chaveiro blindando o veículo contra furtos e colisões de estradas.",
  pos: "Pó das cascas moídas queimadas com cedro relvado soprado em encruzilhadas protetoras rurais.",
  oleos: "Inexistente comercialmente de modo rústico artesanal provincial d'esta caatinga seca.",
  incensos: "Incenso comercial contendo eflúvios de jucás que purificam salas comerciais de vendas.",
- garrafadas: "Tradicionais mezinhas com unha-de-gato contra cistos e inflamações renais de idosas caipiras.",
+ garrafadas: "Tradicionais mezinhas com unha-de-gato contra cistos e inflamações renais de idosas tradicionais.",
  chas: "Consumo moderado de cascas por decocção prolongada de panelas quentes muito terapêuticos.",
  },
  precaucoes: {
@@ -284,7 +284,7 @@ export const herbsPart6: Herb[] = [
  },
  magiaPositiva: {
  aberturaCaminhos: "Abre de forma equilibrada caminhos de empregos tirando as invejas no invisível.",
- protecao: "Garante barreira canforada que desmana as calúnias e fofocas no invisível do lar caipira.",
+ protecao: "Garante barreira canforada que desmana as calúnias e fofocas no invisível do lar tradicional.",
  prosperidade: "Atrai calmas farturas comerciais nas carteiras mansas afastando consumos de pânicos.",
  amor: "Traz clareza íntima conjugal impedindo que se arrastem por falsidades e ilusões.",
  justica: "Oferece calma racional de argumentos ponderados sinceros em tribunais cíveis.",
@@ -538,7 +538,7 @@ export const herbsPart6: Herb[] = [
  magiaNegativa: {
  banimento: "Expulsão agressiva imediata de kiumbas parasitas e obsessores de mentes que atacavam o cofre.",
  banhos: "Estritamente proibidas corporais de seivas puras na cabeça quente. Tomar do pescoço.",
- defumacoes: "Defumação de cascas secas em carvão contra demandas rudes de vias rasteiras do lar caipira.",
+ defumacoes: "Defumação de cascas secas em carvão contra demandas rudes de vias rasteiras do lar tradicional.",
  amuletos: "Pingo de seiva seca em papel vermelho guardado no bolso blindando de perigos de estradas.",
  pos: "Pó das cascas moídas queimadas com cedro relvado soprado em encruzilhadas protetoras rurais.",
  oleos: "Inexistente de modo artesanal tradicional regional d'esta caatinga e cerrados secos rochosos.",

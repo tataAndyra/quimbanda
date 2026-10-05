@@ -18,7 +18,7 @@ export const herbsPart9: Herb[] = [
     usosEspirituais: "Grandioso pacificador mental, recolhe o espírito cansado e cura ansiedades agudas.",
     usosMagicos: "Flores maceladas postas em travesseiros rituais de sementes induzem sono calmo profético protetor.",
     usosMedicinaisTridicionais: "Potente anti-inflamatório, calmante gástrico indiscutível e relaxante de cólicas.",
-    usosAfroBrasileiros: "Indispensável na Sexta-feira Santa na roça do sul para benzer com fé caipira protetora.",
+    usosAfroBrasileiros: "Indispensável na Sexta-feira Santa na roça do sul para benzer com fé tradicional protetora.",
     associacoes: {
       reinos: ["Reino das Matas", "Reino das Almas"],
     }
@@ -102,7 +102,7 @@ export const herbsPart9: Herb[] = [
     usosEspirituais: "Esfria de imediato fúrias e efervescências psíquicas perigosas que causam dores lombares de estresses.",
     usosMagicos: "Utilizada em banhos de relaxamento místico ou defumação de quartos de deitar para sono calmo.",
     usosMedicinaisTridicionais: "Potentíssimo sedativo fitoterápico aprovado (passiflorina), acalma tremores e hipertensão nervosa.",
-    usosAfroBrasileiros: "Muito consagrada à regência de Iemanjá e Pretos Velhos de matas, manceba paciência.",
+    usosAfroBrasileiros: "Muito consagrada à regência de Iemanjá e Pretos Velhos de matas, paciência e firmeza.",
     associacoes: {
       reinos: ["Reino da Praia (Kalunga Grande)", "Reino das Almas"],
     }
@@ -249,7 +249,7 @@ export const herbsPart9: Herb[] = [
     usosEspirituais: "Restabelece com tranquilidade canais mentais exaustos por preocupações exageradas com dívidas miúdas.",
     usosMagicos: "Banhos das folhas delicadas com sementes de girassol atraem os clientes honestos de lojas rurais.",
     usosMedicinaisTridicionais: "Cicatrizante epidérmico reconhecido em pancadas locais e anti-inflamatório leve.",
-    usosAfroBrasileiros: "Vinculada às linhas do Oriente e Caboclos de caridades no terreiro caipira.",
+    usosAfroBrasileiros: "Vinculada às linhas do Oriente e Caboclos de caridades no terreiro tradicional.",
     associacoes: {
       reinos: ["Reino das Matas", "Reino da Lira"],
     }
@@ -288,7 +288,7 @@ export const herbsPart9: Herb[] = [
     classificacaoEnergia: "Planta Fria",
     elementos: ["Água", "Ar"],
     planetaRegente: "Mercúrio",
-    usosEspirituais: "Desobstrui canais laríngeos de oradores tímidos, incentivando falas mansas de caridades sinceras.",
+    usosEspirituais: "Desobstrui canais laríngeos de quem precisa de voz firme, incentivando falas mansas de caridades sinceras.",
     usosMagicos: "O chá das folhas roxas postas em borrifadores de banhos higieniza as salas domésticas tensas de fofocas.",
     usosMedicinaisTridicionais: "Potente expectorante, xarope clássico infantil contra tosses secas de invernos frios.",
     usosAfroBrasileiros: "Muito consagrada a Cosme e Damião e Oxum, pacificando mentes de crianças chorosas rústicas.",
@@ -312,7 +312,7 @@ export const herbsPart9: Herb[] = [
     usosEspirituais: "Grandioso clareador intuitivo de caminhos, de imenso poder de dissolver invejas escolares cotidianas.",
     usosMagicos: "Banhos das flores aromáticas curam cansaços de pernas cansadas de longas andanças de matas rudes.",
     usosMedicinaisTridicionais: "Expectorante, antibactericida de gargantas doentes provinciais, em infusões de chás quentes simples.",
-    usosAfroBrasileiros: "Consagrada a Caboclinhos das Matas úmidas e Iemanjá, trazendo tranquilidade manceba.",
+    usosAfroBrasileiros: "Consagrada a Caboclinhos das Matas úmidas e Iemanjá, trazendo tranquilidade e equilíbrio.",
     associacoes: {
       reinos: ["Reino das Matas"],
     }
@@ -330,8 +330,8 @@ export const herbsPart9: Herb[] = [
     classificacaoEnergia: "Planta Morna",
     elementos: ["Fogo", "Terra"],
     planetaRegente: "Vênus",
-    usosEspirituais: "A coroa cósmica da prosperidade honesta e fartura manceba de moedas e prestígios imperturbáveis no lar.",
-    usosMagicos: "As sementes coroadas de drupas são mascadas na noite do ano novo de ritos caipiras para ter riquezas.",
+    usosEspirituais: "A coroa cósmica da prosperidade honesta e fartura contínua de moedas e prestígios imperturbáveis no lar.",
+    usosMagicos: "As sementes coroadas de drupas são mascadas na noite do ano novo de ritos tradicionais para ter riquezas.",
     usosMedicinaisTridicionais: "Cascas de frutos ricas em compostos taninos contra infecções crônicas de gargantas dolídas bucais.",
     usosAfroBrasileiros: "Excelente fundamento sob comando de Pomba Gira do Ouro e Exu Mulambo, atraindo calmas fortunas.",
     associacoes: {
@@ -436,7 +436,7 @@ export const herbsPart9: Herb[] = [
     elementos: ["Água", "Terra"],
     planetaRegente: "Saturno",
     usosEspirituais: "O depurador de poeiras sanguíneas etéricas crônicas, desfazendo demandas familiares de enfermidades.",
-    usosMagicos: "Banhos rituais das folhas e caules dão uma manceba paciência em pacientes e operários esgotados.",
+    usosMagicos: "Banhos rituais das folhas e caules dão uma paciência e firmeza em pacientes e operários esgotados.",
     usosMedicinaisTridicionais: "Excelente hipotensor arterial consagrado, depurativo sanguíneo de alta eficácia curitibana.",
     usosAfroBrasileiros: "Companheira constante de Obaluaê de curas e mestres do outrora do Catimbó, limpando lixos.",
     associacoes: {
@@ -567,7 +567,7 @@ export const herbsPart9: Herb[] = [
     usosEspirituais: "Pacifica os pensamentos acelerados ansiosos, amortece com maestria cansaços decorrentes de estresses contínuos de lutos.",
     usosMagicos: "Rizomas secos moídos são assoprados ao entardecer no quarto para induzir sono calmo no quarto dos desesperados.",
     usosMedicinaisTridicionais: "Potentíssimo sedativo fitoterápico aprovado de ação no sistema gabaérgico central, indutor de sono.",
-    usosAfroBrasileiros: "De elevado fundamento de Pretos Velhos de matas na pajelança caipira de rezas curadoras.",
+    usosAfroBrasileiros: "De elevado fundamento de Pretos Velhos de matas na pajelança tradicional de rezas curadoras.",
     associacoes: {
       reinos: ["Reino das Almas", "Reino das Almas"],
     }
@@ -669,7 +669,7 @@ export const herbsPart9: Herb[] = [
     classificacaoEnergia: "Planta Quente",
     elementos: ["Fogo", "Ar"],
     planetaRegente: "Sol",
-    usosEspirituais: "Grandiosa ativadora de correntes de fartura manceba comercial, alegria nos lares e magnetismo amoroso digno.",
+    usosEspirituais: "Grandiosa ativadora de correntes de fartura contínua comercial, alegria nos lares e magnetismo amoroso digno.",
     usosMagicos: "O pó aromático é assoprado no primeiro dia do mês de deitar diante portas chamando dinheiros e clientes.",
     usosMedicinaisTridicionais: "Termogênico, digestivo contra cólicas uterinas e bactericida pulmonar em inalações.",
     usosAfroBrasileiros: "O dístico central sob o comando de Pomba Gira das Sete Encruzilhadas e Exu do Ouro, adoçando.",
@@ -713,7 +713,7 @@ export const herbsPart9: Herb[] = [
     planetaRegente: "Saturno",
     usosEspirituais: "Grandioso rompedor de amarras parasitárias mentais severas colocadas no mental do médium, quebrando magias.",
     usosMagicos: "As ramas cozidas em banhos rústicos do pescoço para baixo na minguante desprendem kiumbas parasitários de costas.",
-    usosMedicinaisTridicionais: "Potente fitoterapêutico expectorante contra tosses asmáticas crônicas, sob decocção tradicional caipira.",
+    usosMedicinaisTridicionais: "Potente fitoterapêutico expectorante contra tosses asmáticas crônicas, sob decocção tradicional tradicional.",
     usosAfroBrasileiros: "Ligada à Quimbanda de combate e Eguns de senzalas, desprendendo dores de cativeiros silenciosos.",
     associacoes: {
       reinos: ["Reino do Cemitério (Kalunga Pequena)", "Reino das Encruzilhadas"],
