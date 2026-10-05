@@ -191,11 +191,12 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
       clientLines.push(
         `\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
         `🕯️ *RECOMENDAÇÕES GERAIS, CUIDADOS DIÁRIOS, BANHOS E COMO SE CONECTAR DE VERDADE*`,
-        `• *Como Conversar e se Conectar com Seus Guardiões:* Toda segunda-feira, após o banho, saúde em voz firme: *"Laroyê ${exuRaiz}! Mojubá ${pombagiraRaiz}!"*. Fale com sinceridade, sem medo e sem palavras decoradas. Se quiser firmar seu agradecimento em casa (na área externa ou lavanderia — nunca no quarto ou banheiro), coloque 1 copo de água, 1 dose da bebida deles e 1 vela em local seguro.`,
+        `• *Como Conversar e Firmar Seus Guardiões em Casa:* Toda segunda-feira, após o banho, saúde em voz firme: *"Laroyê ${exuRaiz}! Mojubá ${pombagiraRaiz}!"*. Fale com sinceridade, sem medo e sem palavras decoradas. Exu e Pombagira **são os seus Ancestrais e Guardiões**: se você tem um **local apropriado, limpo e respeitoso dentro de casa** (um espaço reservado ou altar — apenas evitando o banheiro), **pode e deve sim** colocar 1 copo de água, 1 dose da bebida deles e acender 1 vela em pires seguro dentro do seu lar.`,
         `• *Cuidados Diários (Lei do Segredo):* Não conte seus planos financeiros, amorosos nem seus cuidados espirituais para ninguém antes de se realizarem.`,
+        `• ⚠️ *Aviso de Cuidado com as Ervas (Urtiga, Aroeira, Pinhão-Roxo, Mamona, Pimenta):* Uso exclusivamente externo (jamais ingerir). Folhas como **Urtiga** possuem pelos urticantes que queimam e coçam a pele, e **Aroeira / Pinhão-Roxo** podem causar alergia em peles sensíveis. Escolha apenas 3 ervas seguras da lista; se usar folha brava/urticante, ferva bem pouca quantidade e coe obrigatoriamente em pano fino ou filtro de papel, ou substitua por outra erva se tiver pele sensível/alergia.`,
         ...(ervasCorteList.length > 0
           ? [
-              `• *1º Banho de Limpeza e Descarrego (do pescoço para baixo):* Ferva 1,5L de água, desligue, abafe por 15 min 3 ervas de limpeza (*${ervasCorteList.slice(0, 5).join(', ')}*), coe e jogue do pescoço para baixo após o banho normal à noite para tirar peso e inveja.`,
+              `• *1º Banho de Limpeza e Descarrego (do pescoço para baixo):* Ferva 1,5L de água, desligue, abafe por 15 min 3 ervas de limpeza (*${ervasCorteList.slice(0, 5).join(', ')}*), coe muito bem em pano fino e jogue do pescoço para baixo após o banho normal à noite para tirar peso e inveja.`,
             ]
           : []),
         ...(ervasFirmezaList.length > 0
