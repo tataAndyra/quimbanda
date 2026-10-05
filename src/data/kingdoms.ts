@@ -912,7 +912,7 @@ export const kingdoms: KingdomData[] = [
       { name: "Povo/Legião da Porteira da Kalunga Pequena", rulers: "Exu Sete Porteiras e Pombogira Sete Porteiras", description: "Vigilantes dos portões de ferro do cemitério. Nenhuma força entra ou sai do campo santo sem o aval e a liberação severa desta falange." },
       { name: "Povo/Legião das Tumbas", rulers: "Exu Sete Catacumbas e Rainha das Sete Catacumbas", description: "Atuam diretamente nas sepulturas. Manipulam restos mortais e terras de cova para magias extremas de destruição ou resgate de vida." },
       { name: "Povo/Legião do Forno", rulers: "Exu Pinga Fogo e Pombogira Rainha do Forno", description: "Especialistas na cremação de energias pesadas e destruição de cordões magnéticos espessos. Destroem e derretem demandas inimigas pelo fogo." },
-      { name: "Povo/Legião das Caveiras", rulers: "Exu Caveira e Pombogira Caveira", description: "A linha de frente do cemitério (Tatá Caveira, João Caveira). Operadores rigorosos e letais na cobrança de dívidas cármicas e magias." },
+      { name: "Povo/Legião das Caveiras", rulers: "Exu Caveira e Pombogira Caveira", description: "A linha de frente do cemitério (Tatá Caveira, João Caveira). Operadores rigorosos e letais na cobrança de pactos quebrados, traições e feitiçarias." },
       { name: "Povo/Legião da Kalunga da Mata", rulers: "Exu Pimenta e Pombogira Maria Pimenta", description: "Unem a alquimia verde e a força de decomposição da morte. Entidades que trabalham com plantas nocivas, ervas rasteiras de cemitério e magia de putrefação." },
       { name: "Povo/Legião da Lomba", rulers: "Exu Corcunda e Pombogira Rainha da Lomba", description: "Atuam nos barrancos e ladeiras que contornam o cemitério, cobrando taxas de passagem e guardando as fronteiras do espaço sagrado." },
       { name: "Povo/Legião das Mirongas", rulers: "Exu Malê e Pombogira Rainha da Mironga / Mirongueira", description: "Mestres de feitiçarias intrincadas, maldições obscuras e pactos cruzados. Atuam no ocultamento de demandas para que o inimigo jamais consiga desfazer o laço." },
@@ -973,7 +973,7 @@ export const kingdoms: KingdomData[] = [
         items: [
           { key: "Positivo", value: "Vínculo de alma profundo, reencontro marcado por lealdade verdadeira, cura de mágoas antigas entre o casal e construção de intimidade madura onde ambos se acolhem sem máscaras." },
           { key: "Negativo", value: "Fantasmas de ex-relacionamentos assombrando a cama atual, cobrança de dívidas afetivas passadas, saudade paralisante de quem já se foi ou repetição cega do casamento infeliz dos pais." },
-          { key: "Cara", value: "Laço cármico/espiritual antigo entre as partes ou interferência de espírito familiar/obsessor alimentando-se da dor e da culpa do casal." },
+          { key: "Cara", value: "Laço espiritual antigo ou promessa não resolvida entre as partes, ou interferência de espírito familiar/obsessor alimentando-se da dor e da mágoa do casal." },
           { key: "Coroa", value: "Interferência direta de parentes, filhos de relações anteriores, traumas de infância não tratados ou comparações injustas com o passado." },
           { key: "Conselho", value: "Olhe para a pessoa real que está à sua frente hoje e pare de cobrar dela a conta do que outros lhe fizeram no passado." },
           { key: "Previsão", value: "Reaproximação de alguém do passado ou conversa profunda de lavagem da alma e perdão." },
@@ -1627,7 +1627,7 @@ export const kingdomCombinations21: KingdomCombination[] = [
     tension: "Repetição cega de padrões familiares doentios; tomar decisões movido por mágoa, culpa ou dívidas emocionais de ex-relacionamentos.",
     love: "A encruzilhada pergunta: você está escolhendo pela pessoa real diante de você ou projetando fantasmas e feridas de amores passados?",
     financial: "Decisões práticas afetadas por crenças de escassez herdadas da família; necessidade de lucidez para romper padrões de pobreza.",
-    spiritual: "Orientação e aviso direto de espíritos ancestrais; conselho de guardiões alertando sobre encruzilhadas cármicas.",
+    spiritual: "Orientação e aviso direto de espíritos ancestrais; conselho de guardiões alertando sobre escolhas decisivas de destino.",
     personalityImpact: "Estrategista guiado pela memória e pela intuição: usa o aprendizado do passado para escolher melhor no presente.",
     ancestralImpact: "Os Bakulu estão parados na encruzilhada do consulente sopraram o caminho certo para evitar repetir erros antigos da família."
   },

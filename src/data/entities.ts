@@ -302,7 +302,7 @@ export const entities: AncestralEntity[] = [
     meaning: 'Chefe do Povo / Legião das Almas da Kalunga Pequena',
     beverage: 'Cachaça pura', smoke: 'Charuto forte',
     offerings: 'Padê de dendê com pimenta, Carne de gado mal passada, Limão em rodelas', herbs: ['Aroeira', 'Pimenta', 'Mamona'],
-    description: 'Patriarca e juiz rigoroso das falanges de Caveiras e Almas da Kalunga. Destrói feitiçarias mortais, cobra dívidas cármicas com precisão cirúrgica e protege ferozmente seus filhos.',
+    description: 'Patriarca e juiz rigoroso das falanges de Caveiras e Almas da Kalunga. Destrói feitiçarias mortais, cobra juras e traições com precisão cirúrgica e protege ferozmente seus filhos.',
     personalityArchetype: 'Senso estrito de justiça, disciplina espartana, desconfiança prudente, lealdade absoluta e tolerância zero com traição.',
     ancestralRootRole: 'Guardião supremo da ossatura ancestral: sustenta a estrutura da família quando tudo parece ruir e barra qualquer demanda de morte.',
     oracleVoice: 'Diante do osso não existe mentira: ande reto na sua palavra que a minha falange garante a sua retaguarda.'
@@ -1229,7 +1229,7 @@ export const entities: AncestralEntity[] = [
     meaning: 'Chefe do Povo / Legião da Lomba (Kalunga Pequena)',
     beverage: 'Cachaça', smoke: 'Charuto',
     offerings: 'Padê, Velas, Moedas', herbs: ['Guiné', 'Aroeira', 'Losna'],
-    description: 'Senhor das lombas e ladeiras do cemitério. Carrega e descarrega os fardos cármicos, mascara feitiços de proteção e tira o rumo de atacantes maliciosos.',
+    description: 'Senhor das lombas e ladeiras do cemitério. Carrega e descarrega os fardos pesados de demanda, mascara feitiços de proteção e tira o rumo de atacantes maliciosos.',
     personalityArchetype: 'Paciente, resistente ao peso, estrategista que finge fragilidade para desarmar a arrogância do inimigo.',
     ancestralRootRole: 'Alivia o fardo pesado dos antepassados que trabalharam até a exaustão, ensinando a dividir e soltar pesos alheios.',
     oracleVoice: 'Não carregue nas costas o defunto que não é seu: solte o fardo alheio para poder subir a ladeira.'

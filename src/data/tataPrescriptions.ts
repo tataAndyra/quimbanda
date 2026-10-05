@@ -460,17 +460,10 @@ export function getTataPrescriptionForCaida(
 
   // 3. Local de Entrega (Territórios do Reino em kingdoms.ts)
   const baseLocal = isPos ? data.localPositivo : data.localNegativo;
-  const territoriesSummary = originCatalogKingdom?.territoriesAndMysteries?.items
-    ? originCatalogKingdom.territoriesAndMysteries.items
-        .slice(0, 2)
-        .map((t) => `${t.label} (${t.description})`)
-        .join(' • ')
-    : '';
-  const territoryNote = territoriesSummary ? ` | Territórios do Reino: ${territoriesSummary}` : '';
   const local =
     foundDirKey === foundKey
-      ? `${baseLocal} (Matriz Pura concentrada no ${reinoNome})${territoryNote}`
-      : `${baseLocal} ➔ Direcionando a frente da entrega para a vibração do ${dirName}${territoryNote}`;
+      ? `${baseLocal} (Matriz Pura concentrada no ${reinoNome})`
+      : `${baseLocal} ➔ Direcionando a frente da entrega para a vibração do ${dirName}`;
 
   // 4. Elementos (Elementos do Reino + Oferendas, Bebida e Fumo exatos da Entidade em entities.ts)
   const baseElementos = isPos ? data.elementosPositivo : data.elementosNegativo;
@@ -495,18 +488,18 @@ export function getTataPrescriptionForCaida(
     (d) => d.dayName.toLowerCase() === data.primaryDayName.toLowerCase()
   );
   const diaDaSemana = primaryDayObj
-    ? `${data.diaSemana} — Astro: ${primaryDayObj.planet} (${primaryDayObj.tupiStarName} • ${primaryDayObj.energeticEssence}) • Velas: ${primaryDayObj.candleColors}`
+    ? `${data.diaSemana} • Velas de Regência: ${primaryDayObj.candleColors}`
     : data.diaSemana;
 
   const targetLunarId = isPos ? data.positiveLunarId : data.negativeLunarId;
   const lunarObj = lunarPhasesCatalog.find((l) => l.id === targetLunarId);
   const lua = lunarObj
-    ? `${isPos ? data.luaPositiva : data.luaNegativa} — ${lunarObj.bantuConcept} • Segredo Ritual: ${lunarObj.ritualSecret}`
+    ? `${isPos ? data.luaPositiva : data.luaNegativa}`
     : isPos
     ? data.luaPositiva
     : data.luaNegativa;
 
-  // 6. Padê e Alquimia Material
+  // 6. Padê e Alquimia Material (exclusivo para o prontuário do Tata)
   const basePade = extra?.macumbaFundamento?.padeEAlquimiaMaterial || (isPos ? data.padePositivo : data.padeNegativo);
   const pade =
     fullEntity && !basePade.includes(fullEntity.name)
@@ -523,27 +516,33 @@ export function getTataPrescriptionForCaida(
       ? `Matriz Pura (${reinoNome} × ${reinoNome}): sustentar o ponto no próprio trono.${combFocusText ? ` ${combFocusText}` : ''}`
       : `Cruzamento ${reinoNome} ➔ ${dirName}: ${combFocusText || `saudar o trono de origem e apontar o pedido para ${dirName}.`}`);
 
-  // 8. Ervas Reais classificadas pelo Catálogo Botânico (src/data/herbs.ts)
-  const rawHerbNames = new Set<string>();
-  if (fullEntity?.herbs) {
-    fullEntity.herbs.forEach((h) => rawHerbNames.add(h));
-  } else if (extra?.chosenEntityDetails?.herbs) {
-    extra.chosenEntityDetails.herbs.forEach((h) => rawHerbNames.add(h));
-  }
-  if (extra?.macumbaFundamento?.ervasRecommendadas) {
-    extra.macumbaFundamento.ervasRecommendadas.forEach((h) => rawHerbNames.add(h));
-  }
-  if (isPos) {
-    data.ervasMornas.forEach((h) => rawHerbNames.add(h));
-  } else {
-    data.ervasQuentes.forEach((h) => rawHerbNames.add(h));
-  }
+  // 8. Ervas Reais sem duplicações (sem repetir o mesmo nome com e sem sufixo)
+  const normalizeHerbKey = (name: string) =>
+    name
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/\s*\(.*?\)\s*/g, '')
+      .replace(/[-_]/g, ' ')
+      .trim();
 
-  const quentesSet = new Set<string>(data.ervasQuentes);
-  const mornasSet = new Set<string>(data.ervasMornas);
-  const catalogPreparations: string[] = [];
+  const quentesMap = new Map<string, string>();
+  const mornasMap = new Map<string, string>();
 
-  Array.from(rawHerbNames).forEach((hName) => {
+  const addHerbClean = (targetMap: Map<string, string>, rawLabel: string) => {
+    const cleanLabel = rawLabel.replace(/\s*\(.*?\)\s*/g, '').trim();
+    if (!cleanLabel) return;
+    const key = normalizeHerbKey(cleanLabel);
+    if (!targetMap.has(key)) {
+      targetMap.set(key, cleanLabel);
+    }
+  };
+
+  data.ervasQuentes.forEach((h) => addHerbClean(quentesMap, h));
+  data.ervasMornas.forEach((h) => addHerbClean(mornasMap, h));
+
+  const entityHerbsList = fullEntity?.herbs || extra?.chosenEntityDetails?.herbs || [];
+  entityHerbsList.forEach((hName) => {
     const clean = hName.toLowerCase().trim();
     const matchedHerb = herbsData.find(
       (cat) =>
@@ -551,39 +550,22 @@ export function getTataPrescriptionForCaida(
         clean.includes(cat.nomePopular.toLowerCase().split(' ')[0]) ||
         cat.outrosNomes.some((o) => o.toLowerCase().includes(clean))
     );
-    if (matchedHerb) {
-      if (matchedHerb.classificacaoEnergia.toLowerCase().includes('quente')) {
-        quentesSet.add(`${matchedHerb.nomePopular} (${matchedHerb.classificacaoEnergia})`);
-      } else {
-        mornasSet.add(`${matchedHerb.nomePopular} (${matchedHerb.classificacaoEnergia})`);
-      }
-      if (catalogPreparations.length < 3) {
-        const finalidade = isPos
-          ? matchedHerb.magiaPositiva?.aberturaCaminhos || matchedHerb.magiaPositiva?.protecao || matchedHerb.usosEspirituais
-          : matchedHerb.magiaNegativa?.banimento || matchedHerb.usosEspirituais;
-        const preparo = matchedHerb.magiaNegativa?.banhos || matchedHerb.partes?.detalhePartes || '';
-        catalogPreparations.push(
-          `${matchedHerb.nomePopular} [${matchedHerb.classificacaoEnergia} — ${finalidade}]${preparo ? `: ${preparo}` : ''}`
-        );
-      }
+    if (matchedHerb && matchedHerb.classificacaoEnergia.toLowerCase().includes('quente')) {
+      addHerbClean(quentesMap, hName);
+    } else if (matchedHerb) {
+      addHerbClean(mornasMap, hName);
     } else if (isPos) {
-      mornasSet.add(hName);
+      addHerbClean(mornasMap, hName);
     } else {
-      quentesSet.add(hName);
+      addHerbClean(quentesMap, hName);
     }
   });
 
-  const banho =
-    catalogPreparations.length > 0
-      ? `${isPos ? data.banhoPositivo : data.banhoNegativo} | Preparo Tradicional do Acervo: ${catalogPreparations.join(' • ')}`
-      : extra?.macumbaFundamento?.banhoEDefumacao || (isPos ? data.banhoPositivo : data.banhoNegativo);
+  const cleanQuentes = Array.from(quentesMap.values());
+  const cleanMornas = Array.from(mornasMap.values());
 
-  const defumacao =
-    primaryDayObj?.incenseAndResins
-      ? `${isPos ? data.defumacaoPositiva : data.defumacaoNegativa} (Incensos e Resinas do Astro ${primaryDayObj.planet}: ${primaryDayObj.incenseAndResins})`
-      : isPos
-      ? data.defumacaoPositiva
-      : data.defumacaoNegativa;
+  const banho = isPos ? data.banhoPositivo : data.banhoNegativo;
+  const defumacao = isPos ? data.defumacaoPositiva : data.defumacaoNegativa;
 
   const sacrificio = isPos
     ? polarity === 'exu'
@@ -629,8 +611,8 @@ export function getTataPrescriptionForCaida(
     faseDaLua: lua,
     tipoDeSacrificioAnimal: sacrificio,
     oferendaPade: pade,
-    ervasQuentesCorte: Array.from(quentesSet),
-    ervasMornasFirmeza: Array.from(mornasSet),
+    ervasQuentesCorte: cleanQuentes,
+    ervasMornasFirmeza: cleanMornas,
     modoPreparoBanho: banho,
     defumacao,
     atoLiturgico: ato,

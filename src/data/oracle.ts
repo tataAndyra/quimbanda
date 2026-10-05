@@ -155,7 +155,7 @@ export const oracleKingdoms: Record<number, OracleKingdom> = {
     essentialQuestion: 'O que do passado continua presente?',
     movement: 'Lembrar, conduzir, influenciar, reparar',
     humanField: 'Ancestralidade, memória, sofrimento, vínculos antigos, herança familiar',
-    essence: 'Memória • Ancestralidade • Continuidade • Laços Cármicos • Intuição • Resgate Espiritual',
+    essence: 'Memória • Ancestralidade • Continuidade • Laços de Sangue • Intuição • Resgate Espiritual',
     keyPhrase: 'As Almas guardam o registro do sangue: o passado não some, ele educa quem sabe ouvir.',
     positive: [
       'proteção e bênção direta dos ancestrais da sua linhagem',
@@ -800,58 +800,29 @@ export function getMacumbaFundamentoForCast(cast: CastResult, chosenEntityName?:
   fallbackHerbs.forEach(h => herbSet.add(h));
   const ervasRecommendadas = Array.from(herbSet).slice(0, 6);
 
-  // Match authentic herbs from herbsData (src/data/herbs.ts)
-  const matchedCatalogHerbs = ervasRecommendadas
-    .map(name => {
-      const clean = name.toLowerCase().trim();
-      return herbsData.find(
-        h =>
-          h.nomePopular.toLowerCase().includes(clean) ||
-          clean.includes(h.nomePopular.toLowerCase().split(' ')[0]) ||
-          h.outrosNomes.some(o => o.toLowerCase().includes(clean))
-      );
-    })
-    .filter(Boolean);
-
   const tipoOperacao = isPositive
     ? 'Firmeza de Sustentação, Confirmação & Alimentação de Ngunzo (+)'
     : 'Ebó / Macumba de Corte, Sacudimento, Troca Vital & Virada de Ponto (−)';
 
   const subtituloOperacao = isPositive
-    ? `Maioral Positivo (+) • Moeda em ${isSpiritual ? 'Cara (Campo Espiritual)' : 'Coroa (Campo Material)'} — Firmeza de confirmação e alimentação do Ngunzo com os fundamentos de ${originKingdom.name}${activeEntity ? ` e ${activeEntity.name}` : ''}.`
-    : `Maioral Negativo (−) • Moeda em ${isSpiritual ? 'Cara (Origem no Invisível / Feitiço)' : 'Coroa (Origem na Matéria / Conduta)'} — Exige limpeza de carrego, ebó/macumba de retenção de demanda e virada de ponto em ${originKingdom.name}.`;
-
-  const territoriesList = originKingdomAuthentic?.territoriesAndMysteries?.items
-    ? originKingdomAuthentic.territoriesAndMysteries.items
-        .slice(0, 3)
-        .map(t => `${t.label} (${t.description})`)
-        .join(' • ')
-    : '';
-  const territoriesNote = territoriesList ? ` Territórios de Força do ${originKingdom.name}: ${territoriesList}.` : '';
+    ? `Maioral Positivo (+) • Moeda em ${isSpiritual ? 'Cara (Campo Espiritual)' : 'Coroa (Campo Material)'} — Firmeza de confirmação e alimentação do Ngunzo em ${originKingdom.name}${activeEntity ? ` (${activeEntity.name})` : ''}.`
+    : `Maioral Negativo (−) • Moeda em ${isSpiritual ? 'Cara (Origem no Invisível / Feitiço)' : 'Coroa (Origem na Matéria / Conduta)'} — Limpeza de carrego, ebó de corte e virada de ponto em ${originKingdom.name}.`;
 
   const localDeEntrega =
     originKey === targetKey
-      ? `${originBase.territorio} (Matriz Pura concentrada em ${originKingdom.name}).${territoriesNote}`
-      : `Arriar no território de Origem (${originBase.territorio}) direcionando a frente da entrega para a vibração de ${targetKingdom.name}.${territoriesNote}`;
+      ? `${originBase.territorio} (Matriz Pura em ${originKingdom.name}).`
+      : `Arriar em ${originBase.territorio} (${originKingdom.name}), direcionando a frente da entrega para ${targetKingdom.name}.`;
 
-  const entityOfferingsNote = activeEntity
-    ? ` Elementos de ${activeEntity.name} (${activeEntity.meaning}): Oferenda: ${activeEntity.offerings} • Bebida: ${activeEntity.beverage} • Fumo: ${activeEntity.smoke}.`
-    : '';
-
-  const padeEAlquimiaMaterial = `${isPositive ? originBase.positivePade : originBase.negativeMacumba}${entityOfferingsNote}`;
-
-  const combRitualNote = combAuthentic?.spiritual
-    ? ` Fundamento Espiritual do Cruzamento (${combAuthentic.title} — ${combAuthentic.formula}): ${combAuthentic.spiritual}`
-    : '';
+  const padeEAlquimiaMaterial = isPositive ? originBase.positivePade : originBase.negativeMacumba;
 
   const complementoDoCruzamento =
     originKey === targetKey
-      ? isPositive
-        ? `Matriz Pura (${originKingdom.name} × ${originKingdom.name}): ${originBase.crossingTouchPositive}${combRitualNote}`
-        : `Matriz Pura em Tensão (${originKingdom.name} × ${originKingdom.name}): ${originBase.crossingTouchNegative}${combRitualNote}`
+      ? originBase.crossingTouchPositive && isPositive
+        ? originBase.crossingTouchPositive
+        : originBase.crossingTouchNegative
       : isPositive
-      ? `Cruzamento ${originKingdom.name} ➔ ${targetKingdom.name}: ${targetBase.crossingTouchPositive}${combRitualNote} Guardiões na Linha: ${exuGuard?.name || 'Exu Regente'} (${exuGuard?.beverage || 'Marafo'}, ${exuGuard?.smoke || 'Charuto'}) e ${pombaGuard?.name || 'Pombagira Regente'}.`
-      : `Corte no Cruzamento ${originKingdom.name} ➔ ${targetKingdom.name}: ${targetBase.crossingTouchNegative}${combRitualNote} Invoque a guarda de ${exuGuard?.name || 'Exu Regente'} e ${pombaGuard?.name || 'Pombagira Regente'} para trancar a passagem do mal.`;
+      ? `${targetBase.crossingTouchPositive} (Cruzamento ${originKingdom.name} ➔ ${targetKingdom.name}).`
+      : `${targetBase.crossingTouchNegative} (Corte no Cruzamento ${originKingdom.name} ➔ ${targetKingdom.name}).`;
 
   const atoLiturgicoDaCaida = isPositive
     ? isSpiritual
@@ -861,22 +832,9 @@ export function getMacumbaFundamentoForCast(cast: CastResult, chosenEntityName?:
     ? caidaSpecific.negativeSpiritual
     : caidaSpecific.negativeMaterial;
 
-  const herbPreparationDetails = matchedCatalogHerbs
-    .slice(0, 3)
-    .map(h => {
-      if (!h) return '';
-      const uso = isPositive
-        ? h.magiaPositiva?.aberturaCaminhos || h.magiaPositiva?.protecao || h.usosEspirituais
-        : h.magiaNegativa?.banimento || h.usosEspirituais;
-      const banhoInfo = h.magiaNegativa?.banhos || h.partes?.detalhePartes || '';
-      return `${h.nomePopular} (${h.classificacaoEnergia} — ${uso}${banhoInfo ? ` • Preparo: ${banhoInfo}` : ''})`;
-    })
-    .filter(Boolean)
-    .join(' | ');
-
   const banhoEDefumacao = isPositive
-    ? `Banho de Confirmação e Atração (${ervasRecommendadas.join(', ')}): ${herbPreparationDetails || 'Macerar ou preparar conforme a parte usada em água morna e jogar do pescoço para baixo.'} Defumação com Petum (tabaco sagrado), resinas e ervas aromáticas do ${originKingdom.name}.`
-    : `Banho de Descarrego e Corte de Demanda DO PESCOÇO PARA BAIXO (${ervasRecommendadas.join(', ')}): ${herbPreparationDetails || 'Preparar as ervas quentes/protetoras e banhar-se do pescoço para baixo ao entardecer ou meia-noite.'} Defumação de limpeza com casca de alho, Petum (fumo de rolo), breu branco e aroeira.`;
+    ? `Banho morno de confirmação e abertura do pescoço para baixo (${ervasRecommendadas.join(', ')}). Defumação da porta para dentro com Petum, canela, louro e ervas aromáticas.`
+    : `Banho de descarrego e corte do pescoço para baixo (${ervasRecommendadas.join(', ')}). Defumação dos fundos para a porta da rua com casca de alho, fumo de rolo, breu branco e aroeira.`;
 
   return {
     tipoOperacao,

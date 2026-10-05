@@ -39,8 +39,12 @@ import {
   getConsolidatedCaidaInsight,
   getMacumbaFundamentoForCast,
   generateCrossedTableSynthesis,
+  getKingdomCombinationByKeys,
+  normalizeKingdomKey,
 } from '../data/oracle';
+import { kingdoms as catalogKingdoms } from '../data/kingdoms';
 import { entities as ancestralEntities } from '../data/entities';
+import { herbsData } from '../data/herbs';
 import {
   getTataPrescriptionForCaida,
   TataPrescriptionItem,
@@ -224,7 +228,39 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
       if (stored) {
         const parsed = JSON.parse(stored);
         if (Array.isArray(parsed)) {
-          setSavedConsultations(parsed);
+          const cleanedRecords: TataConsultationRecord[] = parsed.map((rec: TataConsultationRecord) => {
+            const updatedCaidas = (rec.caidas || []).map((c) => {
+              const p = computeUnifiedPrescription(c);
+              return {
+                ...c,
+                prescription: {
+                  operationType: (c.maioral === 'positive' ? 'Firmeza de Ngunzo' : 'Ebó de Corte') as
+                    | 'Firmeza de Ngunzo'
+                    | 'Ebó de Corte',
+                  deliveryLocation: p.localDeEntrega,
+                  padeBase: p.oferendaPade,
+                  crossingTouch: p.complementoDoCruzamento || p.atoLiturgico,
+                  herbs: c.maioral === 'positive' ? p.ervasMornasFirmeza : p.ervasQuentesCorte,
+                  bathsAndSmokes: `${p.modoPreparoBanho} | Defumação: ${p.defumacao}`,
+                  liturgicalAction: p.atoLiturgico,
+                  dayOfWeek: p.diaDaSemana,
+                  lunarPhase: p.faseDaLua,
+                  animalSacrifice: p.tipoDeSacrificioAnimal,
+                  concreteElements: p.exemploDeElementos,
+                },
+              };
+            });
+            const oldAi = rec.aiAnalysis?.rawText || '';
+            const hasLegacyGarbage =
+              /cármic|karm|-> Entrega:|Territórios de Força do/i.test(oldAi);
+            return {
+              ...rec,
+              caidas: updatedCaidas,
+              aiAnalysis: hasLegacyGarbage ? undefined : rec.aiAnalysis,
+            };
+          });
+          setSavedConsultations(cleanedRecords);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(cleanedRecords));
         }
       }
     } catch (e) {
@@ -653,7 +689,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
     const ervasCorteList = Array.from(ervasCorteSet);
     const ervasFirmezaList = Array.from(ervasFirmezaSet);
 
-    // Identificação dos Guardiões de Raiz (7ª Caída)
+    // Identificação completa dos Guardiões de Raiz (7ª Caída)
     const c7 = targetCaidas.find((c) => c.stepNumber === 7) || targetCaidas[6];
     const c7Info = c7
       ? getEntitiesForCast({
@@ -674,35 +710,87 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
       c7Info?.ancestralEntities.pombagiraAncestral?.name ||
       'Pombagira de Raiz';
 
+    const exuRaizObj =
+      ancestralEntities.find((e) => e.name.toLowerCase() === exuRaiz.toLowerCase()) ||
+      c7Info?.ancestralEntities.exuAncestral ||
+      null;
+    const pombagiraRaizObj =
+      ancestralEntities.find((e) => e.name.toLowerCase() === pombagiraRaiz.toLowerCase()) ||
+      c7Info?.ancestralEntities.pombagiraAncestral ||
+      null;
+
+    const portasDeCorte = targetPrescriptions.filter((p) => p.maioral === 'negative');
+    const portasAbertas = targetPrescriptions.filter((p) => p.maioral === 'positive');
+
     // ------------------------------------------------------------------------
-    // 1. MONTAGEM DA CÓPIA DO CLIENTE (WHATSAPP LIMPO, ORGANIZADO E COMPLETO)
+    // 1. MONTAGEM DO RELATÓRIO DO CLIENTE (DIRETO AO JOGO: 1ª A 7ª CAÍDA EM ORDEM,
+    //    ANCESTRALIDADE A FUNDO + CASAL DE RAIZ + CUIDADOS DIÁRIOS, CONEXÃO E BANHOS)
     // ------------------------------------------------------------------------
+    const c7OriginKey = normalizeKingdomKey(c7?.rulingKingdomKey || 'encruzilhada');
+    const c7TargetKey = normalizeKingdomKey(c7?.directionKingdomKey || c7OriginKey);
+    const c7OriginCatalog = catalogKingdoms.find((k) => k.id === c7OriginKey);
+    const c7Comb = getKingdomCombinationByKeys(c7OriginKey, c7TargetKey);
+
     const clientLines: string[] = [
-      `🔱 *QUIMBANDA YPYKUÉRA — FAMÍLIA KA'AUNA* 🔱`,
+      `🔱 *LEITURA ORACULAR COMPLETA DAS 7 CAÍDAS — QUIMBANDA YPYKUÉRA (FAMÍLIA KA'AUNA)* 🔱`,
       `🏛️ *Gabinete Sacerdotal • Tata Quimbanda Andyrá*`,
-      `━━━━━━━━━━━━━━━━━━━━━━`,
+      `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
       `👤 *Consulente:* ${targetName}`,
-      ...(targetBirth ? [`🎂 *Nascimento:* ${targetBirth}`] : []),
+      ...(targetBirth ? [`🎂 *Data de Nascimento:* ${targetBirth}`] : []),
       `📅 *Data da Consulta:* ${targetDate}`,
-      `🎯 *Motivo da Consulta:* ${targetReason}`,
-      `━━━━━━━━━━━━━━━━━━━━━━`,
+      `🎯 *Motivo / Propósito da Consulta:* ${targetReason}`,
+      `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
       ``,
-      `⚖️ *1. SENTENÇA GERAL DA MESA (VEREDITO DO MAIORAL)*`,
-      `• *Balanço das 7 Portas:* ${posCount} Positiva(s) [+] • ${negCount} Negativa(s) [−]`,
-      `• *Diagnóstico Geral:* ${vereditoMaioral}`,
-      `• *Diretriz Sacerdotal:* ${orientacaoMaioral}`,
+      `⚖️ *VISÃO GERAL DO SEU JOGO NESTE MOMENTO*`,
+      `• *Resultado das 7 Caídas:* ${posCount} Caída(s) com Caminho Aberto [+] • ${negCount} Caída(s) em Alerta / Bloqueio [−]`,
+      `• *Seus Guardiões Ancestrais de Raiz (7ª Caída):* 🎩 *${exuRaiz}* & 🌹 *${pombagiraRaiz}*`,
+      `• *Diagnóstico Geral da Mesa:* ${vereditoMaioral}`,
       ...(synthesis
         ? [
-            `• *Síntese da Mesa:* ${synthesis.overallVerdictTitle} — ${synthesis.overallVerdictSummary}`,
+            `• *Resumo do Momento:* ${synthesis.overallVerdictSummary.replace(/macumba de corte/gi, 'intervenção espiritual de corte')}`,
+            ``,
+            `*Como as áreas da sua vida estão se influenciando hoje:*`,
+            `• *Sua Cabeça × Demandas Externas (1ª e 5ª Caídas):* ${synthesis.headVsDemandDiagnosis.analysis.replace(/com a macumba da 5ª Caída/gi, 'com o trabalho espiritual de corte na 5ª Caída').replace(/fazer primeiro a macumba de corte da 5ª Caída/gi, 'realizar primeiro o trabalho espiritual de corte da 5ª Caída')}`,
+            `• *Vida Amorosa × Vida Financeira (2ª e 3ª Caídas):* ${synthesis.loveAndGoldDiagnosis.analysis}`,
+            `• *Saúde do Corpo × Energia Espiritual (4ª e 5ª Caídas):* ${synthesis.bodyAndHealthDiagnosis.analysis.replace(/O trabalho de troca vital na 4ª Caída/gi, 'O cuidado espiritual na 4ª Caída')}`,
+            `• *Sua Ancestralidade × Seu Destino (7ª e 6ª Caídas):* ${synthesis.ancestralCrownEcho.analysis}`,
           ]
         : []),
       ``,
-      `👑 *2. GUARDIÕES ANCESTRAIS DE RAIZ (REVELADOS NA 7ª PORTA)*`,
-      `• 🎩 *Exu Ancestral de Raiz:* ${exuRaiz}`,
-      `• 🌹 *Pombagira Ancestral de Raiz:* ${pombagiraRaiz}`,
-      ``,
-      `🎲 *3. LEITURA COMPLETA DAS 7 PORTAS (CAÍDA POR CAÍDA)*`,
+      `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
+      `🎲 *LEITURA PROFUNDA DO SEU JOGO — CAÍDA POR CAÍDA (1ª A 7ª CAÍDA)*`,
     ];
+
+    const caidaCustomHeaders: Record<number, { title: string; subtitle: string }> = {
+      1: {
+        title: `1ª CAÍDA — SUA ENERGIA, PERSONALIDADE, MENTE E CONSELHOS ATUAIS`,
+        subtitle: `Mostra como está sua cabeça, sua energia pessoal, seu comportamento hoje e o que o Oráculo aconselha para sua postura.`,
+      },
+      2: {
+        title: `2ª CAÍDA — VIDA AMOROSA, SENTIMENTAL E RELACIONAMENTOS`,
+        subtitle: `Tudo o que o Oráculo vê, explica e adverte sobre seus sentimentos, relacionamentos, atração e o que age nos bastidores do amor.`,
+      },
+      3: {
+        title: `3ª CAÍDA — VIDA MATERIAL, TRABALHO, DINHEIRO E NEGÓCIOS`,
+        subtitle: `Mostra como está o seu fluxo de dinheiro, profissão, oportunidades materiais, causas de travamento ou abertura e como prosperar.`,
+      },
+      4: {
+        title: `4ª CAÍDA — SAÚDE E ESPIRITUALIDADE (CORPO FÍSICO E CORPO ESPIRITUAL)`,
+        subtitle: `Examina sua vitalidade física, cansaço, sono, nervos, mediunidade e como está a proteção espiritual sobre o seu corpo.`,
+      },
+      5: {
+        title: `5ª CAÍDA — VITÓRIAS, CAMINHOS ABERTOS, DEMANDAS E INIMIGOS`,
+        subtitle: `Revela se o caminho está livre para vencer ou se existe demanda, feitiço, inveja, traição e inimigos ocultos ou declarados.`,
+      },
+      6: {
+        title: `6ª CAÍDA — O SEU DESTINO E OS SEUS CAMINHOS FUTUROS`,
+        subtitle: `Mostra para onde sua vida está caminhando, o que vem pela frente nos próximos ciclos e quais decisões vão definir seu futuro.`,
+      },
+      7: {
+        title: `7ª CAÍDA — SUA ANCESTRALIDADE A FUNDO & O CASAL DE ENTIDADES DA SUA RAIZ`,
+        subtitle: `Revela a história profunda do seu sangue familiar e apresenta quem são o Exu e a Pombagira que caminham na raiz da sua coroa.`,
+      },
+    };
 
     targetPrescriptions.forEach((p) => {
       const entry = targetCaidas.find((c) => c.stepNumber === p.caidaNumero);
@@ -721,217 +809,449 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
           )
         : null;
 
+      const originKey = normalizeKingdomKey(entry?.rulingKingdomKey || p.reinoKey);
+      const targetKey = normalizeKingdomKey(entry?.directionKingdomKey || p.directionKingdomKey || p.reinoKey);
+      const originCatalog = catalogKingdoms.find((k) => k.id === originKey);
+      const kingdomCaida = originCatalog?.oracleCaidas7?.find((c) => c.caidaNumber === p.caidaNumero);
+      const comb = getKingdomCombinationByKeys(originKey, targetKey);
+
       const isPos = p.maioral === 'positive';
-      const sentLabel = isPos
-        ? '✅ POSITIVO [+] (Caminho Aberto / Confirmação)'
-        : '⚠️ NEGATIVO [−] (Alerta de Bloqueio / Pede Corte)';
-      const moedaLabel =
-        p.coinFace === 'cara'
-          ? 'Cara (Raiz Espiritual / Oculta)'
-          : 'Coroa (Plano Material / Físico)';
+      const isCara = p.coinFace === 'cara';
       const guardiaoNome = p.chosenEntityName || entry?.chosenEntity || 'Legião do Reino';
-      const ervasDaCaida = isPos
-        ? p.ervasMornasFirmeza.join(', ')
-        : p.ervasQuentesCorte.join(', ');
+      const guardiaoObj =
+        ancestralEntities.find((e) => e.name.toLowerCase() === guardiaoNome.toLowerCase()) || null;
+
+      const headerInfo = caidaCustomHeaders[p.caidaNumero] || {
+        title: `${p.caidaNumero}ª CAÍDA — ${p.caidaTitulo.toUpperCase()}`,
+        subtitle: entry?.theme || '',
+      };
+
+      const getItemVal = (keyMatch: string) =>
+        kingdomCaida?.items?.find((it) => it.key.toLowerCase().includes(keyMatch.toLowerCase()))?.value || '';
+
+      const nucleoVal = getItemVal('Núcleo');
+      const arquetipoVal = getItemVal('Arquétipo');
+      const posVal = getItemVal('Positivo') || getItemVal('Maioral +') || getItemVal('Vitória');
+      const negVal = getItemVal('Negativo') || getItemVal('Maioral −') || getItemVal('Derrota');
+      const caraVal = getItemVal('Cara');
+      const coroaVal = getItemVal('Coroa');
+      const conselhoVal = getItemVal('Conselho');
+      const previsaoVal = getItemVal('Previsão') || getItemVal('Tendência') || getItemVal('O que pode mudar');
+      const inimigoVal = getItemVal('Inimigo');
+      const comoVencerVal = getItemVal('Como vencer');
+      const pactoRaizVal = getItemVal('Pacto de Raiz');
+
+      const crossingSectorDetail =
+        p.caidaNumero === 1
+          ? comb?.personalityImpact || comb?.spiritual || ''
+          : p.caidaNumero === 2
+          ? comb?.love || ''
+          : p.caidaNumero === 3
+          ? comb?.financial || ''
+          : p.caidaNumero === 7
+          ? comb?.ancestralImpact || comb?.spiritual || ''
+          : comb?.spiritual || '';
 
       clientLines.push(
-        `━━━━━━━━━━━━━━━━━━━━━━`,
-        `🔥 *${p.caidaNumero}ª PORTA — ${p.caidaTitulo.toUpperCase()}*`,
-        ...(entry?.customQuestion ? [`❓ *Pergunta feita nesta Porta:* "${entry.customQuestion}"`] : []),
+        `\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
+        `🔥 *${headerInfo.title}*`,
+        `_${headerInfo.subtitle}_`,
+        ...(entry?.customQuestion ? [`❓ *Pergunta Específica Feita nesta Caída:* "${entry.customQuestion}"`] : []),
         ``,
-        `📍 *A Queda na Mesa:*`,
-        `• *Cruzamento:* ${p.reinoNome} (${entry?.openCowries || 1} Búzios) ➔ ${p.directionKingdomName || p.reinoNome}`,
-        `• *Sentença do Maioral:* ${sentLabel}`,
-        `• *Esfera da Moeda:* ${moedaLabel}`,
-        `• *Guardião que Responde:* *${guardiaoNome}*`,
-        ``,
-        `📜 *Revelação do Oráculo:*`,
-        `${exam?.vereditoDireto || p.diagnosticoResumo}`,
-        ...(p.entityCaidaReading ? [`\n🗣️ *Mensagem de ${guardiaoNome}:* "${p.entityCaidaReading}"`] : []),
-        ...(exam?.activeGuardian?.oracleVoice && !p.entityCaidaReading
-          ? [`\n🗣️ *Voz de ${guardiaoNome}:* "${exam.activeGuardian.oracleVoice}"`]
-          : []),
-        ``,
-        `🌿 *Cuidado Espiritual e Prescrição desta Porta:*`,
-        `• *Operação Indicada:* ${isPos ? 'Firmeza e Sustentação de Força (+)' : 'Limpeza, Descarrego e Corte de Demanda (−)'}`,
-        `• *Ervas para Banho:* ${ervasDaCaida}`,
-        `• *Modo de Uso (Banho e Defumação):* ${p.modoPreparoBanho} | Defumação: ${p.defumacao}`,
-        `• *Oferenda / Firmeza no Chão:* ${p.oferendaPade}`,
-        `• *Local e Tempo Favorável:* ${p.localDeEntrega} (${p.diaDaSemana} • ${p.faseDaLua})`
+        `📍 *O que saiu no seu jogo nesta caída:*`,
+        `• *Reino que Respondeu:* ${p.reinoNome} (${entry?.openCowries || 1} Búzios) caminhando para ${p.directionKingdomName || p.reinoNome}`,
+        `• *Resposta do Oráculo:* *${isPos ? 'CAMINHO ABERTO / POSITIVO [+]' : 'EM ALERTA / BLOQUEIO [−]'}*`,
+        `• *Onde está a raiz da questão:* *${isCara ? 'No Campo Espiritual / Invisível (energia, intuição, feitiço, inveja ou espiritualidade)' : 'No Campo Material / Concreto (atitudes práticas, convivência, rotina, corpo físico ou decisões humanas)'}*`,
+        `• *Entidade na Frente desta Caída:* *${guardiaoNome}* ${guardiaoObj ? `(${guardiaoObj.meaning})` : ''}`
       );
+
+      // CONTEÚDO ESPECÍFICO DE CADA UMA DAS 7 CAÍDAS (CLARO, PROFUNDO E FOCADO NO ASSUNTO DA CAÍDA)
+      if (p.caidaNumero === 1) {
+        clientLines.push(
+          ``,
+          `🧠 *Como é a sua Energia, sua Personalidade e como está sua Cabeça hoje:*`,
+          ...(nucleoVal ? [`• *Sua Essência e Personalidade:* ${nucleoVal}`] : []),
+          ...(arquetipoVal ? [`• *Seu Perfil de Força e Ponto de Atenção:* ${arquetipoVal}`] : []),
+          `• *Como sua energia está vibrando neste momento (${isPos ? 'Em Força [+]' : 'Em Tensão/Desgaste [−]'}):* ${isPos ? posVal : negVal}`,
+          `• *De onde vem o que você está sentindo hoje (${isCara ? 'Raiz Espiritual' : 'Raiz Prática/Comportamental'}):* ${isCara ? caraVal : coroaVal}`,
+          ...(comb
+            ? [
+                `• *O que o cruzamento de ${p.reinoNome} com ${p.directionKingdomName} revela sobre sua mente:* ${comb.summary} ${isPos ? comb.positive : comb.tension} ${crossingSectorDetail}`,
+              ]
+            : []),
+          ``,
+          `🧭 *Conselhos do Oráculo para Sua Cabeça e Suas Atitudes:*`,
+          ...(conselhoVal ? [`• *Conselho Central da 1ª Caída:* ${conselhoVal}`] : []),
+          ...(previsaoVal ? [`• *Tendência Imediata:* ${previsaoVal}`] : []),
+          ...(exam?.diretrizPraticaConsulente
+            ? [`• *Como Você Deve Agir Agora:* ${exam.diretrizPraticaConsulente}`]
+            : []),
+          ...(originCatalog
+            ? [
+                `• *O que traz vitória para você:* ${originCatalog.whenFavorable.slice(0, 3).join(' • ')}.`,
+                `• *Erros e armadilhas que você deve evitar:* ${originCatalog.whenTension.slice(0, 3).join(' • ')}.`,
+              ]
+            : []),
+          ...(guardiaoObj?.oracleVoice || p.entityCaidaReading
+            ? [`• 🗣️ *Recado de ${guardiaoNome} para sua Mente:* _"${guardiaoObj?.oracleVoice || p.entityCaidaReading}"_`]
+            : [])
+        );
+      } else if (p.caidaNumero === 2) {
+        clientLines.push(
+          ``,
+          `❤️ *O que o Oráculo Vê, Explica e Revela sobre Sua Vida Amorosa:*`,
+          ...(originCatalog?.domains.love
+            ? [`• *A Energia que Rege seus Afetos Agora:* ${originCatalog.domains.love}`]
+            : []),
+          `• *Situação Real da Sua Vida Sentimental (${isPos ? 'Caminho Aberto [+]' : 'Em Alerta / Bloqueio [−]'}):* ${isPos ? posVal : negVal}`,
+          `• *O que está agindo por trás dos bastidores no amor (${isCara ? 'Influência Espiritual / Oculta' : 'Situação Prática / Comportamental'}):* ${isCara ? caraVal : coroaVal}`,
+          ...(comb
+            ? [
+                `• *Como o cruzamento de ${p.reinoNome} com ${p.directionKingdomName} afeta o relacionamento e o desejo:* ${comb.love || comb.summary} (${isPos ? comb.positive : comb.tension})`,
+              ]
+            : []),
+          ``,
+          `🧭 *Advertências, Previsão e Conselhos para o Seu Coração:*`,
+          ...(previsaoVal ? [`• *O que o Oráculo Prevê no Amor:* ${previsaoVal}`] : []),
+          ...(conselhoVal ? [`• *Conselho Amoroso Direto para Você:* ${conselhoVal}`] : []),
+          ...(exam?.diretrizPraticaConsulente
+            ? [`• *Postura Recomendada na Vida Afetiva:* ${exam.diretrizPraticaConsulente}`]
+            : []),
+          ...(guardiaoObj?.oracleVoice || p.entityCaidaReading
+            ? [`• 🗣️ *Palavra de ${guardiaoNome} sobre Sua Vida Amorosa:* _"${guardiaoObj?.oracleVoice || p.entityCaidaReading}"_`]
+            : [])
+        );
+      } else if (p.caidaNumero === 3) {
+        clientLines.push(
+          ``,
+          `💰 *O que o Oráculo Revela sobre Sua Vida Material, Trabalho e Dinheiro:*`,
+          ...(originCatalog?.domains.financial
+            ? [`• *Dinâmica Atual do Seu Dinheiro e Trabalho:* ${originCatalog.domains.financial}`]
+            : []),
+          `• *Diagnóstico das Suas Finanças e Negócios (${isPos ? 'Caminho Aberto [+]' : 'Em Alerta / Travamento [−]'}):* ${isPos ? posVal : negVal}`,
+          `• *A Causa Real desse Cenário Financeiro (${isCara ? 'Causa Espiritual / Inveja / Guarda' : 'Causa Material / Contratos / Gestão'}):* ${isCara ? caraVal : coroaVal}`,
+          ...(comb
+            ? [
+                `• *Reflexo do cruzamento de ${p.reinoNome} com ${p.directionKingdomName} no seu bolso:* ${comb.financial || comb.summary} (${isPos ? comb.positive : comb.tension})`,
+              ]
+            : []),
+          ``,
+          `🧭 *Previsão e Conselhos Práticos para Prosperar:*`,
+          ...(previsaoVal ? [`• *Previsão Material e Profissional:* ${previsaoVal}`] : []),
+          ...(conselhoVal ? [`• *Conselho para o Seu Sustento e Negócios:* ${conselhoVal}`] : []),
+          ...(exam?.diretrizPraticaConsulente
+            ? [`• *Diretriz Prática para Suas Finanças:* ${exam.diretrizPraticaConsulente}`]
+            : []),
+          ...(guardiaoObj?.oracleVoice || p.entityCaidaReading
+            ? [`• 🗣️ *Palavra de ${guardiaoNome} para Seu Progresso Material:* _"${guardiaoObj?.oracleVoice || p.entityCaidaReading}"_`]
+            : [])
+        );
+      } else if (p.caidaNumero === 4) {
+        clientLines.push(
+          ``,
+          `🛡️ *Diagnóstico da Sua Saúde e Espiritualidade (Corpo Físico e Corpo Espiritual):*`,
+          `• *Como está sua Vitalidade Física e sua Energia Espiritual (${isPos ? 'Firme e Protegida [+]' : 'Em Alerta / Desgaste [−]'}):* ${isPos ? posVal : negVal}`,
+          `• *Análise do Corpo Físico × Corpo Espiritual (${isCara ? 'Origem Espiritual / Energética' : 'Origem Física / Orgânica e Rotina'}):* ${isCara ? caraVal : coroaVal}`,
+          ...(originCatalog?.domains.spiritual
+            ? [`• *Sua Sensibilidade e Conexão Espiritual nesta Porta:* ${originCatalog.domains.spiritual}`]
+            : []),
+          ...(comb
+            ? [
+                `• *Como o cruzamento de ${p.reinoNome} com ${p.directionKingdomName} atua na sua saúde e aura:* ${comb.spiritual || comb.summary}`,
+              ]
+            : []),
+          ``,
+          `🧭 *Conselhos de Preservação da Saúde e Fechamento de Corpo:*`,
+          ...(conselhoVal ? [`• *Conselho Direto para Seu Corpo e Espírito:* ${conselhoVal}`] : []),
+          ...(exam?.diretrizPraticaConsulente
+            ? [`• *Cuidado Recomendado Agora:* ${exam.diretrizPraticaConsulente}`]
+            : []),
+          ...(guardiaoObj?.oracleVoice || p.entityCaidaReading
+            ? [`• 🗣️ *Palavra de ${guardiaoNome} para Sua Proteção:* _"${guardiaoObj?.oracleVoice || p.entityCaidaReading}"_`]
+            : [])
+        );
+      } else if (p.caidaNumero === 5) {
+        clientLines.push(
+          ``,
+          `⚔️ *Vitórias, Caminhos Abertos, Demandas e Inimigos (Tudo sobre Sua Defesa):*`,
+          `• *Seu caminho está aberto ou há demanda ativa?* ${isPos ? `*CAMINHO DE VITÓRIA ABERTO [+]:* ${posVal}` : `*ALERTA DE DEMANDA, BLOQUEIO OU OPOSIÇÃO ATIVA [−]:* ${negVal}`}`,
+          `• *De onde vem a disputa ou ataque (${isCara ? 'Demanda Espiritual / Feitiço / Olho-Gordo Enviado' : 'Inimigo Terreno / Traição / Concorrência ou Disputa Concreta'}):* ${isCara ? caraVal : coroaVal}`,
+          ...(inimigoVal
+            ? [`• *Perfil do Inimigo / Oposição que tenta prejudicar você:* ${inimigoVal}`]
+            : []),
+          ...(comb
+            ? [
+                `• *Dinâmica desta Guerra na Mesa (${p.reinoNome} ➔ ${p.directionKingdomName}):* ${comb.summary} (${isPos ? comb.positive : comb.tension})`,
+              ]
+            : []),
+          ``,
+          `🧭 *Estratégia de Guerra — Como Vencer e se Defender:*`,
+          ...(comoVencerVal ? [`• *Como Vencer esta Disputa:* ${comoVencerVal}`] : []),
+          ...(exam?.diretrizPraticaConsulente
+            ? [`• *Postura de Defesa e Comando:* ${exam.diretrizPraticaConsulente}`]
+            : []),
+          ...(guardiaoObj?.oracleVoice || p.entityCaidaReading
+            ? [`• 🗣️ *Sentença de Guerra de ${guardiaoNome}:* _"${guardiaoObj?.oracleVoice || p.entityCaidaReading}"_`]
+            : [])
+        );
+      } else if (p.caidaNumero === 6) {
+        clientLines.push(
+          ``,
+          `🧭 *O Seu Destino e para Onde Seus Caminhos Estão Conduzindo:*`,
+          `• *O que se abre ou exige cautela no seu futuro próximo (${isPos ? 'Caminho Aberto [+]' : 'Alerta de Rota [−]'}):* ${isPos ? posVal : negVal}`,
+          `• *O que o Destino cobra de você agora (${isCara ? 'Chamado Espiritual de Destino' : 'Decisão e Mudança Prática na Vida'}):* ${isCara ? caraVal : coroaVal}`,
+          ...(comb
+            ? [
+                `• *Rumo do Cruzamento (${p.reinoNome} ➔ ${p.directionKingdomName}):* ${comb.summary} (${isPos ? comb.positive : comb.tension})`,
+              ]
+            : []),
+          ``,
+          `🗝️ *O Que Precisa Mudar e Conselho para o Seu Futuro:*`,
+          ...(previsaoVal ? [`• *Chave de Virada do Seu Destino:* ${previsaoVal}`] : []),
+          ...(exam?.diretrizPraticaConsulente
+            ? [`• *Orientação para os Próximos Passos:* ${exam.diretrizPraticaConsulente}`]
+            : []),
+          ...(guardiaoObj?.oracleVoice || p.entityCaidaReading
+            ? [`• 🗣️ *Palavra de ${guardiaoNome} sobre o Seu Destino:* _"${guardiaoObj?.oracleVoice || p.entityCaidaReading}"_`]
+            : [])
+        );
+      } else if (p.caidaNumero === 7) {
+        clientLines.push(
+          ``,
+          `👑 *1. Sua Ancestralidade a Fundo e a História do Seu Sangue Familiar:*`,
+          ...(c7OriginCatalog?.fundamento
+            ? [`• *A Raiz Espiritual da Sua Coroa (${c7OriginCatalog.name}):* ${c7OriginCatalog.fundamento}`]
+            : []),
+          ...(posVal
+            ? [`• *A Força e os Dons que Você Herdou dos Seus Antepassados:* ${posVal}`]
+            : []),
+          ...(negVal
+            ? [`• *Dores, Fardos ou Ciclos Repetitivos da Família que Você Veio Quebrar:* ${negVal}`]
+            : []),
+          `• *Como sua Ancestralidade está se manifestando hoje (${isCara ? 'No Plano Espiritual e na Coroa' : 'Na História Prática da Família'}):* ${isCara ? caraVal : coroaVal}`,
+          ...(pactoRaizVal ? [`• *O Pacto de Honra da Sua Linhagem:* ${pactoRaizVal}`] : []),
+          ...(conselhoVal ? [`• *Conselho Ancestral para Sua Vida:* ${conselhoVal}`] : []),
+          ...(c7Comb
+            ? [
+                `• *Cruzamento da Sua Coroa (${c7Comb.title}):* ${c7Comb.summary} ${c7Comb.ancestralImpact || ''}`,
+              ]
+            : []),
+          ``,
+          `🎩🌹 *2. O Casal de Entidades da Sua Raiz (Quem Caminha com Você na 7ª Caída):*`,
+          `Na Quimbanda Ypykuéra, todo ser humano possui um Par de Guardiões de Raiz que sustenta sua coroa espiritual, protege sua caminhada e responde pela sua ancestralidade. No seu jogo, responderam:`,
+          ``,
+          `🎩 *SEU EXU ANCESTRAL DE RAIZ: ${exuRaiz.toUpperCase()}*`,
+          ...(exuRaizObj
+            ? [
+                `• *Quem ele é na Quimbanda:* ${exuRaizObj.meaning} (Reino de Regência: ${exuRaizObj.primaryKingdom.toUpperCase()})`,
+                `• *Como ele age, protege e abre seus caminhos:* ${exuRaizObj.description}`,
+                ...(exuRaizObj.personalityArchetype
+                  ? [
+                      `• *Traços de ${exuRaiz} na sua própria personalidade:* ${exuRaizObj.personalityArchetype}`,
+                    ]
+                  : []),
+                ...(exuRaizObj.ancestralRootRole
+                  ? [
+                      `• *O que ${exuRaiz} faz na sua vida e linhagem:* ${exuRaizObj.ancestralRootRole}`,
+                    ]
+                  : []),
+                `• *O que ele aprecia (Elementos de Afinidade):* Bebida: ${exuRaizObj.beverage} • Fumo: ${exuRaizObj.smoke} • Ervas: ${exuRaizObj.herbs.join(', ')}`,
+                ...(exuRaizObj.oracleVoice
+                  ? [`• 🗣️ *Recado Direto de ${exuRaiz} para Você:* _"${exuRaizObj.oracleVoice}"_`]
+                  : []),
+              ]
+            : []),
+          ``,
+          `🌹 *SUA POMBAGIRA ANCESTRAL DE RAIZ: ${pombagiraRaiz.toUpperCase()}*`,
+          ...(pombagiraRaizObj
+            ? [
+                `• *Quem ela é na Quimbanda:* ${pombagiraRaizObj.meaning} (Reino de Regência: ${pombagiraRaizObj.primaryKingdom.toUpperCase()})`,
+                `• *Como ela age, encanta e defende você:* ${pombagiraRaizObj.description}`,
+                ...(pombagiraRaizObj.personalityArchetype
+                  ? [
+                      `• *Traços de ${pombagiraRaiz} nos seus sentimentos, intuição e temperamento:* ${pombagiraRaizObj.personalityArchetype}`,
+                    ]
+                  : []),
+                ...(pombagiraRaizObj.ancestralRootRole
+                  ? [
+                      `• *O que ${pombagiraRaiz} cura, corta e abre na sua história:* ${pombagiraRaizObj.ancestralRootRole}`,
+                    ]
+                  : []),
+                `• *O que ela aprecia (Elementos de Afinidade):* Bebida: ${pombagiraRaizObj.beverage} • Fumo: ${pombagiraRaizObj.smoke} • Ervas: ${pombagiraRaizObj.herbs.join(', ')}`,
+                ...(pombagiraRaizObj.oracleVoice
+                  ? [`• 🗣️ *Recado Direto de ${pombagiraRaiz} para Você:* _"${pombagiraRaizObj.oracleVoice}"_`]
+                  : []),
+              ]
+            : [])
+        );
+      }
+
+      if (entry?.sacerdotalNotes) {
+        clientLines.push(`• 📌 *Observação Direta do Tata Andyrá nesta Caída:* ${entry.sacerdotalNotes}`);
+      }
     });
 
+    // Explicação das ervas selecionadas para o cliente (sem repetição)
+    const explainHerbsForClient = (herbNames: string[], isPositiveBath: boolean) => {
+      return herbNames.slice(0, 5).map((hName) => {
+        const clean = hName.toLowerCase().trim();
+        const matchedHerb = herbsData.find(
+          (cat) =>
+            cat.nomePopular.toLowerCase().includes(clean) ||
+            clean.includes(cat.nomePopular.toLowerCase().split(' ')[0]) ||
+            cat.outrosNomes.some((o) => o.toLowerCase().includes(clean))
+        );
+        if (matchedHerb) {
+          return `  ◦ *${matchedHerb.nomePopular}:* ${matchedHerb.usosEspirituais}`;
+        }
+        return `  ◦ *${hName}:* Erva tradicional para ${isPositiveBath ? 'abertura de caminhos, atração e fortalecimento espiritual' : 'descarrego, quebra de inveja e limpeza de peso espiritual'}.`;
+      });
+    };
+
     clientLines.push(
-      `━━━━━━━━━━━━━━━━━━━━━━`,
-      `🌿 *4. RESUMO DE ERVAS E ORDEM DOS CUIDADOS*`,
+      `\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
+      `🕯️ *RECOMENDAÇÕES GERAIS DO JOGO, CUIDADOS DIÁRIOS, BANHOS E COMO SE CONECTAR DE VERDADE*`,
+      `_(Orientações do Tata Quimbanda Andyrá para você aplicar no seu dia a dia com segurança)_`,
+      ``,
+      `*1. COMO SE CONECTAR DE VERDADE COM SEUS GUARDIÕES (DÚVIDAS NORMAIS DE QUEM BUSCA APOIO ESPIRITUAL):*`,
+      `Muita gente procura ajuda espiritual mas tem receio de errar, acha que não sabe rezar ou tem medo de Exu e Pombagira. Quem domina os rituais pesados de chão é o Tata no terreiro, mas **a sua conexão pessoal de amor, respeito e confiança com ${exuRaiz} e ${pombagiraRaiz} é construída no seu dia a dia** assim:`,
+      `• *“Eu não sei rezar bonito. Como devo falar com Exu e Pombagira?”*`,
+      `  Exu e Pombagira não querem palavras difíceis nem rezas decoradas. Eles conhecem o seu coração antes de você abrir a boca. Fale com *${exuRaiz}* e *${pombagiraRaiz}* como quem conversa com um pai, uma mãe e um amigo leal de guerra: sem medo, sem vergonha dos seus desejos humanos (amor, dinheiro, justiça, proteção) e com total sinceridade.`,
+      `• *“Como faço minha saudação semanal para criar vínculo com eles?”*`,
+      `  Toda **segunda-feira** (ou sempre que precisar de força antes de sair de casa), após tomar seu banho, fique de pé e diga em voz firme ou em pensamento claro: *"Laroyê ${exuRaiz}! Salve a sua força e a sua guarda na minha vida! Mojubá ${pombagiraRaiz}! Salve o seu encanto, a sua visão e a sua proteção no meu caminho!"*. Peça que tirem da sua frente pessoas falsas, abram suas portas e caminhem à sua frente.`,
+      `• *“Posso acender vela ou colocar bebida para eles em casa? Onde e como fazer sem perigo?”*`,
+      `  Trabalhos pesados, ebós e entregas de rua **jamais** devem ser feitos por conta própria ou dentro de casa. Porém, para **agradecer e firmar sua conexão simples**, você pode (na área externa, quintal, varanda ou lavanderia — *nunca dentro do quarto de dormir nem no banheiro*) colocar **1 copo com água limpa**, **1 taça/copo com a bebida deles** (*${exuRaizObj?.beverage || 'cachaça/whisky'}* para ${exuRaiz} ou *${pombagiraRaizObj?.beverage || 'champanhe/vinho/licor'}* para ${pombagiraRaiz}) e acender **1 vela branca, vermelha ou preta** em um pires seguro, conversando com eles de coração aberto. No dia seguinte, basta despachar o líquido na água corrente ou na terra de uma planta.`,
+      `• *“Como eu sei que eles estão me ouvindo e caminhando comigo?”*`,
+      `  Os Guardiões de Quimbanda respondem através de sinais muito claros: aquela intuição forte que avisa no peito *"não confie naquela pessoa"* ou *"não vá por aquele lugar"*, sonhos que mostram a verdade de uma situação, livramentos de última hora, máscaras de pessoas falsas caindo na sua frente e uma força súbita de ânimo quando você achava que ia cair.`,
+      ``,
+      `*2. CUIDADOS DIÁRIOS E POSTURA DE VIDA RECOMENDADOS PELO SEU JOGO:*`,
+      `• *A Lei do Segredo (Bico Calado):* O maior inimigo de um caminho aberto é a língua solta. Não conte seus planos financeiros, quanto você ganha, seus projetos, sua vida amorosa e muito menos os cuidados ou trabalhos espirituais que você está fazendo para ninguém. O que ninguém sabe, a inveja não alcança.`,
+      `• *Ao Sair e ao Entrar em Casa:* Ao cruzar a porta da rua pela manhã, peça que *${exuRaiz}* e *${pombagiraRaiz}* vão na frente abrindo seus caminhos. Ao voltar da rua (especialmente se passou por hospitais, velórios, brigas ou lugares pesados), tire os sapatos na entrada e tome seu banho antes de deitar na sua cama.`,
+      `• *Cuidado com sua Casa e sua Cabeça:* Evite trazer para dentro do seu quarto pessoas que vivem reclamando da vida ou que demonstram inveja disfarçada de elogio, e não permita que qualquer pessoa coloque a mão no topo da sua cabeça.`,
+      ``,
+      `*3. SEUS BANHOS DE ERVAS EM CASA (SIMPLES, SEGUROS E PASSO A PASSO):*`,
+      `Os banhos de ervas servem para limpar o peso da sua aura, acalmar a mente e despertar o magnetismo do seu corpo. Siga esta ordem simples em casa:`,
       ...(ervasCorteList.length > 0
-        ? [`• *Ervas de Descarrego / Corte:* ${ervasCorteList.join(', ')}`]
+        ? [
+            ``,
+            `🛁 *PASSO 1 — Banho de Limpeza e Descarrego (Fazer Primeiro para Tirar Peso e Inveja):*`,
+            `• *Ervas indicadas pelo seu jogo (escolha 3 delas):* *${ervasCorteList.slice(0, 6).join(', ')}*`,
+            `• *Para que serve cada folha na sua limpeza:*`,
+            ...explainHerbsForClient(ervasCorteList, false),
+            `• *Como preparar e tomar:* Ferva 1,5 litro de água limpa, desligue o fogo, coloque um punhado das ervas escolhidas e tampe por 15 minutos. Coe as folhas (jogue o bagaço das ervas no lixo fechado ou na terra). Tome seu banho normal de higiene e, por último, jogue essa água de ervas **exclusivamente do pescoço para baixo** (nunca jogue banho de descarrego na cabeça), pedindo que todo olho-gordo, cansaço, ansiedade e bloqueio escorram pelo ralo. Faça à noite (1 ou 3 noites seguidas).`,
+          ]
         : []),
       ...(ervasFirmezaList.length > 0
-        ? [`• *Ervas de Firmeza / Abertura:* ${ervasFirmezaList.join(', ')}`]
-        : [])
-    );
-
-    if (synthesis && synthesis.priorityOrder.length > 0) {
-      clientLines.push(``, `📋 *Ordem Recomendada de Execução:*`);
-      synthesis.priorityOrder.forEach((step) => {
-        clientLines.push(`• *${step.title}:* ${step.instruction}`);
-      });
-    }
-
-    if (targetAiText) {
-      clientLines.push(
-        `━━━━━━━━━━━━━━━━━━━━━━`,
-        `📜 *5. PARECER E ORIENTAÇÃO FINAL DO TATA*`,
-        targetAiText
-      );
-    }
-
-    clientLines.push(
-      `━━━━━━━━━━━━━━━━━━━━━━`,
+        ? [
+            ``,
+            `✨ *PASSO 2 — Banho de Abertura, Atração, Doçura e Força (Fazer Após o Banho de Limpeza):*`,
+            `• *Ervas indicadas pelo seu jogo (escolha 3 delas):* *${ervasFirmezaList.slice(0, 6).join(', ')}*`,
+            `• *Para que serve cada folha na sua abertura:*`,
+            ...explainHerbsForClient(ervasFirmezaList, true),
+            `• *Como preparar e tomar:* No dia seguinte ao banho de limpeza, aqueça 1,5 litro de água, desligue o fogo, coloque as ervas de abertura e abafe por 15 minutos. Coe e, após seu banho normal, despeje devagar **do pescoço para baixo**, saudando *${exuRaiz}* e *${pombagiraRaiz}* e mentalizando caminhos abertos, encanto amoroso, entrada de dinheiro e saúde firme. Deixe secar naturalmente no corpo ou enxugue sem esfregar.`,
+          ]
+        : []),
+      ``,
+      `*4. DEFUMAÇÃO SIMPLES PARA LIMPAR E ABENÇOAR SUA CASA:*`,
+      `• *Quando sentir a casa pesada, com brigas, insônia ou estagnação (Defumação de Limpeza):* Coloque em uma vasilha segura com brasa de carvão vegetal um pouco de **pó de café, casca de alho seca e arruda seca** (ou mirra). Comece **lá do fundo da casa caminhando até a porta da rua**, passando a fumaça pelos cantos e mandando embora toda carga negativa e inveja.`,
+      `• *Para atrair dinheiro, clientes, paz, harmonia e amor (Defumação de Abertura):* Após limpar, coloque na brasa **canela em pau, cravo-da-índia, folhas de louro e alecrim** (ou alfazema). Comece **da porta de entrada caminhando para dentro da casa**, chamando prosperidade, doçura e a proteção dos seus guardiões.`,
+      ``,
+      `*5. O QUE É TRABALHO ESPIRITUAL DO TATA ANDYRÁ NO TERREIRO (INTERVENÇÃO SACERDOTAL):*`,
+      `Os banhos, defumações e cuidados acima são a sua parte em casa para manter seu corpo limpo e conectado. Já **os Trabalhos Espirituais de Terreiro (cortes de demanda, desmanche de feitiços, aberturas de caminho no chão e trabalhos específicos para "${targetReason}") são realizados exclusivamente pelo Tata Quimbanda Andyrá no Templo**, pois exigem mão sacerdotal iniciada, tronqueira firmada e elementos consagrados. No seu jogo, o Oráculo apontou:`,
+      ...(portasDeCorte.length > 0
+        ? [
+            `• ⚠️ *Caídas que Saíram em Alerta/Bloqueio [−] e Pedem Trabalho de Corte e Desbloqueio no Terreiro (${portasDeCorte.length}):*`,
+            ...portasDeCorte.map(
+              (p) =>
+                `  ◦ *${p.caidaNumero}ª Caída (${p.caidaTitulo.split(':')[1]?.trim() || p.caidaTitulo}):* Pede intervenção espiritual de corte e abertura na força do *${p.reinoNome}* com *${p.chosenEntityName || 'Guardião da Porta'}* para destrancar esta área.`
+            ),
+          ]
+        : [
+            `• ✅ *Caminhos sem Bloqueio Crítico:* Todas as 7 caídas responderam positivas [+], não exigindo trabalhos pesados de desmanche.`,
+          ]),
+      `• 🔥 *Direcionamento para o Seu Objetivo Principal ("${targetReason}"):*`,
+      `  ◦ Converse diretamente com o **Tata Quimbanda Andyrá** para alinhar os trabalhos espirituais no Terreiro na força de **${exuRaiz}**, **${pombagiraRaiz}** e dos Guardiões que responderam na sua mesa.`,
+      ``,
+      `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
       `*Ngunzo! Laroyê Exu! Mojubá Pombagira!*`,
-      `🔱 *Tata Quimbanda Andyrá — Família Ka'auna*`
+      `🔱 *Tata Quimbanda Andyrá — Quimbanda Ypykuéra (Família Ka'auna)*`
     );
 
     // ------------------------------------------------------------------------
-    // 2. MONTAGEM DA CÓPIA DO TATA (PRONTUÁRIO TÉCNICO E RECEITUÁRIO DE CHÃO)
+    // 2. MONTAGEM DA CÓPIA DO TATA (PRONTUÁRIO LIMPO, DIRETO E FÁCIL DE LER)
     // ------------------------------------------------------------------------
     const caidasDeCorte = targetPrescriptions
       .filter((p) => p.maioral === 'negative')
-      .map((p) => `${p.caidaNumero}ª (${p.chosenEntityName || p.reinoNome})`);
+      .map((p) => `${p.caidaNumero}ª (${p.caidaTitulo.split(':')[1]?.trim() || p.caidaTitulo} — ${p.chosenEntityName || p.reinoNome})`);
     const caidasDeFirmeza = targetPrescriptions
       .filter((p) => p.maioral === 'positive')
-      .map((p) => `${p.caidaNumero}ª (${p.chosenEntityName || p.reinoNome})`);
+      .map((p) => `${p.caidaNumero}ª (${p.caidaTitulo.split(':')[1]?.trim() || p.caidaTitulo} — ${p.chosenEntityName || p.reinoNome})`);
 
     const tataLines: string[] = [
-      `🔒 *PRONTUÁRIO INTERNO DO TATA — QUIMBANDA YPYKUÉRA (KA'AUNA)* 🔒`,
-      `==================================================`,
-      `📋 *1. FICHA DE CONTROLE DO CONSULENTE*`,
-      `• *Consulente:* ${targetName}`,
-      `• *Data de Nascimento:* ${targetBirth || 'Não informada'}`,
-      `• *Telefone / WhatsApp:* ${targetPhone || 'Não informado'}`,
-      `• *Data do Registro:* ${targetDate}`,
-      `• *Motivo / Demanda Principal:* ${targetReason}`,
-      ...(targetNotes ? [`• 🔒 *Notas Confidenciais Gerais do Tata:* ${targetNotes}`] : []),
-      `==================================================`,
+      `🔒 *PRONTUÁRIO DO TATA — FICHA DE MESA & RECEITUÁRIO DE CHÃO* 🔒`,
+      `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
+      `📋 *1. FICHA DO CLIENTE & RESUMO RÁPIDO DO JOGO*`,
+      `• *Cliente:* ${targetName} ${targetBirth ? `| *Nasc:* ${targetBirth}` : ''} ${targetPhone ? `| *Tel:* ${targetPhone}` : ''}`,
+      `• *Data:* ${targetDate} | *Objetivo da Consulta:* ${targetReason}`,
+      ...(targetNotes ? [`• 🔒 *Anotações Gerais do Tata:* ${targetNotes}`] : []),
+      `• *Casal de Raiz da Coroa (7ª Caída):* 🎩 Exu: *${exuRaiz}* | 🌹 Pombagira: *${pombagiraRaiz}*`,
+      `• *Placar da Mesa:* ${posCount} Positivas [+] × ${negCount} Negativas [−]`,
+      `• ⚠️ *Caídas que Exigem CORTE / EBÓ [−] (${caidasDeCorte.length}):* ${caidasDeCorte.length > 0 ? caidasDeCorte.join(' | ') : 'Nenhuma'}`,
+      `• ✅ *Caídas em FIRMEZA [+] (${caidasDeFirmeza.length}):* ${caidasDeFirmeza.length > 0 ? caidasDeFirmeza.join(' | ') : 'Nenhuma'}`,
+      `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
       ``,
-      `⚖️ *2. DIAGNÓSTICO CRUZADO DOS 4 EIXOS DA MESA (VISÃO DE TATA)*`,
-      `• *Balanço do Maioral:* ${posCount} Positivas [+] vs ${negCount} Negativas [−]`,
-      `• *Veredito da Mesa:* ${vereditoMaioral}`,
-      `• *Caídas que Exigem CORTE [−] (${caidasDeCorte.length}):* ${caidasDeCorte.length > 0 ? caidasDeCorte.join(' | ') : 'Nenhuma'}`,
-      `• *Caídas em FIRMEZA [+] (${caidasDeFirmeza.length}):* ${caidasDeFirmeza.length > 0 ? caidasDeFirmeza.join(' | ') : 'Nenhuma'}`,
-      `• *Coroa de Raiz (7ª Caída):* 🎩 Exu: *${exuRaiz}* | 🌹 Pombagira: *${pombagiraRaiz}*`,
+      `🔱 *2. LEITURA DIRETA E RECEITA DE CHÃO DAS 7 CAÍDAS (1ª A 7ª)*`,
     ];
-
-    if (synthesis) {
-      tataLines.push(
-        ``,
-        `🔎 *Cruzamento Técnico entre as Portas:*`,
-        `1. *${synthesis.headVsDemandDiagnosis.title} [${synthesis.headVsDemandDiagnosis.badge}]:* ${synthesis.headVsDemandDiagnosis.analysis}`,
-        `2. *${synthesis.loveAndGoldDiagnosis.title}:* ${synthesis.loveAndGoldDiagnosis.analysis}`,
-        `3. *${synthesis.bodyAndHealthDiagnosis.title}:* ${synthesis.bodyAndHealthDiagnosis.analysis}`,
-        `4. *${synthesis.ancestralCrownEcho.title}:* ${synthesis.ancestralCrownEcho.analysis}`
-      );
-    }
-
-    tataLines.push(
-      ``,
-      `==================================================`,
-      `🔱 *3. MAPA TÉCNICO E RECEITUÁRIO DE CHÃO DAS 7 CAÍDAS*`,
-      `==================================================`
-    );
 
     targetPrescriptions.forEach((p) => {
       const entry = targetCaidas.find((c) => c.stepNumber === p.caidaNumero);
-      const exam = entry
-        ? generateCompleteCaidaExamination(
-            {
-              fallNumber: entry.stepNumber,
-              openCowries: entry.openCowries,
-              maioral: entry.maioral,
-              coin: entry.coinFace === 'cara' ? 'espiritual' : 'material',
-              polarity: entry.polarity,
-              tridentDirection: entry.tridentDirection,
-            },
-            entry.chosenEntity,
-            entry.customQuestion
-          )
-        : null;
+      const originKey = normalizeKingdomKey(entry?.rulingKingdomKey || p.reinoKey);
+      const originCatalog = catalogKingdoms.find((k) => k.id === originKey);
+      const kingdomCaida = originCatalog?.oracleCaidas7?.find((c) => c.caidaNumber === p.caidaNumero);
 
       const isPos = p.maioral === 'positive';
-      const sentMaioral = isPos ? 'POSITIVO [+] (Firmeza de Ngunzo)' : 'NEGATIVO [−] (Ebó / Macumba de Corte)';
-      const ervasDaCaida = isPos
-        ? p.ervasMornasFirmeza.join(', ')
-        : p.ervasQuentesCorte.join(', ');
-      const exuNaCaida =
-        entry?.customAncestralExu ||
-        exam?.entitiesInfo?.ancestralEntities?.exuAncestral?.name ||
-        'Exu do Cruzamento';
-      const pgNaCaida =
-        entry?.customAncestralPombagira ||
-        exam?.entitiesInfo?.ancestralEntities?.pombagiraAncestral?.name ||
-        'Pombagira do Cruzamento';
+      const isCara = p.coinFace === 'cara';
+      const guardiaoNome = p.chosenEntityName || entry?.chosenEntity || 'Legião do Reino';
+      const ervasDaCaida = (isPos ? p.ervasMornasFirmeza : p.ervasQuentesCorte).join(', ');
+
+      const getItemVal = (keyMatch: string) =>
+        kingdomCaida?.items?.find((it) => it.key.toLowerCase().includes(keyMatch.toLowerCase()))?.value || '';
+
+      const leituraDireta = isPos
+        ? getItemVal('Positivo') || getItemVal('Maioral +') || getItemVal('Vitória') || p.diagnosticoResumo
+        : getItemVal('Negativo') || getItemVal('Maioral −') || getItemVal('Derrota') || p.diagnosticoResumo;
+      const causaDireta = isCara ? getItemVal('Cara') : getItemVal('Coroa');
 
       tataLines.push(
         `\n--------------------------------------------------`,
-        `🔥 *${p.caidaNumero}ª CAÍDA — ${p.caidaTitulo.toUpperCase()} (${entry?.theme || ''})*`,
-        ...(entry?.customQuestion ? [`❓ *Pergunta Específica:* "${entry.customQuestion}"`] : []),
-        ``,
-        `*[A] LEITURA TÉCNICA DA MESA:*`,
-        `• *Código Cirúrgico:* ${exam?.stateCode || sentMaioral}`,
-        `• *Búzios Abertos (Origem):* ${entry?.openCowries || 1} Búzio(s) — ${p.reinoNome}`,
-        `• *Direção do Tridente (Alvo):* Reino ${entry?.tridentDirection || 1} — ${p.directionKingdomName || p.reinoNome} (${entry?.polarity === 'pombagira' ? 'Esquerda/Abaixo — Polo Feminino / Pombagira' : 'Direita/Acima — Polo Masculino / Exu'})`,
-        `• *Búzio Negro (Maioral):* ${sentMaioral}`,
-        `• *Face da Moeda:* ${p.coinFace === 'cara' ? 'CARA (Raiz Espiritual / Ku-Mpemba)' : 'COROA (Raiz Material / Ku-Nseke)'}`,
-        `• *Guardião Principal Fixado:* *${p.chosenEntityName || entry?.chosenEntity || 'Legião do Reino'}*`,
-        `• *Par Ancestral na Caída:* 🎩 ${exuNaCaida} | 🌹 ${pgNaCaida}`,
-        `• *Selos Gráficos Ypykuéra (Pemba):* Primário: ${exam ? `${exam.ypykueraSeal.name} (${exam.ypykueraSeal.subtitle})` : 'Heptagrama'} | Secundário: ${exam?.secondarySeal?.name || 'Cruzamento'}`,
-        `• *Diagnóstico Técnico:* ${exam?.vereditoDireto || p.diagnosticoResumo}`,
-        ...(p.entityCaidaReading ? [`• *Leitura Específica do Guardião:* "${p.entityCaidaReading}"`] : []),
-        ``,
-        `*[B] RECEITUÁRIO DE CHÃO E FEITIÇARIA (USO DO TATA):*`,
-        `• *Tipo de Operação:* ${isPos ? 'Firmeza e Alimentação de Ngunzo (+)' : 'Ebó / Macumba de Corte e Reversão (−)'}`,
-        `• *Ponto de Força / Local de Arriada:* ${p.localDeEntrega}`,
-        `• *Base de Padê e Alquimia no Alguidar:* ${p.oferendaPade}`,
-        `• *Toque Específico do Cruzamento:* ${p.complementoDoCruzamento || p.atoLiturgico}`,
-        `• *Ato Litúrgico da Caída:* ${p.atoLiturgico}`,
-        `• *Materiais / Elementos Concretos:* ${p.exemploDeElementos.join(' | ')}`,
-        `• *Ervas de Bate-Folha:* ${ervasDaCaida}`,
-        `• *Banho & Defumação de Petum:* ${p.modoPreparoBanho} | Defumação: ${p.defumacao}`,
-        `• *Dia da Semana & Fase Lunar:* ${p.diaDaSemana} • ${p.faseDaLua}`,
-        `• *Corte Animal / Menga (se exigido na mesa):* ${p.tipoDeSacrificioAnimal}`,
-        ...(entry?.sacerdotalNotes ? [`🔒 *NOTA PRIVADA DO TATA (${p.caidaNumero}ª Caída):* ${entry.sacerdotalNotes}`] : [])
+        `🔥 *${p.caidaNumero}ª CAÍDA — ${p.caidaTitulo.split(':')[1]?.trim().toUpperCase() || p.caidaTitulo.toUpperCase()}* ${isPos ? '✅ [POSITIVO +]' : '⚠️ [NEGATIVO − / CORTE]'}`,
+        ...(entry?.customQuestion ? [`• *Pergunta:* "${entry.customQuestion}"`] : []),
+        `• *Queda na Mesa:* ${entry?.openCowries || 1} Búzio(s) (${p.reinoNome}) ➔ Tridente em ${p.directionKingdomName || p.reinoNome} | Moeda: *${isCara ? 'CARA (Espiritual)' : 'COROA (Material)'}*`,
+        `• *Guardião na Frente:* *${guardiaoNome}*`,
+        `• *Resumo do Jogo nesta Caída:* ${leituraDireta}${causaDireta ? ` (${causaDireta})` : ''}`,
+        `• *TRABALHO DE CHÃO DO TATA:*`,
+        `  ◦ *Operação:* ${isPos ? 'Firmeza / Alimentação de Ngunzo (+)' : 'Ebó / Macumba de Corte e Desmanche (−)'}`,
+        `  ◦ *Local de Arriada:* ${p.localDeEntrega}`,
+        `  ◦ *Padê e Elementos no Alguidar:* ${p.oferendaPade}`,
+        `  ◦ *Ato Ritual da Caída:* ${p.atoLiturgico}`,
+        `  ◦ *Ervas:* ${ervasDaCaida}`,
+        `  ◦ *Dia, Lua & Corte Animal:* ${p.diaDaSemana.split('•')[0].trim()} • ${p.faseDaLua} • ${p.tipoDeSacrificioAnimal}`,
+        ...(entry?.sacerdotalNotes ? [`  ◦ 🔒 *Nota do Tata:* ${entry.sacerdotalNotes}`] : [])
       );
     });
 
     tataLines.push(
-      `\n==================================================`,
-      `🌿 *4. CHECK-LIST DE TERREIRO (ERVAS E ORDEM DE EXECUÇÃO)*`,
-      `• *Todas as Ervas Quentes (Corte / Descarrego):* ${ervasCorteList.length > 0 ? ervasCorteList.join(', ') : 'Nenhuma caída negativa'}`,
-      `• *Todas as Ervas Mornas (Firmeza / Atração):* ${ervasFirmezaList.length > 0 ? ervasFirmezaList.join(', ') : 'Nenhuma caída positiva'}`
+      `\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
+      `🌿 *3. LISTA RÁPIDA DE MATERIAIS & ORDEM DOS TRABALHOS NO TERREIRO*`,
+      `• *Ervas de Descarrego / Corte da Consulta:* ${ervasCorteList.length > 0 ? ervasCorteList.join(', ') : 'Nenhuma caída negativa'}`,
+      `• *Ervas de Abertura / Firmeza da Consulta:* ${ervasFirmezaList.length > 0 ? ervasFirmezaList.join(', ') : 'Nenhuma caída positiva'}`
     );
 
     if (synthesis && synthesis.priorityOrder.length > 0) {
-      tataLines.push(``, `⚡ *Sequência Sacerdotal de Chão:*`);
+      tataLines.push(``, `⚡ *Ordem de Execução Recomendada no Terreiro:*`);
       synthesis.priorityOrder.forEach((step) => {
         tataLines.push(`${step.step}. *${step.title}:* ${step.instruction}`);
       });
-    }
-
-    if (targetAiText) {
-      tataLines.push(
-        `\n==================================================`,
-        `📜 *5. PARECER SACERDOTAL DE APOIO:*`,
-        targetAiText
-      );
-    }
-
-    if (targetNotes) {
-      tataLines.push(
-        `\n==================================================`,
-        `🔒 *6. ANOTAÇÕES SECRETAS GERAIS DO TATA:*`,
-        targetNotes
-      );
     }
 
     return {
@@ -962,46 +1282,56 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
     });
   };
 
-  // Gerar Apoio Sacerdotal (tenta via I.A. e, se offline/sem chave, monta parecer estruturado fiel às 7 Caídas na hora)
+  // Gerar Parecer Sacerdotal de Apoio (Leitura clara e organizada 1ª a 7ª Caída sem bagunça)
   const buildLocalStructuredSupport = () => {
-    const synthesis = generateCrossedTableSynthesis(allCastsForSynthesis);
-    if (!synthesis) return '';
+    const synthesis = generateCrossedTableSynthesis(allCastsForSynthesis, {
+      exuAncestral: rootExuName,
+      pombagiraAncestral: rootPombagiraName,
+    });
 
     const lines: string[] = [
-      `1. SENTENÇA GERAL DA MESA (${liveDossier.posCount} Positivas [+] × ${liveDossier.negCount} Negativas [−])`,
-      `${synthesis.overallVerdictTitle}: ${synthesis.overallVerdictSummary}`,
+      `🔱 PARECER SACERDOTAL RESUMIDO DA CONSULTA — ${consultantName.trim() || 'Consulente'}`,
+      `Motivo da Consulta: ${consultationReason.trim() || 'Consulta Geral das 7 Portas'}`,
+      `Guardiões Ancestrais de Raiz (7ª Caída): 🎩 ${rootExuName} & 🌹 ${rootPombagiraName}`,
+      `Balanço da Mesa: ${liveDossier.posCount} Caída(s) Aberta(s) [+] × ${liveDossier.negCount} em Alerta/Corte [−]`,
       ``,
-      `2. CRUZAMENTO DOS 4 EIXOS DAS 7 CAÍDAS`,
-      `• ${synthesis.headVsDemandDiagnosis.title} [${synthesis.headVsDemandDiagnosis.badge}]: ${synthesis.headVsDemandDiagnosis.analysis}`,
-      `• ${synthesis.loveAndGoldDiagnosis.title}: ${synthesis.loveAndGoldDiagnosis.analysis}`,
-      `• ${synthesis.bodyAndHealthDiagnosis.title}: ${synthesis.bodyAndHealthDiagnosis.analysis}`,
-      `• ${synthesis.ancestralCrownEcho.title}: ${synthesis.ancestralCrownEcho.analysis}`,
-      ``,
-      `3. DIAGNÓSTICO E TRABALHO CAÍDA POR CAÍDA`,
+      `1. LEITURA DIRETA DAS 7 CAÍDAS DO JOGO:`,
     ];
 
     liveDossier.all7Prescriptions.forEach((p) => {
       const entry = caidas.find((c) => c.stepNumber === p.caidaNumero);
-      const insight = getConsolidatedCaidaInsight(
-        p.caidaNumero,
-        entry?.rulingKingdomKey || p.reinoKey,
-        entry?.directionKingdomKey || p.directionKingdomKey || p.reinoKey
-      );
-      const treatySummary = insight?.crossingTreaty?.summary || p.atoLiturgico;
-      const ervas = p.maioral === 'positive' ? p.ervasMornasFirmeza.join(', ') : p.ervasQuentesCorte.join(', ');
+      const originKey = normalizeKingdomKey(entry?.rulingKingdomKey || p.reinoKey);
+      const originCatalog = catalogKingdoms.find((k) => k.id === originKey);
+      const kingdomCaida = originCatalog?.oracleCaidas7?.find((c) => c.caidaNumber === p.caidaNumero);
+      const isPos = p.maioral === 'positive';
+      const isCara = p.coinFace === 'cara';
+
+      const getItemVal = (keyMatch: string) =>
+        kingdomCaida?.items?.find((it) => it.key.toLowerCase().includes(keyMatch.toLowerCase()))?.value || '';
+
+      const leitura = isPos
+        ? getItemVal('Positivo') || getItemVal('Maioral +') || getItemVal('Vitória') || p.diagnosticoResumo
+        : getItemVal('Negativo') || getItemVal('Maioral −') || getItemVal('Derrota') || p.diagnosticoResumo;
+      const causa = isCara ? getItemVal('Cara') : getItemVal('Coroa');
+      const conselho = getItemVal('Conselho') || getItemVal('Como vencer') || getItemVal('O que pode mudar');
+
       lines.push(
-        `• ${p.caidaNumero}ª Caída (${p.caidaTitulo}) — ${p.reinoNome} ➔ ${p.directionKingdomName} [${p.maioral === 'positive' ? 'Positivo +' : 'Negativo −'} | Guardião: ${p.chosenEntityName || 'Legião'}]: ${treatySummary}`,
-        `  -> Entrega: ${p.localDeEntrega} | Padê: ${p.oferendaPade} | Ervas: ${ervas} | Dia/Lua: ${p.diaDaSemana} (${p.faseDaLua}).`
+        ``,
+        `• ${p.caidaNumero}ª CAÍDA (${p.caidaTitulo.split(':')[1]?.trim() || p.caidaTitulo}) — ${p.reinoNome} ➔ ${p.directionKingdomName} [${isPos ? 'CAMINHO ABERTO +' : 'BLOQUEIO / CORTE −'} | Moeda: ${isCara ? 'Cara/Espiritual' : 'Coroa/Material'} | Guardião: ${p.chosenEntityName || 'Legião'}]:`,
+        `  ◦ O que o Oráculo vê: ${leitura}`,
+        ...(causa ? [`  ◦ Causa (${isCara ? 'Espiritual' : 'Material'}): ${causa}`] : []),
+        ...(conselho ? [`  ◦ Conselho da Caída: ${conselho}`] : []),
+        ...(entry?.sacerdotalNotes ? [`  ◦ Nota do Tata: ${entry.sacerdotalNotes}`] : [])
       );
-      if (entry?.sacerdotalNotes) {
-        lines.push(`  -> Nota do Tata: ${entry.sacerdotalNotes}`);
-      }
     });
 
-    lines.push(``, `4. ORDEM DE EXECUÇÃO DOS TRABALHOS`);
-    synthesis.priorityOrder.forEach((p) => {
-      lines.push(`${p.step}. ${p.title}: ${p.instruction}`);
-    });
+    if (synthesis) {
+      lines.push(
+        ``,
+        `2. ORDEM DE PRIORIDADE NO TERREIRO:`,
+        ...synthesis.priorityOrder.map((s) => `${s.step}. ${s.title}: ${s.instruction}`)
+      );
+    }
 
     return lines.join('\n');
   };
