@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Sparkles, ArrowRight, RotateCw, Dices, Flame, CheckCircle2, ShieldCheck, Compass, Lock, QrCode, Unlock, History, BookMarked, BookOpen, Save, Filter, Search, ChevronDown, ChevronUp, Star, UserCheck, Copy } from 'lucide-react';
+import { Sparkles, ArrowRight, RotateCw, Dices, Flame, CheckCircle2, ShieldCheck, Compass, Lock, QrCode, Unlock, History, BookMarked, BookOpen, Save, Filter, Search, ChevronDown, ChevronUp, Star, UserCheck, Copy, Download } from 'lucide-react';
+import { exportConsultationPdf } from '../utils/exportConsultationPdf';
 import { oracleKingdoms, caidasDefinitions, CastResult, generateCast, getEntitiesForCast, isCoinSpiritual, getKingdomCombinationByKeys, getMacumbaFundamentoForCast, generateCrossedTableSynthesis, normalizeKingdomKey } from '../data/oracle';
 import { kingdoms } from '../data/kingdoms';
 import { generateCompleteCaidaExamination } from '../data/tataMasterCodex';
@@ -57,7 +58,7 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
     setTimeout(() => setAdminCopyNotice(null), 3000);
   };
 
-  const handleAdminCopyFullReport = (copyTarget: 'client' | 'tata' = 'tata') => {
+  const handleAdminCopyFullReport = (copyTarget: 'client' | 'tata' = 'tata', exportPdf: boolean = false) => {
     if (completedCaidas.length === 0) return;
 
     const posCount = completedCaidas.filter((c) => c.maioral === 'positive').length;
@@ -210,6 +211,22 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
         `*Ngunzo! Laroyê Exu! Mojubá Pombagira!*`,
         `🔱 *Tata Quimbanda Andyrá — Família Ka'auna*`
       );
+
+      if (exportPdf) {
+        exportConsultationPdf(clientLines.join('\n'), {
+          consultantName: 'Consulente',
+          consultationDate: new Date().toLocaleDateString('pt-BR'),
+          consultationReason: 'Consulta Sagrada das 7 Caídas',
+          exuRaiz,
+          pombagiraRaiz,
+          posCount,
+          negCount,
+          mode: 'client',
+        });
+        setAdminCopyNotice('📄 PDF do Cliente baixado!');
+        setTimeout(() => setAdminCopyNotice(null), 3000);
+        return;
+      }
 
       handleAdminCopyText(clientLines.join('\n'), '📱 Cópia do Cliente copiada!');
       return;
@@ -1560,6 +1577,14 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
                     >
                       <Save className="w-3.5 h-3.5 text-black" />
                       <span>Salvar Consulta</span>
+                    </button>
+                    <button
+                      onClick={() => handleAdminCopyFullReport('client', true)}
+                      className="text-xs bg-gradient-to-r from-amber-500 to-yellow-500 hover:brightness-110 text-black px-3 py-1.5 rounded-xl font-bold flex items-center gap-1.5 transition-colors cursor-pointer shadow-sm"
+                      title="Baixar PDF limpo, legível e organizado para enviar ao Cliente"
+                    >
+                      <Download className="w-3.5 h-3.5 text-black" />
+                      <span>📄 PDF p/ Cliente</span>
                     </button>
                     <button
                       onClick={() => handleAdminCopyFullReport('client')}

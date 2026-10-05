@@ -27,7 +27,9 @@ import {
   Sparkle,
   Compass,
   Leaf,
+  Download,
 } from 'lucide-react';
+import { exportConsultationPdf } from '../utils/exportConsultationPdf';
 import {
   oracleKingdoms,
   caidasDefinitions,
@@ -1525,6 +1527,71 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
     );
   };
 
+  // Exportar PDF organizado e legível para o Cliente ou para o Tata
+  const handleExportPdfReport = (
+    mode: 'client' | 'tata' = 'client',
+    targetRecord?: TataConsultationRecord,
+    customTextOverride?: string
+  ) => {
+    const targetCaidas = targetRecord ? targetRecord.caidas : caidas;
+    const targetName = targetRecord ? targetRecord.consultantName : consultantName.trim() || 'Consulente';
+    const targetBirth = targetRecord ? targetRecord.consultantBirthDate : consultantBirthDate.trim();
+    const targetPhone = targetRecord ? targetRecord.consultantPhone : consultantPhone.trim();
+    const targetReason =
+      targetRecord
+        ? targetRecord.consultationReason || 'Consulta Ritual das 7 Portas'
+        : consultationReason.trim() || 'Consulta Ritual das 7 Portas';
+    const targetDate = targetRecord
+      ? new Date(targetRecord.timestamp).toLocaleDateString('pt-BR')
+      : new Date().toLocaleDateString('pt-BR');
+
+    const c7 = targetCaidas.find((c) => c.stepNumber === 7) || targetCaidas[6];
+    const c7Info = c7
+      ? getEntitiesForCast({
+          fallNumber: 7,
+          openCowries: c7.openCowries,
+          maioral: c7.maioral,
+          coin: c7.coinFace === 'cara' ? 'espiritual' : 'material',
+          polarity: c7.polarity,
+          tridentDirection: c7.tridentDirection,
+        })
+      : null;
+
+    const exuRaiz =
+      c7?.customAncestralExu?.trim() ||
+      c7Info?.ancestralEntities.exuAncestral?.name ||
+      'Exu de Raiz';
+    const pombagiraRaiz =
+      c7?.customAncestralPombagira?.trim() ||
+      c7Info?.ancestralEntities.pombagiraAncestral?.name ||
+      'Pombagira de Raiz';
+
+    const posCount = targetCaidas.filter((c) => c.maioral === 'positive').length;
+    const negCount = targetCaidas.length - posCount;
+
+    const { clientText, tataText } = buildOrganizedReports(targetRecord);
+    const textToRender = customTextOverride || (mode === 'client' ? clientText : tataText);
+
+    const savedFile = exportConsultationPdf(textToRender, {
+      consultantName: targetName,
+      consultantBirth: targetBirth,
+      consultantPhone: targetPhone,
+      consultationDate: targetDate,
+      consultationReason: targetReason,
+      exuRaiz,
+      pombagiraRaiz,
+      posCount,
+      negCount,
+      mode,
+    });
+
+    showToast(
+      mode === 'client'
+        ? `📄 PDF da Consulta do Cliente baixado (${savedFile})!`
+        : `📄 PDF do Prontuário do Tata baixado (${savedFile})!`
+    );
+  };
+
   const handleOpenCopyPreview = (initialTab: 'client' | 'tata' = 'client', targetRecord?: TataConsultationRecord) => {
     const { clientText, tataText } = buildOrganizedReports(targetRecord);
     setCopyPreviewModal({
@@ -2718,6 +2785,44 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
                   </span>
                 </button>
               </div>
+
+              {/* EXPORTAÇÃO EM PDF ORGANIZADO E LEGÍVEL */}
+              <div className="pt-2 border-t border-zinc-800/80 space-y-1.5">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-amber-300 font-bold block px-1">
+                  📄 Exportar PDF Oficial (Mais Legível & Organizado):
+                </span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handleExportPdfReport('client')}
+                    className="py-2.5 px-2.5 bg-gradient-to-r from-amber-600 to-yellow-600 hover:brightness-110 text-black font-bold text-[11px] rounded-xl flex flex-col items-center justify-center gap-0.5 transition-all cursor-pointer shadow-md"
+                    title="Baixar PDF editorial de alta legibilidade para enviar ao Cliente no WhatsApp"
+                  >
+                    <span className="flex items-center gap-1.5">
+                      <Download className="w-3.5 h-3.5 text-black" />
+                      <span>📄 PDF p/ Cliente</span>
+                    </span>
+                    <span className="text-[9px] font-semibold text-black/80">
+                      Dossiê das 7 Caídas + Banhos
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => handleExportPdfReport('tata')}
+                    className="py-2.5 px-2.5 bg-zinc-900 hover:bg-zinc-800 border border-amber-500/50 text-amber-200 font-bold text-[11px] rounded-xl flex flex-col items-center justify-center gap-0.5 transition-all cursor-pointer shadow-md"
+                    title="Baixar PDF técnico com todo o receituário de chão para o Tata"
+                  >
+                    <span className="flex items-center gap-1.5">
+                      <Download className="w-3.5 h-3.5 text-amber-400" />
+                      <span>📄 PDF p/ Mim (Tata)</span>
+                    </span>
+                    <span className="text-[9px] font-normal text-stone-400">
+                      Prontuário de Chão em PDF
+                    </span>
+                  </button>
+                </div>
+              </div>
             </div>
 
             <button
@@ -2917,10 +3022,21 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
                       navigator.clipboard.writeText(copyPreviewModal.clientText);
                       showToast('📱 Cópia do Cliente copiada para a área de transferência!');
                     }}
-                    className="px-4 py-2.5 bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs rounded-xl flex items-center gap-2 transition-all cursor-pointer shadow-lg"
+                    className="px-3.5 py-2.5 bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs rounded-xl flex items-center gap-1.5 transition-all cursor-pointer shadow-lg"
                   >
                     <Send className="w-4 h-4" />
-                    <span>Copiar Cópia do Cliente</span>
+                    <span>Copiar p/ Cliente</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      handleExportPdfReport('client', undefined, copyPreviewModal.clientText)
+                    }
+                    className="px-3.5 py-2.5 bg-gradient-to-r from-amber-500 to-yellow-500 hover:brightness-110 text-black font-bold text-xs rounded-xl flex items-center gap-1.5 transition-all cursor-pointer shadow-lg"
+                  >
+                    <Download className="w-4 h-4 text-black" />
+                    <span>📄 Baixar PDF do Cliente</span>
                   </button>
 
                   <button
@@ -2929,10 +3045,21 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
                       navigator.clipboard.writeText(copyPreviewModal.tataText);
                       showToast('🔒 Cópia Completa do Tata copiada para a área de transferência!');
                     }}
-                    className="px-4 py-2.5 bg-amber-500 hover:bg-amber-400 text-black font-bold text-xs rounded-xl flex items-center gap-2 transition-all cursor-pointer shadow-lg"
+                    className="px-3.5 py-2.5 bg-zinc-800 hover:bg-zinc-700 border border-amber-500/50 text-amber-300 font-bold text-xs rounded-xl flex items-center gap-1.5 transition-all cursor-pointer shadow-lg"
                   >
                     <Copy className="w-4 h-4" />
-                    <span>Copiar Cópia do Tata</span>
+                    <span>Copiar p/ Tata</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      handleExportPdfReport('tata', undefined, copyPreviewModal.tataText)
+                    }
+                    className="px-3.5 py-2.5 bg-zinc-900 hover:bg-zinc-800 border border-amber-500/40 text-amber-200 font-bold text-xs rounded-xl flex items-center gap-1.5 transition-all cursor-pointer shadow-lg"
+                  >
+                    <Download className="w-4 h-4 text-amber-400" />
+                    <span>📄 Baixar PDF do Tata</span>
                   </button>
                 </div>
 
@@ -3028,6 +3155,16 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
                             className="flex flex-wrap items-center gap-1.5"
                             onClick={(e) => e.stopPropagation()}
                           >
+                            <button
+                              type="button"
+                              onClick={() => handleExportPdfReport('client', rec)}
+                              className="px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-amber-500 to-yellow-500 hover:brightness-110 text-black text-[11px] font-bold flex items-center gap-1 cursor-pointer shadow-sm"
+                              title="Baixar PDF Organizado e Legível para o Cliente"
+                            >
+                              <Download className="w-3 h-3 text-black" />
+                              <span>PDF Cliente</span>
+                            </button>
+
                             <button
                               type="button"
                               onClick={() => handleCopyWhatsAppReport(false, rec)}
