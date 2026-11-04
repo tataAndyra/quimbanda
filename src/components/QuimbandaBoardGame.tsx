@@ -166,7 +166,7 @@ interface BoardItemInfo {
   moeda: {
     name: 'Moeda Ritual de Testemunha (Dois Lados Reais)',
     type: 'Classificador de Instância (Espiritual vs Material)',
-    symbolism: 'CARA (Espiritual / Invisível / Ku-Mpemba) vs COROA (Material / Visível / Ku-Nseke)',
+    symbolism: 'CARA (Espiritual / Ku-Mpemba) vs COROA (Material / Ku-Nseke)',
     description: 'Moeda metálica consagrada de bronze. Revela se a questão atua primariamente no plano Espiritual/Sutil (Cara) ou no plano Material/Concreto (Coroa).'
   },
   buzio_grande: {

@@ -993,7 +993,7 @@ export const entities: AncestralEntity[] = [
     meaning: 'Chefe do Povo / Legião das Pedras (Kalunga Grande)',
     beverage: 'Vinho seco', smoke: 'Cigarrilha',
     offerings: 'Rosas, Pedras negras, Padê de dendê', herbs: ['Arruda', 'Losna', 'Pimenta'],
-    description: 'Senhora dos rochedos escuros do litoral. Protege recursos ocultos, ferta a resistência emocional e defende o praticante de agressões externas.',
+    description: 'Senhora dos rochedos escuros do litoral. Protege recursos ocultos, fortalece a resistência emocional e defende o praticante de agressões externas.',
     personalityArchetype: 'Sóbria, impenetrável, fiel aos seus segredos e implacável quando provocada.',
     ancestralRootRole: 'Ancora a estabilidade emocional da coroa para que nenhuma ressaca da vida quebre sua estrutura.',
     oracleVoice: 'A onda bate na pedra preta e vira espuma: seja mais firme que a tempestade.'
@@ -1018,7 +1018,7 @@ export const entities: AncestralEntity[] = [
     description: 'Soberana dos portos, cais e zonas de comércio marítimo. Domina a sedução estratégica, a palavra envolvente e as despedidas que libertam.',
     personalityArchetype: 'Mulher vivida, independente, conhecedora da alma humana, que sabe receber quem chega e cortar quem parte.',
     ancestralRootRole: 'Cura a dor do abandono e da espera inútil na linhagem, ensinando desapego e autovalor.',
-    oracleVoice: 'No meu cais sóatraca quem traz respeito: quem não sabe navegar que fique à deriva.'
+    oracleVoice: 'No meu cais só atraca quem traz respeito: quem não sabe navegar que fique à deriva.'
   },
   {
     id: 'exu-lodo', name: 'Exu do Lodo', type: 'exu',

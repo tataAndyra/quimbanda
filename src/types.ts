@@ -122,7 +122,7 @@ export interface TataCaidaEntry {
   customQuestion?: string;
   isMounted?: boolean;
   isCustomPrescription?: boolean;
-  openCowries: number; // 0 to 7
+  openCowries: number; // 1 to 7
   rulingKingdomKey: string;
   rulingKingdomName: string;
   tridentDirection: number; // 1 to 7

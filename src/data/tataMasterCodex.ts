@@ -120,7 +120,7 @@ export const YPYKUERA_INTELLIGENCE_CODEX: {
         "1. OS 7 BÚZIOS (1 a 7 Abertos = ORIGEM): Revelam em qual dos 7 Reinos nasce a questão e qual é o processo vital ativo (1 Encruzilhadas/Escolha, 2 Cruzeiros/Travessia, 3 Matas/Vitalidade, 4 Kalunga Pequena/Encerramento, 5 Almas/Memória, 6 Lira/Ouro e Desejo, 7 Praia/Fluxo).",
         "2. O TRIDENTE ÚNICO (1 a 7 = DESTINO & POLARIDADE): O Tridente é um só na tábua. Ele aponta para qual Reino a energia caminha (Matriz Pura se Origem = Destino, ou um dos 21 Cruzamentos) e define automaticamente a Polaridade pela sua posição geométrica no tabuleiro: ESQUERDA E ABAIXO (Cruzeiros, Matas, Cemitério) = Polaridade Feminina (Pombagira) • DIREITA E ACIMA (Encruzilhada, Almas, Lira, Praia) = Polaridade Masculina (Exu).",
         "3. O BÚZIO NEGRO (MAIORAL + ou − = SENTENÇA): Aberto (+) decreta caminho aberto, confirmação e Firmeza de Sustentação de Ngunzo. Fechado (−) decreta trancamento, demanda, cobrança e Ebó/Macumba de Corte, Sacudimento e Troca Vital.",
-        "4. A MOEDA DE TESTEMUNHO (CARA vs COROA = ANATOMIA DA CAUSA): Cara aponta Ku-Mpemba (Invisível/Espiritual: feitiço, olho-gordo, obsessor, intuição ou ancestralidade). Coroa aponta Ku-Nseke (Matéria/Visível: conduta, dinheiro, corpo físico, acordo humano ou erro prático).",
+        "4. A MOEDA DE TESTEMUNHO (CARA vs COROA = ANATOMIA DA CAUSA): Cara aponta Ku-Mpemba (Espiritual: feitiço, olho-gordo, obsessor, intuição ou ancestralidade). Coroa aponta Ku-Nseke (Material: conduta, dinheiro, corpo físico, acordo humano ou erro prático).",
         "5. O SELO YPYKUÉRA & GUARDIÃO REGENTE: Cada cruzamento convoca o Exu e a Pombagira daquela ponte, suas ervas, seu dia/lua e o Grafismo de Poder Ypykuéra (dos 22 Símbolos) que assina o trabalho no chão."
       ],
       operationalDirective:
@@ -132,9 +132,9 @@ export const YPYKUERA_INTELLIGENCE_CODEX: {
       title: "Os 4 Estados Cirúrgicos de Jogo (Maioral × Moeda)",
       subtitle: "A chave que separa o diagnóstico certeiro da adivinhação comum",
       rules: [
-        "• ESTADO 1 — MAIORAL (+) + MOEDA CARA (ESPIRITUAL): A vitória, proteção ou abertura já está decretada no plano invisível (Ku-Mpemba). Os guardiões e ancestrais estão na frente abrindo a visão e blindando o caminho. Pede Firmeza de confirmação espiritual.",
+        "• ESTADO 1 — MAIORAL (+) + MOEDA CARA (ESPIRITUAL): A vitória, proteção ou abertura já está decretada no plano espiritual (Ku-Mpemba). Os guardiões e ancestrais estão na frente abrindo a visão e blindando o caminho. Pede Firmeza de confirmação espiritual.",
         "• ESTADO 2 — MAIORAL (+) + MOEDA COROA (MATERIAL): A força já desceu para a Terra (Ku-Nseke). Indica resultado concreto, dinheiro na mão, saúde firme, contrato fechado ou aliança física leal. Pede Firmeza de imantação material (moedas, ferramentas, corpo).",
-        "• ESTADO 3 — MAIORAL (−) + MOEDA CARA (ESPIRITUAL): O bloqueio vem do invisível — feitiçaria plantada, demanda enviada, olho-gordo pesado, espírito parasita (kiumba) ou cobrança de morto/guardião. Pede Ebó de Corte, Sacudimento, Troca Vital e Virada de Ponto.",
+        "• ESTADO 3 — MAIORAL (−) + MOEDA CARA (ESPIRITUAL): O bloqueio vem do plano espiritual — feitiçaria plantada, demanda enviada, olho-gordo pesado, espírito parasita (kiumba) ou cobrança de morto/guardião. Pede Ebó de Corte, Sacudimento, Troca Vital e Virada de Ponto.",
         "• ESTADO 4 — MAIORAL (−) + MOEDA COROA (MATERIAL): O bloqueio nasce na matéria — autossabotagem, teimosia, imprudência financeira, traição humana concreta, desgaste biológico ou porta aberta por má conduta. Pede Corte de hábito/laço terreno + Ebó de retificação."
       ],
       operationalDirective:
@@ -194,7 +194,7 @@ export const CAIDA_FOUR_STATE_MATRIX: Record<number, CaidaFourStateMatrix> = {
   6: {
     plusCara: "Estrada preparada. Guias abertos à frente.",
     plusCoroa: "Expansão material e mudança favorável.",
-    minusCara: "Armadiha no caminho futuro.",
+    minusCara: "Armadilha no caminho futuro.",
     minusCoroa: "Risco de passo em falso. Corrigir rota antes de agir."
   },
   7: {
@@ -264,7 +264,7 @@ export function generateCompleteCaidaExamination(
       ? 'Maioral (+) Aberto × Moeda Cara (Espiritual / Ku-Mpemba)'
       : 'Maioral (+) Aberto × Moeda Coroa (Material / Ku-Nseke)'
     : isCara
-    ? 'Maioral (−) Fechado × Moeda Cara (Demanda / Invisível / Ku-Mpemba)'
+    ? 'Maioral (−) Fechado × Moeda Cara (Demanda / Espiritual / Ku-Mpemba)'
     : 'Maioral (−) Fechado × Moeda Coroa (Trava na Matéria / Conduta / Ku-Nseke)';
 
   const matrix = CAIDA_FOUR_STATE_MATRIX[stepNum] || CAIDA_FOUR_STATE_MATRIX[1];
@@ -372,7 +372,7 @@ export function generateCompleteCaidaExamination(
   const anatomiaDaCausa = `${caidaNucleo ? `${caidaNucleo} • ` : ''}Na raiz do ${originKingdom.name} (${originKingdom.principle}: "${originKingdom.essentialQuestion}"), o Maioral respondeu ${
     isPos ? 'ABERTO (+)' : 'FECHADO (−)'
   } (${caidaMaioralItem || (isPos ? originKingdom.positive.slice(0, 3).join(', ') : originKingdom.negative.slice(0, 3).join(', '))}) e a Moeda caiu em ${
-    isCara ? 'CARA (Invisível / Ku-Mpemba)' : 'COROA (Matéria / Ku-Nseke)'
+    isCara ? 'CARA (Espiritual / Ku-Mpemba)' : 'COROA (Material / Ku-Nseke)'
   } (${caidaMoedaItem || (isCara ? 'a raiz opera no plano espiritual/oculto' : 'a raiz opera nas atitudes e condições materiais')}).`;
 
   const movimentoDoTabuleiro =

@@ -147,7 +147,7 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
           `📍 *O que saiu no seu jogo nesta caída:*`,
           `• *Reino que Respondeu:* ${rKing.name} (${cast.openCowries} Búzios) caminhando para ${dKing.name}`,
           `• *Resposta do Oráculo:* ${isPos ? '✅ CAMINHO ABERTO / POSITIVO [+]' : '⚠️ EM ALERTA / BLOQUEIO [−]'}`,
-          `• *Onde está a raiz da questão:* ${isSpirit ? 'No Campo Espiritual / Invisível (energia, intuição, feitiço ou espiritualidade)' : 'No Campo Material / Concreto (atitudes práticas, convivência, rotina ou decisões)'}`,
+          `• *Onde está a raiz da questão:* ${isSpirit ? 'No Campo Espiritual (energia, intuição, feitiço ou espiritualidade)' : 'No Campo Material (atitudes práticas, convivência, rotina ou decisões)'}`,
           `• *Entidade na Frente desta Caída:* *${chosenEnt?.name || 'Legião do Reino'}*`,
           ``,
           `📜 *O que o Oráculo Vê, Explica e Adverte nesta Área:*`,

@@ -518,6 +518,20 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
       }
     });
 
+    // Síntese cruzada das 7 Caídas (quando completas) para o dossiê
+    const castsForSynth: CastResult[] = caidas.map((c) => ({
+      fallNumber: c.stepNumber,
+      openCowries: c.openCowries,
+      maioral: c.maioral,
+      coin: c.coinFace === 'cara' ? 'espiritual' : 'material',
+      polarity: c.polarity,
+      tridentDirection: c.tridentDirection,
+    }));
+    const synthesis =
+      caidas.length === 7
+        ? generateCrossedTableSynthesis(castsForSynth, {})
+        : null;
+
     return {
       posCount,
       negCount,
@@ -532,6 +546,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
       ervasCorte: Array.from(ervasCorteSet),
       ervasFirmeza: Array.from(ervasFirmezaSet),
       all7Prescriptions,
+      synthesis,
     };
   }, [caidas]);
 
@@ -933,7 +948,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
             ]
           : []),
         `• *Sentença do Búzio Negro (Maioral):* *${isPos ? 'CAMINHO ABERTO / POSITIVO [+]' : 'EM ALERTA / BLOQUEIO [−]'}*`,
-        `• *Raiz na Moeda (${isCara ? 'CARA — Campo Espiritual / Invisível' : 'COROA — Campo Material / Concreto'}):* ${exam?.vereditoDireto || (isCara ? caraVal : coroaVal)}`
+        `• *Raiz na Moeda (${isCara ? 'CARA — Campo Espiritual (Ku-Mpemba)' : 'COROA — Campo Material (Ku-Nseke)'}):* ${(isCara ? caraVal : coroaVal) || exam?.vereditoDireto || ''}`
       );
 
       // Bloco da Entidade / Guardião e Povo que respondeu na Caída (para as Caídas 1 a 6; a 7ª tem a seção completa do Casal de Raiz)
@@ -2403,7 +2418,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
                           : 'bg-zinc-900 border-zinc-800 text-stone-500'
                       }`}
                     >
-                      Cara (Espírito)
+                      Cara (Espiritual)
                     </button>
                     <button
                       type="button"
@@ -2414,7 +2429,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
                           : 'bg-zinc-900 border-zinc-800 text-stone-500'
                       }`}
                     >
-                      Coroa (Matéria)
+                      Coroa (Material)
                     </button>
                   </div>
                 </div>
@@ -2644,6 +2659,46 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
             </p>
           </div>
 
+          {/* SÍNTESE DA MESA — PONTOS NEGATIVOS → RECEITAS DE CORTE / PONTOS POSITIVOS → RECEITAS DE FIRMEZA */}
+          <div className="p-3 rounded-2xl bg-black border border-amber-800/40 space-y-2">
+            <div className="text-[10px] font-mono uppercase tracking-widest text-amber-400 font-bold">
+              Síntese da Mesa — O que cortar e o que firmar
+            </div>
+            {liveDossier.synthesis && (
+              <p className="text-[11px] text-stone-200 font-serif leading-snug">
+                {liveDossier.synthesis.overallVerdictSummary}
+              </p>
+            )}
+            {liveDossier.synthesis && liveDossier.synthesis.priorityOrder.length > 0 && (
+              <div className="space-y-1 pt-1 border-t border-zinc-800/60">
+                <div className="text-[10px] font-mono uppercase text-amber-300 font-bold">Ordem de Execução (prioridade):</div>
+                {liveDossier.synthesis.priorityOrder.map((step) => (
+                  <div key={step.step} className="text-[11px] text-stone-300 leading-snug">
+                    <strong className="text-amber-400">{step.step}º</strong> {step.title} — {step.instruction}
+                  </div>
+                ))}
+              </div>
+            )}
+            <div className="grid grid-cols-1 gap-2 pt-1 border-t border-zinc-800/60">
+              {liveDossier.all7Prescriptions
+                .filter((p) => p.maioral === 'negative')
+                .map((p) => (
+                  <div key={`neg-${p.caidaNumero}`} className="text-[11px] text-red-200 leading-snug bg-red-950/20 border border-red-900/40 rounded-lg p-2">
+                    <strong className="text-red-300">{p.caidaNumero}ª Caída (−) — {p.caidaTitulo.split(':')[1]?.trim() || p.caidaTitulo}:</strong>{' '}
+                    corte em {p.localDeEntrega} • ervas: {p.ervasQuentesCorte.join(', ')} • {p.atoLiturgico}
+                  </div>
+                ))}
+              {liveDossier.all7Prescriptions
+                .filter((p) => p.maioral === 'positive')
+                .map((p) => (
+                  <div key={`pos-${p.caidaNumero}`} className="text-[11px] text-emerald-200 leading-snug bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-2">
+                    <strong className="text-emerald-300">{p.caidaNumero}ª Caída (+) — {p.caidaTitulo.split(':')[1]?.trim() || p.caidaTitulo}:</strong>{' '}
+                    firmar em {p.localDeEntrega} • ervas: {p.ervasMornasFirmeza.join(', ')} • {p.atoLiturgico}
+                  </div>
+                ))}
+            </div>
+          </div>
+
           {/* LISTA DAS 7 CAÍDAS NO DOSSIÊ (CADA CAÍDA MOSTRA EXATAMENTE SEU CRUZAMENTO, GUARDIÃO, LOCAL, PADÊ, ERVAS E CORTE) */}
           <div className="space-y-2.5 max-h-[540px] overflow-y-auto pr-1 text-xs">
             {liveDossier.all7Prescriptions.map((p) => {
@@ -2688,7 +2743,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
                       <strong className="text-amber-400">Cruzamento:</strong> {p.reinoNome} (
                       {entry?.openCowries || 1} Búzios) ➔ {p.directionKingdomName} •{' '}
                       <span className="text-purple-300">
-                        Moeda {p.coinFace === 'cara' ? 'Cara (Espírito)' : 'Coroa (Matéria)'}
+                        Moeda {p.coinFace === 'cara' ? 'Cara (Espiritual)' : 'Coroa (Material)'}
                       </span>
                     </div>
                     <div>

@@ -132,7 +132,7 @@ export const OracleStudyGuide: React.FC<OracleStudyGuideProps> = ({
             <div className="bg-emerald-950/20 border border-emerald-800/40 rounded-xl p-4 space-y-1.5">
               <span className="text-xs font-mono uppercase text-emerald-400 font-bold flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4" />
-                Foco Espiritual / Invisível:
+                Foco Espiritual:
               </span>
               <p className="text-xs md:text-sm text-stone-200 font-serif leading-relaxed">
                 {activeCaida.spiritualFocus}

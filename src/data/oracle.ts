@@ -96,7 +96,7 @@ export const oracleKingdoms: Record<number, OracleKingdom> = {
     movement: 'Crescer, ocultar, regenerar, caçar, sobreviver',
     humanField: 'Saúde, conhecimento prático, autonomia, subsistência, matéria-prima',
     essence: 'Vitalidade Territorial • Força Primal • Raízes • Cura & Veneno • Crescimento Orgânico • Sobrevivência',
-    keyPhrase: 'A Mata nutre e devora: o que cria raízes firmes resiste à qualquer tempestade.',
+    keyPhrase: 'A Mata nutre e devora: o que cria raízes firmes resiste a qualquer tempestade.',
     positive: [
       'recuperação rápida da vitalidade e saúde',
       'crescimento orgânico e consistente de projetos',
@@ -650,7 +650,7 @@ const KINGDOM_MACUMBA_BASE: Record<
     crossingTouchPositive:
       'Elevar o copo de água limpa e o vinho saudando a memória dos antepassados (Bakulu / Ypykuéra) antes de firmar no chão da Lomba, pedindo direção, intuição e bênção de sangue.',
     crossingTouchNegative:
-      'Separar na mesa o que é luz e água de encaminhamento para as almas errantes do que é firmeza de guarda para o Exu e a Pombagira das Almas, desatrelado o vivo da dor do morto.',
+      'Separar na mesa o que é luz e água de encaminhamento para as almas errantes do que é firmeza de guarda para o Exu e a Pombagira das Almas, desatando o vivo da dor do morto.',
     defaultHerbsPositive: ['Alfazema', 'Alecrim', 'Rosa Branca', 'Manjericão-Roxo'],
     defaultHerbsNegative: ['Arruda', 'Losna', 'Guiné', 'Pinhão-Roxo']
   },
@@ -695,73 +695,73 @@ export const CAIDA_RITUAL_SPECIFICS: Record<
 > = {
   1: {
     positiveSpiritual:
-      '1ª Caída (Cabeça & Personalidade) em Cara (Invisível): Antes de arriar a firmeza, apresente o alguidar à testa e à nuca. Peça confirmação da intuição, proteção do duplo espiritual e blindagem da coroa mediúnica.',
+      '1ª Caída (Cabeça & Personalidade) em Cara (Espiritual): Antes de arriar a firmeza, apresente o alguidar à testa e à nuca. Peça confirmação da intuição, proteção do corpo espiritual e blindagem da coroa mediúnica.',
     positiveMaterial:
-      '1ª Caída (Cabeça & Personalidade) em Coroa (Matéria): Toque as 7 moedas na fronte e nas palmas das mãos antes de depositá-las no padê, firmando clareza estratégica, comando de palavra e pulso firme nas decisões.',
+      '1ª Caída (Cabeça & Personalidade) em Coroa (Material): Toque as 7 moedas na fronte e nas palmas das mãos antes de depositá-las no padê, firmando clareza estratégica, comando de palavra e pulso firme nas decisões.',
     negativeSpiritual:
-      '1ª Caída (Cabeça & Personalidade) em Cara (Invisível): Há nuvem astral, feitiço sobre o juízo ou espírito obsessor perturbando os pensamentos. Passe as bolas de farinha e os ovos especialmente ao redor da cabeça e nuca (sem derramar bebida alcoólica no topo da coroa) para arrancar a confusão mental.',
+      '1ª Caída (Cabeça & Personalidade) em Cara (Espiritual): Há nuvem astral, feitiço sobre o juízo ou espírito obsessor perturbando os pensamentos. Passe as bolas de farinha e os ovos especialmente ao redor da cabeça e nuca (sem derramar bebida alcoólica no topo da coroa) para arrancar a confusão mental.',
     negativeMaterial:
-      '1ª Caída (Cabeça & Personalidade) em Coroa (Matéria): O bloqueio nasce de impulsividade, teimosia ou autossabotagem prática. Ao arriar o trabalho de corte, declare em voz firme o hábito, vício ou indecisão que está sendo cortado naquele chão.'
+      '1ª Caída (Cabeça & Personalidade) em Coroa (Material): O bloqueio nasce de impulsividade, teimosia ou autossabotagem prática. Ao arriar o trabalho de corte, declare em voz firme o hábito, vício ou indecisão que está sendo cortado naquele chão.'
   },
   2: {
     positiveSpiritual:
-      '2ª Caída (Amor & Alianças) em Cara (Invisível): Imante a entrega com rosas e mel pedindo alinhamento magnético dos espíritos, limpeza de mágoas antigas e proteção espiritual sobre o vínculo afetivo.',
+      '2ª Caída (Amor & Alianças) em Cara (Espiritual): Imante a entrega com rosas e mel pedindo alinhamento magnético dos espíritos, limpeza de mágoas antigas e proteção espiritual sobre o vínculo afetivo.',
     positiveMaterial:
-      '2ª Caída (Amor & Alianças) em Coroa (Matéria): Firme duas velas lado a lado no mesmo alguidar (ou perfume o trabalho) para consolidar presença física, lealdade, desejo recíproco e estabilidade sob o mesmo teto.',
+      '2ª Caída (Amor & Alianças) em Coroa (Material): Firme duas velas lado a lado no mesmo alguidar (ou perfume o trabalho) para consolidar presença física, lealdade, desejo recíproco e estabilidade sob o mesmo teto.',
     negativeSpiritual:
-      '2ª Caída (Amor & Alianças) em Cara (Invisível): Indica amarração, olho-gordo sobre o casal, sombra de ex-parceiro ou espírito obsessor causando brigas do nada. Passe os elementos de corte na altura do peito e ventre para rasgar o laço astral parasitário.',
+      '2ª Caída (Amor & Alianças) em Cara (Espiritual): Indica amarração, olho-gordo sobre o casal, sombra de ex-parceiro ou espírito obsessor causando brigas do nada. Passe os elementos de corte na altura do peito e ventre para rasgar o laço astral parasitário.',
     negativeMaterial:
-      '2ª Caída (Amor & Alianças) em Coroa (Matéria): Conflito concreto, traição, frieza ou relação desigual. Use a macumba de corte para esfriar brigas destrutivas ou para separar definitivamente quem traz humilhação e atraso.'
+      '2ª Caída (Amor & Alianças) em Coroa (Material): Conflito concreto, traição, frieza ou relação desigual. Use a macumba de corte para esfriar brigas destrutivas ou para separar definitivamente quem traz humilhação e atraso.'
   },
   3: {
     positiveSpiritual:
-      '3ª Caída (Trabalho & Ouro) em Cara (Invisível): Sopre a fumaça do charuto/cigarrilha sobre as 7 moedas pedindo que os guardiões abram a visão para negócios ocultos e atraiam clientes e parceiros antes da concorrência.',
+      '3ª Caída (Trabalho & Ouro) em Cara (Espiritual): Sopre a fumaça do charuto/cigarrilha sobre as 7 moedas pedindo que os guardiões abram a visão para negócios ocultos e atraiam clientes e parceiros antes da concorrência.',
     positiveMaterial:
-      '3ª Caída (Trabalho & Ouro) em Coroa (Matéria): Retire 1 das 7 moedas já consagradas no padê após a vela queimar e guarde-a na carteira, cofre ou gaveta do comércio como imã físico de faturamento contínuo.',
+      '3ª Caída (Trabalho & Ouro) em Coroa (Material): Retire 1 das 7 moedas já consagradas no padê após a vela queimar e guarde-a na carteira, cofre ou gaveta do comércio como imã físico de faturamento contínuo.',
     negativeSpiritual:
-      '3ª Caída (Trabalho & Ouro) em Cara (Invisível): Inveja pesada, feitiço de trancamento de porta ou praga lançada sobre o sustento. Defume a entrada do local de trabalho e as ferramentas profissionais após despachar o trabalho de quebra.',
+      '3ª Caída (Trabalho & Ouro) em Cara (Espiritual): Inveja pesada, feitiço de trancamento de porta ou praga lançada sobre o sustento. Defume a entrada do local de trabalho e as ferramentas profissionais após despachar o trabalho de quebra.',
     negativeMaterial:
-      '3ª Caída (Trabalho & Ouro) em Coroa (Matéria): Sangria financeira, dívida, sociedade furada ou estagnação comercial. Passe as moedas e as trouxas de limpeza nas mãos de trabalho para quebrar a maré de prejuízo.'
+      '3ª Caída (Trabalho & Ouro) em Coroa (Material): Sangria financeira, dívida, sociedade furada ou estagnação comercial. Passe as moedas e as trouxas de limpeza nas mãos de trabalho para quebrar a maré de prejuízo.'
   },
   4: {
     positiveSpiritual:
-      '4ª Caída (Saúde & Vitalidade) em Cara (Invisível): Firmeza voltada à blindagem do corpo, sono reparador e fechamento contra vampirismo energético.',
+      '4ª Caída (Saúde & Vitalidade) em Cara (Espiritual): Firmeza voltada à blindagem do corpo, sono reparador e fechamento contra vampirismo energético.',
     positiveMaterial:
-      '4ª Caída (Saúde & Vitalidade) em Coroa (Matéria): Peça sustentação para o sangue, nervos e órgãos físicos, aliando a firmeza ritual ao cuidado médico e fortalecimento do vigor diário.',
+      '4ª Caída (Saúde & Vitalidade) em Coroa (Material): Peça sustentação para o sangue, nervos e órgãos físicos, aliando a firmeza ritual ao cuidado médico e fortalecimento do vigor diário.',
     negativeSpiritual:
-      '4ª Caída (Saúde & Vitalidade) em Cara (Invisível): Carga espiritual densa ou espírito obsessor drenando a vitalidade física (dores sem causa clínica, exaustão súbita, insônia). O bife/miúdo e os ovos do trabalho atuam como "troca vital" no chão do Reino: o miasma sai da carne do consulente e fica preso na matéria entregue.',
+      '4ª Caída (Saúde & Vitalidade) em Cara (Espiritual): Carga espiritual densa ou espírito obsessor drenando a vitalidade física (dores sem causa clínica, exaustão súbita, insônia). O bife/miúdo e os ovos do trabalho atuam como "troca vital" no chão do Reino: o miasma sai da carne do consulente e fica preso na matéria entregue.',
     negativeMaterial:
-      '4ª Caída (Saúde & Vitalidade) em Coroa (Matéria): Alerta de desgaste orgânico real, inflamação ou somatização severa. Execute o sacudimento do pescoço aos pés para aliviar o peso corporal e busque acompanhamento clínico sem negligência.'
+      '4ª Caída (Saúde & Vitalidade) em Coroa (Material): Alerta de desgaste orgânico real, inflamação ou somatização severa. Execute o sacudimento do pescoço aos pés para aliviar o peso corporal e busque acompanhamento clínico sem negligência.'
   },
   5: {
     positiveSpiritual:
-      '5ª Caída (Vitória & Demanda) em Cara (Invisível): A guarda espiritual já está de pé e vigilante. Alimente a tronqueira com o padê de confirmação para manter os inimigos ocultos cegos e distantes.',
+      '5ª Caída (Vitória & Demanda) em Cara (Espiritual): A guarda espiritual já está de pé e vigilante. Alimente a tronqueira com o padê de confirmação para manter os inimigos ocultos cegos e distantes.',
     positiveMaterial:
-      '5ª Caída (Vitória & Demanda) em Coroa (Matéria): Vitória concreta em disputas judiciais, comerciais ou territoriais. Firme o ponto com pulso de comando para selar a supremacia sobre concorrentes.',
+      '5ª Caída (Vitória & Demanda) em Coroa (Material): Vitória concreta em disputas judiciais, comerciais ou territoriais. Firme o ponto com pulso de comando para selar a supremacia sobre concorrentes.',
     negativeSpiritual:
-      '5ª Caída (Vitória & Demanda) em Cara (Invisível): Demanda espiritual ativa, feitiçaria enviada ou trabalho arriado contra o consulente. A macumba deve ser feita como Contrafeitiço e Virada de Ponto, cravando pimenta-da-costa e tuia (pólvora) ou ferro para que a carga retorne à origem.',
+      '5ª Caída (Vitória & Demanda) em Cara (Espiritual): Demanda espiritual ativa, feitiçaria enviada ou trabalho arriado contra o consulente. A macumba deve ser feita como Contrafeitiço e Virada de Ponto, cravando pimenta-da-costa e tuia (pólvora) ou ferro para que a carga retorne à origem.',
     negativeMaterial:
-      '5ª Caída (Vitória & Demanda) em Coroa (Matéria): Perseguição declarada, traição de pessoas próximas, armadilha jurídica ou calúnia. Use o trabalho de corte para trancar a língua e as mãos dos opositores terrenos.'
+      '5ª Caída (Vitória & Demanda) em Coroa (Material): Perseguição declarada, traição de pessoas próximas, armadilha jurídica ou calúnia. Use o trabalho de corte para trancar a língua e as mãos dos opositores terrenos.'
   },
   6: {
     positiveSpiritual:
-      '6ª Caída (Destino & Caminhos) em Cara (Invisível): Confirmação de que a espiritualidade já abriu a estrada à frente; entregue a firmeza agradecendo a condução segura nos próximos passos.',
+      '6ª Caída (Destino & Caminhos) em Cara (Espiritual): Confirmação de que a espiritualidade já abriu a estrada à frente; entregue a firmeza agradecendo a condução segura nos próximos passos.',
     positiveMaterial:
-      '6ª Caída (Destino & Caminhos) em Coroa (Matéria): Caminho material pavimentado para mudanças, viagens, contratos e expansão; passe os pés próximos à firmeza pedindo passos firmes e prósperos.',
+      '6ª Caída (Destino & Caminhos) em Coroa (Material): Caminho material pavimentado para mudanças, viagens, contratos e expansão; passe os pés próximos à firmeza pedindo passos firmes e prósperos.',
     negativeSpiritual:
-      '6ª Caída (Destino & Caminhos) em Cara (Invisível): Sombra espiritual atravessada no futuro próximo tentando desviar o consulente do seu propósito. O sacudimento funciona como limpeza preventiva de estrada.',
+      '6ª Caída (Destino & Caminhos) em Cara (Espiritual): Sombra espiritual atravessada no futuro próximo tentando desviar o consulente do seu propósito. O sacudimento funciona como limpeza preventiva de estrada.',
     negativeMaterial:
-      '6ª Caída (Destino & Caminhos) em Coroa (Matéria): Risco de passo em falso, mudança precipitada ou emboscada material à frente. Faça o trabalho de redirecionamento antes de assinar papéis ou mudar de rumo.'
+      '6ª Caída (Destino & Caminhos) em Coroa (Material): Risco de passo em falso, mudança precipitada ou emboscada material à frente. Faça o trabalho de redirecionamento antes de assinar papéis ou mudar de rumo.'
   },
   7: {
     positiveSpiritual:
-      '7ª Caída (Ancestralidade & Coroa) em Cara (Invisível): Aliança sagrada com os Bakulu/Ypykuéra e confirmação direta do Exu e da Pombagira de Raiz. Apresente a firmeza saudando a coroa e a memória do sangue.',
+      '7ª Caída (Ancestralidade & Coroa) em Cara (Espiritual): Aliança sagrada com os Bakulu/Ypykuéra e confirmação direta do Exu e da Pombagira de Raiz. Apresente a firmeza saudando a coroa e a memória do sangue.',
     positiveMaterial:
-      '7ª Caída (Ancestralidade & Coroa) em Coroa (Matéria): A força ancestral sustenta o patrimônio, a casa e a dignidade física da família. Firme o agrado aos Guardiões de Raiz para manter a linhagem próspera e protegida.',
+      '7ª Caída (Ancestralidade & Coroa) em Coroa (Material): A força ancestral sustenta o patrimônio, a casa e a dignidade física da família. Firme o agrado aos Guardiões de Raiz para manter a linhagem próspera e protegida.',
     negativeSpiritual:
-      '7ª Caída (Ancestralidade & Coroa) em Cara (Invisível): Cobrança de ancestralidade, morto familiar sem luz (Anguéra perturbado) ou afastamento dos Guardiões de Raiz. O trabalho exige separar a mesa: primeiro pacificar e encaminhar a dor dos mortos antigos, depois alimentar o Exu e a Pombagira de Coroa.',
+      '7ª Caída (Ancestralidade & Coroa) em Cara (Espiritual): Cobrança de ancestralidade, morto familiar sem luz (Anguéra perturbado) ou afastamento dos Guardiões de Raiz. O trabalho exige separar a mesa: primeiro pacificar e encaminhar a dor dos mortos antigos, depois alimentar o Exu e a Pombagira de Coroa.',
     negativeMaterial:
-      '7ª Caída (Ancestralidade & Coroa) em Coroa (Matéria): Repetição de maldição familiar na matéria (ciclos de falência, abandono, vício ou doença que se repetem de pais para filhos). O trabalho de corte na 7ª Caída visa estancar a herança de atraso no sangue.'
+      '7ª Caída (Ancestralidade & Coroa) em Coroa (Material): Repetição de maldição familiar na matéria (ciclos de falência, abandono, vício ou doença que se repetem de pais para filhos). O trabalho de corte na 7ª Caída visa estancar a herança de atraso no sangue.'
   }
 };
 
@@ -806,7 +806,7 @@ export function getMacumbaFundamentoForCast(cast: CastResult, chosenEntityName?:
 
   const subtituloOperacao = isPositive
     ? `Maioral Positivo (+) • Moeda em ${isSpiritual ? 'Cara (Campo Espiritual)' : 'Coroa (Campo Material)'} — Firmeza de confirmação e alimentação do Ngunzo em ${originKingdom.name}${activeEntity ? ` (${activeEntity.name})` : ''}.`
-    : `Maioral Negativo (−) • Moeda em ${isSpiritual ? 'Cara (Origem no Invisível / Feitiço)' : 'Coroa (Origem na Matéria / Conduta)'} — Limpeza de carrego, ebó de corte e virada de ponto em ${originKingdom.name}.`;
+    : `Maioral Negativo (−) • Moeda em ${isSpiritual ? 'Cara (Origem Espiritual / Feitiço)' : 'Coroa (Origem Material / Conduta)'} — Limpeza de carrego, ebó de corte e virada de ponto em ${originKingdom.name}.`;
 
   const localDeEntrega =
     originKey === targetKey

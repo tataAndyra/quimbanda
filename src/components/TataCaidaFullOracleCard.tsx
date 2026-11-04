@@ -363,7 +363,7 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
               >
                 <div className="flex items-center justify-between mb-1">
                   <strong className="font-mono uppercase text-[10px] text-emerald-300">
-                    + CARA (Maioral + • Invisível / Ku-Mpemba)
+                    + CARA (Maioral + • Espiritual / Ku-Mpemba)
                   </strong>
                   {isPositive && isSpiritual && (
                     <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-400 text-slate-950 font-bold uppercase">
@@ -383,7 +383,7 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
               >
                 <div className="flex items-center justify-between mb-1">
                   <strong className="font-mono uppercase text-[10px] text-amber-300">
-                    + COROA (Maioral + • Matéria / Ku-Nseke)
+                    + COROA (Maioral + • Material / Ku-Nseke)
                   </strong>
                   {isPositive && !isSpiritual && (
                     <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 font-bold uppercase">
@@ -403,7 +403,7 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
               >
                 <div className="flex items-center justify-between mb-1">
                   <strong className="font-mono uppercase text-[10px] text-purple-300">
-                    − CARA (Maioral − • Feitiço / Invisível / Ku-Mpemba)
+                    − CARA (Maioral − • Demanda Espiritual / Ku-Mpemba)
                   </strong>
                   {!isPositive && isSpiritual && (
                     <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-purple-400 text-slate-950 font-bold uppercase">
@@ -423,7 +423,7 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
               >
                 <div className="flex items-center justify-between mb-1">
                   <strong className="font-mono uppercase text-[10px] text-red-300">
-                    − COROA (Maioral − • Conduta / Matéria / Ku-Nseke)
+                    − COROA (Maioral − • Conduta / Material / Ku-Nseke)
                   </strong>
                   {!isPositive && !isSpiritual && (
                     <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-red-400 text-slate-950 font-bold uppercase">

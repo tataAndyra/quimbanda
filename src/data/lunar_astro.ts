@@ -881,7 +881,7 @@ export const ancestralNumerology: NumerologyVibration[] = [
     planetKey: "Lua",
     sacredGeometry: "A Linha Horizontal da Kalunga e os Dois Polos",
     quimbandaFoundation:
-      "Na Quimbanda, nenhuma força caminha manca: o 2 é o casamento alquímico entre Exu (Tridente Quadrado) e Pombagira (Tridente Redondo), entre a Cara (Invisível) e a Coroa (Matéria).",
+      "Na Quimbanda, nenhuma força caminha manca: o 2 é o casamento alquímico entre Exu (Tridente Quadrado) e Pombagira (Tridente Redondo), entre a Cara (Espiritual) e a Coroa (Material).",
     ritualCountGuide: "2 Velas (uma preta e uma vermelha), 2 Taças/Copos ou 2 Moedas de confirmação.",
     ritualApplication:
       "Trabalhos de par (Exu e Pombagira atuando juntos), união afetiva, parcerias, vidência no espelho d'água e equilíbrio de polaridades.",
