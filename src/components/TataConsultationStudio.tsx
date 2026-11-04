@@ -2576,27 +2576,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
             </div>
           </div>
 
-          {/* BLOCO B: LEITURA ORACULAR COMPLETA DA CAÍDA ATIVA (APARECE 1 ÚNICA VEZ, SEM DUPLICAÇÃO) */}
-          <TataCaidaFullOracleCard
-            cast={activeCastForBoard}
-            stepNumber={activeCaida.stepNumber}
-            chosenEntityName={activeCaida.chosenEntity}
-            customAncestralExu={activeCaida.customAncestralExu}
-            customAncestralPombagira={activeCaida.customAncestralPombagira}
-            customQuestion={activeCaida.customQuestion}
-            onCustomQuestionChange={(q) => updateActiveCaida({ customQuestion: q })}
-            onSelectGuardian={(entityName, entity) =>
-              handleSelectGuardianForStep(activeCaida.stepNumber, entityName, entity)
-            }
-            onUpdateAncestralExu={(name) => updateActiveCaida({ customAncestralExu: name })}
-            onUpdateAncestralPombagira={(name) =>
-              updateActiveCaida({ customAncestralPombagira: name })
-            }
-          />
-        </div>
-
-        {/* ================================================================== */}
-      {/* 2. BARRA DAS 7 CAÍDAS DA CONSULTA (abaixo do Oráculo Interativo) */}
+      {/* 2. BARRA DAS 7 CAÍDAS DA CONSULTA (logo abaixo do Oráculo Interativo) */}
       <div className="space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="text-xs font-mono uppercase text-amber-400 font-bold flex items-center gap-1.5">
@@ -2653,6 +2633,27 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
           })}
         </div>
       </div>
+
+          {/* BLOCO B: LEITURA ORACULAR COMPLETA DA CAÍDA ATIVA (APARECE 1 ÚNICA VEZ, SEM DUPLICAÇÃO) */}
+          <TataCaidaFullOracleCard
+            cast={activeCastForBoard}
+            stepNumber={activeCaida.stepNumber}
+            chosenEntityName={activeCaida.chosenEntity}
+            customAncestralExu={activeCaida.customAncestralExu}
+            customAncestralPombagira={activeCaida.customAncestralPombagira}
+            customQuestion={activeCaida.customQuestion}
+            onCustomQuestionChange={(q) => updateActiveCaida({ customQuestion: q })}
+            onSelectGuardian={(entityName, entity) =>
+              handleSelectGuardianForStep(activeCaida.stepNumber, entityName, entity)
+            }
+            onUpdateAncestralExu={(name) => updateActiveCaida({ customAncestralExu: name })}
+            onUpdateAncestralPombagira={(name) =>
+              updateActiveCaida({ customAncestralPombagira: name })
+            }
+          />
+        </div>
+
+        {/* ================================================================== */}
 
         {/* COLUNA DIREITA (5 COLS): DOSSIÊ SACERDOTAL 100% FIEL ÀS 7 CAÍDAS   */}
         {/* ================================================================== */}
