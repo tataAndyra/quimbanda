@@ -1508,21 +1508,51 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
       const guardiaoNome = p.chosenEntityName || entry?.chosenEntity || 'Legião do Reino';
       const ervasDaCaida = (isPos ? p.ervasMornasFirmeza : p.ervasQuentesCorte).join(', ');
 
+      const targetKey = normalizeKingdomKey(entry?.directionKingdomKey || p.directionKingdomKey || p.reinoKey);
+      const targetCatalog = catalogKingdoms.find((k) => k.id === targetKey);
+      const comb = getKingdomCombinationByKeys(originKey, targetKey);
+
       const getItemVal = (keyMatch: string) =>
         kingdomCaida?.items?.find((it) => it.key.toLowerCase().includes(keyMatch.toLowerCase()))?.value || '';
 
+      const nucleoVal = getItemVal('Núcleo');
+      const arquetipoVal = getItemVal('Arquétipo');
+      const posVal = getItemVal('Positivo') || getItemVal('Maioral +') || getItemVal('Vitória');
+      const negVal = getItemVal('Negativo') || getItemVal('Maioral −') || getItemVal('Derrota');
+      const caraVal = getItemVal('Cara');
+      const coroaVal = getItemVal('Coroa');
+      const conselhoVal = getItemVal('Conselho') || getItemVal('Como vencer') || getItemVal('O que pode mudar');
+      const previsaoVal = getItemVal('Previsão') || getItemVal('Tendência') || getItemVal('O que pode mudar');
+      const inimigoVal = getItemVal('Inimigo');
+      const pactoRaizVal = getItemVal('Pacto de Raiz');
+
       const leituraDireta = isPos
-        ? getItemVal('Positivo') || getItemVal('Maioral +') || getItemVal('Vitória') || p.diagnosticoResumo
-        : getItemVal('Negativo') || getItemVal('Maioral −') || getItemVal('Derrota') || p.diagnosticoResumo;
-      const causaDireta = isCara ? getItemVal('Cara') : getItemVal('Coroa');
+        ? posVal || p.diagnosticoResumo
+        : negVal || p.diagnosticoResumo;
+      const causaDireta = isCara ? caraVal : coroaVal;
+      const reflexoDireto = isCara ? coroaVal : caraVal;
 
       tataLines.push(
         `\n--------------------------------------------------`,
         `🔥 *${p.caidaNumero}ª CAÍDA — ${p.caidaTitulo.split(':')[1]?.trim().toUpperCase() || p.caidaTitulo.toUpperCase()}* ${isPos ? '✅ [POSITIVO +]' : '⚠️ [NEGATIVO − / CORTE]'}`,
         ...(entry?.customQuestion ? [`• *Pergunta:* "${entry.customQuestion}"`] : []),
         `• *Queda na Mesa:* ${entry?.openCowries || 1} Búzio(s) (${p.reinoNome}) ➔ Tridente em ${p.directionKingdomName || p.reinoNome} | Moeda: *${isCara ? 'CARA (Espiritual)' : 'COROA (Material)'}*`,
+        ...(originCatalog?.keyPhrase ? [`• *Frase-Chave do ${originCatalog.name}:* _"${originCatalog.keyPhrase}"_`] : []),
+        ...(nucleoVal ? [`• *Núcleo / Personalidade:* ${nucleoVal}`] : []),
+        ...(arquetipoVal ? [`• *Arquétipo de Conduta:* ${arquetipoVal}`] : []),
+        `• *Situação Real (${isPos ? 'Caminho Aberto [+]' : 'Em Alerta [−]'}):* ${leituraDireta}`,
+        `• *${isPos ? 'Ponto de Sombra a vigiar' : 'Potencial a resgatar'}:* ${isPos ? negVal : posVal}`,
+        `• *Raiz da Causa (${isCara ? 'CARA — Espiritual' : 'COROA — Material'}):* ${causaDireta}`,
+        ...(reflexoDireto ? [`• *Reflexo ${isCara ? 'na prática (Coroa)' : 'no campo espiritual (Cara)'}:* ${reflexoDireto}`] : []),
+        ...(inimigoVal ? [`• *Perfil do Inimigo / Oposição:* ${inimigoVal}`] : []),
+        ...(pactoRaizVal ? [`• *Pacto de Raiz & Linhagem:* ${pactoRaizVal}`] : []),
+        ...(comb ? [`• *Cruzamento (${comb.title} — ${comb.formula}):* ${comb.summary} (${isPos ? comb.positive : comb.tension})`] : []),
+        ...(originKey !== targetKey && targetCatalog ? [`• *Para onde caminha no ${targetCatalog.name}:* ${(() => { const tc = targetCatalog.oracleCaidas7?.find((c) => c.caidaNumber === p.caidaNumero); const gv = (km: string) => tc?.items?.find((it) => it.key.toLowerCase().includes(km.toLowerCase()))?.value || ''; return isPos ? (gv('Positivo') || gv('Maioral +') || gv('Vitória')) : (gv('Negativo') || gv('Maioral −') || gv('Derrota')); })()}`] : []),
+        ...(previsaoVal ? [`• *Previsão / Tendência:* ${previsaoVal}`] : []),
+        ...(conselhoVal ? [`• *Conselho do ${p.reinoNome}:* ${conselhoVal}`] : []),
+        ...(originCatalog?.whenFavorable?.length ? [`• *O que fortalece:* ${originCatalog.whenFavorable.slice(0, 4).join(' • ')}.`] : []),
+        ...(originCatalog?.whenTension?.length ? [`• *Armadilhas a cortar:* ${originCatalog.whenTension.slice(0, 4).join(' • ')}.`] : []),
         `• *Guardião na Frente:* *${guardiaoNome}*`,
-        `• *Resumo do Jogo nesta Caída:* ${leituraDireta}${causaDireta ? ` (${causaDireta})` : ''}`,
         `• *TRABALHO DE CHÃO DO TATA:*`,
         `  ◦ *Operação:* ${isPos ? 'Firmeza / Alimentação de Ngunzo (+)' : 'Ebó / Macumba de Corte e Desmanche (−)'}`,
         `  ◦ *Local de Arriada:* ${p.localDeEntrega}`,
