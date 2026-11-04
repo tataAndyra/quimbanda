@@ -945,6 +945,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
           ? [
               `• *A Pergunta Central que o ${originCatalog.name} faz nesta área:* _"${originCatalog.essentialQuestion}"_`,
               `• *Fundamento deste Reino na sua leitura:* ${originCatalog.fundamento}`,
+              ...(originCatalog.keyPhrase ? [`• *Frase-Chave do ${originCatalog.name}:* _"${originCatalog.keyPhrase}"_`] : []),
             ]
           : []),
         `• *Sentença do Búzio Negro (Maioral):* *${isPos ? 'CAMINHO ABERTO / POSITIVO [+]' : 'EM ALERTA / BLOQUEIO [−]'}*`,
@@ -2260,7 +2261,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
       </div>
 
       {/* 3. ÁREA PRINCIPAL: COLUNA ESQUERDA (TABULEIRO + CAÍDA ATIVA) & COLUNA DIREITA (DOSSIÊ SACERDOTAL FIEL ÀS 7 CAÍDAS) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div className="grid grid-cols-1 gap-6 items-start">
         {/* ================================================================== */}
         {/* COLUNA ESQUERDA (7 COLS): TABULEIRO 2D + AJUSTE + LEITURA DA CAÍDA */}
         {/* ================================================================== */}
@@ -2626,7 +2627,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
         {/* ================================================================== */}
         {/* COLUNA DIREITA (5 COLS): DOSSIÊ SACERDOTAL 100% FIEL ÀS 7 CAÍDAS   */}
         {/* ================================================================== */}
-        <div className="lg:col-span-5 bg-gradient-to-b from-zinc-950 via-black to-zinc-950 p-5 sm:p-6 rounded-3xl border-2 border-amber-500/60 shadow-2xl space-y-4 sticky top-20">
+        <div className="bg-gradient-to-b from-zinc-950 via-black to-zinc-950 p-5 sm:p-6 rounded-3xl border-2 border-amber-500/60 shadow-2xl space-y-4">
           <div className="border-b border-zinc-800 pb-3 flex items-center justify-between">
             <div>
               <span className="text-[10px] font-mono uppercase tracking-widest text-amber-400 font-bold block">

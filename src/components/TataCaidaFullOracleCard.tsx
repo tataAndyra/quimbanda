@@ -828,21 +828,21 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
             <button
               type="button"
               onClick={() => setShowFullCatalog(!showFullCatalog)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer whitespace-nowrap ${
                 showFullCatalog
-                  ? 'bg-amber-600 text-black border-amber-300 shadow-md'
-                  : 'bg-zinc-900 hover:bg-zinc-800 text-amber-300 border-amber-500/40'
+                  ? 'bg-amber-600 text-black border-amber-300 shadow-md whitespace-nowrap'
+                  : 'bg-zinc-900 hover:bg-zinc-800 text-amber-300 border-amber-500/40 whitespace-nowrap'
               }`}
               title="Alternar entre os guardiões deste cruzamento ou todos os 49 ancestrais do acervo caso o oráculo responda diferente"
             >
               {showFullCatalog ? '✦ Exibindo Todo o Acervo (49)' : 'Ver Todos os 49 Ancestrais'}
             </button>
 
-            <div className="flex items-center bg-black p-1 rounded-xl border border-zinc-800 shrink-0">
+            <div className="flex flex-wrap items-center bg-black p-1 rounded-xl border border-zinc-800">
               <button
                 type="button"
                 onClick={() => setEntityFilter('all')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
                   entityFilter === 'all'
                     ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40 shadow-sm'
                     : 'text-stone-400 hover:text-stone-200'
@@ -1170,7 +1170,7 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
                             <button
                               type="button"
                               onClick={() => onSelectGuardian(ent.name, ent)}
-                              className={`px-3 py-1.5 rounded-xl font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer ${
+                              className={`px-3 py-1.5 rounded-xl font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap ${
                                 isChosen
                                   ? 'bg-amber-500 text-slate-950 shadow-md'
                                   : 'bg-zinc-900 hover:bg-zinc-800 text-amber-300 border border-amber-500/40'

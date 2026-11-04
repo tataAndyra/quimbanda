@@ -279,8 +279,8 @@ export const caidasDefinitions: CaidaDefinition[] = [
   },
   {
     id: 4,
-    title: '4ª Caída: Saúde & Proteção Espiritual',
-    theme: 'Saúde & Proteção Espiritual',
+    title: '4ª Caída: Saúde & Espiritualidade',
+    theme: 'Saúde & Espiritualidade',
     essentialQuestion: 'Como está a vitalidade física, a imunidade, o descanso e a blindagem energética do corpo?',
     description: 'Vitalidade física, equilíbrio sutil, imunidade corporal, aura, hábitos, banhos de ervas e descarregos de proteção.',
     spiritualFocus: 'Corpo fechado, necessidade de descarrego, banhos de ervas de fundamento e firmatura das guardas.',

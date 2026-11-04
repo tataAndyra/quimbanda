@@ -145,7 +145,7 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
           `\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
           `🔥 *${def.id}ª CAÍDA — ${def.title.toUpperCase()}*`,
           `📍 *O que saiu no seu jogo nesta caída:*`,
-          `• *Reino que Respondeu:* ${rKing.name} (${cast.openCowries} Búzios) caminhando para ${dKing.name}`,
+          `• *Reino que Respondeu:* ${rKing.name} (${cast.openCowries} Búzios) caminhando para ${dKing.name} (Princípio: ${dKing.principle} — ${dKing.movement})`,
           `• *Resposta do Oráculo:* ${isPos ? '✅ CAMINHO ABERTO / POSITIVO [+]' : '⚠️ EM ALERTA / BLOQUEIO [−]'}`,
           `• *Onde está a raiz da questão:* ${isSpirit ? 'No Campo Espiritual (energia, intuição, feitiço ou espiritualidade)' : 'No Campo Material (atitudes práticas, convivência, rotina ou decisões)'}`,
           `• *Entidade na Frente desta Caída:* *${chosenEnt?.name || 'Legião do Reino'}*`,
@@ -250,7 +250,7 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
       lines.push(
         `==================================================`,
         `🔥 *${def.id}ª CAÍDA: ${def.title.toUpperCase()} (${def.theme})*`,
-        `• *Reino de Origem:* ${rKing.name} (${cast.openCowries} búzios) ➔ *Tridente:* ${dKing.name}`,
+        `• *Reino de Origem:* ${rKing.name} (${cast.openCowries} búzios) ➔ *Tridente:* ${dKing.name} (Princípio: ${dKing.principle} — ${dKing.movement})`,
         `• *Búzio Negro (Maioral):* ${cast.maioral === 'positive' ? 'POSITIVO [+] (Firmeza)' : 'NEGATIVO [−] (Corte / Ebó)'}`,
         `• *Polaridade:* ${cast.polarity === 'exu' ? 'Direita/Acima — Exu' : 'Esquerda/Abaixo — Pombagira'} | *Moeda:* ${isCoinSpiritual(cast.coin) ? 'Cara (Espiritual)' : 'Coroa (Material)'}`,
         `• *Guardião Regente:* ${chosenEnt ? `${chosenEnt.name} (${chosenEnt.primaryKingdom})` : 'Legião do Reino'}`,
@@ -437,7 +437,7 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
         spiritualCounsel = `Descarrego de trancamento financeiro e abertura de caminhos materiais na regência do ${rulingKingdom.name} com ${exuRegente?.name || 'Exu Guardião'}.`;
       }
     } else if (definition.id === 4) {
-      // 4ª Caída: Saúde & Proteção Espiritual
+      // 4ª Caída: Saúde & Espiritualidade
       if (isPositive) {
         thematicGuidance = `Escudo vital íntegro e boa resposta de recuperação sob o axé do ${rulingKingdom.name}. A corrente do ${directionKingdom.name} sustenta a resistência física e anímica.`;
         actionRecommendation = `Preserve o vigor com disciplina corporal, sono reparador, contato com a natureza e afastamento de ambientes vampirizadores.`;

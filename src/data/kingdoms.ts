@@ -35,6 +35,7 @@ export interface KingdomData {
   principle: string;
   movement: string;
   humanField: string;
+  keyPhrase?: string;
   fundamento: string;
   whenFavorable: string[];
   whenTension: string[];
@@ -166,6 +167,7 @@ export const kingdoms: KingdomData[] = [
     principle: "Interseção",
     movement: "Escolher, abrir, fechar, redirecionar",
     humanField: "Decisões, oportunidades, negociação, estratégia",
+    keyPhrase: "A Encruzilhada conecta e exige escolha: para onde você vai direcionar seu passo?",
     fundamento: "A Encruzilhada é o território da interseção. Não é necessário transformá-la em uma abstração excessivamente filosófica: sua própria estrutura física já explica boa parte de seu fundamento. Caminhos independentes chegam ao mesmo ponto e, depois dele, podem seguir rumos diferentes. Uma estrada isolada conduz; uma encruzilhada conecta. Ela governa a liberdade de movimento, o encontro, o desencontro e a capacidade de deliberar.",
     whenFavorable: [
       "Novas possibilidades e oportunidades inesperadas",
@@ -191,7 +193,7 @@ export const kingdoms: KingdomData[] = [
     oracleCaidas7: [
       {
         caidaNumber: 1,
-        title: "1ª Caída: Personalidade & Estrutura Psíquica",
+        title: "1ª Caída: Personalidade & Estado Atual",
         items: [
           { key: "Núcleo", value: "Mente ágil, estratégica, articulada e essencialmente voltada ao movimento. O consulente enxerga atalhos, saídas laterais e múltiplas rotas onde a maioria vê apenas parede. Sua natureza detesta aprisionamento e monotonia: precisa de circulação, negociação e liberdade de escolha para manter o tônus vital." },
           { key: "Maioral +", value: "Inteligência tática afiada, diplomacia de rua, poder de improviso sob pressão, leitura rápida de intenções alheias e coragem para decidir no momento exato em que a porta se abre." },
@@ -205,7 +207,7 @@ export const kingdoms: KingdomData[] = [
       },
       {
         caidaNumber: 2,
-        title: "2ª Caída: Vida Amorosa e Sentimental",
+        title: "2ª Caída: Vida Amorosa & Sentimental",
         items: [
           { key: "Positivo", value: "Abertura franca para o diálogo, destravamento de conversas pendentes, chegada de novas possibilidades afetivas ou renovação do acordo entre o casal com liberdade e lealdade consciente." },
           { key: "Negativo", value: "Relação estacionada na encruzilhada da dúvida: triangulações, presença de terceiros interferindo, palavra ambígua, promessas contraditórias e divisão afetiva entre ficar ou partir." },
@@ -217,7 +219,7 @@ export const kingdoms: KingdomData[] = [
       },
       {
         caidaNumber: 3,
-        title: "3ª Caída: Vida Material, Trabalho e Dinheiro",
+        title: "3ª Caída: Vida Material, Trabalho & Finanças",
         items: [
           { key: "Positivo", value: "Portas comerciais se abrindo, surgimento de novas frentes de ganho, propostas de sociedade, destravamento de vendas, clientes chegando pelo movimento e êxito em negociações diretas." },
           { key: "Negativo", value: "Energia produtiva pulverizada em múltiplos projetos sem retorno financeiro real; contratos mal redigidos, intermediários desleais e perda de dinheiro por trocar o certo pelo duvidoso." },
@@ -229,7 +231,7 @@ export const kingdoms: KingdomData[] = [
       },
       {
         caidaNumber: 4,
-        title: "4ª Caída: Saúde e Espiritualidade",
+        title: "4ª Caída: Saúde & Espiritualidade",
         items: [
           { key: "Positivo", value: "Recuperação rápida do tônus vital através de mudança de ares, novos hábitos ou acerto de tratamento; proteção ativa dos guardiões de rua mantendo o corpo fechado nos deslocamentos." },
           { key: "Negativo", value: "Esgotamento nervoso por excesso de estímulos, insônia por mente acelerada, agitação constante e absorção de poeira astral acumulada nas ruas e ambientes carregados." },
@@ -240,7 +242,7 @@ export const kingdoms: KingdomData[] = [
       },
       {
         caidaNumber: 5,
-        title: "5ª Caída: Vitória e Derrota",
+        title: "5ª Caída: Vitória & Demanda",
         items: [
           { key: "Vitória", value: "Triunfo pela inteligência tática, antecipação de movimentos, mudança rápida de rota e uso certeiro da comunicação para desarmar adversários antes do embate." },
           { key: "Derrota", value: "Queda por hesitação no momento crítico, confiança em informantes falsos, armadilhas de caminho ou exposição prematura dos próprios planos." },
@@ -252,7 +254,7 @@ export const kingdoms: KingdomData[] = [
       },
       {
         caidaNumber: 6,
-        title: "6ª Caída: Destino",
+        title: "6ª Caída: Destino & Caminhos",
         items: [
           { key: "Positivo", value: "Caminhos francamente abertos para expansão, autonomia de escolha, novas alianças estratégicas e conquista de novos territórios profissionais e pessoais." },
           { key: "Negativo", value: "Risco de andar em círculos voltando sempre à mesma encruzilhada por covardia de assumir o preço de uma escolha definitiva." },
@@ -383,6 +385,7 @@ export const kingdoms: KingdomData[] = [
     principle: "Travessia",
     movement: "Atravessar, comunicar, transferir, mediar",
     humanField: "Passagem, mediação, proteção, orientação, mudança de estado",
+    keyPhrase: "O Cruzeiro atravessa e media: a barreira só é vencida quando se aceita a transição.",
     fundamento: "Cruzeiro e Encruzilhada não são sinônimos. Ritual e historicamente, cruzeiro designa um ponto marcado, referência espacial, memorial ou limiar cuja presença cria uma relação particular entre territórios. O Cruzeiro deve ser compreendido principalmente através da ideia de passagem: é o lugar onde uma condição encontra outra. Uma pessoa pode saber exatamente qual caminho escolher (Encruzilhada) e ainda assim não conseguir atravessar a barreira à sua frente; nesse momento, a questão tornou-se Cruzeiro.",
     whenFavorable: [
       "Passagem permitida e superação de barreiras difíceis",
@@ -408,7 +411,7 @@ export const kingdoms: KingdomData[] = [
     oracleCaidas7: [
       {
         caidaNumber: 1,
-        title: "1ª Caída: Personalidade & Estrutura Psíquica",
+        title: "1ª Caída: Personalidade & Estado Atual",
         items: [
           { key: "Núcleo", value: "Personalidade de fronteira, firmeza e travessia. Pessoa que carrega autoridade natural em momentos de crise, capaz de mediar extremos e sustentar o peso de transições difíceis onde outros recuam. Não teme mudanças de estado, mas exige respeito aos seus limites territoriais." },
           { key: "Maioral +", value: "Maturidade emocional, palavra de peso, resistência moral em provações severas, capacidade de impor limites justos e conduzir travessias complexas com segurança." },
@@ -422,7 +425,7 @@ export const kingdoms: KingdomData[] = [
       },
       {
         caidaNumber: 2,
-        title: "2ª Caída: Vida Amorosa e Sentimental",
+        title: "2ª Caída: Vida Amorosa & Sentimental",
         items: [
           { key: "Positivo", value: "Superação madura de uma prova difícil entre o casal; mudança concreta de patamar na relação (assumir compromisso sério, morar junto ou selar reconciliação verdadeira após crise)." },
           { key: "Negativo", value: "Vínculo aprisionado em um limbo afetivo: nem termina de vez, nem avança para um compromisso real; mágoas mal atravessadas bloqueando a entrega mútua." },
@@ -434,7 +437,7 @@ export const kingdoms: KingdomData[] = [
       },
       {
         caidaNumber: 3,
-        title: "3ª Caída: Vida Material, Trabalho e Dinheiro",
+        title: "3ª Caída: Vida Material, Trabalho & Finanças",
         items: [
           { key: "Positivo", value: "Promoção conquistada com mérito após período de prova, aprovação em processos seletivos ou judiciais, transferência vantajosa e superação de barreiras burocráticas." },
           { key: "Negativo", value: "Projetos e pagamentos retidos em entraves burocráticos, disputas de jurisdição ou território no ambiente de trabalho e sensação de carregar o peso da operação sem receber o devido retorno." },
@@ -446,7 +449,7 @@ export const kingdoms: KingdomData[] = [
       },
       {
         caidaNumber: 4,
-        title: "4ª Caída: Saúde e Espiritualidade",
+        title: "4ª Caída: Saúde & Espiritualidade",
         items: [
           { key: "Positivo", value: "Fase de virada positiva na saúde: superação de crise aguda, eficácia em tratamentos de transição e blindagem espiritual firme nas fronteiras do corpo e da casa." },
           { key: "Negativo", value: "Fadiga profunda causada por períodos prolongados de tensão, dores nas costas/articulações pelo peso suportado e guarda espiritual vulnerável a cargas atravessadas." },
@@ -457,7 +460,7 @@ export const kingdoms: KingdomData[] = [
       },
       {
         caidaNumber: 5,
-        title: "5ª Caída: Vitória e Derrota",
+        title: "5ª Caída: Vitória & Demanda",
         items: [
           { key: "Vitória", value: "Vitória pela resistência inabalável, defesa implacável do próprio território, autoridade moral e corte certeiro das investidas inimigas antes que ultrapassem seu portão." },
           { key: "Derrota", value: "Perda por permitir que opositores invadam seus limites pessoais, hesitação no meio da travessia ou desgaste por lutar em território alheio sem retaguarda." },
@@ -469,7 +472,7 @@ export const kingdoms: KingdomData[] = [
       },
       {
         caidaNumber: 6,
-        title: "6ª Caída: Destino",
+        title: "6ª Caída: Destino & Caminhos",
         items: [
           { key: "Positivo", value: "Travessia vitoriosa para um ciclo de maior maturidade, respeito, estabilidade e autoridade sobre a própria vida." },
           { key: "Negativo", value: "Risco de estagnação prolongada entre duas fases da vida por medo de encerrar o estágio anterior e assumir o novo." },
@@ -568,6 +571,7 @@ export const kingdoms: KingdomData[] = [
     principle: "Vitalidade territorial",
     movement: "Crescer, ocultar, regenerar, caçar, sobreviver",
     humanField: "Saúde, conhecimento prático, autonomia, subsistência, matéria-prima",
+    keyPhrase: "A Mata nutre e devora: o que cria raízes firmes resiste a qualquer tempestade.",
     fundamento: "A Mata não deve ser reduzida à palavra genérica 'cura'. A floresta é território de crescimento, caça, disputa, abrigo, veneno, remédio, reprodução, decomposição, ocultamento e sobrevivência. A natureza não é uma abstração boazinha: ela alimenta e mata, protege e devora, cura e envenena. Seu princípio fundamental é a vitalidade territorial — a vida que ocupa espaço, a raiz que rompe o chão e a planta que sintetiza o remédio e a toxina pela mesma capacidade bioquímica.",
     whenFavorable: [
       "Recuperação da vitalidade física e fortalecimento da saúde",
@@ -593,7 +597,7 @@ export const kingdoms: KingdomData[] = [
     oracleCaidas7: [
       {
         caidaNumber: 1,
-        title: "1ª Caída: Personalidade & Estrutura Psíquica",
+        title: "1ª Caída: Personalidade & Estado Atual",
         items: [
           { key: "Núcleo", value: "Natureza instintiva, observadora, territorial, reservada e de resistência silenciosa. O consulente não entrega sua confiança de imediato: primeiro mapeia o terreno, observa os passos alheios e constrói raízes fundas antes de se expor. Possui enorme capacidade de sobrevivência e autossuficiência." },
           { key: "Maioral +", value: "Sabedoria prática, paciência de caçador, lealdade feroz aos seus, poder de regeneração física e mental, domínio técnico e capacidade de construir patrimônio duradouro." },
@@ -607,7 +611,7 @@ export const kingdoms: KingdomData[] = [
       },
       {
         caidaNumber: 2,
-        title: "2ª Caída: Vida Amorosa e Sentimental",
+        title: "2ª Caída: Vida Amorosa & Sentimental",
         items: [
           { key: "Positivo", value: "Relação que cria raízes profundas, fidelidade instintiva, química corporal intensa, proteção mútua nas dificuldades e construção de um abrigo seguro a dois." },
           { key: "Negativo", value: "Ciúme territorial sufocante, posse, segredos guardados a sete chaves dentro da relação ou afastamento frio em que um dos parceiros se fecha no próprio silêncio." },
@@ -619,7 +623,7 @@ export const kingdoms: KingdomData[] = [
       },
       {
         caidaNumber: 3,
-        title: "3ª Caída: Vida Material, Trabalho e Dinheiro",
+        title: "3ª Caída: Vida Material, Trabalho & Finanças",
         items: [
           { key: "Positivo", value: "Crescimento orgânico e inabalável, domínio de matéria-prima ou conhecimento técnico raro, acumulação de patrimônio real (terra, imóveis, estrutura) e colheita farta a médio prazo." },
           { key: "Negativo", value: "Recursos parados ou escondidos sem girar, trabalho pesado em ambiente predatório, falta de vitrine comercial ou perda por agir sem conhecer o terreno." },
@@ -631,7 +635,7 @@ export const kingdoms: KingdomData[] = [
       },
       {
         caidaNumber: 4,
-        title: "4ª Caída: Saúde e Espiritualidade",
+        title: "4ª Caída: Saúde & Espiritualidade",
         items: [
           { key: "Positivo", value: "Forte reserva biológica, alta capacidade de regeneração celular e energética, resposta excelente a tratamentos naturais, fitoterapia e banhos de folhas frescas." },
           { key: "Negativo", value: "Intoxicação acumulada, somatização de raivas engolidas em silêncio, parasitas energéticos camuflados ou esgotamento por falta de contato com elementos naturais." },
@@ -642,7 +646,7 @@ export const kingdoms: KingdomData[] = [
       },
       {
         caidaNumber: 5,
-        title: "5ª Caída: Vitória e Derrota",
+        title: "5ª Caída: Vitória & Demanda",
         items: [
           { key: "Vitória", value: "Triunfo pela emboscada estratégica: estudar o adversário em silêncio absoluto, conhecer cada palmo do terreno e dar o bote certeiro apenas quando a vitória já está garantida." },
           { key: "Derrota", value: "Cair em armadilha por entrar de peito aberto em terreno desconhecido, subestimar um inimigo silencioso ou revelar seus recursos antes da hora." },
@@ -654,7 +658,7 @@ export const kingdoms: KingdomData[] = [
       },
       {
         caidaNumber: 6,
-        title: "6ª Caída: Destino",
+        title: "6ª Caída: Destino & Caminhos",
         items: [
           { key: "Positivo", value: "Destino de autonomia soberana, construção de patrimônio enraizado, domínio de um saber respeitado e proteção inabalável para a família." },
           { key: "Negativo", value: "Risco de envelhecer isolado, desconfiado de tudo e de todos, perdendo oportunidades de expansão por medo de sair da própria mata." },
@@ -752,6 +756,7 @@ export const kingdoms: KingdomData[] = [
     principle: "Decomposição e encerramento",
     movement: "Morrer, desfazer, transformar, nivelar",
     humanField: "Fim de ciclos, perdas, rupturas, profundidade, desapego",
+    keyPhrase: "O Cemitério ensina a verdade do tempo: existem coisas que precisam morrer para que a vida continue.",
     fundamento: "Cemitério e Almas não são o mesmo Reino. O Cemitério trabalha sobretudo com o território e os processos ligados à morte material e decomposição. As Almas trabalham com a continuidade, memória e circulação dos mortos. O Cemitério ensina uma verdade radical: existem coisas que precisam terminar. Nem todo caminho deve ser reaberto, nem toda relação deve ser recuperada, e nem tudo que morreu deve ser ressuscitado. Na matéria nada se aniquila; tudo se transmuta.",
     whenFavorable: [
       "Encerramento necessário de um ciclo esgotado",
@@ -777,7 +782,7 @@ export const kingdoms: KingdomData[] = [
     oracleCaidas7: [
       {
         caidaNumber: 1,
-        title: "1ª Caída: Personalidade & Estrutura Psíquica",
+        title: "1ª Caída: Personalidade & Estado Atual",
         items: [
           { key: "Núcleo", value: "Psique profunda, radical, seletiva e avessa a superficialidades. O consulente enxerga o esqueleto das coisas: percebe rapidamente quando uma promessa, amizade ou estrutura já está podre por dentro. Possui imensa capacidade de cortar no osso, suportar perdas severas e renascer das próprias cinzas." },
           { key: "Maioral +", value: "Lucidez implacável diante da realidade, desapego do que é inútil, autoridade silenciosa, sangue-frio em crises extremas e poder de transmutação pessoal." },
@@ -791,7 +796,7 @@ export const kingdoms: KingdomData[] = [
       },
       {
         caidaNumber: 2,
-        title: "2ª Caída: Vida Amorosa e Sentimental",
+        title: "2ª Caída: Vida Amorosa & Sentimental",
         items: [
           { key: "Positivo", value: "Morte de um padrão afetivo doentio, fim de ilusões românticas infantis e renascimento da vida amorosa em bases maduras, honestas e livres de chantagem." },
           { key: "Negativo", value: "Relacionamento clinicamente morto mantido por covardia, hábito ou dependência; frieza no leito, ressentimento enterrado e desgaste que drena a vitalidade de ambos." },
@@ -803,7 +808,7 @@ export const kingdoms: KingdomData[] = [
       },
       {
         caidaNumber: 3,
-        title: "3ª Caída: Vida Material, Trabalho e Dinheiro",
+        title: "3ª Caída: Vida Material, Trabalho & Finanças",
         items: [
           { key: "Positivo", value: "Saneamento financeiro cirúrgico: quitação definitiva de dívidas, amputação de setores ou sociedades que davam prejuízo, inventários resolvidos e reestruturação limpa." },
           { key: "Negativo", value: "Falência de projeto insustentável, perda de fonte de renda que já dava sinais de esgotamento, dívidas acumuladas apodrecendo o caixa e paralisia produtiva." },
@@ -815,7 +820,7 @@ export const kingdoms: KingdomData[] = [
       },
       {
         caidaNumber: 4,
-        title: "4ª Caída: Saúde e Espiritualidade",
+        title: "4ª Caída: Saúde & Espiritualidade",
         items: [
           { key: "Positivo", value: "Eliminação definitiva de foco infeccioso ou padrão nocivo, sucesso em procedimentos cirúrgicos/erradicadores e limpeza profunda de larvas e miasmas astrais." },
           { key: "Negativo", value: "Queda severa de vitalidade, estados depressivos, luto somatizado no corpo, rigidez articular/óssea ou vampirização por espíritos obsessores." },
@@ -826,7 +831,7 @@ export const kingdoms: KingdomData[] = [
       },
       {
         caidaNumber: 5,
-        title: "5ª Caída: Vitória e Derrota",
+        title: "5ª Caída: Vitória & Demanda",
         items: [
           { key: "Vitória", value: "Vitória pelo corte definitivo e neutralização total: secar a fonte de alimentação do conflito, sepultar a demanda na raiz e tornar-se inatingível à chantagem." },
           { key: "Derrota", value: "Destruição mútua por vingança cega, insistência em lutar uma guerra já perdida ou desgaste lento até o esgotamento total das próprias forças." },
@@ -838,7 +843,7 @@ export const kingdoms: KingdomData[] = [
       },
       {
         caidaNumber: 6,
-        title: "6ª Caída: Destino",
+        title: "6ª Caída: Destino & Caminhos",
         items: [
           { key: "Positivo", value: "Libertação profunda através do fim de um fardo antigo: o terreno fica totalmente limpo para erguer uma vida nova sobre rocha firme." },
           { key: "Negativo", value: "Deterioração progressiva se o consulente insistir por teimosia em manter de pé o que o tempo já condenou." },
@@ -930,6 +935,7 @@ export const kingdoms: KingdomData[] = [
     principle: "Continuidade dos mortos",
     movement: "Lembrar, conduzir, influenciar, reparar",
     humanField: "Ancestralidade, memória, sofrimento, vínculos antigos, herança familiar",
+    keyPhrase: "As Almas guardam o registro do sangue: o passado não some, ele educa quem sabe ouvir.",
     fundamento: "Se o Cemitério pergunta 'o que morreu?', as Almas perguntam 'o que continuou depois da morte?'. A morte física não elimina imediatamente relações, lembranças, nomes, dívidas, afetos, promessas, traumas, heranças e consequências. É esse campo de continuidade que caracteriza as Almas. Na vida familiar, esse reino revela padrões herdados: medos, silêncios, valores, conflitos e formas de amar transmitidas através de gerações.",
     whenFavorable: [
       "Proteção e bênção ancestral direta na coroa do consulente",
@@ -955,7 +961,7 @@ export const kingdoms: KingdomData[] = [
     oracleCaidas7: [
       {
         caidaNumber: 1,
-        title: "1ª Caída: Personalidade & Estrutura Psíquica",
+        title: "1ª Caída: Personalidade & Estado Atual",
         items: [
           { key: "Núcleo", value: "Mente profundamente intuitiva, memoriosa, analítica da alma humana e conectada ao peso da história. O consulente não esquece o que viveu, capta intenções não ditas no ar e carrega uma maturidade antiga, muitas vezes sentindo-se mais velho que a própria idade." },
           { key: "Maioral +", value: "Sabedoria ancestral, empatia lúcida sem ingenuidade, conselho certeiro, percepção espiritual aguçada, lealdade aos pactos de sangue e capacidade de curar dores profundas." },
@@ -969,7 +975,7 @@ export const kingdoms: KingdomData[] = [
       },
       {
         caidaNumber: 2,
-        title: "2ª Caída: Vida Amorosa e Sentimental",
+        title: "2ª Caída: Vida Amorosa & Sentimental",
         items: [
           { key: "Positivo", value: "Vínculo de alma profundo, reencontro marcado por lealdade verdadeira, cura de mágoas antigas entre o casal e construção de intimidade madura onde ambos se acolhem sem máscaras." },
           { key: "Negativo", value: "Fantasmas de ex-relacionamentos assombrando a cama atual, cobrança de dívidas afetivas passadas, saudade paralisante de quem já se foi ou repetição cega do casamento infeliz dos pais." },
@@ -981,7 +987,7 @@ export const kingdoms: KingdomData[] = [
       },
       {
         caidaNumber: 3,
-        title: "3ª Caída: Vida Material, Trabalho e Dinheiro",
+        title: "3ª Caída: Vida Material, Trabalho & Finanças",
         items: [
           { key: "Positivo", value: "Retorno de antigos clientes fiéis, valorização da reputação e da bagagem profissional acumulada, destravamento de heranças/processos antigos ou sucesso em ofícios de cura, ensino e tradição." },
           { key: "Negativo", value: "Dívidas antigas cobrando juros pesados, litígios familiares por bens, repetição de erros financeiros dos pais e bloqueio de prosperidade por crença inconsciente de não merecimento." },
@@ -993,7 +999,7 @@ export const kingdoms: KingdomData[] = [
       },
       {
         caidaNumber: 4,
-        title: "4ª Caída: Saúde e Espiritualidade",
+        title: "4ª Caída: Saúde & Espiritualidade",
         items: [
           { key: "Positivo", value: "Amparo direto das falanges de cura espiritual (Povo dos Hospitais e das Almas), diagnóstico certeiro de problema antigo e fortalecimento da paz mental." },
           { key: "Negativo", value: "Sofrimento psicossomático, angústia no peito, insônia noturna, choro sem causa aparente, absorção de dores alheias (mediunidade esponja) ou influência de espírito obsessor." },
@@ -1004,7 +1010,7 @@ export const kingdoms: KingdomData[] = [
       },
       {
         caidaNumber: 5,
-        title: "5ª Caída: Vitória e Derrota",
+        title: "5ª Caída: Vitória & Demanda",
         items: [
           { key: "Vitória", value: "Triunfo pela memória estratégica e pelo amparo dos mortos: lembrar exatamente como o inimigo age, usar a experiência acumulada e contar com a proteção invisível da ancestralidade." },
           { key: "Derrota", value: "Ser vencido pelo cansaço emocional, cair duas vezes no mesmo golpe de um inimigo antigo ou deixar que a culpa e a piedade desarmem sua guarda." },
@@ -1016,7 +1022,7 @@ export const kingdoms: KingdomData[] = [
       },
       {
         caidaNumber: 6,
-        title: "6ª Caída: Destino",
+        title: "6ª Caída: Destino & Caminhos",
         items: [
           { key: "Positivo", value: "Continuidade honrada de um legado, colheita madura de tudo o que foi plantado com sacrifício no passado e proteção espiritual vitalícia da coroa." },
           { key: "Negativo", value: "Risco grave de repetir exatamente a mesma tragédia, solidão ou fracasso vivido pelos pais ou avós se não houver tomada de consciência." },
@@ -1109,6 +1115,7 @@ export const kingdoms: KingdomData[] = [
     principle: "Circulação social",
     movement: "Atrair, persuadir, trocar, conquistar, negociar",
     humanField: "Dinheiro, sexo, arte, comércio, boemia, fama, diplomacia, visibilidade",
+    keyPhrase: "A Lira negocia o valor e o desejo: quem domina a palavra e a imagem governa a praça.",
     fundamento: "A Lira é frequentemente reduzida apenas à música ou ao cabaré, mas seu território verdadeiro é a circulação social humana. Onde houver pessoas negociando atenção, prazer, dinheiro, influência, aparência, entretenimento, informação ou prestígio, ali opera a lógica da Lira. É o reino em que alguém precisa compreender não apenas o que possui, mas como isso é percebido, valorizado e negociado pelo outro.",
     whenFavorable: [
       "Comunicação brilhante, carisma e poder magnético de atração",
@@ -1134,7 +1141,7 @@ export const kingdoms: KingdomData[] = [
     oracleCaidas7: [
       {
         caidaNumber: 1,
-        title: "1ª Caída: Personalidade & Estrutura Psíquica",
+        title: "1ª Caída: Personalidade & Estado Atual",
         items: [
           { key: "Núcleo", value: "Personalidade solar, magnética, persuasiva, estética e dotada de alta inteligência social. O consulente nasceu para brilhar em praça pública, negociar valor, despertar desejo e influenciar pessoas pela palavra, pelo charme ou pela astúcia." },
           { key: "Maioral +", value: "Carisma irresistível, oratória brilhante, tino comercial aguçado, autoestima soberana, generosidade, malandragem lúcida para sair de enrascadas e poder de realização material." },
@@ -1148,7 +1155,7 @@ export const kingdoms: KingdomData[] = [
       },
       {
         caidaNumber: 2,
-        title: "2ª Caída: Vida Amorosa e Sentimental",
+        title: "2ª Caída: Vida Amorosa & Sentimental",
         items: [
           { key: "Positivo", value: "Forte magnetismo sexual, paixão acesa, poder de conquista em alta, encontros marcantes, alegria de viver a dois e renovação do desejo e do encanto no relacionamento." },
           { key: "Negativo", value: "Relação baseada apenas em aparência, interesse ou tesão passageiro; jogos de sedução e ciúme, infidelidade, triangulações de cabaré ou vazio afetivo depois que a festa acaba." },
@@ -1160,7 +1167,7 @@ export const kingdoms: KingdomData[] = [
       },
       {
         caidaNumber: 3,
-        title: "3ª Caída: Vida Material, Trabalho e Dinheiro",
+        title: "3ª Caída: Vida Material, Trabalho & Finanças",
         items: [
           { key: "Positivo", value: "Ouro em circulação acelerada: explosão de vendas, novos clientes atraídos pelo seu nome, contratos publicitários/comerciais lucrativos, comissões altas e prestígio no mercado." },
           { key: "Negativo", value: "Dinheiro que entra pela porta da frente e sai pelo ralo da vaidade; ostentação sem caixa, calotes de clientes sedutores, apostas arriscadas ou golpes comerciais." },
@@ -1172,7 +1179,7 @@ export const kingdoms: KingdomData[] = [
       },
       {
         caidaNumber: 4,
-        title: "4ª Caída: Saúde e Espiritualidade",
+        title: "4ª Caída: Saúde & Espiritualidade",
         items: [
           { key: "Positivo", value: "Alto tônus vital, libido saudável, entusiasmo, recuperação do ânimo, brilho pessoal restaurado e fortalecimento da autoconfiança." },
           { key: "Negativo", value: "Desgaste por excessos da noite (álcool, fumo, noitadas, compulsões alimentares ou sexuais), estresse por exposição pública e inveja direta lançada sobre sua aparência e brilho." },
@@ -1183,7 +1190,7 @@ export const kingdoms: KingdomData[] = [
       },
       {
         caidaNumber: 5,
-        title: "5ª Caída: Vitória e Derrota",
+        title: "5ª Caída: Vitória & Demanda",
         items: [
           { key: "Vitória", value: "Vitória pela diplomacia afiada, domínio da narrativa pública, alianças com pessoas de poder, poder do ouro e charme que desarma o inimigo na própria mesa de negociação." },
           { key: "Derrota", value: "Queda por escândalo público, fofoca difamatória, soberba de achar que já ganhou, golpe de estelionatário ou armadilha armada através de sedução/interesse." },
@@ -1195,7 +1202,7 @@ export const kingdoms: KingdomData[] = [
       },
       {
         caidaNumber: 6,
-        title: "6ª Caída: Destino",
+        title: "6ª Caída: Destino & Caminhos",
         items: [
           { key: "Positivo", value: "Ascensão ao protagonismo: caminho de riqueza, reconhecimento público, liderança social, sucesso artístico/comercial e vida farta." },
           { key: "Negativo", value: "Risco de construir um castelo de vitrine sem alicerce, terminando cercado de interesseiros quando a maré financeira oscilar." },
@@ -1287,6 +1294,7 @@ export const kingdoms: KingdomData[] = [
     principle: "Fluxo",
     movement: "Movimentar, transportar, dissolver, renovar, expandir",
     humanField: "Viagens, distância, emoções, comércio exterior, adaptação, novos ciclos",
+    keyPhrase: "A Praia é a fronteira viva da maré: o que é rígido quebra, o que flui chega ao destino.",
     fundamento: "A água não permanece estática: ela evapora, cai, corre, infiltra, desemboca e retorna. O Reino da Praia é fundamentalmente um reino de fluxo e deslocamento. A praia é uma fronteira viva: não é inteiramente terra nem inteiramente mar, mas margem cujo desenho muda com o ritmo das marés. Isso a torna o símbolo primordial da adaptação, da despedida, da chegada, das trocas distantes e da dissolução do que estava cristalizado.",
     whenFavorable: [
       "Expansão de horizontes e oportunidades vindas de longe",
@@ -1312,7 +1320,7 @@ export const kingdoms: KingdomData[] = [
     oracleCaidas7: [
       {
         caidaNumber: 1,
-        title: "1ª Caída: Personalidade & Estrutura Psíquica",
+        title: "1ª Caída: Personalidade & Estado Atual",
         items: [
           { key: "Núcleo", value: "Natureza oceânica, adaptável, emocionalmente intensa, livre e em constante movimento. O consulente contorna obstáculos como a água contorna a rocha: não suporta estagnação nem amarras rígidas, possuindo enorme capacidade de renovação e visão além do horizonte." },
           { key: "Maioral +", value: "Fluidez emocional, resiliência para se reinventar em qualquer lugar, intuição profunda, magnetismo envolvente, mente aberta ao mundo e capacidade de lavar mágoas sem petrificar." },
@@ -1326,7 +1334,7 @@ export const kingdoms: KingdomData[] = [
       },
       {
         caidaNumber: 2,
-        title: "2ª Caída: Vida Amorosa e Sentimental",
+        title: "2ª Caída: Vida Amorosa & Sentimental",
         items: [
           { key: "Positivo", value: "Renovação emocional profunda, lavagem de mágoas antigas, romance que ganha frescor, viagens a dois ou encontro apaixonante com alguém de fora do seu círculo habitual." },
           { key: "Negativo", value: "Relacionamento em regime de maré (idas e vindas intermináveis), instabilidade afetiva, distância física esfriando o laço ou parceiro que escorrega e foge de compromissos firmes." },
@@ -1338,7 +1346,7 @@ export const kingdoms: KingdomData[] = [
       },
       {
         caidaNumber: 3,
-        title: "3ª Caída: Vida Material, Trabalho e Dinheiro",
+        title: "3ª Caída: Vida Material, Trabalho & Finanças",
         items: [
           { key: "Positivo", value: "Expansão de negócios para além das fronteiras locais: comércio digital, importação/exportação, logística, turismo, mudanças de cidade vantajosas e fluxo intenso de capital." },
           { key: "Negativo", value: "Renda oscilando em marés de fartura seguidas de seca, dinheiro que escorre sem reserva, negócios sem base fixa ou prejuízos com transporte e distância." },
@@ -1350,7 +1358,7 @@ export const kingdoms: KingdomData[] = [
       },
       {
         caidaNumber: 4,
-        title: "4ª Caída: Saúde e Espiritualidade",
+        title: "4ª Caída: Saúde & Espiritualidade",
         items: [
           { key: "Positivo", value: "Purificação fluídica intensa, descarrego emocional completo, melhora na circulação de líquidos/hormônios e renovação da aura pelo sal e pelo vento do mar." },
           { key: "Negativo", value: "Retenção de líquidos, oscilações emocionais bruscas, tonturas, labirintite, cansaço por excesso de deslocamento ou absorção de cargas densas em ambientes úmidos." },
@@ -1361,7 +1369,7 @@ export const kingdoms: KingdomData[] = [
       },
       {
         caidaNumber: 5,
-        title: "5ª Caída: Vitória e Derrota",
+        title: "5ª Caída: Vitória & Demanda",
         items: [
           { key: "Vitória", value: "Vitória pela fluidez e pelo impacto da maré: não oferecer alvo fixo ao inimigo, contornar a barreira com agilidade ou varrer a oposição como onda de tempestade." },
           { key: "Derrota", value: "Perder o pé em terreno movediço (lodo), deixar-se levar pela tempestade emocional do adversário ou fugir da disputa por falta de firmeza." },
@@ -1373,7 +1381,7 @@ export const kingdoms: KingdomData[] = [
       },
       {
         caidaNumber: 6,
-        title: "6ª Caída: Destino",
+        title: "6ª Caída: Destino & Caminhos",
         items: [
           { key: "Positivo", value: "Horizontes amplos, mudanças geográficas felizes, conexões internacionais ou interestaduais, liberdade de movimento e renovação completa de ciclo." },
           { key: "Negativo", value: "Destino de eterno viajante sem porto: começar tudo de novo em vários lugares sem jamais consolidar casa ou patrimônio." },
