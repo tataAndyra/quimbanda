@@ -12,6 +12,9 @@ import { herbsPart9 } from "./herbs_part9";
 import { herbsPart10 } from "./herbs_part10";
 import { herbsPart11 } from "./herbs_part11";
 import { herbsPart12 } from "./herbs_part12";
+import { herbsPart13 } from "./herbs_part13";
+import { herbsPart14 } from "./herbs_part14";
+import { herbsPart15 } from "./herbs_part15";
 
 export * from "./types";
 
@@ -1770,6 +1773,9 @@ const mergedHerbs: Herb[] = [
   ...herbsPart10,
   ...herbsPart11,
   ...herbsPart12,
+  ...herbsPart13,
+  ...herbsPart14,
+  ...herbsPart15,
 ];
 
 function cleanLiturgicalText(text: string): string {
