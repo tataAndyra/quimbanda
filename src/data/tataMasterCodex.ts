@@ -162,74 +162,46 @@ export const YPYKUERA_INTELLIGENCE_CODEX: {
 // ============================================================================
 export const CAIDA_FOUR_STATE_MATRIX: Record<number, CaidaFourStateMatrix> = {
   1: {
-    plusCara:
-      "CABEÇA ALINHADA NO ASTRAL (+ CARA): A intuição do consulente está afiada e os guardiões já estão soprando a direção certa nos pensamentos e sonhos. Não há nuvem obsessiva sobre a coroa: o que o espírito sente é aviso real e deve ser ouvido.",
-    plusCoroa:
-      "COMANDO PRÁTICO E PULSO FIRME (+ COROA): Mente fria, estratégica e lúcida no mundo físico. O consulente está com a rédea da própria vida nas mãos, tomando decisões concretas acertadas e impondo respeito pela postura.",
-    minusCara:
-      "PERTURBAÇÃO ASTRAL NA CABEÇA (− CARA): Há fumaça espiritual, projeção de feitiço sobre o juízo, olho-gordo ou espírito obsessor soprando confusão, insônia, medo e pensamentos repetitivos que não pertencem ao consulente.",
-    minusCoroa:
-      "AUTOSSABOTAGEM E ERRO DE CONDUTA (− COROA): O trancamento nasce da própria cabeça do consulente na matéria — teimosia, impulsividade, boca aberta antes da hora, desorganização ou insistência num erro prático."
+    plusCara: "Cabeça alinhada no astral. Intuição clara e guardiões orientando.",
+    plusCoroa: "Comando prático. Decisões acertadas e postura firme.",
+    minusCara: "Perturbação astral. Confusão, insônia ou influência externa.",
+    minusCoroa: "Autossabotagem. Impulsividade e erros de conduta."
   },
   2: {
-    plusCara:
-      "CONEXÃO MAGNÉTICA E ALIANÇA ESPIRITUAL (+ CARA): Há sintonia verdadeira de espírito, proteção da guarda sobre o vínculo e encantamento magnético limpo favorecendo a união, a sedução e a lealdade.",
-    plusCoroa:
-      "ESTABILIDADE E RECIPROCIDADE CONCRETA (+ COROA): Relação ou parceria firmada em atitudes reais, presença física, desejo correspondido e construção prática sob o mesmo teto ou propósito.",
-    minusCara:
-      "AMARRAÇÃO, INVEJA AFETIVA OU SOMBRA ESPIRITUAL (− CARA): Interferência oculta sobre a vida amorosa — feitiço passional, olho-gordo sobre o casal, carga de ex-parceiro ou espírito obsessor provocando brigas repentinas e esfriamento sem motivo.",
-    minusCoroa:
-      "DESGASTE REAL, TRAIÇÃO OU RELAÇÃO DESIGUAL (− COROA): O problema afetivo é concreto e comportamental — falta de respeito, mentira, frieza, dependência emocional ou parceria já morta que o consulente insiste em carregar."
+    plusCara: "Aliança espiritual. Magnetismo limpo e proteção sobre o vínculo.",
+    plusCoroa: "Estabilidade concreta. Reciprocidade e construção prática.",
+    minusCara: "Interferência oculta. Amarração ou inveja afetiva.",
+    minusCoroa: "Desgaste real. Falta de respeito ou relação esgotada."
   },
-  3: {
-    plusCara:
-      "CAMINHO DE OURO ABERTO NO INVISÍVEL (+ CARA): A guarda já destrancou as portas no astral; oportunidades, clientes, intuições de negócio e chamados profissionais estão sendo atraídos magneticamente para as mãos do consulente.",
-    plusCoroa:
-      "FATURAMENTO, CONTRATO E COLHEITA FÍSICA (+ COROA): Dinheiro vivo entrando, trabalho produtivo, negócio bem estruturado e avanço patrimonial sólido pela competência e execução direta na praça.",
-    minusCara:
-      "TRANCAMENTO ESPIRITUAL DE PORTA E OLHO-GORDO COMERCIAL (− CARA): Há inveja pesada, praga ou trabalho arriado para secar o faturamento, afastar clientes e fazer o dinheiro sumir como água entre os dedos.",
-    minusCoroa:
-      "SANGRIA FINANCEIRA E ERRO DE GESTÃO (− COROA): O bloqueio material vem de sociedade mal escolhida, desorganização financeira, dívida impensada, contrato mal assinado ou estagnação prática no trabalho."
+   3: {
+    plusCara: "Portas abertas no astral. Oportunidades em caminho.",
+    plusCoroa: "Faturamento e contratos concretos.",
+    minusCara: "Trancamento espiritual. Olho-gordo comercial.",
+    minusCoroa: "Sangria financeira. Erro de gestão ou sociedade ruim."
   },
-  4: {
-    plusCara:
-      "ESCUDO BIOENERGÉTICO BLINDADO (+ CARA): O duplo espiritual e o Ngunzo vital estão fechados contra vampirismo, mantendo o sono reparador, o ânimo elevado e a proteção da guarda sobre o corpo.",
-    plusCoroa:
-      "VIGOR FÍSICO E RECUPERAÇÃO ORGÂNICA (+ COROA): Corpo resistente, sangue forte e excelente resposta a tratamentos físicos, exercícios e cuidados de saúde no plano terreno.",
-    minusCara:
-      "DRENAGEM VITAL E CARGA NO CORPO (− CARA): Miasma espiritual, espírito obsessor ou feitiço desceu para a carne — causando exaustão súbita, peso na nuca e costas, insônia ou dores que os exames clínicos não explicam. Exige Troca Vital no chão.",
-    minusCoroa:
-      "DESGASTE BIOLÓGICO E ALERTA ORGÂNICO (− COROA): O corpo físico está cobrando no plano material — estresse acumulado, inflamação, negligência com a saúde ou falta de descanso. Exige cuidado médico imediato aliado ao banho de recomposição."
+   4: {
+    plusCara: "Escudo bioenergético. Proteção e sono reparador.",
+    plusCoroa: "Vigor físico. Boa resposta aos cuidados.",
+    minusCara: "Drenagem vital. Exaustão com origem oculta.",
+    minusCoroa: "Desgaste biológico. Exige atenção médica e descanso."
   },
   5: {
-    plusCara:
-      "SENTINELAS EM GUARDA E VITÓRIA OCULTA (+ CARA): A tronqueira espiritual já interceptou e neutralizou as maldades enviadas antes que tocassem o consulente. Os guardiões estão vencendo a guerra no astral.",
-    plusCoroa:
-      "SUPREMACIA EM DISPUTAS E PROCESSOS (+ COROA): Vitória concreta sobre concorrentes, causas judiciais, disputas de território ou adversários declarados no mundo físico.",
-    minusCara:
-      "DEMANDA ATIVA E FEITIÇARIA ENVIADA (− CARA): Alerta vermelho de guerra espiritual: há trabalho feito, projeção mental maligna, praga ou espírito mandado atacando diretamente a vida do consulente. Exige Ebó de Corte e Virada de Ponto imediata.",
-    minusCoroa:
-      "INIMIGO DECLARADO, TRAIÇÃO E ARMADILHA TERRENA (− COROA): O ataque vem de gente viva e próxima — falsos amigos, sócios desleais, calúnia profissional, perseguição jurídica ou emboscada prática. Feche a boca e corte o acesso dos traidores."
+    plusCara: "Guarda vitoriosa. Emboscadas neutralizadas.",
+    plusCoroa: "Vitória em disputas concretas.",
+    minusCara: "Demanda ativa. Feitiçaria ou projeção maligna.",
+    minusCoroa: "Inimigo declarado. Traição ou armadilha terrena."
   },
   6: {
-    plusCara:
-      "ESTRADA DESTRANCADA PELA ESPIRITUALIDADE (+ CARA): O destino à frente já foi preparado pelos guardiões; sincronicidades, avisos e encontros decisivos guiarão o próximo ciclo com segurança.",
-    plusCoroa:
-      "EXPANSÃO MATERIAL E MUDANÇA VITORIOSA (+ COROA): Caminho físico aberto para viagens, mudanças de casa/cidade, novos contratos, promoções e crescimento sólido no curto e médio prazo.",
-    minusCara:
-      "ARMADILHA ASTRAL NO CAMINHO FUTURO (− CARA): Há uma sombra ou trancamento plantado à frente tentando desviar o consulente do seu destino ou atrasar sua virada de ciclo. Exige limpeza preventiva de estrada.",
-    minusCoroa:
-      "RISCO DE PASSO EM FALSO NA MATÉRIA (− COROA): Se o consulente avançar no impulso ou repetir a mesma estratégia velha, cairá em prejuízo concreto. É preciso corrigir a rota prática antes de assinar ou mudar."
+    plusCara: "Estrada preparada. Guias abertos à frente.",
+    plusCoroa: "Expansão material e mudança favorável.",
+    minusCara: "Armadiha no caminho futuro.",
+    minusCoroa: "Risco de passo em falso. Corrigir rota antes de agir."
   },
   7: {
-    plusCara:
-      "ALIANÇA DE COROA E BÊNÇÃO DOS BAKULU (+ CARA): Os antepassados de sangue (Ypykuéra/Bakulu) e os Guardiões de Raiz (Exu e Pombagira de Coroa) estão de pé, confirmando o chamado espiritual, a mediunidade e a proteção sobre o destino.",
-    plusCoroa:
-      "HERANÇA DE FORÇA E SUSTENTAÇÃO DE FAMÍLIA (+ COROA): A força da raiz ancestral sustenta o chão material do consulente — protegendo a casa, o patrimônio, a honra do nome e a sobrevivência digna na Terra.",
-    minusCara:
-      "COBRANÇA DE RAIZ ANCESTRAL OU GUARDIÃO (− CARA): Há pendência séria no fundamento espiritual — guardião de coroa esquecido, promessa não cumprida ou espírito familiar antigo (Anguéra) em sofrimento cobrando luz e ordem na mesa.",
-    minusCoroa:
-      "MALDIÇÃO HEREDITÁRIA E REPETIÇÃO DE CICLO FAMILIAR (− COROA): O consulente está repetindo na carne e no bolso a mesma sina dolorosa dos antepassados (ciclos de falência, abandono, vício ou divisão familiar). Exige corte de herança de atraso na raiz."
+    plusCara: "Aliança com ancestrais. Proteção de raiz.",
+    plusCoroa: "Sustentação familiar e patrimonial.",
+    minusCara: "Cobrança ancestral. Pendência de fundamento.",
+    minusCoroa: "Ciclo hereditário. Repetição de padrão familiar."
   }
 };
 

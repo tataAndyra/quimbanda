@@ -907,14 +907,14 @@ export function generateCrossedTableSynthesis(
   let overallVerdictTitle = '';
   let overallVerdictSummary = '';
   if (posCount >= 5) {
-    overallVerdictTitle = `Mesa de Caminhos Abertos e Soberania (${posCount}/7 Positivas)`;
-    overallVerdictSummary = `A maioria das portas respondeu em Maioral Positivo (+). A teia espiritual do consulente encontra-se com forte sustentação para avanço, exigindo apenas firmeza de alimentação nos pontos abertos e correção pontual nas ${negCount} caída(s) em tensão.`;
+    overallVerdictTitle = `Mesa Aberta e Sustentada (${posCount}/7 Positivas)`;
+    overallVerdictSummary = `Maioria das portas abertas. ${posCount === 7 ? 'Todos os setores respondem favoravelmente.' : `Correção pontual apenas onde há alerta (${negCount} caída(s)).`}`;
   } else if (posCount >= 3) {
-    overallVerdictTitle = `Mesa de Disputa e Encruzilhada Crítica (${posCount} Positivas × ${negCount} Negativas)`;
-    overallVerdictSummary = `O jogo revela um campo em disputa ativa: existem portas abertas que sustentam o consulente, mas há travas reais (${negCount} caídas em Maioral Negativo) que drenam parte da força e exigem macumba de corte antes de novos passos arriscados.`;
+    overallVerdictTitle = `Mesa em Disputa (${posCount} Positivas × ${negCount} Negativas)`;
+    overallVerdictSummary = `Portas abertas coexistem com travas reais (${negCount} caída(s) em Maioral Negativo). Priorizar corte antes de novos empreendimentos.`;
   } else {
-    overallVerdictTitle = `Mesa sob Demanda Pesada e Trancamento (${negCount}/7 Negativas)`;
-    overallVerdictSummary = `Alerta sacerdotal severo: a mesa respondeu com predominância de Maioral Negativo (−). Não é momento de improviso nem de expor planos; a prioridade absoluta é executar sacudimento, trabalho de corte e fechamento de corpo antes de qualquer empreitada.`;
+    overallVerdictTitle = `Mesa com Trancamento (${negCount}/7 Negativas)`;
+    overallVerdictSummary = `Predomínio de bloqueios. Prioridade: sacudimento, corte e fechamento de corpo antes de qualquer passo.`;
   }
 
   // 2. Cruzamento 1ª Caída (Cabeça) × 5ª Caída (Demanda)
@@ -925,17 +925,17 @@ export function generateCrossedTableSynthesis(
   };
 
   if (c1.maioral === 'negative' && c5.maioral === 'positive') {
-    headVsDemandDiagnosis.badge = 'CAUSA INTERNA / AUTOSSABOTAGEM';
-    headVsDemandDiagnosis.analysis = `A 1ª Caída (Personalidade em ${k1.name}) caiu em Negativo (−), enquanto a 5ª Caída (Demandas em ${k5.name}) respondeu Positiva (+). Regra de Mesa Ka'auna: o maior inimigo do consulente hoje NÃO é feitiço externo, é a própria cabeça (${isCoinSpiritual(c1.coin) ? 'perturbação emocional/mediúnica interna' : 'atitude precipitada, teimosia e desorganização prática'}). A guarda contra terceiros está de pé, mas o próprio consulente vem abrindo brechas por conduta ou mente instável.`;
+    headVsDemandDiagnosis.badge = 'CAUSA INTERNA';
+    headVsDemandDiagnosis.analysis = `Cabeça em ${k1.name} negativa; demanda em ${k5.name} positiva. O maior bloqueio vem da própria conduta/mente (${isCoinSpiritual(c1.coin) ? 'perturbação interna' : 'impulsividade'}), não de ataque externo.`;
   } else if (c1.maioral === 'positive' && c5.maioral === 'negative') {
-    headVsDemandDiagnosis.badge = 'ATAQUE EXTERNO / DEMANDA ATIVA';
-    headVsDemandDiagnosis.analysis = `A 1ª Caída (Personalidade em ${k1.name}) está Positiva (+), provando que o consulente está lúcido e tentando agir certo, mas a 5ª Caída (Guerra em ${k5.name}) caiu em Negativo (−) na face ${isCoinSpiritual(c5.coin) ? 'Cara (feitiçaria enviada, olho-gordo pesado ou espírito obsessor mandado)' : 'Coroa (traição concreta, perseguição profissional ou inimigo declarado)'}. O atraso não é culpa da mente do consulente: há oposição externa real que precisa ser cortada na raiz com a macumba da 5ª Caída.`;
+    headVsDemandDiagnosis.badge = 'ATAQUE EXTERNO';
+    headVsDemandDiagnosis.analysis = `Cabeça lúcida em ${k1.name}, mas demanda ativa em ${k5.name} (${isCoinSpiritual(c5.coin) ? 'feitiçaria/olho-gordo' : 'traição/perseguição'}). Necessário corte específico.`;
   } else if (c1.maioral === 'negative' && c5.maioral === 'negative') {
-    headVsDemandDiagnosis.badge = 'ALERTA MÁXIMO: DUPLA VULNERABILIDADE';
-    headVsDemandDiagnosis.analysis = `Tanto a 1ª Caída (Cabeça em ${k1.name}) quanto a 5ª Caída (Demanda em ${k5.name}) responderam em Negativo (−). Isso indica que a carga externa ou feitiçaria encontrou a guarda mental/espiritual do consulente fragilizada e já infiltrou seus pensamentos e decisões. É obrigatório fazer primeiro a macumba de corte da 5ª Caída e, no mesmo ciclo, o sacudimento e firmeza de cabeça da 1ª Caída.`;
+    headVsDemandDiagnosis.badge = 'VULNERABILIDADE DUPLA';
+    headVsDemandDiagnosis.analysis = `Cabeça e demanda em negativo. Carga externa encontra brecha. Priorizar corte da 5ª Caída e limpeza da 1ª Caída.`;
   } else {
-    headVsDemandDiagnosis.badge = 'GUARDA BLINDADA E LUCIDEZ';
-    headVsDemandDiagnosis.analysis = `Tanto a 1ª Caída (${k1.name}) quanto a 5ª Caída (${k5.name}) responderam em Maioral Positivo (+). A cabeça está centrada e a tronqueira de defesa está vencendo as oposições. Mantenha o silêncio estratégico e alimente a guarda para preservar essa superioridade.`;
+    headVsDemandDiagnosis.badge = 'GUARDA FIRME';
+    headVsDemandDiagnosis.analysis = `Cabeça e defesa em positivo. Tronqueira ativa. Manter sigilo e firmeza.`;
   }
 
   // 3. Cruzamento 4ª Caída (Saúde/Corpo) × 5ª Caída (Demanda)
@@ -945,11 +945,11 @@ export function generateCrossedTableSynthesis(
   };
 
   if (c4.maioral === 'negative' && c5.maioral === 'negative') {
-    bodyAndHealthDiagnosis.analysis = `A tensão da 5ª Caída já desceu para o corpo na 4ª Caída (${oracleKingdoms[c4.openCowries].name} em −, Moeda em ${isCoinSpiritual(c4.coin) ? 'Cara: vampirismo espiritual, insônia, peso nas costas e drenagem de força vital' : 'Coroa: somatização física, exaustão nervosa e queda de imunidade'}). O trabalho de troca vital na 4ª Caída e os banhos de descarrego do pescoço para baixo são urgentes.`;
+    bodyAndHealthDiagnosis.analysis = `Demanda já somatizou no corpo (${oracleKingdoms[c4.openCowries].name}, ${isCoinSpiritual(c4.coin) ? 'vampirismo/insônia' : 'exaustão/queda de imunidade'}). Troca vital e descarrego urgentes.`;
   } else if (c4.maioral === 'negative') {
-    bodyAndHealthDiagnosis.analysis = `Mesmo sem demanda externa vitoriosa na 5ª Caída, a 4ª Caída (${oracleKingdoms[c4.openCowries].name}) acusa queda de vitalidade (${isCoinSpiritual(c4.coin) ? 'desalinhamento energético e fadiga espiritual' : 'desgaste físico por excesso de tensão e falta de cuidado corporal'}). Requer banho de recomposição e atenção à saúde física.`;
+    bodyAndHealthDiagnosis.analysis = `Queda de vitalidade em ${oracleKingdoms[c4.openCowries].name} (${isCoinSpiritual(c4.coin) ? 'drenagem energética' : 'desgaste físico'}). Banho de recomposição e cuidado com saúde.`;
   } else {
-    bodyAndHealthDiagnosis.analysis = `A 4ª Caída (${oracleKingdoms[c4.openCowries].name}) respondeu Positiva (+), confirmando que o escudo vital do corpo está íntegro e resistindo bem às pressões do momento.`;
+    bodyAndHealthDiagnosis.analysis = `Corpo com escudo íntegro em ${oracleKingdoms[c4.openCowries].name}.`;
   }
 
   // 4. Cruzamento 2ª Caída (Amor) × 3ª Caída (Ouro/Trabalho)
@@ -959,13 +959,13 @@ export function generateCrossedTableSynthesis(
   };
 
   if (c2.maioral === 'negative' && c3.maioral === 'negative') {
-    loveAndGoldDiagnosis.analysis = `Há um bloqueio simultâneo no campo afetivo (${oracleKingdoms[c2.openCowries].name}) e no fluxo financeiro (${oracleKingdoms[c3.openCowries].name}). Desgastes emocionais e conflitos íntimos estão drenando a força produtiva e travando a entrada de dinheiro. Não misture decisões passionais com patrimônio e limpe ambos os setores.`;
+    loveAndGoldDiagnosis.analysis = `Bloqueio em afetos (${oracleKingdoms[c2.openCowries].name}) e finanças (${oracleKingdoms[c3.openCowries].name}). Desgastes emocionais drenam o fluxo. Limpar ambos os setores.`;
   } else if (c2.maioral === 'negative' && c3.maioral === 'positive') {
-    loveAndGoldDiagnosis.analysis = `Os caminhos de trabalho e dinheiro (3ª Caída em ${oracleKingdoms[c3.openCowries].name} +) estão favoráveis, mas a vida afetiva (2ª Caída em ${oracleKingdoms[c2.openCowries].name} −) exige cautela. Vigie para que turbulências amorosas, ciúmes ou parcerias instáveis não venham sabotar sua prosperidade material.`;
+    loveAndGoldDiagnosis.analysis = `Finanças abertas em ${oracleKingdoms[c3.openCowries].name}, mas afetos em ${oracleKingdoms[c2.openCowries].name} exigem cautela para não sabotar a prosperidade.`;
   } else if (c2.maioral === 'positive' && c3.maioral === 'negative') {
-    loveAndGoldDiagnosis.analysis = `O campo afetivo e magnético (2ª Caída em ${oracleKingdoms[c2.openCowries].name} +) oferece apoio e aliança, mas o setor financeiro/profissional (3ª Caída em ${oracleKingdoms[c3.openCowries].name} −) exige trabalho de destravamento de porta e corte de olho-gordo comercial.`;
+    loveAndGoldDiagnosis.analysis = `Afetos abertos em ${oracleKingdoms[c2.openCowries].name} oferecem apoio, mas finanças em ${oracleKingdoms[c3.openCowries].name} precisam de destravamento.`;
   } else {
-    loveAndGoldDiagnosis.analysis = `Alinhamento raro e poderoso: tanto o campo afetivo (2ª Caída em ${oracleKingdoms[c2.openCowries].name}) quanto o financeiro (3ª Caída em ${oracleKingdoms[c3.openCowries].name}) responderam abertos (+). Momento propício para firmar alianças, fechar contratos e expandir conquistas.`;
+    loveAndGoldDiagnosis.analysis = `Afetos e finanças abertos simultaneamente. Bom para alianças e contratos.`;
   }
 
   // 5. Eco de Coroa: 7ª Caída (Raiz) × 1ª Caída (Cabeça) × 6ª Caída (Destino)
@@ -988,21 +988,13 @@ export function generateCrossedTableSynthesis(
   const guardiansNames = `${resolvedExuName} e ${resolvedPombagiraName}`;
 
   if (sameRootAsHead && sameRootAsDestiny) {
-    ancestralCrownEcho.analysis = `CONFIRMAÇÃO TRIPLA DE COROA: O movimento da 7ª Caída (${k7.name} ➔ ${k7Target.name}) conecta-se diretamente tanto à 1ª Caída (Cabeça em ${k1.name}) quanto à 6ª Caída (Destino em ${k6.name}). Isso indica na tábua Ypykuéra que ${guardiansNames} estão conduzindo diretamente a mente e o destino do consulente. ${c7.maioral === 'positive' ? 'A linhagem ancestral está abençoando e abrindo a estrada.' : 'A pendência ou herança familiar precisa ser apaziguada para liberar todo o destino.'}`;
+    ancestralCrownEcho.analysis = `${guardiansNames} conduzem mente e destino. 7ª Caída em ${k7.name} → ${k7Target.name} conecta com 1ª (${k1.name}) e 6ª (${k6.name}). ${c7.maioral === 'positive' ? 'Linhagem abençoando.' : 'Pendências a apaziguar.'}`;
   } else if (sameRootAsHead) {
-    const connectionExplain =
-      c7.openCowries === c1.openCowries
-        ? `A 7ª Caída e a 1ª Caída responderam no mesmo Reino (${k7.name})`
-        : `A 7ª Caída (${k7.name}) aponta seu Tridente diretamente para o Reino da 1ª Caída (${k1.name})`;
-    ancestralCrownEcho.analysis = `LIGAÇÃO ENTRE CABEÇA E RAIZ ANCESTRAL: ${connectionExplain}. Isso mostra que a mente e a intuição atual do consulente estão sendo diretamente influenciadas pela sua ancestralidade e pela guarda de ${guardiansNames}. ${c7.maioral === 'positive' ? 'Mantenha sua conexão e respeito aos seus Guardiões para sustentar essa clareza.' : 'É preciso limpar as dores herdadas do sangue familiar (7ª Caída em −) para que sua mente recupere a paz.'}`;
+    ancestralCrownEcho.analysis = `Cabeça ligada à raiz ancestral via ${guardiansNames}. ${c7.maioral === 'positive' ? 'Clareza sustentada.' : 'Limpar dores herdadas.'}`;
   } else if (sameRootAsDestiny) {
-    const connectionExplain =
-      c7.openCowries === c6.openCowries
-        ? `A 7ª Caída e a 6ª Caída responderam no mesmo Reino (${k7.name})`
-        : `A 7ª Caída (${k7.name}) aponta seu Tridente para o Reino do Destino na 6ª Caída (${k6.name})`;
-    ancestralCrownEcho.analysis = `CONVERGÊNCIA DE DESTINO E ANCESTRALIDADE: ${connectionExplain}, sob a tutela direta de ${guardiansNames}. O próximo ciclo da vida do consulente é um cumprimento e resgate de missão ancestral.`;
+    ancestralCrownEcho.analysis = `Destino ligado à ancestralidade sob ${guardiansNames}. Ciclo de resgate.`;
   } else {
-    ancestralCrownEcho.analysis = `A 7ª Caída revela que a raiz espiritual repousa no cruzamento de ${k7.name} com ${k7Target.name}, sob a regência de ${guardiansNames}. ${c7.maioral === 'positive' ? 'Os antepassados da linhagem (Bakulu) e os Guardiões de Coroa dão sustentação firme à caminhada.' : 'A 7ª Caída em Negativo (−) adverte que há pendências ancestrais, promessas antigas ou padrões familiares não resolvidos que precisam de trabalho de limpeza e firmeza na raiz.'}`;
+    ancestralCrownEcho.analysis = `Raiz em ${k7.name} → ${k7Target.name}, regida por ${guardiansNames}. ${c7.maioral === 'positive' ? 'Sustentação ancestral.' : 'Pendências familiares a resolver.'}`;
   }
 
   // 6. Ordem de Prioridade Litúrgica (3 Passos)

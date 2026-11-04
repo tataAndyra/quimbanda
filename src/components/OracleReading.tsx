@@ -191,22 +191,18 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
 
       clientLines.push(
         `\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
-        `🕯️ *RECOMENDAÇÕES GERAIS, CUIDADOS DIÁRIOS, BANHOS E COMO SE CONECTAR DE VERDADE*`,
-        `• *Como Conversar e Firmar Seus Guardiões em Casa:* Toda segunda-feira, após o banho, saúde em voz firme: *"Laroyê ${exuRaiz}! Mojubá ${pombagiraRaiz}!"*. Fale com sinceridade, sem medo e sem palavras decoradas. Exu e Pombagira **são os seus Ancestrais e Guardiões**: se você tem um **local apropriado, limpo e respeitoso dentro de casa** (um espaço reservado ou altar — apenas evitando o banheiro), **pode e deve sim** colocar 1 copo de água, 1 dose da bebida deles e acender 1 vela em pires seguro dentro do seu lar.`,
-        `• *Cuidados Diários (Lei do Segredo):* Não conte seus planos financeiros, amorosos nem seus cuidados espirituais para ninguém antes de se realizarem.`,
-        `• ⚠️ *Aviso de Cuidado com as Ervas (Urtiga, Aroeira, Pinhão-Roxo, Mamona, Pimenta):* Uso exclusivamente externo (jamais ingerir). Folhas como **Urtiga** possuem pelos urticantes que queimam e coçam a pele, e **Aroeira / Pinhão-Roxo** podem causar alergia em peles sensíveis. Escolha apenas 3 ervas seguras da lista; se usar folha brava/urticante, ferva bem pouca quantidade e coe obrigatoriamente em pano fino ou filtro de papel, ou substitua por outra erva se tiver pele sensível/alergia.`,
+        `🕯️ *ORIENTAÇÕES PRÁTICAS*`,
+        `• *Guardiões:* Saudação simples: *"Laroyê ${exuRaiz}! Mojubá ${pombagiraRaiz}!"*`,
+        `• *Segredo:* Não exponha planos antes de realizá-los.`,
+        `• *Ervas:* Uso apenas externo. Cuidado com urtiga, aroeira, pinhão-roxo e mamona.`,
         ...(ervasCorteList.length > 0
-          ? [
-              `• *1º Banho de Limpeza e Descarrego (do pescoço para baixo):* Ferva 1,5L de água, desligue, abafe por 15 min 3 ervas de limpeza (*${ervasCorteList.slice(0, 5).join(', ')}*), coe muito bem em pano fino e jogue do pescoço para baixo após o banho normal à noite para tirar peso e inveja.`,
-            ]
+          ? [`• *Banho de limpeza (pescoço para baixo):* Água com ${ervasCorteList.slice(0, 3).join(', ')} após banho, à noite.`]
           : []),
         ...(ervasFirmezaList.length > 0
-          ? [
-              `• *2º Banho de Abertura e Atração (do pescoço para baixo):* No dia seguinte à limpeza, prepare 1,5L de água morna com 3 ervas de abertura (*${ervasFirmezaList.slice(0, 5).join(', ')}*), coe e jogue do pescoço para baixo chamando por *${exuRaiz}* e *${pombagiraRaiz}*.`,
-            ]
+          ? [`• *Banho de abertura (pescoço para baixo):* Água com ${ervasFirmezaList.slice(0, 3).join(', ')} chamando pelos guardiões.`]
           : []),
-        `• *Defumação da Casa:* Para limpar peso, defume dos fundos para a porta da rua com pó de café, casca de alho e arruda. Para chamar dinheiro, paz e amor, defume da porta da rua para dentro com canela, cravo, louro e alecrim.`,
-        `• *Trabalhos Espirituais no Terreiro:* Rituais de corte de demanda, desmanche de feitiços e aberturas de caminho no chão são realizados exclusivamente pelo **Tata Quimbanda Andyrá** no Templo.`,
+        `• *Defumação:* Limpeza (fundos→porta) com pó de café/alho/arruda. Atração (porta→dentro) com canela/cravo/louro/alecrim.`,
+        `• *Atendimento no terreiro:* Trabalhos de corte e abertura são feitos exclusivamente pelo Tata Quimbanda Andyrá.`,
         `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
         `*Ngunzo! Laroyê Exu! Mojubá Pombagira!*`,
         `🔱 *Tata Quimbanda Andyrá — Família Ka'auna*`
