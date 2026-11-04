@@ -2576,63 +2576,64 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
             </div>
           </div>
 
-      {/* 2. BARRA DAS 7 CAÍDAS DA CONSULTA (logo abaixo do Oráculo Interativo) */}
-      <div className="space-y-2.5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-xs font-mono uppercase text-amber-400 font-bold flex items-center gap-1.5">
-            <Compass className="w-4 h-4 text-amber-400" />
-            2. As 7 Caídas da Consulta (Clique na Caída para jogar ou ajustar):
-          </span>
-          <button
-            type="button"
-            onClick={handleRollAll7Caidas}
-            className="px-3.5 py-1.5 bg-gradient-to-r from-red-900 to-amber-800 hover:brightness-110 border border-amber-500/50 text-amber-200 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all shadow-md cursor-pointer"
-          >
-            <Dices className="w-4 h-4 text-amber-300" />
-            <span>Sortear Todas as 7 Caídas de Uma Vez</span>
-          </button>
-        </div>
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
-          {caidas.map((c) => {
-            const isSel = c.stepNumber === activeStep;
-            const isPos = c.maioral === 'positive';
-            return (
-              <button
-                key={c.stepNumber}
-                type="button"
-                onClick={() => setActiveStep(c.stepNumber)}
-                className={`p-3 rounded-2xl border text-left flex flex-col justify-between gap-1 transition-all cursor-pointer ${
-                  isSel
-                    ? 'bg-amber-950/80 border-amber-400 ring-2 ring-amber-500/40 shadow-lg'
-                    : 'bg-black hover:bg-zinc-900 border-zinc-800'
-                }`}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono font-bold text-amber-400">
-                    {c.stepNumber}ª CAÍDA
+
+        {/* 2. BARRA DAS 7 CAÍDAS (logo abaixo do Oráculo Interativo) */}
+        <div className="space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-xs font-mono uppercase text-amber-400 font-bold flex items-center gap-1.5">
+              <Compass className="w-4 h-4 text-amber-400" />
+              2. As 7 Caídas da Consulta (Clique na Caída para jogar ou ajustar):
+            </span>
+            <button
+              type="button"
+              onClick={handleRollAll7Caidas}
+              className="px-3.5 py-1.5 bg-gradient-to-r from-red-900 to-amber-800 hover:brightness-110 border border-amber-500/50 text-amber-200 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all shadow-md cursor-pointer"
+            >
+              <Dices className="w-4 h-4 text-amber-300" />
+              <span>Sortear Todas as 7 Caídas de Uma Vez</span>
+            </button>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
+            {caidas.map((c) => {
+              const isSel = c.stepNumber === activeStep;
+              const isPos = c.maioral === 'positive';
+              return (
+                <button
+                  key={c.stepNumber}
+                  type="button"
+                  onClick={() => setActiveStep(c.stepNumber)}
+                  className={`p-3 rounded-2xl border text-left flex flex-col justify-between gap-1 transition-all cursor-pointer ${
+                    isSel
+                      ? 'bg-amber-950/80 border-amber-400 ring-2 ring-amber-500/40 shadow-lg'
+                      : 'bg-black hover:bg-zinc-900 border-zinc-800'
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-mono font-bold text-amber-400">
+                      {c.stepNumber}ª CAÍDA
+                    </span>
+                    <span
+                      className={`text-[9px] font-mono font-bold px-1.5 py-0.2 rounded-full ${
+                        isPos ? 'bg-emerald-950 text-emerald-400' : 'bg-red-950 text-red-400'
+                      }`}
+                    >
+                      {isPos ? '[+]' : '[−]'}
+                    </span>
+                  </div>
+                  <span className="text-xs font-serif font-bold text-stone-100 truncate block">
+                    {c.title.split(':')[1]?.trim() || c.title}
                   </span>
-                  <span
-                    className={`text-[9px] font-mono font-bold px-1.5 py-0.2 rounded-full ${
-                      isPos ? 'bg-emerald-950 text-emerald-400' : 'bg-red-950 text-red-400'
-                    }`}
-                  >
-                    {isPos ? '[+]' : '[−]'}
+                  <span className="text-[10px] text-amber-200/90 font-mono truncate block">
+                    {c.rulingKingdomName.split(' ')[0]} ➔ {c.directionKingdomName.split(' ')[0]}
                   </span>
-                </div>
-                <span className="text-xs font-serif font-bold text-stone-100 truncate block">
-                  {c.title.split(':')[1]?.trim() || c.title}
-                </span>
-                <span className="text-[10px] text-amber-200/90 font-mono truncate block">
-                  {c.rulingKingdomName.split(' ')[0]} ➔ {c.directionKingdomName.split(' ')[0]}
-                </span>
-                <span className="text-[9px] text-stone-400 truncate block">
-                  {c.chosenEntity || 'Legião do Reino'}
-                </span>
-              </button>
-            );
-          })}
+                  <span className="text-[9px] text-stone-400 truncate block">
+                    {c.chosenEntity || 'Legião do Reino'}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
-      </div>
 
           {/* BLOCO B: LEITURA ORACULAR COMPLETA DA CAÍDA ATIVA (APARECE 1 ÚNICA VEZ, SEM DUPLICAÇÃO) */}
           <TataCaidaFullOracleCard
