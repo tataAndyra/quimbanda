@@ -43,6 +43,7 @@ import {
   generateCrossedTableSynthesis,
   getKingdomCombinationByKeys,
   normalizeKingdomKey,
+  getKingdomShortName,
 } from '../data/oracle';
 import { kingdoms as catalogKingdoms } from '../data/kingdoms';
 import { entities as ancestralEntities } from '../data/entities';
@@ -2321,7 +2322,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
                         {c.title.split(':')[1]?.trim() || c.title}
                       </span>
                       <span className="text-[10px] text-amber-200/90 font-mono truncate block">
-                        {c.rulingKingdomName.split(' ')[0]} ➔ {c.directionKingdomName.split(' ')[0]}
+                        {getKingdomShortName(c.rulingKingdomName)} ➔ {getKingdomShortName(c.directionKingdomName)}
                       </span>
                       <span className="text-[9px] text-stone-400 truncate block">
                         {c.chosenEntity || 'Legião do Reino'}
@@ -2356,7 +2357,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
                           : 'bg-zinc-900 border-zinc-800 text-stone-400 hover:text-stone-200'
                       }`}
                     >
-                      {k.number}. {k.name.split(' ')[0]}
+                      {k.number}. {getKingdomShortName(k.name)}
                     </button>
                   ))}
                 </div>
@@ -2399,7 +2400,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
                         }`}
                         title={`${k.name} — ${kPol === 'pombagira' ? 'Esquerda e Abaixo (Feminino / Pombagira)' : 'Direita e Acima (Masculino / Exu)'}`}
                       >
-                        {k.number}. {k.name.split(' ')[0]} {kPol === 'pombagira' ? '♀' : '♂'}
+                        {k.number}. {getKingdomShortName(k.name)} {kPol === 'pombagira' ? '♀' : '♂'}
                       </button>
                     );
                   })}

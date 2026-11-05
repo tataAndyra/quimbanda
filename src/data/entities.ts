@@ -39,7 +39,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'Não fuja do seu próprio fogo: enfrente a verdade nua do que você deseja e queime o que te aprisiona.'
   },
   {
-    id: 'rainha-inferno', name: 'Pombogira Rainha dos Sete Infernos', type: 'pombagira',
+    id: 'rainha-inferno', name: 'Pombagira Rainha dos Sete Infernos', type: 'pombagira',
     primaryKingdom: 'lira', secondaryKingdoms: ['cemiterio'],
     meaning: 'Chefe do Povo / Legião do Inferno (Lira)',
     beverage: 'Vinho tinto seco, Conhaque', smoke: 'Cigarrilha de fumo escuro',
@@ -105,7 +105,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'Liberte sua mente dos pecados inventados pelos homens e beba direto na fonte da sabedoria antiga.'
   },
   {
-    id: 'oriente-pomba', name: 'Pombogira do Oriente', type: 'pombagira',
+    id: 'oriente-pomba', name: 'Pombagira do Oriente', type: 'pombagira',
     primaryKingdom: 'lira', secondaryKingdoms: ['almas', 'praia'],
     meaning: 'Chefe do Povo / Legião do Oriente (Lira)',
     beverage: 'Vinhos doces, Licores de anis e especiarias', smoke: 'Cigarrilhas com cravo',
@@ -127,7 +127,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'O ouro respeita quem sabe chamá-lo pelo trabalho e guardá-lo com inteligência: abra a porta da sua casa para a fartura.'
   },
   {
-    id: 'pombogira-chama-dinheiro', name: 'Pombogira Chama Dinheiro', type: 'pombagira',
+    id: 'pombogira-chama-dinheiro', name: 'Pombagira Chama Dinheiro', type: 'pombagira',
     primaryKingdom: 'lira', secondaryKingdoms: ['encruzilhada', 'praia'],
     meaning: 'Chefe do Povo / Legião do Ouro (Lira)',
     beverage: 'Champagne dourado, Licor de menta', smoke: 'Cigarrilhas finas',
@@ -149,7 +149,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'Não grite quando um sussurro firme resolve: vença pela classe, pela aliança certa e pelo golpe sem alarde.'
   },
   {
-    id: 'sete-saias-praca', name: 'Pombogira Sete Saias', type: 'pombagira',
+    id: 'sete-saias-praca', name: 'Pombagira Sete Saias', type: 'pombagira',
     primaryKingdom: 'lira', secondaryKingdoms: ['encruzilhada', 'cruzeiro'],
     meaning: 'Chefe do Povo / Legião das Praças (Lira)',
     beverage: 'Champagne, Cidra de maçã', smoke: 'Cigarrilhas',
@@ -171,7 +171,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'Moeda parada enferruja: faça o seu talento circular pelo mundo e o lucro dobrará na sua mão.'
   },
   {
-    id: 'cigana-sete-saias', name: 'Pombogira Cigana das Sete Saias', type: 'pombagira',
+    id: 'cigana-sete-saias', name: 'Pombagira Cigana das Sete Saias', type: 'pombagira',
     primaryKingdom: 'lira', secondaryKingdoms: ['praia', 'encruzilhada'],
     meaning: 'Chefe do Povo / Legião do Comércio (Lira)',
     beverage: 'Vinho tinto doce, Licor de cereja', smoke: 'Cigarrilhas perfumadas',
@@ -184,7 +184,7 @@ export const entities: AncestralEntity[] = [
 
   // ==========================================
   // REINO DAS ALMAS (Segunda-Feira | Lua | Prata | Nº 2)
-  // Rulers: Exu Rei das Almas & Pombogira Rainha das Almas
+  // Rulers: Exu Rei das Almas & Pombagira Rainha das Almas
   // ==========================================
   {
     id: 'rei-almas', name: 'Exu Rei das Almas', type: 'exu',
@@ -198,7 +198,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'Quem esquece de onde veio perde o chão onde pisa: honre a sua raiz, mas caminhe com os seus próprios pés.'
   },
   {
-    id: 'rainha-almas', name: 'Pombogira Rainha das Almas', type: 'pombagira',
+    id: 'rainha-almas', name: 'Pombagira Rainha das Almas', type: 'pombagira',
     primaryKingdom: 'almas', secondaryKingdoms: ['cruzeiro'],
     meaning: 'Rainha e Soberana do Reino das Almas',
     beverage: 'Vinho doce, Licor de amoras', smoke: 'Cigarrilhas',
@@ -242,7 +242,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'Cada partida tem sua hora e seu caminho: solte quem precisa ir para que a sua própria alma volte a respirar.'
   },
   {
-    id: 'pombogira-almas', name: 'Pombogira das Almas', type: 'pombagira',
+    id: 'pombogira-almas', name: 'Pombagira das Almas', type: 'pombagira',
     primaryKingdom: 'almas', secondaryKingdoms: ['cemiterio', 'encruzilhada'],
     meaning: 'Chefe do Povo / Legião dos Velórios (Almas)',
     beverage: 'Vinho doce suave', smoke: 'Cigarrilha',
@@ -264,7 +264,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'Antes de curar a carne, retire o veneno da mente: a saúde nasce quando o espírito está em ordem.'
   },
   {
-    id: 'maria-quiteria', name: 'Pombogira Maria Quitéria', type: 'pombagira',
+    id: 'maria-quiteria', name: 'Pombagira Maria Quitéria', type: 'pombagira',
     primaryKingdom: 'almas', secondaryKingdoms: ['cruzeiro', 'cemiterio'],
     meaning: 'Chefe do Povo / Legião dos Hospitais e Templos (Almas)',
     beverage: 'Vinho seco', smoke: 'Cigarrilhas',
@@ -286,7 +286,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'A árvore que conhece a própria raiz não teme o machado nem o vendaval.'
   },
   {
-    id: 'pombogira-matas-almas', name: 'Pombogira das Matas', type: 'pombagira',
+    id: 'pombogira-matas-almas', name: 'Pombagira das Matas', type: 'pombagira',
     primaryKingdom: 'almas', secondaryKingdoms: ['matas'],
     meaning: 'Chefe do Povo / Legião das Almas da Mata',
     beverage: 'Vinho, Licores silvestres', smoke: 'Cigarrilhas',
@@ -330,7 +330,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'Espere a onda certa com a cabeça fria: quando a maré das Almas virar a seu favor, ninguém segura o seu barco.'
   },
   {
-    id: 'pombogira-sete-almas', name: 'Pombogira Sete Almas', type: 'pombagira',
+    id: 'pombogira-sete-almas', name: 'Pombagira Sete Almas', type: 'pombagira',
     primaryKingdom: 'almas', secondaryKingdoms: ['praia'],
     meaning: 'Chefe do Povo / Legião das Almas da Kalunga Grande',
     beverage: 'Vinho, Licor', smoke: 'Cigarrilhas',
@@ -352,7 +352,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'Onde o vento sopra a minha poeira, o olho do inimigo cega e o caminho do meu protegido se abre.'
   },
   {
-    id: 'pombogira-sete-poeiras', name: 'Pombogira Sete Poeiras', type: 'pombagira',
+    id: 'pombogira-sete-poeiras', name: 'Pombagira Sete Poeiras', type: 'pombagira',
     primaryKingdom: 'almas', secondaryKingdoms: ['lira', 'matas'],
     meaning: 'Chefe do Povo / Legião das Almas do Oriente',
     beverage: 'Vinho doce com especiarias', smoke: 'Cigarrilhas',
@@ -365,7 +365,7 @@ export const entities: AncestralEntity[] = [
 
   // ==========================================
   // REINO DOS CRUZEIROS (Terça-Feira | Marte | Ferro | Nº 3)
-  // Rulers: Exu Rei dos Cruzeiros & Pombogira Rainha dos Cruzeiros
+  // Rulers: Exu Rei dos Cruzeiros & Pombagira Rainha dos Cruzeiros
   // ==========================================
   {
     id: 'rei-cruzeiros', name: 'Exu Rei dos Cruzeiros', type: 'exu',
@@ -379,7 +379,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'Diante do Cruzeiro não há passo em falso: peça licença com respeito, atravesse de cabeça erguida e feche a guarda.'
   },
   {
-    id: 'rainha-cruzeiros', name: 'Pombogira Rainha dos Cruzeiros', type: 'pombagira',
+    id: 'rainha-cruzeiros', name: 'Pombagira Rainha dos Cruzeiros', type: 'pombagira',
     primaryKingdom: 'cruzeiro', secondaryKingdoms: ['encruzilhada'],
     meaning: 'Rainha e Soberana do Reino dos Cruzeiros',
     beverage: 'Vinho tinto, Licor', smoke: 'Cigarrilhas',
@@ -401,7 +401,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'O que eu tranco ninguém abre, o que eu abro ninguém fecha: mantenha sua conduta reta que a chave está na minha mão.'
   },
   {
-    id: 'pombogira-sete-cruzeiros', name: 'Pombogira dos Sete Cruzeiros', type: 'pombagira',
+    id: 'pombogira-sete-cruzeiros', name: 'Pombagira dos Sete Cruzeiros', type: 'pombagira',
     primaryKingdom: 'cruzeiro', secondaryKingdoms: ['encruzilhada'],
     meaning: 'Chefe do Povo / Legião dos Cruzeiros da Estrada/Rua',
     beverage: 'Vinho tinto seco', smoke: 'Cigarrilha',
@@ -423,7 +423,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'Brilhe na praça com a firmeza do cruzeiro: o ouro verdadeiro não se perde na ilusão da noite.'
   },
   {
-    id: 'pombogira-sete-cruzeiros-lira', name: 'Pombogira dos Sete Cruzeiros da Lira', type: 'pombagira',
+    id: 'pombogira-sete-cruzeiros-lira', name: 'Pombagira dos Sete Cruzeiros da Lira', type: 'pombagira',
     primaryKingdom: 'cruzeiro', secondaryKingdoms: ['lira'],
     meaning: 'Chefe do Povo / Legião dos Cruzeiros da Lira',
     beverage: 'Champagne, Vinho fino', smoke: 'Cigarrilhas',
@@ -467,7 +467,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'Firme sua raiz na rocha funda: vento nenhum derruba árvore que tem guarda de Figueira.'
   },
   {
-    id: 'pombogira-figueira', name: 'Pombogira da Figueira', type: 'pombagira',
+    id: 'pombogira-figueira', name: 'Pombagira da Figueira', type: 'pombagira',
     primaryKingdom: 'cruzeiro', secondaryKingdoms: ['matas'],
     meaning: 'Chefe do Povo / Legião dos Cruzeiros das Matas',
     beverage: 'Vinho doce', smoke: 'Cigarrilha',
@@ -511,7 +511,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'A praça pertence a quem tem voz firme e olho aberto: não se encolha diante de ninguém.'
   },
   {
-    id: 'pombogira-cruzeiro-praca', name: 'Pombogira do Cruzeiro da Praça', type: 'pombagira',
+    id: 'pombogira-cruzeiro-praca', name: 'Pombagira do Cruzeiro da Praça', type: 'pombagira',
     primaryKingdom: 'cruzeiro', secondaryKingdoms: ['lira', 'encruzilhada'],
     meaning: 'Chefe do Povo / Legião dos Cruzeiros da Praça',
     beverage: 'Vinho, Licor', smoke: 'Cigarrilha',
@@ -533,7 +533,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'A maré que leva a demanda é a mesma maré que traz a fartura: firme seu ponto na rocha.'
   },
   {
-    id: 'pombogira-cruzeiro-praia', name: 'Pombogira do Cruzeiro da Praia', type: 'pombagira',
+    id: 'pombogira-cruzeiro-praia', name: 'Pombagira do Cruzeiro da Praia', type: 'pombagira',
     primaryKingdom: 'cruzeiro', secondaryKingdoms: ['praia'],
     meaning: 'Chefe do Povo / Legião dos Cruzeiros da Praia',
     beverage: 'Champagne, Vinho', smoke: 'Cigarrilhas',
@@ -604,7 +604,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'Eu vejo o que está escondido nas sete esquinas: negocie com inteligência e não entregue seu ouro a falastrão.'
   },
   {
-    id: 'pombogira-sete-encruzilhadas', name: 'Pombogira Sete Encruzilhadas', type: 'pombagira',
+    id: 'pombogira-sete-encruzilhadas', name: 'Pombagira Sete Encruzilhadas', type: 'pombagira',
     primaryKingdom: 'encruzilhada', secondaryKingdoms: ['lira'],
     meaning: 'Chefe do Povo / Legião das Encruzilhadas da Lira',
     beverage: 'Vinho doce, Champagne', smoke: 'Cigarrilhas',
@@ -626,7 +626,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'Olhe o que ficou para trás apenas para não tropeçar na mesma pedra: a encruzilhada de hoje pede escolha nova.'
   },
   {
-    id: 'pombogira-das-almas-encruzilhada', name: 'Pombogira das Almas', type: 'pombagira',
+    id: 'pombogira-das-almas-encruzilhada', name: 'Pombagira das Almas', type: 'pombagira',
     primaryKingdom: 'encruzilhada', secondaryKingdoms: ['almas'],
     meaning: 'Chefe do Povo / Legião das Encruzilhadas da Lomba',
     beverage: 'Vinho tinto', smoke: 'Cigarrilha',
@@ -648,7 +648,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'Quando a minha locomotiva entra no trilho, ou o obstáculo sai da frente ou vira poeira de ferro.'
   },
   {
-    id: 'maria-trilhos', name: 'Pombogira Maria dos Trilhos', type: 'pombagira',
+    id: 'maria-trilhos', name: 'Pombagira Maria dos Trilhos', type: 'pombagira',
     primaryKingdom: 'encruzilhada', secondaryKingdoms: ['cruzeiro'],
     meaning: 'Chefe do Povo / Legião das Encruzilhadas dos Trilhos',
     beverage: 'Vinho tinto encorpado', smoke: 'Cigarrilha',
@@ -670,7 +670,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'No mato ou no asfalto eu conheço cada pegada: siga o meu rastro que armadilha nenhuma te pega.'
   },
   {
-    id: 'pombogira-encruzilhadas-matas', name: 'Pombogira das Encruzilhadas das Matas', type: 'pombagira',
+    id: 'pombogira-encruzilhadas-matas', name: 'Pombagira das Encruzilhadas das Matas', type: 'pombagira',
     primaryKingdom: 'encruzilhada', secondaryKingdoms: ['matas'],
     meaning: 'Chefe do Povo / Legião das Encruzilhadas das Matas',
     beverage: 'Vinho, Cidra', smoke: 'Cigarrilha',
@@ -692,7 +692,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'O que morreu fica na Kalunga; o caminho dos vivos eu destranco no fio da espada.'
   },
   {
-    id: 'pombogira-sete-caveiras', name: 'Pombogira Sete Caveiras', type: 'pombagira',
+    id: 'pombogira-sete-caveiras', name: 'Pombagira Sete Caveiras', type: 'pombagira',
     primaryKingdom: 'encruzilhada', secondaryKingdoms: ['cemiterio'],
     meaning: 'Chefe do Povo / Legião das Encruzilhadas da Kalunga Pequena',
     beverage: 'Vinho tinto seco', smoke: 'Cigarrilha',
@@ -714,7 +714,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'No ponteiro da meia-noite um ciclo morre e outro nasce: vigie em silêncio e domine a virada.'
   },
   {
-    id: 'sete-gargalhadas', name: 'Pombogira Sete Gargalhadas', type: 'pombagira',
+    id: 'sete-gargalhadas', name: 'Pombagira Sete Gargalhadas', type: 'pombagira',
     primaryKingdom: 'encruzilhada', secondaryKingdoms: ['praia', 'lira'],
     meaning: 'Chefe do Povo / Legião das Encruzilhadas da Kalunga Grande',
     beverage: 'Champagne, Licores doces', smoke: 'Cigarrilhas',
@@ -727,7 +727,7 @@ export const entities: AncestralEntity[] = [
 
   // ==========================================
   // REINO DAS MATAS (Quinta-Feira | Júpiter | Estanho | Nº 6)
-  // Rulers: Exu Pantera Negra & Pombogira Rainha das Matas
+  // Rulers: Exu Pantera Negra & Pombagira Rainha das Matas
   // ==========================================
   {
     id: 'pantera-negra', name: 'Exu Pantera Negra', type: 'exu',
@@ -741,7 +741,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'Na mata fechada quem faz barulho vira caça: observe em silêncio e dê o bote apenas na hora exata.'
   },
   {
-    id: 'rainha-matas', name: 'Pombogira Rainha das Matas', type: 'pombagira',
+    id: 'rainha-matas', name: 'Pombagira Rainha das Matas', type: 'pombagira',
     primaryKingdom: 'matas', secondaryKingdoms: ['praia'],
     meaning: 'Rainha e Soberana do Reino das Matas',
     beverage: 'Vinhos com mel, Cidra', smoke: 'Cigarrilhas',
@@ -763,7 +763,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'Respeite a sombra da árvore antiga: quem honra a raiz nunca fica desabrigado na tempestade.'
   },
   {
-    id: 'pombogira-das-matas-arvores', name: 'Pombogira das Matas', type: 'pombagira',
+    id: 'pombogira-das-matas-arvores', name: 'Pombagira das Matas', type: 'pombagira',
     primaryKingdom: 'matas', secondaryKingdoms: ['cruzeiro'],
     meaning: 'Chefe do Povo / Legião das Árvores (Matas)',
     beverage: 'Vinho tinto, Licores', smoke: 'Cigarrilha',
@@ -807,7 +807,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'No encontro da mata com o mar nasce a riqueza do mangue: saiba negociar entre dois mundos.'
   },
   {
-    id: 'pombogira-matas-praia', name: 'Pombogira das Matas da Praia', type: 'pombagira',
+    id: 'pombogira-matas-praia', name: 'Pombagira das Matas da Praia', type: 'pombagira',
     primaryKingdom: 'matas', secondaryKingdoms: ['praia'],
     meaning: 'Chefe do Povo / Legião das Matas da Praia',
     beverage: 'Champagne, Vinho', smoke: 'Cigarrilha',
@@ -829,7 +829,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'Em campo aberto ninguém se esconde: caminhe com verdade que o horizonte inteiro é seu.'
   },
   {
-    id: 'pombogira-campinas', name: 'Pombogira das Campinas', type: 'pombagira',
+    id: 'pombogira-campinas', name: 'Pombagira das Campinas', type: 'pombagira',
     primaryKingdom: 'matas', secondaryKingdoms: ['lira', 'praia'],
     meaning: 'Chefe do Povo / Legião das Campinas (Matas)',
     beverage: 'Vinho, Licores', smoke: 'Cigarrilha',
@@ -851,7 +851,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'A subida da serra exige perna firme e peito aberto: quem não teme a altura governa o vale.'
   },
   {
-    id: 'pombogira-serra-negra', name: 'Pombogira da Serra Negra', type: 'pombagira',
+    id: 'pombogira-serra-negra', name: 'Pombagira da Serra Negra', type: 'pombagira',
     primaryKingdom: 'matas', secondaryKingdoms: ['cemiterio'],
     meaning: 'Chefe do Povo / Legião das Serras (Matas)',
     beverage: 'Vinho tinto', smoke: 'Cigarrilha',
@@ -873,7 +873,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'O ouro mais puro dorme debaixo da pedra dura: tenha força para lapidar o próprio destino.'
   },
   {
-    id: 'pombogira-sete-pedreiras', name: 'Pombogira das Sete Pedreiras', type: 'pombagira',
+    id: 'pombogira-sete-pedreiras', name: 'Pombagira das Sete Pedreiras', type: 'pombagira',
     primaryKingdom: 'matas', secondaryKingdoms: ['cruzeiro', 'lira'],
     meaning: 'Chefe do Povo / Legião das Minas (Matas)',
     beverage: 'Vinho, Licor', smoke: 'Cigarrilha',
@@ -895,7 +895,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'Visto do topo da montanha, todo tumulto lá embaixo é pequeno: governe sua mente pela altitude.'
   },
   {
-    id: 'pombogira-sete-montanhas', name: 'Pombogira das Sete Montanhas', type: 'pombagira',
+    id: 'pombogira-sete-montanhas', name: 'Pombagira das Sete Montanhas', type: 'pombagira',
     primaryKingdom: 'matas', secondaryKingdoms: ['almas'],
     meaning: 'Chefe do Povo / Legião das Montanhas (Matas)',
     beverage: 'Vinho doce, Licor', smoke: 'Cigarrilha',
@@ -908,7 +908,7 @@ export const entities: AncestralEntity[] = [
 
   // ==========================================
   // REINO DA KALUNGA GRANDE / PRAIA (Sexta-Feira | Vênus | Cobre | Nº 1)
-  // Rulers: Exu Rei das Praias & Pombogira Rainha das Praias
+  // Rulers: Exu Rei das Praias & Pombagira Rainha das Praias
   // ==========================================
   {
     id: 'rei-praias', name: 'Exu Rei das Praias', type: 'exu',
@@ -922,7 +922,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'O mar devolve à areia tudo o que não lhe pertence: deixe a maré lavar o passado e receba o novo ciclo.'
   },
   {
-    id: 'rainha-praias', name: 'Pombogira Rainha das Praias', type: 'pombagira',
+    id: 'rainha-praias', name: 'Pombagira Rainha das Praias', type: 'pombagira',
     primaryKingdom: 'praia', secondaryKingdoms: ['lira'],
     meaning: 'Rainha e Soberana do Reino da Kalunga Grande (Praia)',
     beverage: 'Champagne, Licores finos, Cidra', smoke: 'Cigarrilhas',
@@ -944,7 +944,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'Água que para apodrece: contorne a pedra em silêncio e continue correndo para o seu destino.'
   },
   {
-    id: 'pombogira-rios', name: 'Pombogira dos Rios', type: 'pombagira',
+    id: 'pombogira-rios', name: 'Pombagira dos Rios', type: 'pombagira',
     primaryKingdom: 'praia', secondaryKingdoms: ['matas'],
     meaning: 'Chefe do Povo / Legião dos Rios (Kalunga Grande)',
     beverage: 'Vinho suave, Cidra', smoke: 'Cigarrilha',
@@ -966,7 +966,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'Debaixo da queda d’água nenhuma sujeira se segura: entregue o peso e renasça limpo.'
   },
   {
-    id: 'pombogira-sete-cachoeiras', name: 'Pombogira das Sete Cachoeiras', type: 'pombagira',
+    id: 'pombogira-sete-cachoeiras', name: 'Pombagira das Sete Cachoeiras', type: 'pombagira',
     primaryKingdom: 'praia', secondaryKingdoms: ['matas'],
     meaning: 'Chefe do Povo / Legião das Cachoeiras (Kalunga Grande)',
     beverage: 'Vinho doce, Champagne', smoke: 'Cigarrilha',
@@ -988,7 +988,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'Em pedra lisa pé de inimigo não firma: mantenha sua guarda polida e deixe que caiam sozinhos.'
   },
   {
-    id: 'pombogira-pedra-preta', name: 'Pombogira da Pedra Preta', type: 'pombagira',
+    id: 'pombogira-pedra-preta', name: 'Pombagira da Pedra Preta', type: 'pombagira',
     primaryKingdom: 'praia', secondaryKingdoms: ['cemiterio', 'matas'],
     meaning: 'Chefe do Povo / Legião das Pedras (Kalunga Grande)',
     beverage: 'Vinho seco', smoke: 'Cigarrilha',
@@ -1010,7 +1010,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'Navio parado no porto não descobre ouro: ajuste as velas ao vento e confie na travessia.'
   },
   {
-    id: 'maria-cais', name: 'Pombogira Maria do Cais', type: 'pombagira',
+    id: 'maria-cais', name: 'Pombagira Maria do Cais', type: 'pombagira',
     primaryKingdom: 'praia', secondaryKingdoms: ['lira', 'encruzilhada'],
     meaning: 'Chefe do Povo / Legião dos Marinheiros (Kalunga Grande)',
     beverage: 'Champagne, Licores doces', smoke: 'Cigarrilhas',
@@ -1032,7 +1032,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'É do fundo do lodo que brota a vida nova: não tema o escuro da sua reconstrução.'
   },
   {
-    id: 'pombogira-lodo', name: 'Pombogira do Lodo', type: 'pombagira',
+    id: 'pombogira-lodo', name: 'Pombagira do Lodo', type: 'pombagira',
     primaryKingdom: 'praia', secondaryKingdoms: ['cemiterio'],
     meaning: 'Chefe do Povo / Legião do Lodo (Kalunga Grande)',
     beverage: 'Vinho encorpado', smoke: 'Cigarrilha',
@@ -1054,7 +1054,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'Toda maré que baixa prepara a onda que vai subir: respeite o ritmo da sua força.'
   },
   {
-    id: 'menina-praia', name: 'Pombogira Menina da Praia', type: 'pombagira',
+    id: 'menina-praia', name: 'Pombagira Menina da Praia', type: 'pombagira',
     primaryKingdom: 'praia', secondaryKingdoms: ['lira', 'almas'],
     meaning: 'Chefe do Povo / Legião do Mar (Kalunga Grande)',
     beverage: 'Champagne, Cidra', smoke: 'Cigarrilha',
@@ -1076,7 +1076,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'Quando a ventania passa, só fica de pé o que tem raiz verdadeira: deixe o vento levar o resto.'
   },
   {
-    id: 'rosa-ventos', name: 'Pombogira Rosa dos Ventos', type: 'pombagira',
+    id: 'rosa-ventos', name: 'Pombagira Rosa dos Ventos', type: 'pombagira',
     primaryKingdom: 'praia', secondaryKingdoms: ['encruzilhada', 'almas'],
     meaning: 'Chefe do Povo / Legião dos Ventos (Kalunga Grande)',
     beverage: 'Vinho suave', smoke: 'Cigarrilha',
@@ -1089,7 +1089,7 @@ export const entities: AncestralEntity[] = [
 
   // ==========================================
   // REINO DA KALUNGA PEQUENA / CEMITÉRIO (Sábado | Saturno | Chumbo | Nº 7)
-  // Rulers: Exu Rei / Omulu & Pombogira Rainha do Cemitério
+  // Rulers: Exu Rei / Omulu & Pombagira Rainha do Cemitério
   // ==========================================
   {
     id: 'omulu', name: 'Exu Rei / Omulu', type: 'exu',
@@ -1103,7 +1103,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'Diante da terra fria toda vaidade se cala: respeite a lei do tempo e eu guardarei a sua vida.'
   },
   {
-    id: 'rainha-cemiterio', name: 'Pombogira Rainha do Cemitério', type: 'pombagira',
+    id: 'rainha-cemiterio', name: 'Pombagira Rainha do Cemitério', type: 'pombagira',
     primaryKingdom: 'cemiterio', secondaryKingdoms: ['almas', 'cruzeiro'],
     meaning: 'Rainha e Soberana da Kalunga Pequena (Cemitério)',
     beverage: 'Vinho tinto seco', smoke: 'Cigarrilhas de fumo escuro',
@@ -1125,7 +1125,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'Ninguém cruza as sete porteiras sem permissão: tenha a chave do respeito e seus caminhos estarão abertos.'
   },
   {
-    id: 'pombogira-sete-porteiras', name: 'Pombogira Sete Porteiras', type: 'pombagira',
+    id: 'pombogira-sete-porteiras', name: 'Pombagira Sete Porteiras', type: 'pombagira',
     primaryKingdom: 'cemiterio', secondaryKingdoms: ['encruzilhada'],
     meaning: 'Chefe do Povo / Legião da Porteira (Kalunga Pequena)',
     beverage: 'Vinho tinto', smoke: 'Cigarrilha',
@@ -1169,7 +1169,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'O que não serve para a vida vira cinza no meu fogo: purifique-se e siga sem peso.'
   },
   {
-    id: 'rainha-forno', name: 'Pombogira Rainha do Forno', type: 'pombagira',
+    id: 'rainha-forno', name: 'Pombagira Rainha do Forno', type: 'pombagira',
     primaryKingdom: 'cemiterio', secondaryKingdoms: ['lira'],
     meaning: 'Chefe do Povo / Legião do Forno (Kalunga Pequena)',
     beverage: 'Vinho com especiarias quentes', smoke: 'Cigarrilhas',
@@ -1191,7 +1191,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'Por baixo da carne somos todos caveira: tire a máscara, honre sua palavra e não tema ninguém.'
   },
   {
-    id: 'pombogira-caveira', name: 'Pombogira Caveira', type: 'pombagira',
+    id: 'pombogira-caveira', name: 'Pombagira Caveira', type: 'pombagira',
     primaryKingdom: 'cemiterio', secondaryKingdoms: ['encruzilhada', 'almas'],
     meaning: 'Chefe do Povo / Legião das Caveiras (Kalunga Pequena)',
     beverage: 'Vinho tinto', smoke: 'Cigarrilhas',
@@ -1213,7 +1213,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'Quem planta veneno no meu chão colhe pimenta nos olhos: vigie sua língua e guarde seu axé.'
   },
   {
-    id: 'maria-pimenta', name: 'Pombogira Maria Pimenta', type: 'pombagira',
+    id: 'maria-pimenta', name: 'Pombagira Maria Pimenta', type: 'pombagira',
     primaryKingdom: 'cemiterio', secondaryKingdoms: ['matas', 'lira'],
     meaning: 'Chefe do Povo / Legião da Kalunga da Mata',
     beverage: 'Vinho tinto com pimenta', smoke: 'Cigarrilha',
@@ -1235,7 +1235,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'Não carregue nas costas o defunto que não é seu: solte o fardo alheio para poder subir a ladeira.'
   },
   {
-    id: 'pombogira-rainha-lomba-cemiterio', name: 'Pombogira Rainha da Lomba', type: 'pombagira',
+    id: 'pombogira-rainha-lomba-cemiterio', name: 'Pombagira Rainha da Lomba', type: 'pombagira',
     primaryKingdom: 'cemiterio', secondaryKingdoms: ['cruzeiro', 'almas'],
     meaning: 'Chefe do Povo / Legião da Lomba (Kalunga Pequena)',
     beverage: 'Vinho tinto', smoke: 'Cigarrilha',
@@ -1257,7 +1257,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'Contra a ciência da antiga mironga nenhuma força bruta prevalece: estude o fundamento antes de mover a mão.'
   },
   {
-    id: 'rainha-mironga', name: 'Pombogira Rainha da Mironga', type: 'pombagira',
+    id: 'rainha-mironga', name: 'Pombagira Rainha da Mironga', type: 'pombagira',
     primaryKingdom: 'cemiterio', secondaryKingdoms: ['almas', 'matas'],
     meaning: 'Chefe do Povo / Legião das Mirongas (Kalunga Pequena)',
     beverage: 'Vinho suave, Licores', smoke: 'Cigarrilhas',

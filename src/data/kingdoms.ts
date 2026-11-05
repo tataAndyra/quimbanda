@@ -364,12 +364,12 @@ export const kingdoms: KingdomData[] = [
     },
     peoples49: [
       { name: "Povo/Legião das Encruzilhadas das Ruas/Estradas", rulers: "Exu Tranca Ruas das Encruzilhadas e Maria Padilha das Encruzilhadas", description: "Falange responsável pela abertura e fechamento de caminhos materiais, regendo a circulação urbana, o trânsito de pessoas e oportunidades táticas." },
-      { name: "Povo/Legião das Encruzilhadas da Lira", rulers: "Exu Sete Encruzilhadas e Pombogira Sete Encruzilhadas", description: "Atua no cruzamento de energias ligadas à sedução, comércio, arte e magnetismo pessoal, abrindo portas para negócios e relações." },
-      { name: "Povo/Legião das Encruzilhadas da Lomba", rulers: "Exu das Almas e Pombogira das Almas", description: "Domina os cruzamentos próximos aos cemitérios, encaminhando espíritos perdidos e cortando demandas enviadas por vias mortas." },
-      { name: "Povo/Legião das Encruzilhadas dos Trilhos", rulers: "Exu Marabô e Pombogira Maria dos Trilhos", description: "Rege os caminhos de ferro e estradas de grande fluxo. Especialistas em quebrar obstáculos pesados e acelerar processos estagnados." },
-      { name: "Povo/Legião das Encruzilhadas das Matas", rulers: "Exu Tiriri e Pombogira das Encruzilhadas das Matas", description: "Falange que opera nas entradas de florestas e trilhas de terra. Trabalha com a magia verde e a força telúrica para descarrego e proteção." },
-      { name: "Povo/Legião das Encruzilhadas da Kalunga Pequena", rulers: "Exu Sete Caveiras e Pombogira Sete Caveiras", description: "Sentinelas das cruzes nos muros dos cemitérios. Especialistas em magia de sepultamento de demandas e proteção contra obsessores." },
-      { name: "Povo/Legião das Encruzilhadas da Kalunga Grande", rulers: "Exu Meia Noite e Pombogira Sete Gargalhadas", description: "Atua nos cruzamentos próximos às praias e calçadões, lidando com a força das marés para limpar e escoar cargas magnéticas pesadas." },
+      { name: "Povo/Legião das Encruzilhadas da Lira", rulers: "Exu Sete Encruzilhadas e Pombagira Sete Encruzilhadas", description: "Atua no cruzamento de energias ligadas à sedução, comércio, arte e magnetismo pessoal, abrindo portas para negócios e relações." },
+      { name: "Povo/Legião das Encruzilhadas da Lomba", rulers: "Exu das Almas e Pombagira das Almas", description: "Domina os cruzamentos próximos aos cemitérios, encaminhando espíritos perdidos e cortando demandas enviadas por vias mortas." },
+      { name: "Povo/Legião das Encruzilhadas dos Trilhos", rulers: "Exu Marabô e Pombagira Maria dos Trilhos", description: "Rege os caminhos de ferro e estradas de grande fluxo. Especialistas em quebrar obstáculos pesados e acelerar processos estagnados." },
+      { name: "Povo/Legião das Encruzilhadas das Matas", rulers: "Exu Tiriri e Pombagira das Encruzilhadas das Matas", description: "Falange que opera nas entradas de florestas e trilhas de terra. Trabalha com a magia verde e a força telúrica para descarrego e proteção." },
+      { name: "Povo/Legião das Encruzilhadas da Kalunga Pequena", rulers: "Exu Sete Caveiras e Pombagira Sete Caveiras", description: "Sentinelas das cruzes nos muros dos cemitérios. Especialistas em magia de sepultamento de demandas e proteção contra obsessores." },
+      { name: "Povo/Legião das Encruzilhadas da Kalunga Grande", rulers: "Exu Meia Noite e Pombagira Sete Gargalhadas", description: "Atua nos cruzamentos próximos às praias e calçadões, lidando com a força das marés para limpar e escoar cargas magnéticas pesadas." },
     ],
     peoples63: [
       "Encruzilhada da Rua", "Encruzilhada da Lira", "Encruzilhada da Lomba",
@@ -504,7 +504,7 @@ export const kingdoms: KingdomData[] = [
     },
     rulersTradition: {
       exu: "Exu Rei dos Cruzeiros",
-      pombagira: "Pombogira Rainha dos Cruzeiros",
+      pombagira: "Pombagira Rainha dos Cruzeiros",
       note: "Regência tradicional dos mestres da travessia e sustentação."
     },
     territoriesAndMysteries: {
@@ -549,13 +549,13 @@ export const kingdoms: KingdomData[] = [
       ]
     },
     peoples49: [
-      { name: "Povo/Legião dos Cruzeiros da Estrada/Rua", rulers: "Exu Tranca Tudo e Pombogira dos Sete Cruzeiros", description: "Sentinelas dos grandes cruzamentos urbanos e vias principais. Trabalham com firmeza e autoridade na quebra de magias lançadas nas ruas." },
-      { name: "Povo/Legião dos Cruzeiros da Lira", rulers: "Exu Sete Cruzeiros da Lira e Pombogira dos Sete Cruzeiros da Lira", description: "Regem os espaços abertos de comércio e boemia, praças e feiras. Promovem atração de clientes e domínio sobre o fluxo de dinheiro." },
+      { name: "Povo/Legião dos Cruzeiros da Estrada/Rua", rulers: "Exu Tranca Tudo e Pombagira dos Sete Cruzeiros", description: "Sentinelas dos grandes cruzamentos urbanos e vias principais. Trabalham com firmeza e autoridade na quebra de magias lançadas nas ruas." },
+      { name: "Povo/Legião dos Cruzeiros da Lira", rulers: "Exu Sete Cruzeiros da Lira e Pombagira dos Sete Cruzeiros da Lira", description: "Regem os espaços abertos de comércio e boemia, praças e feiras. Promovem atração de clientes e domínio sobre o fluxo de dinheiro." },
       { name: "Povo/Legião dos Cruzeiros das Almas", rulers: "Exu Tranca Ruas das Almas e Maria Padilha das Almas", description: "Atuam nos cruzeiros centrais dos cemitérios (Cruzeiro das Almas), onde se firmam pactos e se afastam espíritos obsessores sob forte autoridade." },
-      { name: "Povo/Legião dos Cruzeiros das Matas", rulers: "Exu Figueira e Pombogira da Figueira", description: "Sentinelas dos troncos cortados e espaços abertos na floresta. Trabalham com a feitiçaria de raízes e troncos para amarração ou defesa." },
+      { name: "Povo/Legião dos Cruzeiros das Matas", rulers: "Exu Figueira e Pombagira da Figueira", description: "Sentinelas dos troncos cortados e espaços abertos na floresta. Trabalham com a feitiçaria de raízes e troncos para amarração ou defesa." },
       { name: "Povo/Legião dos Cruzeiros da Kalunga Pequena", rulers: "Exu dos Sete Cruzeiros e Maria Mulambo do Cruzeiro", description: "Guardiões da porta e do cruzeiro mestre do cemitério. Responsáveis pelo peso e ordem no campo santo, barrando invasões no espaço dos mortos." },
-      { name: "Povo/Legião dos Cruzeiros da Praça", rulers: "Exu Kirombó e Pombogira do Cruzeiro da Praça", description: "Atuam em largos e praças centrais das cidades, influenciando multidões, boatos, popularidade e a política local." },
-      { name: "Povo/Legião dos Cruzeiros da Praia / Kalunga Grande", rulers: "Exu Maré e Pombogira do Cruzeiro da Praia", description: "Sentinelas dos cruzeiros próximos ao mar. Atuam na quebra de demandas e no escoamento de magias pesadas nas águas." },
+      { name: "Povo/Legião dos Cruzeiros da Praça", rulers: "Exu Kirombó e Pombagira do Cruzeiro da Praça", description: "Atuam em largos e praças centrais das cidades, influenciando multidões, boatos, popularidade e a política local." },
+      { name: "Povo/Legião dos Cruzeiros da Praia / Kalunga Grande", rulers: "Exu Maré e Pombagira do Cruzeiro da Praia", description: "Sentinelas dos cruzeiros próximos ao mar. Atuam na quebra de demandas e no escoamento de magias pesadas nas águas." },
     ],
     peoples63: [
       "Cruzeiro da Rua", "Cruzeiro da Praça", "Cruzeiro da Lira",
@@ -690,7 +690,7 @@ export const kingdoms: KingdomData[] = [
     },
     rulersTradition: {
       exu: "Exu Rei das Matas",
-      pombagira: "Pombogira Rainha das Matas",
+      pombagira: "Pombagira Rainha das Matas",
       note: "Liderança tradicional das falanges de caçadores, folhas bravas e raízes."
     },
     territoriesAndMysteries: {
@@ -735,13 +735,13 @@ export const kingdoms: KingdomData[] = [
       ]
     },
     peoples49: [
-      { name: "Povo/Legião das Árvores", rulers: "Exu Mangueira e Pombogira das Matas", description: "Mestres na alquimia vegetal e na sabedoria dos troncos antigos. Trabalham com curas intensas e manipulação de resinas e madeiras." },
+      { name: "Povo/Legião das Árvores", rulers: "Exu Mangueira e Pombagira das Matas", description: "Mestres na alquimia vegetal e na sabedoria dos troncos antigos. Trabalham com curas intensas e manipulação de resinas e madeiras." },
       { name: "Povo/Legião dos Parques", rulers: "Exu Morcego e Maria Farrapo da Praça", description: "Falange que adapta a força da natureza ao ambiente urbano. Especialistas em magias de ocultamento, emboscadas e feitiços plantados." },
-      { name: "Povo/Legião das Matas da Praia / Kalunga Grande", rulers: "Exu Kaminaloá e Pombogira das Matas da Praia", description: "Atuam nos manguezais e restingas. Feiticeiros que manipulam a lama e as raízes do mangue para trabalhos de peso e amarração profunda." },
-      { name: "Povo/Legião das Campinas", rulers: "Exu Campina e Pombogira das Campinas", description: "Falange dos campos abertos e pastos. Trabalham com a força dos ventos rasos e o domínio de gados e riquezas materiais." },
-      { name: "Povo/Legião das Serras", rulers: "Exu Serra Negra e Pombogira da Serra Negra", description: "Regem as matas altas e montanhas. Entidades de muita elevação tática, visão ampla de demandas e magia de isolamento." },
-      { name: "Povo/Legião das Minas", rulers: "Exu Sete Pedreiras e Pombogira das Sete Pedreiras", description: "Sentinelas das profundezas da terra e escavações. Especialistas em ocultar feitiços e em magias de enriquecimento pelo ouro e pedras." },
-      { name: "Povo/Legião das Montanhas", rulers: "Exu Sete Montanhas e Pombogira das Sete Montanhas", description: "Regem as montanhas de rocha e mirantes altos. Entidades de poder isolado que lidam com ataques de longa distância e visões espirituais táticas." },
+      { name: "Povo/Legião das Matas da Praia / Kalunga Grande", rulers: "Exu Kaminaloá e Pombagira das Matas da Praia", description: "Atuam nos manguezais e restingas. Feiticeiros que manipulam a lama e as raízes do mangue para trabalhos de peso e amarração profunda." },
+      { name: "Povo/Legião das Campinas", rulers: "Exu Campina e Pombagira das Campinas", description: "Falange dos campos abertos e pastos. Trabalham com a força dos ventos rasos e o domínio de gados e riquezas materiais." },
+      { name: "Povo/Legião das Serras", rulers: "Exu Serra Negra e Pombagira da Serra Negra", description: "Regem as matas altas e montanhas. Entidades de muita elevação tática, visão ampla de demandas e magia de isolamento." },
+      { name: "Povo/Legião das Minas", rulers: "Exu Sete Pedreiras e Pombagira das Sete Pedreiras", description: "Sentinelas das profundezas da terra e escavações. Especialistas em ocultar feitiços e em magias de enriquecimento pelo ouro e pedras." },
+      { name: "Povo/Legião das Montanhas", rulers: "Exu Sete Montanhas e Pombagira das Sete Montanhas", description: "Regem as montanhas de rocha e mirantes altos. Entidades de poder isolado que lidam com ataques de longa distância e visões espirituais táticas." },
     ],
     peoples63: [
       "Árvores", "Parques", "Mata da Praia", "Campinas",
@@ -875,7 +875,7 @@ export const kingdoms: KingdomData[] = [
     },
     rulersTradition: {
       exu: "Exu Rei da Kalunga Pequena",
-      pombagira: "Pombogira Rainha do Cemitério",
+      pombagira: "Pombagira Rainha do Cemitério",
       note: "Regentes principais do Reino da Kalunga Pequena (Cemitério)."
     },
     territoriesAndMysteries: {
@@ -914,13 +914,13 @@ export const kingdoms: KingdomData[] = [
       ]
     },
     peoples49: [
-      { name: "Povo/Legião da Porteira da Kalunga Pequena", rulers: "Exu Sete Porteiras e Pombogira Sete Porteiras", description: "Vigilantes dos portões de ferro do cemitério. Nenhuma força entra ou sai do campo santo sem o aval e a liberação severa desta falange." },
+      { name: "Povo/Legião da Porteira da Kalunga Pequena", rulers: "Exu Sete Porteiras e Pombagira Sete Porteiras", description: "Vigilantes dos portões de ferro do cemitério. Nenhuma força entra ou sai do campo santo sem o aval e a liberação severa desta falange." },
       { name: "Povo/Legião das Tumbas", rulers: "Exu Sete Catacumbas e Rainha das Sete Catacumbas", description: "Atuam diretamente nas sepulturas. Manipulam restos mortais e terras de cova para magias extremas de destruição ou resgate de vida." },
-      { name: "Povo/Legião do Forno", rulers: "Exu Pinga Fogo e Pombogira Rainha do Forno", description: "Especialistas na cremação de energias pesadas e destruição de cordões magnéticos espessos. Destroem e derretem demandas inimigas pelo fogo." },
-      { name: "Povo/Legião das Caveiras", rulers: "Exu Caveira e Pombogira Caveira", description: "A linha de frente do cemitério (Tatá Caveira, João Caveira). Operadores rigorosos e letais na cobrança de pactos quebrados, traições e feitiçarias." },
-      { name: "Povo/Legião da Kalunga da Mata", rulers: "Exu Pimenta e Pombogira Maria Pimenta", description: "Unem a alquimia verde e a força de decomposição da morte. Entidades que trabalham com plantas nocivas, ervas rasteiras de cemitério e magia de putrefação." },
-      { name: "Povo/Legião da Lomba", rulers: "Exu Corcunda e Pombogira Rainha da Lomba", description: "Atuam nos barrancos e ladeiras que contornam o cemitério, cobrando taxas de passagem e guardando as fronteiras do espaço sagrado." },
-      { name: "Povo/Legião das Mirongas", rulers: "Exu Malê e Pombogira Rainha da Mironga / Mirongueira", description: "Mestres de feitiçarias intrincadas, maldições obscuras e pactos cruzados. Atuam no ocultamento de demandas para que o inimigo jamais consiga desfazer o laço." },
+      { name: "Povo/Legião do Forno", rulers: "Exu Pinga Fogo e Pombagira Rainha do Forno", description: "Especialistas na cremação de energias pesadas e destruição de cordões magnéticos espessos. Destroem e derretem demandas inimigas pelo fogo." },
+      { name: "Povo/Legião das Caveiras", rulers: "Exu Caveira e Pombagira Caveira", description: "A linha de frente do cemitério (Tatá Caveira, João Caveira). Operadores rigorosos e letais na cobrança de pactos quebrados, traições e feitiçarias." },
+      { name: "Povo/Legião da Kalunga da Mata", rulers: "Exu Pimenta e Pombagira Maria Pimenta", description: "Unem a alquimia verde e a força de decomposição da morte. Entidades que trabalham com plantas nocivas, ervas rasteiras de cemitério e magia de putrefação." },
+      { name: "Povo/Legião da Lomba", rulers: "Exu Corcunda e Pombagira Rainha da Lomba", description: "Atuam nos barrancos e ladeiras que contornam o cemitério, cobrando taxas de passagem e guardando as fronteiras do espaço sagrado." },
+      { name: "Povo/Legião das Mirongas", rulers: "Exu Malê e Pombagira Rainha da Mironga / Mirongueira", description: "Mestres de feitiçarias intrincadas, maldições obscuras e pactos cruzados. Atuam no ocultamento de demandas para que o inimigo jamais consiga desfazer o laço." },
     ],
     peoples63: [
       "Portas da Kalunga", "Tumbas", "Catacumbas", "Fornos",
@@ -1054,7 +1054,7 @@ export const kingdoms: KingdomData[] = [
     },
     rulersTradition: {
       exu: "Exu Rei das Almas",
-      pombagira: "Pombogira Rainha das Almas",
+      pombagira: "Pombagira Rainha das Almas",
       note: "Mestres da condução das almas, dos hospitais astrais e da sabedoria ancestral."
     },
     territoriesAndMysteries: {
@@ -1094,12 +1094,12 @@ export const kingdoms: KingdomData[] = [
     },
     peoples49: [
       { name: "Povo/Legião da Lomba", rulers: "Exu Sete Lombas e Maria Mulambo das Sete Lombas", description: "Atuam nos barrancos e ladeiras que contornam o cemitério, cobrando taxas de passagem e guardando as fronteiras do espaço sagrado." },
-      { name: "Povo/Legião dos Velórios", rulers: "Exu Marabá e Pombogira das Almas", description: "Especialistas em cortar os laços recentes entre o morto e os vivos, lidando com a dor, o luto e o apego." },
-      { name: "Povo/Legião dos Hospitais e Templos", rulers: "Exu Curador e Pombogira Maria Quitéria", description: "Atuam na fronteira entre a vida e a morte dentro de hospitais, recolhendo os que partem e quebrando magias de enfermidade." },
-      { name: "Povo/Legião das Almas da Mata", rulers: "Exu das Matas e Pombogira das Matas", description: "Espíritos antigos de feiticeiros e pajés mortos. Trabalham com feitiçarias ancestrais esquecidas e curas pela terra." },
+      { name: "Povo/Legião dos Velórios", rulers: "Exu Marabá e Pombagira das Almas", description: "Especialistas em cortar os laços recentes entre o morto e os vivos, lidando com a dor, o luto e o apego." },
+      { name: "Povo/Legião dos Hospitais e Templos", rulers: "Exu Curador e Pombagira Maria Quitéria", description: "Atuam na fronteira entre a vida e a morte dentro de hospitais, recolhendo os que partem e quebrando magias de enfermidade." },
+      { name: "Povo/Legião das Almas da Mata", rulers: "Exu das Matas e Pombagira das Matas", description: "Espíritos antigos de feiticeiros e pajés mortos. Trabalham com feitiçarias ancestrais esquecidas e curas pela terra." },
       { name: "Povo/Legião das Almas da Kalunga Pequena", rulers: "Exu Tatá Caveira e Rosa Caveira", description: "Zeladores das almas que habitam o cemitério. Operam na justiça do submundo e na organização das falanges de mortos." },
-      { name: "Povo/Legião das Almas da Kalunga Grande", rulers: "Exu Sete Almas e Pombogira Sete Almas", description: "Espíritos dos afogados e dos que morreram no mar. Falange densa que carrega magias para o fundo do oceano, sem retorno." },
-      { name: "Povo/Legião das Almas do Oriente", rulers: "Exu Sete Poeiras e Pombogira Sete Poeiras", description: "Entidades de antigos iniciados e curandeiros. Possuem conhecimento oculto profundo de alquimia, cura e magia defensiva." },
+      { name: "Povo/Legião das Almas da Kalunga Grande", rulers: "Exu Sete Almas e Pombagira Sete Almas", description: "Espíritos dos afogados e dos que morreram no mar. Falange densa que carrega magias para o fundo do oceano, sem retorno." },
+      { name: "Povo/Legião das Almas do Oriente", rulers: "Exu Sete Poeiras e Pombagira Sete Poeiras", description: "Entidades de antigos iniciados e curandeiros. Possuem conhecimento oculto profundo de alquimia, cura e magia defensiva." },
     ],
     peoples63: [
       "Almas da Lomba", "Almas do Cativeiro", "Almas do Velório",
@@ -1273,13 +1273,13 @@ export const kingdoms: KingdomData[] = [
       ]
     },
     peoples49: [
-      { name: "Povo/Legião do Inferno", rulers: "Exu Rei dos Sete Infernos e Pombogira Rainha dos Sete Infernos", description: "Comando central da Lira e do reino. Magia pesada e irrestrita. Falange que atua na quebra absoluta de ordem e na subversão de valores." },
+      { name: "Povo/Legião do Inferno", rulers: "Exu Rei dos Sete Infernos e Pombagira Rainha dos Sete Infernos", description: "Comando central da Lira e do reino. Magia pesada e irrestrita. Falange que atua na quebra absoluta de ordem e na subversão de valores." },
       { name: "Povo/Legião do Cabaré", rulers: "Exu Rei dos Cabarés e Rainha dos Cabarés", description: "Especialistas em fascinação, sedução e domínio dos instintos. Quebram casamentos, firmam alianças sexuais e dominam pela paixão." },
       { name: "Povo/Legião dos Malandros", rulers: "Zé Pelintra e Maria Navalha", description: "Mestres da astúcia, do jogo e da boemia. Protegem contra emboscadas na rua, trazem sorte no jogo e desviam armadilhas táticas." },
-      { name: "Povo/Legião do Oriente", rulers: "Exu Pagão e Pombogira do Oriente", description: "Falange dos ciganos de esquerda. Trabalham com encantos comerciais, visão do futuro, trapaças, lucros e atração de riquezas voláteis." },
-      { name: "Povo/Legião do Ouro", rulers: "Exu Chama Dinheiro e Pombogira Chama Dinheiro", description: "Especialistas na atração e circulação de dinheiro. Trabalham para alavancar comércios e trazer luxo, joias e influência financeira." },
-      { name: "Povo/Legião das Praças", rulers: "Exu Veludo da Lira e Pombogira Sete Saias", description: "Atuam nos centros de reunião urbana. Especialistas em criar boatos, espalhar fascínio, atrair público e manipular a fama." },
-      { name: "Povo/Legião do Comércio", rulers: "Exu Cigano / Exu Chama Dinheiro e Pombogira Cigana das Sete Saias", description: "Protetores e cobradores dos comerciantes. Quebram a concorrência, abrem vendas e firmam o fluxo de clientes e mercadorias." },
+      { name: "Povo/Legião do Oriente", rulers: "Exu Pagão e Pombagira do Oriente", description: "Falange dos ciganos de esquerda. Trabalham com encantos comerciais, visão do futuro, trapaças, lucros e atração de riquezas voláteis." },
+      { name: "Povo/Legião do Ouro", rulers: "Exu Chama Dinheiro e Pombagira Chama Dinheiro", description: "Especialistas na atração e circulação de dinheiro. Trabalham para alavancar comércios e trazer luxo, joias e influência financeira." },
+      { name: "Povo/Legião das Praças", rulers: "Exu Veludo da Lira e Pombagira Sete Saias", description: "Atuam nos centros de reunião urbana. Especialistas em criar boatos, espalhar fascínio, atrair público e manipular a fama." },
+      { name: "Povo/Legião do Comércio", rulers: "Exu Cigano / Exu Chama Dinheiro e Pombagira Cigana das Sete Saias", description: "Protetores e cobradores dos comerciantes. Quebram a concorrência, abrem vendas e firmam o fluxo de clientes e mercadorias." },
     ],
     peoples63: [
       "Infernos", "Cabarés", "Lira", "Ciganos",
@@ -1413,7 +1413,7 @@ export const kingdoms: KingdomData[] = [
     },
     rulersTradition: {
       exu: "Exu Rei da Praia",
-      pombagira: "Pombogira Rainha da Praia",
+      pombagira: "Pombagira Rainha da Praia",
       note: "Comando das falanges do mar aberto, costões, portos e marinheiros."
     },
     territoriesAndMysteries: {
@@ -1429,7 +1429,7 @@ export const kingdoms: KingdomData[] = [
           label: "Arrebentação, Costões e Pedras Batidas",
           category: "Impacto & Resistência Mineral",
           badge: "COSTÃO / CORTE NAS ONDAS",
-          description: "O impacto rítmico das ondas violentas sobre a rocha preta. Território de Exu Pedra Lisa e Pombogira da Pedra Preta; quebra a inércia e forja armadura invencível."
+          description: "O impacto rítmico das ondas violentas sobre a rocha preta. Território de Exu Pedra Lisa e Pombagira da Pedra Preta; quebra a inércia e forja armadura invencível."
         },
         {
           label: "Foz dos Rios, Estuários e Encontro das Águas",
@@ -1452,13 +1452,13 @@ export const kingdoms: KingdomData[] = [
       ]
     },
     peoples49: [
-      { name: "Povo/Legião dos Rios", rulers: "Exu dos Rios e Pombogira dos Rios", description: "Falange que opera nas águas doces e corredeiras. Trabalha com a fluidez das emoções, descarrego contínuo e magias de prosperidade constante." },
-      { name: "Povo/Legião das Cachoeiras", rulers: "Exu das Sete Cachoeiras e Pombogira das Sete Cachoeiras", description: "Operam nas quedas d'água. Trazem a força de impacto da água para quebrar magias, desmanchar ilusões afetivas e limpar demandas violentas." },
-      { name: "Povo/Legião das Pedras", rulers: "Exu Pedra Lisa e Pombogira da Pedra Preta", description: "Guardiões dos rochedos do mar. Entidades de estabilidade e firmeza inabalável que resistem ao impacto e barram investidas ocultas contínuas." },
-      { name: "Povo/Legião dos Marinheiros", rulers: "Exu Marinheiro e Pombogira Maria do Cais", description: "Falange das águas salgadas que trabalha com o balanço e a desorientação. Embriagam inimigos, limpam cargas profundas e dominam travessias." },
-      { name: "Povo/Legião do Lodo", rulers: "Exu do Lodo e Pombogira do Lodo", description: "Atuam no fundo escuro das águas, no esgoto e no mangue. Feiticeiros perigosíssimos em magias de ocultamento, putrefação e afundamento de alvos." },
-      { name: "Povo/Legião do Mar", rulers: "Exu Maré e Pombogira Menina da Praia", description: "Reúnem a força de destruição e renovação das ondas. Escoam magias para o abismo oceânico e trazem novas rotas e contatos comerciais de longe." },
-      { name: "Povo/Legião dos Ventos", rulers: "Exu Ventania e Pombogira Rosa dos Ventos", description: "Atuam nas ventanias e tempestades litorâneas. Rápidos e voláteis, carregam feitiços a longas distâncias e provocam mudanças bruscas no cenário material." },
+      { name: "Povo/Legião dos Rios", rulers: "Exu dos Rios e Pombagira dos Rios", description: "Falange que opera nas águas doces e corredeiras. Trabalha com a fluidez das emoções, descarrego contínuo e magias de prosperidade constante." },
+      { name: "Povo/Legião das Cachoeiras", rulers: "Exu das Sete Cachoeiras e Pombagira das Sete Cachoeiras", description: "Operam nas quedas d'água. Trazem a força de impacto da água para quebrar magias, desmanchar ilusões afetivas e limpar demandas violentas." },
+      { name: "Povo/Legião das Pedras", rulers: "Exu Pedra Lisa e Pombagira da Pedra Preta", description: "Guardiões dos rochedos do mar. Entidades de estabilidade e firmeza inabalável que resistem ao impacto e barram investidas ocultas contínuas." },
+      { name: "Povo/Legião dos Marinheiros", rulers: "Exu Marinheiro e Pombagira Maria do Cais", description: "Falange das águas salgadas que trabalha com o balanço e a desorientação. Embriagam inimigos, limpam cargas profundas e dominam travessias." },
+      { name: "Povo/Legião do Lodo", rulers: "Exu do Lodo e Pombagira do Lodo", description: "Atuam no fundo escuro das águas, no esgoto e no mangue. Feiticeiros perigosíssimos em magias de ocultamento, putrefação e afundamento de alvos." },
+      { name: "Povo/Legião do Mar", rulers: "Exu Maré e Pombagira Menina da Praia", description: "Reúnem a força de destruição e renovação das ondas. Escoam magias para o abismo oceânico e trazem novas rotas e contatos comerciais de longe." },
+      { name: "Povo/Legião dos Ventos", rulers: "Exu Ventania e Pombagira Rosa dos Ventos", description: "Atuam nas ventanias e tempestades litorâneas. Rápidos e voláteis, carregam feitiços a longas distâncias e provocam mudanças bruscas no cenário material." },
     ],
     peoples63: [
       "Rios", "Cachoeiras", "Pedreira", "Marinheiros",

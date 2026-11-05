@@ -214,7 +214,7 @@ const KINGDOM_PRIMARY_SEALS: Record<string, { positiveSealId: string; negativeSe
   matas: { positiveSealId: 'kaa', negativeSealId: 'iaguara' },
   cemiterio: { positiveSealId: 'ita', negativeSealId: 'teo' },
   almas: { positiveSealId: 'abauna', negativeSealId: 'pytuna' },
-  lira: { positiveSealId: 'tecoara-itaiuba', negativeSealId: 'syguaraiy' },
+  lira: { positiveSealId: 'tecoara_itaiuba', negativeSealId: 'syguaraiy' },
   praia: { positiveSealId: 'y', negativeSealId: 'ysoko' }
 };
 
@@ -355,9 +355,12 @@ export function generateCompleteCaidaExamination(
   );
 
   // Astro & Lunar details from lunar_astro.ts
+  const stripAccents = (s: string) =>
+    (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const originToken = stripAccents(originKey);
   const dayMatch =
     sevenPlanetaryDays.find((d) =>
-      d.kingdomsAligned.some((k) => k.toLowerCase().includes(originKey))
+      d.kingdomsAligned.some((k) => stripAccents(k).includes(originToken))
     ) || sevenPlanetaryDays[0];
   const lunarId = isPos ? (originKey === 'lira' || originKey === 'praia' ? 'cheia' : 'crescente') : 'minguante';
   const lunarMatch = lunarPhasesCatalog.find((l) => l.id === lunarId) || lunarPhasesCatalog[0];

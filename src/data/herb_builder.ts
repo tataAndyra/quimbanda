@@ -169,7 +169,7 @@ export function deriveQuimbandaLineage(
         entidades.push("Exu Rei das Sete Encruzilhadas", "Maria Padilha das Encruzilhadas", "Exu Veludo");
       } else {
         falanges.push("Povo das Encruzilhadas das Matas", "Povo das Encruzilhadas da Lomba");
-        entidades.push("Exu Sete Encruzilhadas", "Pombogira Sete Encruzilhadas", "Exu Meia-Noite");
+        entidades.push("Exu Sete Encruzilhadas", "Pombagira Sete Encruzilhadas", "Exu Meia-Noite");
       }
     } else if (reino === "Reino dos Cruzeiros") {
       if (energia === "Planta Quente" || /guarda|tranca|corte|feitiç/.test(lower)) {
@@ -177,7 +177,7 @@ export function deriveQuimbandaLineage(
         entidades.push("Exu Rei dos Cruzeiros", "Exu Tranca Tudo", "Exu dos Sete Cruzeiros");
       } else {
         falanges.push("Povo dos Cruzeiros das Almas", "Povo dos Cruzeiros das Matas");
-        entidades.push("Pombogira Rainha dos Cruzeiros", "Maria Mulambo do Cruzeiro", "Exu Figueira");
+        entidades.push("Pombagira Rainha dos Cruzeiros", "Maria Mulambo do Cruzeiro", "Exu Figueira");
       }
     } else if (reino === "Reino da Kalunga Pequena (Cemitério)") {
       if (/osso|caveira|casca|raiz|veneno|tóxic|corte/.test(lower) || energia === "Planta Quente") {
@@ -185,42 +185,42 @@ export function deriveQuimbandaLineage(
         entidades.push("Exu Tatá Caveira", "Rosa Caveira", "Exu Quebra Ossos", "Exu Sete Porteiras");
       } else {
         falanges.push("Povo das Tumbas", "Povo das Mirongas", "Povo da Kalunga da Mata");
-        entidades.push("Exu Rei da Kalunga", "Pombogira Rainha do Cemitério", "Exu Mironga", "Exu Sete Catacumbas");
+        entidades.push("Exu Rei da Kalunga", "Pombagira Rainha do Cemitério", "Exu Mironga", "Exu Sete Catacumbas");
       }
     } else if (reino === "Reino das Almas") {
       if (/cura|bálsamo|pulmão|fígado|estômago|chá|calm|banho/.test(lower)) {
         falanges.push("Povo das Almas da Mata", "Povo da Lomba");
-        entidades.push("Exu Curador", "Exu Rei das Almas", "Pombogira Rainha das Almas");
+        entidades.push("Exu Curador", "Exu Rei das Almas", "Pombagira Rainha das Almas");
       } else {
         falanges.push("Povo da Lomba", "Povo das Almas do Oriente");
-        entidades.push("Exu Tranca Ruas das Almas", "Maria Padilha das Almas", "Pombogira Maria Quitéria", "Exu Sete Lombas");
+        entidades.push("Exu Tranca Ruas das Almas", "Maria Padilha das Almas", "Pombagira Maria Quitéria", "Exu Sete Lombas");
       }
     } else if (reino === "Reino da Lira") {
       if (/amor|paixão|rosa|perfum|doce|atraç|feitiç|seduç/.test(lower) || planeta === "Vênus") {
         falanges.push("Povo do Cabaré", "Povo do Oriente");
-        entidades.push("Maria Padilha Rainha da Lira", "Pombogira Sete Saias", "Pombogira Cigana", "Exu Veludo da Lira");
+        entidades.push("Maria Padilha Rainha da Lira", "Pombagira Sete Saias", "Pombagira Cigana", "Exu Veludo da Lira");
       } else {
         falanges.push("Povo do Ouro", "Povo do Comércio", "Povo dos Malandros");
-        entidades.push("Exu Lúcifer / Rei da Lira", "Exu Chama Dinheiro", "Pombogira Chama Dinheiro", "Zé Pelintra");
+        entidades.push("Exu Lúcifer / Rei da Lira", "Exu Chama Dinheiro", "Pombagira Chama Dinheiro", "Zé Pelintra");
       }
     } else if (reino === "Reino da Praia (Kalunga Grande)") {
       if (/vento|tempestade|ar|fumaç|defuma/.test(lower) || elementos.includes("Ar")) {
         falanges.push("Povo dos Ventos", "Povo das Cachoeiras");
-        entidades.push("Exu Ventania", "Pombogira Rosa dos Ventos", "Pombogira das Sete Cachoeiras");
+        entidades.push("Exu Ventania", "Pombagira Rosa dos Ventos", "Pombagira das Sete Cachoeiras");
       } else if (/lodo|mangue|pântano|raiz|descarrego/.test(lower)) {
         falanges.push("Povo do Lodo", "Povo das Pedras");
-        entidades.push("Exu do Lodo", "Pombogira do Lodo", "Exu Pedra Lisa");
+        entidades.push("Exu do Lodo", "Pombagira do Lodo", "Exu Pedra Lisa");
       } else {
         falanges.push("Povo do Mar", "Povo dos Rios");
-        entidades.push("Exu Rei das Praias", "Pombogira Rainha das Praias", "Exu Maré", "Pombogira Menina da Praia");
+        entidades.push("Exu Rei das Praias", "Pombagira Rainha das Praias", "Exu Maré", "Pombagira Menina da Praia");
       }
     } else if (reino === "Reino das Matas") {
       if (energia === "Planta Quente" || /espinho|cipó|veneno|caça|guerra|defesa|corte/.test(lower)) {
         falanges.push("Povo das Árvores", "Povo das Serras");
-        entidades.push("Exu Pantera Negra", "Pombogira Rainha das Matas", "Exu Marabá", "Exu Serra Negra");
+        entidades.push("Exu Pantera Negra", "Pombagira Rainha das Matas", "Exu Marabá", "Exu Serra Negra");
       } else {
         falanges.push("Povo das Árvores", "Povo das Campinas");
-        entidades.push("Exu Curador", "Exu das Matas", "Pombogira das Matas", "Exu Campina");
+        entidades.push("Exu Curador", "Exu das Matas", "Pombagira das Matas", "Exu Campina");
       }
     }
   }

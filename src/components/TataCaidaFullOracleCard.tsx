@@ -23,6 +23,7 @@ import {
   isCoinSpiritual,
   getKingdomCombinationByKeys,
   getMacumbaFundamentoForCast,
+  getKingdomShortName,
 } from '../data/oracle';
 import { kingdoms } from '../data/kingdoms';
 import { entities as allCatalogEntities } from '../data/entities';
@@ -263,7 +264,7 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
           <div className="px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 flex items-center gap-2">
             <Dices className="w-4 h-4 text-amber-500" />
             <span className="text-amber-500 font-bold font-mono text-xs">
-              {cast.openCowries} Abertos ({rulingKingdom.name.split(' ')[0]})
+              {cast.openCowries} Abertos ({getKingdomShortName(rulingKingdom.name)})
             </span>
           </div>
           <div
@@ -833,9 +834,9 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
                   ? 'bg-amber-600 text-black border-amber-300 shadow-md whitespace-nowrap'
                   : 'bg-zinc-900 hover:bg-zinc-800 text-amber-300 border-amber-500/40 whitespace-nowrap'
               }`}
-              title="Alternar entre os guardiões deste cruzamento ou todos os 49 ancestrais do acervo caso o oráculo responda diferente"
+              title={`Alternar entre os guardiões deste cruzamento ou todos os ${allCatalogEntities.length} ancestrais do acervo caso o oráculo responda diferente`}
             >
-              {showFullCatalog ? '✦ Exibindo Todo o Acervo (49)' : 'Ver Todos os 49 Ancestrais'}
+              {showFullCatalog ? `✦ Exibindo Todo o Acervo (${allCatalogEntities.length})` : `Ver Todos os ${allCatalogEntities.length} Ancestrais`}
             </button>
 
             <div className="flex flex-wrap items-center bg-black p-1 rounded-xl border border-zinc-800">

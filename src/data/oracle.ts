@@ -325,6 +325,16 @@ export function isCoinMaterial(coin: CoinFace | string): boolean {
   return coin === 'material' || coin === 'coroa';
 }
 
+/**
+ * Retorna o nome curto e legível de um Reino a partir do nome completo.
+ * Ex.: "Reino das Encruzilhadas" -> "Encruzilhadas";
+ *      "Reino da Kalunga Pequena (Cemitério)" -> "Kalunga Pequena (Cemitério)".
+ */
+export function getKingdomShortName(fullName: string): string {
+  const cleaned = (fullName || '').replace(/^Reino\s+(dos?|das?|da|do|de)\s+/i, '').trim();
+  return cleaned || fullName;
+}
+
 export interface CastResult {
   fallNumber: number;
   openCowries: number; // 1 to 7 (Reino Principal / Origem)

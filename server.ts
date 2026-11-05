@@ -14,7 +14,7 @@ const __dirname = path.dirname(__filename);
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 
-app.use(express.json({ limit: '10mb' }));
+app.use(express.json({ limit: '25mb' }));
 
 // Initialize GoogleGenAI per guidelines
 const rawApiKey = process.env.GEMINI_API_KEY || '';
@@ -276,6 +276,16 @@ Elabore o parecer sacerdotal completo, fiel rigorosamente às caídas, cruzament
       details: err.message || String(err),
     });
   }
+});
+
+// Global error handler — devolve mensagem clara para payload grande demais (foto)
+app.use((err: any, _req: Request, res: Response, next: any) => {
+  if (err && (err.type === 'entity.too.large' || err.status === 413)) {
+    return res.status(413).json({
+      error: 'Imagem muito grande. Reduza o tamanho da foto e tente novamente.',
+    });
+  }
+  return next(err);
 });
 
 // Setup Vite middlewares in dev or static files in production

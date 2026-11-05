@@ -232,7 +232,7 @@ export const herbsPart14: Herb[] = [
     origem: "Introduzido, aclimatado no Brasil",
     regioes: ["Todo o Brasil"],
     classificacaoEnergia: "Planta Morna",
-    elementos: ["Ar", "Madeira"],
+    elementos: ["Ar"],
     planetaRegente: "Mercúrio",
     usosEspirituais: "Erva de barreira e defesa contra demandas de vento, usada para proteger e firmar. Excelente para ritos de proteção contra demandas de vento e espíritos errantes.",
     usosMagicos: "Banhos de folhas para proteção. Defumação de folhas para afastar espíritos errantes.",

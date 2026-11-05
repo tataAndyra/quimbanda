@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { RotateCw, Volume2, VolumeX, Lock, Move } from 'lucide-react';
-import { CastResult, oracleKingdoms, generateCast, isCoinSpiritual, getGeometricPolarity } from '../data/oracle';
+import { CastResult, oracleKingdoms, generateCast, isCoinSpiritual, getGeometricPolarity, getKingdomShortName } from '../data/oracle';
 import { renderKingdomDataSymbol } from '../App';
 
 interface QuimbandaBoardGameProps {
@@ -1484,7 +1484,7 @@ export const QuimbandaBoardGame: React.FC<QuimbandaBoardGameProps> = ({
           >
             <span className="text-stone-400 block mb-0.5 font-medium">Tridente Único (2º Reino & Polaridade)</span>
             <span className="text-amber-400 font-bold text-sm block">
-              Reino {activeCast.tridentDirection} ({oracleKingdoms[activeCast.tridentDirection]?.name.split(' ')[0]})
+              Reino {activeCast.tridentDirection} ({oracleKingdoms[activeCast.tridentDirection]?.name ? getKingdomShortName(oracleKingdoms[activeCast.tridentDirection].name) : 'Reino'})
             </span>
             <span className={`text-[10px] block font-semibold mt-0.5 ${tridentPolarity?.color}`}>
               {tridentPolarity?.text}
@@ -1528,7 +1528,7 @@ export const QuimbandaBoardGame: React.FC<QuimbandaBoardGameProps> = ({
               {/* Dual Face Visual Representation */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* LADO 1: CARA */}
-                <div className={`p-4 rounded-xl border flex flex-col items-center text-center space-y-3 ${activeCast?.coin === 'cara' ? 'bg-amber-950/30 border-amber-500/60 ring-1 ring-amber-500/30' : 'bg-black border-zinc-900'}`}>
+                <div className={`p-4 rounded-xl border flex flex-col items-center text-center space-y-3 ${isCoinSpiritual(activeCast?.coin || '') ? 'bg-amber-950/30 border-amber-500/60 ring-1 ring-amber-500/30' : 'bg-black border-zinc-900'}`}>
                   <div className="w-28 h-28 relative">
                     <svg viewBox="0 0 100 100" className="w-full h-full">
                       <circle cx="50" cy="50" r="46" fill="url(#coinGoldRim)" stroke="#451a03" strokeWidth="2" />
@@ -1563,7 +1563,7 @@ export const QuimbandaBoardGame: React.FC<QuimbandaBoardGameProps> = ({
                 </div>
 
                 {/* LADO 2: COROA */}
-                <div className={`p-4 rounded-xl border flex flex-col items-center text-center space-y-3 ${activeCast?.coin === 'coroa' ? 'bg-rose-950/30 border-rose-500/60 ring-1 ring-rose-500/30' : 'bg-black border-zinc-900'}`}>
+                <div className={`p-4 rounded-xl border flex flex-col items-center text-center space-y-3 ${!isCoinSpiritual(activeCast?.coin || '') ? 'bg-rose-950/30 border-rose-500/60 ring-1 ring-rose-500/30' : 'bg-black border-zinc-900'}`}>
                   <div className="w-28 h-28 relative">
                     <svg viewBox="0 0 100 100" className="w-full h-full">
                       <circle cx="50" cy="50" r="46" fill="url(#coinGoldRim)" stroke="#451a03" strokeWidth="2" />

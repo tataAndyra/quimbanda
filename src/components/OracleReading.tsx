@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Sparkles, ArrowRight, RotateCw, Dices, Flame, CheckCircle2, ShieldCheck, Compass, Lock, QrCode, Unlock, History, BookMarked, BookOpen, Save, Filter, Search, ChevronDown, ChevronUp, Star, UserCheck, Copy, Download } from 'lucide-react';
 import { exportConsultationPdf } from '../utils/exportConsultationPdf';
-import { oracleKingdoms, caidasDefinitions, CastResult, generateCast, getEntitiesForCast, isCoinSpiritual, getKingdomCombinationByKeys, getMacumbaFundamentoForCast, generateCrossedTableSynthesis, normalizeKingdomKey } from '../data/oracle';
+import { oracleKingdoms, caidasDefinitions, CastResult, generateCast, getEntitiesForCast, isCoinSpiritual, getKingdomCombinationByKeys, getMacumbaFundamentoForCast, generateCrossedTableSynthesis, normalizeKingdomKey, getKingdomShortName } from '../data/oracle';
 import { kingdoms } from '../data/kingdoms';
 import { generateCompleteCaidaExamination } from '../data/tataMasterCodex';
 import { ORACLE_OPENING_PRAYER } from '../data/history';
@@ -143,7 +143,7 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
 
         clientLines.push(
           `\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
-          `🔥 *${def.id}ª CAÍDA — ${def.title.toUpperCase()}*`,
+          `🔥 *${def.title.toUpperCase()}*`,
           `📍 *O que saiu no seu jogo nesta caída:*`,
           `• *Reino que Respondeu:* ${rKing.name} (${cast.openCowries} Búzios) caminhando para ${dKing.name} (Princípio: ${dKing.principle} — ${dKing.movement})`,
           `• *Resposta do Oráculo:* ${isPos ? '✅ CAMINHO ABERTO / POSITIVO [+]' : '⚠️ EM ALERTA / BLOQUEIO [−]'}`,
@@ -249,7 +249,7 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
           : entInfo.ancestralEntities.pombagiraAncestral);
       lines.push(
         `==================================================`,
-        `🔥 *${def.id}ª CAÍDA: ${def.title.toUpperCase()} (${def.theme})*`,
+        `🔥 *${def.id}ª CAÍDA — ${(def.theme || def.title).toUpperCase()}*`,
         `• *Reino de Origem:* ${rKing.name} (${cast.openCowries} búzios) ➔ *Tridente:* ${dKing.name} (Princípio: ${dKing.principle} — ${dKing.movement})`,
         `• *Búzio Negro (Maioral):* ${cast.maioral === 'positive' ? 'POSITIVO [+] (Firmeza)' : 'NEGATIVO [−] (Corte / Ebó)'}`,
         `• *Polaridade:* ${cast.polarity === 'exu' ? 'Direita/Acima — Exu' : 'Esquerda/Abaixo — Pombagira'} | *Moeda:* ${isCoinSpiritual(cast.coin) ? 'Cara (Espiritual)' : 'Coroa (Material)'}`,
@@ -514,7 +514,7 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
           <div className="flex flex-wrap gap-2">
             <div className="px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 flex items-center gap-2">
               <Dices className="w-4 h-4 text-amber-500" />
-              <span className="text-amber-500 font-bold font-mono">{cast.openCowries} Abertos ({rulingKingdom.name.split(' ')[0]})</span>
+              <span className="text-amber-500 font-bold font-mono">{cast.openCowries} Abertos ({getKingdomShortName(rulingKingdom.name)})</span>
             </div>
             <div className={`px-3 py-1 rounded-full border flex items-center gap-2 ${isPositive ? 'bg-emerald-950/30 border-emerald-900/50' : 'bg-red-950/30 border-red-900/50'}`}>
               {isPositive ? <CheckCircle2 className="w-4 h-4 text-emerald-500" /> : <Flame className="w-4 h-4 text-red-500" />}

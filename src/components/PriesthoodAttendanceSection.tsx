@@ -45,6 +45,61 @@ interface PriesthoodCustomContent {
 
 const STORAGE_KEY = "qmb_priesthood_attendance_v3";
 
+/**
+ * Redimensiona e comprime uma imagem no navegador antes do upload,
+ * evitando erro de "limite de tamanho excedido" no servidor/Nuvem.
+ * Retorna um data URL JPEG otimizado (no máximo maxSize px no maior lado).
+ */
+function resizeImageToDataUrl(
+  file: File,
+  maxSize = 1200,
+  quality = 0.82
+): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("Falha ao ler o arquivo de imagem."));
+    reader.onload = () => {
+      const src = typeof reader.result === "string" ? reader.result : "";
+      if (!src) {
+        reject(new Error("Arquivo de imagem vazio ou inválido."));
+        return;
+      }
+      const img = new Image();
+      img.onerror = () => reject(new Error("Não foi possível carregar a imagem."));
+      img.onload = () => {
+        let { width, height } = img;
+        if (width > maxSize || height > maxSize) {
+          if (width >= height) {
+            height = Math.round((height * maxSize) / width);
+            width = maxSize;
+          } else {
+            width = Math.round((width * maxSize) / height);
+            height = maxSize;
+          }
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          resolve(src);
+          return;
+        }
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, width, height);
+        ctx.drawImage(img, 0, 0, width, height);
+        try {
+          resolve(canvas.toDataURL("image/jpeg", quality));
+        } catch {
+          resolve(src);
+        }
+      };
+      img.src = src;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
 const DEFAULT_CONTENT: PriesthoodCustomContent = {
   headerBadge: "CÚPULA SACERDOTAL • FAMÍLIA KA'AUNA • QUIMBANDA YPYKUÉRA",
   headerTitle: "Tata Quimbanda Andyrá & Rosa Kibolongonyo",
@@ -171,51 +226,64 @@ export const PriesthoodAttendanceSection: React.FC<PriesthoodAttendanceSectionPr
   const handlePhotoUpload = (target: "tata" | "rosa", e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      const result = typeof reader.result === "string" ? reader.result : "";
-      if (!result) return;
-      
-      setSaveToast(`Enviando foto de ${target === "tata" ? "Tata Andyrá" : "Rosa Kibolongonyo"}...`);
-      
-      // Envia a imagem base64 para decodificação e armazenamento estático seguro no servidor
-      fetch("/api/upload-photo", {
+
+    setSaveToast(`Otimizando e enviando foto de ${target === "tata" ? "Tata Andyrá" : "Rosa Kibolongonyo"}...`);
+
+    const persistPhoto = (url: string) => {
+      const updated = {
+        ...content,
+        [target === "tata" ? "tataCustomPhotoUrl" : "rosaCustomPhotoUrl"]: url,
+      };
+      setContent(updated);
+      setDraft(updated);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+      } catch (err) {
+        console.error("Erro ao salvar foto no armazenamento local:", err);
+      }
+      // Sincroniza a configuração atualizada na nuvem (best-effort)
+      fetch("/api/sync/bulk-save", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ image: result, type: target })
+        body: JSON.stringify({ [STORAGE_KEY]: updated }),
+      }).catch(console.error);
+    };
+
+    resizeImageToDataUrl(file)
+      .then((compressed) => {
+        if (!compressed) return;
+        // Tenta subir a imagem já comprimida para o servidor (URL estática limpa).
+        return fetch("/api/upload-photo", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ image: compressed, type: target }),
+        })
+          .then((res) => (res.ok ? res.json() : null))
+          .then((data) => {
+            if (data && data.success && data.url) {
+              persistPhoto(data.url);
+              setSaveToast(`Foto de ${target === "tata" ? "Tata Andyrá" : "Rosa Kibolongonyo"} salva com sucesso!`);
+            } else {
+              // Fallback robusto: guarda a própria imagem comprimida (funciona em qualquer hospedagem)
+              persistPhoto(compressed);
+              setSaveToast(`Foto de ${target === "tata" ? "Tata Andyrá" : "Rosa Kibolongonyo"} salva com sucesso!`);
+            }
+          })
+          .catch(() => {
+            persistPhoto(compressed);
+            setSaveToast(`Foto de ${target === "tata" ? "Tata Andyrá" : "Rosa Kibolongonyo"} salva com sucesso!`);
+          });
       })
-      .then(res => res.json())
-      .then(data => {
-        if (data.success && data.url) {
-          const updated = { 
-            ...content, 
-            [target === "tata" ? "tataCustomPhotoUrl" : "rosaCustomPhotoUrl"]: data.url 
-          };
-          setContent(updated);
-          setDraft(updated);
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-          
-          // Sincroniza a configuração atualizada na nuvem
-          fetch("/api/sync/bulk-save", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ [STORAGE_KEY]: updated })
-          }).catch(console.error);
-          
-          setSaveToast(`Foto de ${target === "tata" ? "Tata Andyrá" : "Rosa Kibolongonyo"} salva com sucesso na nuvem!`);
-        } else {
-          throw new Error(data.error || "Erro no upload");
-        }
-      })
-      .catch(err => {
-        console.error("Erro ao subir imagem:", err);
-        setSaveToast("Erro ao salvar foto na nuvem. Limite de tamanho excedido ou falha de conexão.");
+      .catch((err) => {
+        console.error("Erro ao processar imagem:", err);
+        setSaveToast("Não foi possível processar a imagem. Tente outro arquivo (JPG ou PNG).");
       })
       .finally(() => {
-        setTimeout(() => setSaveToast(null), 3000);
+        setTimeout(() => setSaveToast(null), 4000);
       });
-    };
-    reader.readAsDataURL(file);
+
+    // Permite reenviar o mesmo arquivo caso necessário
+    e.target.value = "";
   };
 
   const cleanTataWa = (content.tataWhatsappNumber || "5551995749630").replace(/\D/g, "");
