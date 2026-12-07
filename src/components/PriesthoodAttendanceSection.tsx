@@ -755,7 +755,7 @@ export const PriesthoodAttendanceSection: React.FC<PriesthoodAttendanceSectionPr
             Como Funciona o Nosso Atendimento & Consulta no Oráculo
           </h3>
           <p className="text-xs sm:text-sm text-stone-400">
-            Entenda as etapas do diagnóstico espiritual realizado por Tata Quimbanda Andyrá e Rosa Kibolongonyo
+            Entenda, passo a passo, como a consulta revela suas raízes, quem te guarda e o que fazer com o que foi revelado
           </p>
         </div>
 
@@ -765,10 +765,10 @@ export const PriesthoodAttendanceSection: React.FC<PriesthoodAttendanceSectionPr
               01
             </div>
             <h4 className="text-base font-serif font-bold text-amber-300">
-              Abertura & As 7 Caídas Sagradas
+              Abertura do jogo — as 7 Caídas
             </h4>
             <p className="text-xs text-stone-300 leading-relaxed">
-              Na mesa ritual, lançamos os 7 Búzios, a Moeda Sagrada e o Tridente de Ferro para mapear: (1) A força que chega no seu caminho, (2) O que favorece, (3) O que tranca ou demanda, (4) O que deve ser cortado, (5) O que deve ser firmado e (6) O desfecho real.
+              Sentamos à mesa com os 7 búzios, a moeda sagrada e o tridente de ferro. Cada caída abre uma área da sua vida — caminhos, amor, dinheiro e espírito — e mostra o que favorece, o que está travando, o que deve ser cortado e o que deve ser firmado.
             </p>
           </div>
 
@@ -777,10 +777,10 @@ export const PriesthoodAttendanceSection: React.FC<PriesthoodAttendanceSectionPr
               02
             </div>
             <h4 className="text-base font-serif font-bold text-purple-300">
-              7ª Caída: Raiz Ancestral & Coroa
+              Suas raízes e seus ancestrais
             </h4>
             <p className="text-xs text-stone-300 leading-relaxed">
-              Investigamos a sua 7ª Caída para identificar sua Raiz Espiritual (Indígena/Cabocla, Africana/Bantu, Feiticeira ou Mista) e revelar qual Exu e qual Pombagira caminham na sua coroa e guardam o seu destino.
+              A 7ª Caída revela a sua raiz ancestral — indígena/cabocla, africana/bantu, feiticeira ou mista — e quem caminha na sua coroa: qual Exu e qual Pombagira guardam o seu destino. Você sai sabendo de onde veio a sua força e quem te guarda.
             </p>
           </div>
 
@@ -792,7 +792,7 @@ export const PriesthoodAttendanceSection: React.FC<PriesthoodAttendanceSectionPr
               Prescrição de Ervas, Banhos & Ritos
             </h4>
             <p className="text-xs text-stone-300 leading-relaxed">
-              Com base nas caídas, indicamos as ervas exatas de descarrego ou atração (Ka'ayîera), defumações (Îenitinga), preceitos de força e, quando necessário, os trabalhos espirituais específicos nos Reinos correspondentes.
+              Com a revelação na mesa, indicamos as ervas exatas de descarrego ou atração, as defumações, os preceitos de força e, quando necessário, os trabalhos nos Reinos correspondentes — o caminho prático pra firmar o que foi aberto.
             </p>
           </div>
 

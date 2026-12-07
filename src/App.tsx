@@ -20,7 +20,7 @@ import { herbsData } from "./data/herbs";
 import { dictionaryData } from "./data/languages";
 import { entities as ancestralEntities } from "./data/entities";
 import { sacredSymbols22 } from "./data/symbology";
-import { verifySubscriptionSignature, getPlanPermissions } from "./utils/licenseManager";
+import { verifySubscriptionSignature, getPlanPermissions, PRINCIPAL_KINGDOM_ENTITY_IDS } from "./utils/licenseManager";
 import { applyDynamicSeoForTab } from "./utils/seoEngine";
 
 import { renderKingdomDataSymbol } from "./lib/renderSymbol";
@@ -281,14 +281,15 @@ function EntidadeMedalhao({ ent, size = 44, porGenero = false }: { ent: (typeof 
   );
 }
 
-function EntidadesView({ selInicialId }: { selInicialId?: string | null }) {
+function EntidadesView({ selInicialId, soPrincipais = false, onVerPlanos }: { selInicialId?: string | null; soPrincipais?: boolean; onVerPlanos?: () => void }) {
   const [q, setQ] = useState("");
   const [selId, setSelId] = useState<string | null>(selInicialId ?? entidadesOrdenadas[0]?.id ?? null);
   const [reinoFiltro, setReinoFiltro] = useState("all");
   const [tipoFiltro, setTipoFiltro] = useState<"all" | "exu" | "pombagira">("all");
   const detalheRef = useRef<HTMLDivElement>(null);
 
-  const filtradas = entidadesOrdenadas.filter((e) => {
+  const baseEntidades = soPrincipais ? entidadesOrdenadas.filter((e) => PRINCIPAL_KINGDOM_ENTITY_IDS.has(e.id)) : entidadesOrdenadas;
+  const filtradas = baseEntidades.filter((e) => {
     const needle = q.trim().toLowerCase();
     const matchQ =
       !needle ||
@@ -409,6 +410,10 @@ function EntidadesView({ selInicialId }: { selInicialId?: string | null }) {
             <>
               {filtradas.length} {filtradas.length === 1 ? "guardião" : "guardiões"} (de {ancestralEntities.length})
             </>
+          ) : soPrincipais ? (
+            <>
+              14 Entidades principais dos 7 Reinos <span className="not-italic text-stone-500">(prévia gratuita — catálogo completo nos planos)</span>
+            </>
           ) : (
             <>
               {ancestralEntities.length} guardiões nos 7 Reinos · {ancestralEntities.filter((e) => e.type === "exu").length} Compadres · {ancestralEntities.filter((e) => e.type === "pombagira").length} Comadres
@@ -418,6 +423,11 @@ function EntidadesView({ selInicialId }: { selInicialId?: string | null }) {
         {filtrando && (
           <button type="button" onClick={limparFiltros} className="text-sm font-mono font-bold text-red-300 underline-offset-4 hover:underline cursor-pointer">
             Limpar filtros
+          </button>
+        )}
+        {soPrincipais && onVerPlanos && (
+          <button type="button" onClick={onVerPlanos} className="text-sm font-mono font-bold text-red-300 underline-offset-4 hover:underline cursor-pointer">
+            Ver planos
           </button>
         )}
       </div>
@@ -852,7 +862,7 @@ export default function App() {
     return (c.title + " " + c.formula + " " + c.summary + " " + c.love + " " + c.financial + " " + c.spiritual).toLowerCase().includes(q);
   });
   const activeChapter = historyChapters[chapterIdx] || historyChapters[0];
-  const chapterLocked = !planPermissions.canAccessTreatise && activeChapter.id !== "visao-kaauna";
+  const chapterLocked = false; // Tratado livre e gratuito para todos
 
   return (
     <div className="flex min-h-screen flex-col bg-transparent font-sans text-stone-100 selection:bg-red-600/30 selection:text-white">
@@ -1106,6 +1116,8 @@ export default function App() {
                   </div>
                 );
               })()}
+              {planPermissions.isSubscribed ? (
+                <>
               <div className="mx-auto mt-5 grid max-w-3xl gap-2 text-left text-base text-stone-200 md:text-lg">
                 <p><strong className="text-red-300">Princípio:</strong> {activeKingdom.principle}</p>
                 <p><strong className="text-red-300">Movimento:</strong> {activeKingdom.movement}</p>
@@ -1127,8 +1139,19 @@ export default function App() {
                 </div>
               </div>
               <p className="mx-auto mt-4 max-w-3xl text-sm italic text-stone-400">* {activeKingdom.rulersTradition.note} · {activeKingdom.esotericCorrespondences.note}</p>
+                </>
+              ) : (
+                <div className="mx-auto mt-6 max-w-2xl rounded-2xl border border-red-500/40 bg-black/80 p-6 text-center">
+                  <Lock className="mx-auto h-8 w-8 text-red-400" />
+                  <h4 className="mt-3 font-serif text-xl font-bold text-white">Conteúdo completo para assinantes</h4>
+                  <p className="mt-2 text-sm italic leading-relaxed text-stone-300">Você está vendo a prévia gratuita deste Reino. Fundamentos completos, domínios, territórios, povos e cruzamentos estão nos planos da Casa.</p>
+                  <button onClick={() => setIsSubscriptionModalOpen(true)} className="mt-4 border border-red-500/70 bg-black/60 px-6 py-2.5 font-serif text-[11px] font-bold uppercase tracking-[.24em] text-red-200 transition hover:bg-red-950/80 hover:text-white">Ver Planos</button>
+                </div>
+              )}
             </div>
 
+            {planPermissions.isSubscribed && (
+              <>
             <div className="rounded-2xl border border-red-500/40 bg-black/70 p-6 text-center shadow-2xl md:p-8">
               <p className="text-[11px] font-semibold uppercase tracking-[.45em] text-red-400">{kingdomsTreatiseIntro.subtitle}</p>
               <h3 className="mt-3 font-serif text-2xl font-bold text-white md:text-3xl" style={{ textShadow: "0 3px 16px #000" }}>{kingdomsTreatiseIntro.title}</h3>
@@ -1268,6 +1291,8 @@ export default function App() {
                 ))}
               </div>
             </div>
+              </>
+            )}
           </div>
         )}
 
@@ -1356,7 +1381,20 @@ export default function App() {
         {view === "ervas" && (
           <div>
             <SecHeader eyebrow="Guia de Ka'a · Fitologia Sagrada" title="Ervas Sagradas" sub="Folha pra cada demanda: banhos, defumações e firmezas do seu reino." />
-            <ErvasView />
+            {planPermissions.isSubscribed ? (
+              <ErvasView />
+            ) : (
+              <div className="rounded-3xl border border-red-500/40 bg-black/70 p-10 text-center shadow-2xl md:p-16">
+                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-red-500/50 bg-red-950/60">
+                  <Lock className="h-8 w-8 text-red-400" />
+                </div>
+                <h3 className="mt-6 font-serif text-2xl font-bold text-white md:text-3xl">Guia de Ervas Sagradas</h3>
+                <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-stone-300">Disponível nos planos da Casa, do Semanal ao Anual VIP — banhos, defumações e firmezas de cada erva, na folha certa pra sua demanda.</p>
+                <button onClick={() => setIsSubscriptionModalOpen(true)} className="mt-7 bg-gradient-to-b from-red-700 to-red-900 px-8 py-3 font-serif text-sm font-bold uppercase tracking-[.22em] text-white shadow-lg transition hover:brightness-125">
+                  Assinar para Desbloquear as Ervas
+                </button>
+              </div>
+            )}
           </div>
         )}
 
@@ -1370,7 +1408,7 @@ export default function App() {
         {view === "entidades" && (
           <div>
             <SecHeader eyebrow="Catálogo da casa" title="Exus e Pombagiras" sub="Guardiões de coroa e de frente dos 7 reinos — catálogo completo da casa." />
-            <EntidadesView selInicialId={entidadeDestaque} />
+            <EntidadesView selInicialId={entidadeDestaque} soPrincipais={!planPermissions.isSubscribed} onVerPlanos={() => setIsSubscriptionModalOpen(true)} />
           </div>
         )}
 
@@ -1383,10 +1421,10 @@ export default function App() {
             <div className="rounded-xl border border-red-900/50 bg-black/70 p-6 text-left shadow-xl">
               <h3 className="mb-4 font-serif text-sm font-bold uppercase tracking-[.24em] text-red-400">Como funciona a consulta</h3>
               {[
-                ["1 — Agende pelo WhatsApp", "com o Tata ou a Rosa"],
-                ["2 — Jogo das 7 Caídas", "diagnóstico completo"],
-                ["3 — Áudio e escrita da consulta", "completa do Oráculo + 3 perguntas objetivas"],
-                ["4 — Trabalho prescrito", "banhos, firmezas e acompanhamento"],
+                ["1 — Agende pelo WhatsApp", "direto com o Tata ou a Rosa, sem intermediários"],
+                ["2 — Jogo completo das 7 Caídas", "diagnóstico da sua vida e dos seus caminhos"],
+                ["3 — Suas raízes e ancestrais", "descubra quem são seus guardiões de coroa"],
+                ["4 — Áudio, escrita e prescrição", "consulta completa + 3 perguntas · banhos, firmezas e acompanhamento"],
               ].map((r) => (
                 <div key={r[0]} className="flex items-baseline justify-between gap-4 border-b border-dotted border-red-500/30 px-2 py-2.5 text-base text-stone-100">
                   <span>{r[0]}</span>
