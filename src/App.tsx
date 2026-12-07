@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Lock, Search } from "lucide-react";
 import { OracleReading } from "./components/OracleReading";
 import { LunarMagicSection } from "./components/LunarMagicSection";
@@ -752,17 +752,25 @@ export default function App() {
     applyDynamicSeoForTab(SEO_KEY[view]);
   }, [view]);
 
-  // Transicao de fogo a cada troca de tela/link
+  // Transicao de fogo a cada troca de tela/link (dispara no clique, antes da troca)
   const [viewFire, setViewFire] = useState(false);
+  const fireTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const viewAnteriorRef = useRef(view);
-  useEffect(() => {
+  const dispararFogo = () => {
+    setViewFire(true);
+    if (fireTimerRef.current) clearTimeout(fireTimerRef.current);
+    fireTimerRef.current = setTimeout(() => setViewFire(false), 1080);
+  };
+  useLayoutEffect(() => {
     if (viewAnteriorRef.current === view) return;
     viewAnteriorRef.current = view;
-    setViewFire(true);
+    dispararFogo();
     window.scrollTo({ top: 0 });
-    const t = setTimeout(() => setViewFire(false), 1180);
-    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [view]);
+  useEffect(() => () => {
+    if (fireTimerRef.current) clearTimeout(fireTimerRef.current);
+  }, []);
 
   useEffect(() => {
     const checkIntegrity = () => {
@@ -860,7 +868,13 @@ export default function App() {
         }}
       />
 
-      <header className="relative z-20 flex flex-wrap items-center justify-between gap-4 px-6 py-5 md:px-11" style={{ background: "linear-gradient(180deg, rgba(0,0,0,.94), rgba(0,0,0,.6))", borderBottom: "1px solid rgba(255,106,42,.18)" }}>
+      <header
+        className="relative z-20 flex flex-wrap items-center justify-between gap-4 px-6 py-5 md:px-11"
+        style={{ background: "linear-gradient(180deg, rgba(0,0,0,.94), rgba(0,0,0,.6))", borderBottom: "1px solid rgba(255,106,42,.18)" }}
+        onPointerDownCapture={(e) => {
+          if ((e.target as HTMLElement).closest("nav button, nav a")) dispararFogo();
+        }}
+      >
         <div className="flex flex-col justify-center">
           <h1 className="font-serif text-lg font-bold tracking-[.32em] text-white" style={{ textShadow: "0 2px 12px #000" }}>YPYKUERA</h1>
           <p className="mt-1 text-sm italic text-stone-300">Quimbanda · Família Ka'auna</p>

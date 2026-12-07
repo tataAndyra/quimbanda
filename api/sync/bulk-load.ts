@@ -1,13 +1,29 @@
 ﻿import type { VercelRequest, VercelResponse } from '@vercel/node';
 import fs from 'fs';
 import path from 'path';
+import { get, list } from '@vercel/blob';
 
 const STORE_FILE = path.resolve('/tmp', 'qmb_priesthood_sync.json');
+const BLOB_PATH = 'qmb_sync.json';
 
-export default function handler(req: VercelRequest, res: VercelResponse) {
+export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'GET') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
+  // Online duravel (Vercel Blob via OIDC em producao)
+  try {
+    const { blobs } = await list({ prefix: BLOB_PATH });
+    const found = blobs.find((b) => b.pathname === BLOB_PATH);
+    if (found) {
+      const got: any = await get(found.url, { access: 'public' });
+      if (got && got.stream) {
+        return res.status(200).json(JSON.parse(await new Response(got.stream).text()));
+      }
+    }
+    return res.status(200).json({});
+  } catch {}
+
+  // Fallback local (desenvolvimento sem Blob conectado)
   try {
     if (!fs.existsSync(STORE_FILE)) {
       return res.json({});
