@@ -1,5 +1,4 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import { Lock, Search } from "lucide-react";
 import { OracleReading } from "./components/OracleReading";
 import { LunarMagicSection } from "./components/LunarMagicSection";
@@ -353,11 +352,15 @@ function EntidadesView({ selInicialId, soPrincipais = false, onVerPlanos }: { se
 
   useEffect(() => {
     if (!detalheAberto) return;
-    const anterior = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = anterior;
+    // Ficha mobile é página inteira (sem sobreposição): volta pro topo
+    // e fecha sozinha se a tela virar tamanho de computador.
+    window.scrollTo({ top: 0 });
+    const mq = window.matchMedia("(min-width: 768px)");
+    const aoMudar = () => {
+      if (mq.matches) setDetalheAberto(false);
     };
+    mq.addEventListener("change", aoMudar);
+    return () => mq.removeEventListener("change", aoMudar);
   }, [detalheAberto]);
 
   const baseEntidades = soPrincipais ? entidadesOrdenadas.filter((e) => PRINCIPAL_KINGDOM_ENTITY_IDS.has(e.id)) : entidadesOrdenadas;
@@ -381,8 +384,8 @@ function EntidadesView({ selInicialId, soPrincipais = false, onVerPlanos }: { se
 
   const selecionar = (ent: (typeof ancestralEntities)[number]) => {
     setSelId(ent.id);
-    // No desktop a ficha fica grudada do lado. No celular abre em tela
-    // cheia por cima da lista (a caixa do lado não aparece em tela pequena).
+    // No desktop a ficha fica grudada do lado. No celular/app abre uma
+    // página só da entidade, no lugar da lista, rolando normal.
     if (typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches) {
       setDetalheAberto(true);
     }
@@ -517,6 +520,122 @@ function EntidadesView({ selInicialId, soPrincipais = false, onVerPlanos }: { se
           </div>
     </>
   ) : null;
+
+  // Página exclusiva de celular/app: a ficha ocupa a tela inteira no
+  // lugar da lista, com rolagem normal da página (nada fixo/sobreposto).
+  if (detalheAberto && sel) {
+    return (
+      <div className="space-y-4 md:hidden">
+        <button
+          type="button"
+          onClick={() => setDetalheAberto(false)}
+          className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-2xl border border-red-500/45 bg-black/85 px-4 py-3.5 text-left shadow-lg"
+        >
+          <span className="font-serif text-sm font-bold uppercase tracking-[.18em] text-white">← Voltar para a lista</span>
+          <span className={`shrink-0 rounded-full border px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-widest ${sel.type === "exu" ? "border-red-500/70 bg-red-950/85 text-red-200" : "border-purple-400/70 bg-purple-950/85 text-purple-100"}`}>
+            {sel.type === "exu" ? "Compadre" : "Comadre"}
+          </span>
+        </button>
+
+        <div className="relative h-44 overflow-hidden rounded-2xl border border-red-500/45 shadow-2xl">
+          <img
+            src={imgEntidade(sel)}
+            alt={sel.name}
+            className="absolute inset-0 h-full w-full object-cover"
+            style={{ filter: "brightness(.62) sepia(.45) hue-rotate(-16deg) saturate(1.3) contrast(1.2)" }}
+            onError={(e) => {
+              const t = e.currentTarget;
+              if (!t.dataset.fbk) {
+                t.dataset.fbk = "1";
+                t.src = KINGDOM_IMGS[sel.primaryKingdom] || "/reino_almas.jpg";
+              }
+            }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 flex items-end gap-3 p-4">
+            <EntidadeMedalhao ent={sel} size={56} />
+            <div className="min-w-0 pb-0.5">
+              <h3 className="font-serif text-[21px] font-bold leading-tight text-white" style={{ textShadow: "0 2px 10px #000" }}>{sel.name}</h3>
+              <p className="mt-0.5 text-sm italic leading-snug text-amber-100" style={{ textShadow: "0 2px 8px #000" }}>{sel.meaning}</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap gap-2">
+          <span className="rounded-full border border-red-500/60 bg-black/80 px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-widest text-red-200">
+            {ENT_REINO_LABEL[sel.primaryKingdom] || sel.primaryKingdom}
+          </span>
+          <span className="rounded-full border border-amber-500/60 bg-black/80 px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-widest text-amber-200" title={simboloDaEntidade(sel).subtitle}>
+            Símbolo · {simboloDaEntidade(sel).name}
+          </span>
+        </div>
+
+        <div className="space-y-4 rounded-2xl border border-red-500/45 bg-black/85 p-4 shadow-2xl">
+          <p className="whitespace-pre-line text-base leading-relaxed text-stone-100">{sel.description}</p>
+
+          {(sel.personalityArchetype || sel.ancestralRootRole || sel.oracleVoice) && (
+            <div className="space-y-3 rounded-xl border border-red-900/50 bg-black/70 p-4 text-base leading-relaxed">
+              {sel.personalityArchetype && (
+                <p>
+                  <strong className="mb-1 block font-mono text-[11px] font-bold uppercase tracking-widest text-amber-300">Arquétipo de Personalidade</strong>
+                  <span className="text-stone-200">{sel.personalityArchetype}</span>
+                </p>
+              )}
+              {sel.ancestralRootRole && (
+                <p>
+                  <strong className="mb-1 block font-mono text-[11px] font-bold uppercase tracking-widest text-purple-300">Raiz Ancestral &amp; Coroa</strong>
+                  <span className="text-stone-200">{sel.ancestralRootRole}</span>
+                </p>
+              )}
+              {sel.oracleVoice && (
+                <p className="border-t border-red-900/50 pt-3">
+                  <strong className="mb-1 block font-mono text-[11px] font-bold uppercase tracking-widest text-red-300">Voz Oracular</strong>
+                  <span className="font-serif italic text-amber-100">&ldquo;{sel.oracleVoice}&rdquo;</span>
+                </p>
+              )}
+            </div>
+          )}
+
+          <div className="rounded-xl border border-red-900/50 bg-black/60 p-4">
+            <p className="mb-1 font-mono text-[11px] font-bold uppercase tracking-widest text-red-300">Bebida Sagrada</p>
+            <p className="text-stone-100">{sel.beverage}</p>
+          </div>
+          <div className="rounded-xl border border-red-900/50 bg-black/60 p-4">
+            <p className="mb-1 font-mono text-[11px] font-bold uppercase tracking-widest text-red-300">Fumo Ritual</p>
+            <p className="text-stone-100">{sel.smoke}</p>
+          </div>
+          <div className="rounded-xl border border-red-900/50 bg-black/60 p-4">
+            <p className="mb-1 font-mono text-[11px] font-bold uppercase tracking-widest text-red-300">Oferendas &amp; Firmatura</p>
+            <p className="text-stone-100">{sel.offerings}</p>
+          </div>
+
+          <div>
+            <p className="mb-2 font-mono text-[11px] font-bold uppercase tracking-widest text-red-300">Ervas</p>
+            <div className="flex flex-wrap gap-2">
+              {(sel.herbs || []).map((h) => (
+                <span key={h} className="rounded-full border border-red-500/50 bg-red-950/70 px-3.5 py-1.5 text-sm font-semibold text-red-100">{h}</span>
+              ))}
+            </div>
+          </div>
+
+          {(sel.secondaryKingdoms || []).length > 0 && (
+            <p className="text-base italic leading-relaxed text-stone-300">
+              <strong className="font-mono text-[11px] font-bold uppercase tracking-widest text-red-300">Reinos de passagem: </strong>
+              {(sel.secondaryKingdoms || []).map((k) => ENT_REINO_LABEL[k] || k).join(" · ")}
+            </p>
+          )}
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setDetalheAberto(false)}
+          className="w-full cursor-pointer rounded-2xl bg-gradient-to-b from-red-700 to-red-900 px-6 py-4 font-serif text-sm font-bold uppercase tracking-[.22em] text-white shadow-lg shadow-red-900/50 transition hover:brightness-125"
+        >
+          ← Voltar para a lista
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">
@@ -653,21 +772,6 @@ function EntidadesView({ selInicialId, soPrincipais = false, onVerPlanos }: { se
           {filtradas.length === 0 && <p className="py-6 text-center text-base italic text-stone-400">Nenhuma entidade encontrada para essa busca.</p>}
         </div>
       </div>
-      {detalheAberto && sel && createPortal(
-        <div className="fixed inset-0 z-[80] md:hidden" role="dialog" aria-modal="true" aria-label={sel.name}>
-          <button type="button" aria-label="Fechar ficha da entidade" onClick={() => setDetalheAberto(false)} className="absolute inset-0 cursor-pointer bg-black/85" />
-          <div className="absolute inset-x-0 bottom-0 max-h-[92dvh] overflow-y-auto overscroll-contain rounded-t-3xl border-t-2 border-red-500/70 bg-[#0a0202] shadow-2xl" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
-            <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-red-900/60 bg-black/95 px-4 py-3">
-              <p className="min-w-0 truncate font-serif text-base font-bold text-white">{sel.name}</p>
-              <button type="button" onClick={() => setDetalheAberto(false)} className="shrink-0 cursor-pointer rounded-full border border-red-500/70 bg-red-950/90 px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-widest text-red-100">
-                Fechar
-              </button>
-            </div>
-            {detalheConteudo}
-          </div>
-        </div>,
-        document.body
-      )}
     </div>
   );
 }
