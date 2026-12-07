@@ -17,6 +17,8 @@ body { background-color: #030202; }
 ::-webkit-scrollbar { width: 10px; }
 ::-webkit-scrollbar-track { background: #0a0201; }
 ::-webkit-scrollbar-thumb { background: #7a0f04; border-radius: 8px; }
+.mv-roots { animation: mvSway 7s ease-in-out infinite alternate; transform-origin: top center; }
+@keyframes mvSway { from { transform: rotate(-.5deg); } to { transform: rotate(.6deg); } }
 #quimbanda-main-view h1, #quimbanda-main-view h2 { text-shadow: 0 3px 18px rgba(0,0,0,.9); }
 :focus-visible { outline: 2px solid rgba(255,106,42,.8); outline-offset: 2px; }
 .tab-banner { position: relative; overflow: hidden; border-radius: 16px; border: 1px solid rgba(255,106,42,.45); margin-bottom: 28px; box-shadow: 0 24px 60px rgba(0,0,0,.75), 0 0 40px rgba(255,60,0,.12); }
