@@ -4,6 +4,7 @@ import { FlamingSevenStar } from "./components/FlamingSevenStar";
 import { AntiCopyProtection } from "./components/AntiCopyProtection";
 import { SubscriptionModal, SubscriptionState } from "./components/SubscriptionModal";
 import { LunarMagicSection } from "./components/LunarMagicSection";
+import { Moon3D } from "./components/Moon3D";
 import { motion, AnimatePresence } from "motion/react";
 import {
   BookOpen, Compass, Moon, Volume2, Award,
@@ -3665,6 +3666,8 @@ export default function App() {
         )}
 
         {activeTab === "lunar" && (
+          <>
+          <Moon3D />
           <LunarMagicSection
             isSubscribed={isSubscribed}
             isAdmin={isAdmin}
@@ -3673,6 +3676,7 @@ export default function App() {
             onSelectKingdom={(kingId) => showKingdomDataDetails(kingId)}
             onAdminCopy={handleAdminCopy}
           />
+          </>
         )}
 
         {activeTab === "oracle" && (

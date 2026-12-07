@@ -4,6 +4,20 @@
 
 body { background-color: #030202; }
 
+/* Migração total — paleta preto/vermelho/fogo sobre todas as telas existentes */
+[class*="text-amber-"], [class*="text-yellow-"] { color: #ff9a55 !important; }
+[class*="border-amber-"] { border-color: rgba(255, 106, 42, .55) !important; }
+[class*="bg-amber-"] { background-color: rgba(110, 8, 0, .5) !important; }
+[class*="from-amber-"], [class*="via-amber-"], [class*="to-amber-"], [class*="from-yellow-"], [class*="via-yellow-"], [class*="to-yellow-"] { background-image: linear-gradient(135deg, #a3160a, #5f0600) !important; }
+[class*="bg-zinc-900"], [class*="bg-zinc-950"] { background-color: #0d0201 !important; }
+[class*="text-stone-"] { color: #d8c9a8 !important; }
+[class*="ring-amber-"] { --tw-ring-color: rgba(255, 106, 42, .55) !important; }
+#quimbanda-main-view h1, #quimbanda-main-view h2 { color: #fff !important; }
+#quimbanda-main-view h3 { color: #ffc38a !important; }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #0a0201; }
+::-webkit-scrollbar-thumb { background: #7a0f04; border-radius: 8px; }
+
 @theme {
   --font-sans: "Inter", sans-serif;
   --font-serif: "Cinzel", serif;
