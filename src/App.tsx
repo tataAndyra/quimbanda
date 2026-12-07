@@ -1157,18 +1157,27 @@ export default function App() {
               </svg>
               <div className="absolute left-6 top-1/2 z-[6] -translate-y-1/2 rotate-180 font-serif text-[12px] tracking-[.9em] text-white/40 [writing-mode:vertical-rl]">RAIZ · TERRA · ENCruzilhada</div>
               <div className="absolute right-6 top-1/2 z-[6] -translate-y-1/2 font-serif text-[12px] tracking-[.9em] text-white/40 [writing-mode:vertical-rl]">7 REINOS · 7 CAÍDAS · 1 COROA</div>
-              <div className="relative flex flex-col items-center px-6 py-16 text-center">
-                <FlamingSevenStar size={216} showBorder={false} />
-                <p className="mt-8 text-[12px] font-semibold uppercase tracking-[.5em] text-red-400">Família Ka'auna · Quimbanda Ypykuéra</p>
-                <h2 className="mt-4 font-serif text-5xl font-black leading-none text-white md:text-7xl" style={{ textShadow: "0 3px 0 #000, 0 6px 26px #000" }}>
+              <div className="relative flex flex-col items-center px-6 py-10 text-center">
+                <img
+                  src="/flaming_seven_star.jpg"
+                  alt="Estrela Flamejante de Sete Pontas"
+                  className="h-[168px] w-[168px] rounded-full object-cover"
+                  style={{
+                    border: "1px solid rgba(255,106,42,.45)",
+                    boxShadow: "0 0 70px rgba(255,80,10,.45), 0 0 140px rgba(160,10,0,.35), 0 30px 60px rgba(0,0,0,.85)",
+                    filter: "saturate(1.25) contrast(1.12)",
+                  }}
+                />
+                <p className="mt-6 text-[12px] font-semibold uppercase tracking-[.5em] text-red-400">Família Ka'auna · Quimbanda Ypykuéra</p>
+                <h2 className="mt-3 font-serif text-4xl font-black leading-none text-white md:text-6xl" style={{ textShadow: "0 3px 0 #000, 0 6px 26px #000" }}>
                   TRATADO QUIMBANDA
-                  <span className="mt-2 block text-4xl tracking-[.14em] md:text-6xl" style={{ color: "transparent", WebkitTextStroke: "1.6px #fff" }}>YPYKUÉRA</span>
+                  <span className="mt-2 block text-3xl tracking-[.14em] md:text-5xl" style={{ color: "transparent", WebkitTextStroke: "1.6px #fff" }}>YPYKUÉRA</span>
                 </h2>
-                <p className="mt-6 max-w-2xl text-xl italic leading-relaxed text-stone-200" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
+                <p className="mt-4 max-w-2xl text-lg italic leading-relaxed text-stone-200" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
                   Na boca da mata escura, onde a terra cruza e o búzio responde:{" "}
                   <strong className="text-red-300">conhece a tua raiz, conhece os teus guardiões.</strong>
                 </p>
-                <div className="mt-9 flex flex-wrap justify-center gap-4">
+                <div className="mt-6 flex flex-wrap justify-center gap-4">
                   <button onClick={() => setActiveTab("book")} className="bg-gradient-to-b from-red-700 to-red-900 px-8 py-3.5 font-serif text-sm font-bold tracking-[.22em] text-white uppercase shadow-lg shadow-red-900/50 transition hover:brightness-125">
                     Tratado
                   </button>
