@@ -828,6 +828,20 @@ export default function App() {
     tata: "/quimbanda_oracle_altar.jpg",
   };
 
+  const TAB_META: Record<string, { eyebrow: string; title: string; sub: string }> = {
+    book: { eyebrow: "Tratado completo", title: "O Livro dos 7 Reinos", sub: "Sete reinos e seus povos na íntegra — o tratado da casa, capítulo por capítulo." },
+    kingdoms: { eyebrow: "Território sagrado", title: "Os 7 Reinos", sub: "Cada reino, uma mata. Cada mata, um povo que guarda a casa." },
+    symbology: { eyebrow: "Pontos riscados", title: "Simbologia Sagrada", sub: "Os sinais que a casa risca na pemba e guarda na raiz." },
+    oracle: { eyebrow: "Jogo sagrado", title: "Oráculo das 7 Caídas", sub: "Sete portas na terra: do primeiro sinal à revelação da coroa." },
+    geomancy: { eyebrow: "Tabuleiro", title: "Geomancia", sub: "Os pontos da terra respondem no tabuleiro da casa." },
+    lunar: { eyebrow: "Observatório da casa", title: "Magia Lunar & Horas Planetárias", sub: "Fases da lua e horas caldeias — firmar trabalho no tempo certo." },
+    tupi: { eyebrow: "Língua da casa", title: "Dicionário Ritual", sub: "Tupi antigo, kimbundu e kikongo: a palavra com fundamento." },
+    herbs: { eyebrow: "Guia de Ka'a", title: "Ervas Sagradas", sub: "Folha pra cada demanda: banhos, defumações e firmezas." },
+    entities: { eyebrow: "Catálogo da casa", title: "Exus e Pombagiras", sub: "Guardiões de coroa e de frente dos 7 reinos." },
+    priesthood: { eyebrow: "Atendimento sacerdotal", title: "Consultas", sub: "Quem conduz o jogo e quem escuta a tua chegada." },
+    tata: { eyebrow: "Gabinete sacerdotal", title: "Área do Tata", sub: "Consultas, prontuário e o livro completo da casa." },
+  };
+
   return (
     <div id="quimbanda-app-root" className="min-h-screen bg-transparent text-stone-100 flex flex-col font-sans selection:bg-red-600/30 selection:text-white">
       <div
@@ -1129,6 +1143,17 @@ export default function App() {
 
       {/* Main Content Area */}
       <main id="quimbanda-main-view" className="flex-1 w-full max-w-7xl mx-auto px-4 py-8 z-10">
+        {activeTab !== "inicio" && TAB_META[activeTab] && (
+          <section className="tab-banner">
+            <img src={TAB_BG[activeTab] || TAB_BG.inicio} alt="" className="tab-banner-img" />
+            <div className="tab-banner-shade" />
+            <div className="tab-banner-inner">
+              <p className="tab-banner-eyebrow">{TAB_META[activeTab].eyebrow}</p>
+              <h2 className="tab-banner-title">{TAB_META[activeTab].title}</h2>
+              <p className="tab-banner-sub">{TAB_META[activeTab].sub}</p>
+            </div>
+          </section>
+        )}
         
         {/* NOVA PÁGINA INICIAL — migração visual Fase 1 (casca + home) */}
         {activeTab === "inicio" && (
@@ -3918,6 +3943,11 @@ export default function App() {
                       if (isLocked) {
                          return (
                             <div key={ent.id} className="p-6 bg-zinc-950 border border-red-900/40 rounded-2xl flex flex-col justify-center items-center space-y-4 text-center shadow-xl opacity-90 h-full min-h-[300px]">
+                              <img
+                                src={{ lira: "/reino_lira.jpg", almas: "/reino_almas.jpg", cruzeiro: "/reino_cruzeiro.jpg", cruzeiros: "/reino_cruzeiro.jpg", encruzilhada: "/reino_encruzilhada.jpg", matas: "/reino_matas.jpg", praia: "/reino_aguas.jpg", cemiterio: "/reino_cemiterio.jpg" }[ent.primaryKingdom] || "/reino_almas.jpg"}
+                                alt=""
+                                className="mb-2 h-36 w-full rounded-xl object-cover opacity-80 brightness-[.6] sepia-[.35]"
+                              />
                               <Lock className="w-8 h-8 text-red-500 mb-2" />
                               <h4 className="text-xl md:text-2xl font-serif text-stone-300 font-bold leading-tight flex items-center justify-center gap-2">
                                 {ent.name}
@@ -3951,6 +3981,11 @@ export default function App() {
 
                       return (
                         <div key={ent.id} className="p-6 md:p-8 bg-zinc-950/90 border border-zinc-800/90 rounded-2xl hover:border-amber-500/50 transition-all flex flex-col justify-between space-y-5 shadow-2xl relative overflow-hidden group">
+                          <img
+                            src={{ lira: "/reino_lira.jpg", almas: "/reino_almas.jpg", cruzeiro: "/reino_cruzeiro.jpg", cruzeiros: "/reino_cruzeiro.jpg", encruzilhada: "/reino_encruzilhada.jpg", matas: "/reino_matas.jpg", praia: "/reino_aguas.jpg", cemiterio: "/reino_cemiterio.jpg" }[ent.primaryKingdom] || "/reino_almas.jpg"}
+                            alt=""
+                            className="mb-2 h-44 w-full rounded-xl object-cover brightness-75 sepia-[.3]"
+                          />
                           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-amber-500/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                           <div>
                             <div className="flex items-start justify-between gap-3 mb-3">
