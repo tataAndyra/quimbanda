@@ -38,6 +38,7 @@ interface SubscriptionModalProps {
   subscription: SubscriptionState;
   onUpdateSubscription: (newSub: SubscriptionState) => void;
   forceLockScreen?: boolean;
+  onOpenPrivacy?: () => void;
 }
 
 export const PLAN_OPTIONS = [
@@ -138,6 +139,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
   subscription,
   onUpdateSubscription,
   forceLockScreen = false,
+  onOpenPrivacy,
 }) => {
   const [selectedPlanId, setSelectedPlanId] = useState<string>("mensal");
   const [checkoutStep, setCheckoutStep] = useState<"plans" | "activate">("plans");
@@ -510,6 +512,16 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                       </>
                     )}
                   </button>
+
+                  {onOpenPrivacy && (
+                    <p className="pt-2 text-center text-[11px] leading-relaxed text-slate-400">
+                      Ao ativar o plano, seus dados são tratados conforme a nossa política de{" "}
+                      <button type="button" onClick={onOpenPrivacy} className="cursor-pointer font-semibold text-amber-200 underline underline-offset-2 hover:text-amber-100">
+                        Privacidade e LGPD
+                      </button>
+                      .
+                    </p>
+                  )}
 
                   {/* Direct WhatsApp Support */}
                   <div className="pt-2 text-center border-t border-slate-800/80">

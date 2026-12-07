@@ -67,6 +67,13 @@ export const TAB_SEO_MAP: Record<string, TabSeoMetadata> = {
     keywords:
       "dicionário kimbundu quimbanda, palavras em kikongo, tupi antigo pajelança, termos de quimbanda, língua ritual quimbanda, significado de ngunzo, kalunga, tata",
   },
+  privacidade: {
+    title: "Privacidade e LGPD — Quimbanda Ypykuéra | Família Ka'auna",
+    description:
+      "Política de Privacidade e LGPD do site Quimbanda Ypykuéra: quais dados tratamos, para que usamos, com quem compartilhamos e como exercer os seus direitos pela Lei nº 13.709/2018.",
+    keywords:
+      "lgpd quimbanda, política de privacidade quimbanda ypykuéra, proteção de dados pessoais oráculo, direitos do titular lgpd, família ka'auna privacidade",
+  },
   entities: {
     title: "Catálogo de Entidades da Quimbanda — Exus, Pombagiras, Oferendas & Pontos",
     description:

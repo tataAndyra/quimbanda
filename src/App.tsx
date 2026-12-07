@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Lock, Search } from "lucide-react";
 import { OracleReading } from "./components/OracleReading";
 import { LunarMagicSection } from "./components/LunarMagicSection";
@@ -6,6 +7,8 @@ import { Moon3D } from "./components/Moon3D";
 import { EmbersCanvas } from "./components/EmbersCanvas";
 import { SymbologySection } from "./components/SymbologySection";
 import { PriesthoodAttendanceSection } from "./components/PriesthoodAttendanceSection";
+import { PrivacidadeLgpd } from "./components/PrivacidadeLgpd";
+import { CookieNotice } from "./components/CookieNotice";
 import { TataConsultationStudio } from "./components/TataConsultationStudio";
 import { SubscriptionModal, SubscriptionState, PLAN_OPTIONS } from "./components/SubscriptionModal";
 import { AdminAccessModal } from "./components/AdminAccessModal";
@@ -28,7 +31,7 @@ import { applyDynamicSeoForTab } from "./utils/seoEngine";
 import { renderKingdomDataSymbol } from "./lib/renderSymbol";
 export { renderKingdomDataSymbol };
 
-type View = "inicio" | "oraculo" | "reinos" | "grimorio" | "simbologia" | "lua" | "ervas" | "dicionario" | "entidades" | "consultas" | "tata";
+type View = "inicio" | "oraculo" | "reinos" | "grimorio" | "simbologia" | "lua" | "ervas" | "dicionario" | "entidades" | "consultas" | "tata" | "privacidade";
 
 const VIEW_BG: Record<View, string> = {
   inicio: "/reino_cemiterio.jpg",
@@ -42,6 +45,7 @@ const VIEW_BG: Record<View, string> = {
   entidades: "/reino_almas.jpg",
   consultas: "/reino_lira.jpg",
   tata: "/quimbanda_oracle_altar.jpg",
+  privacidade: "/reino_cemiterio.jpg",
 };
 
 const SEO_KEY: Record<View, string> = {
@@ -56,6 +60,7 @@ const SEO_KEY: Record<View, string> = {
   entidades: "entities",
   consultas: "priesthood",
   tata: "tata",
+  privacidade: "privacidade",
 };
 
 const KINGDOM_IMGS: Record<string, string> = {
@@ -344,7 +349,16 @@ function EntidadesView({ selInicialId, soPrincipais = false, onVerPlanos }: { se
   const [selId, setSelId] = useState<string | null>(selInicialId ?? entidadesOrdenadas[0]?.id ?? null);
   const [reinoFiltro, setReinoFiltro] = useState("all");
   const [tipoFiltro, setTipoFiltro] = useState<"all" | "exu" | "pombagira">("all");
-  const detalheRef = useRef<HTMLDivElement>(null);
+  const [detalheAberto, setDetalheAberto] = useState(false);
+
+  useEffect(() => {
+    if (!detalheAberto) return;
+    const anterior = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = anterior;
+    };
+  }, [detalheAberto]);
 
   const baseEntidades = soPrincipais ? entidadesOrdenadas.filter((e) => PRINCIPAL_KINGDOM_ENTITY_IDS.has(e.id)) : entidadesOrdenadas;
   const filtradas = baseEntidades.filter((e) => {
@@ -367,10 +381,10 @@ function EntidadesView({ selInicialId, soPrincipais = false, onVerPlanos }: { se
 
   const selecionar = (ent: (typeof ancestralEntities)[number]) => {
     setSelId(ent.id);
-    // No desktop o detalhe fica grudado do lado (não rola a página);
-    // no celular o detalhe vem em cima da lista, então rola até ele.
+    // No desktop a ficha fica grudada do lado. No celular abre em tela
+    // cheia por cima da lista (a caixa do lado não aparece em tela pequena).
     if (typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches) {
-      requestAnimationFrame(() => detalheRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+      setDetalheAberto(true);
     }
   };
   const limparFiltros = () => {
@@ -407,92 +421,8 @@ function EntidadesView({ selInicialId, soPrincipais = false, onVerPlanos }: { se
     );
   };
 
-  return (
-    <div className="space-y-6">
-      <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar guardião pelo nome ou fundamento..." className="w-full rounded-full border border-red-500/50 bg-[#120504] px-5 py-3.5 text-base text-stone-100 outline-none focus:border-red-400" />
-
-      <div className="flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 md:flex-wrap md:justify-center md:overflow-visible">
-        {ENT_FILTRO_REINOS.filter((f) => f.id !== "all").map((f) => {
-          const ativo = reinoFiltro === f.id;
-          return (
-            <button
-              key={f.id}
-              type="button"
-              onClick={() => setReinoFiltro(ativo ? "all" : f.id)}
-              title={ativo ? "Ver o catálogo inteiro" : `Ver ${ENT_REINO_LABEL[f.id]}`}
-              className="shrink-0 cursor-pointer whitespace-nowrap rounded-full border px-3 py-1.5 font-serif text-[11px] font-bold uppercase tracking-[.14em] transition-all sm:px-4 sm:py-2 sm:text-[13px]"
-              style={
-                ativo
-                  ? { background: "linear-gradient(180deg,#8f0f04,#4d0502)", color: "#fff", borderColor: "#ff6a2a" }
-                  : { background: "rgba(8,2,1,.85)", color: "#d8c9a8", borderColor: "rgba(255,106,42,.35)" }
-              }
-            >
-              {f.label}
-            </button>
-          );
-        })}
-      </div>
-
-      <div className="flex flex-wrap items-center justify-center gap-2">
-        <button
-          type="button"
-          onClick={() => setTipoFiltro(tipoFiltro === "exu" ? "all" : "exu")}
-          title="Ver só os Exus"
-          className="cursor-pointer rounded-full border px-5 py-2 font-serif text-xs font-bold uppercase tracking-[.22em] transition-all"
-          style={
-            tipoFiltro === "exu"
-              ? { background: "linear-gradient(180deg,#8f0f04,#4d0502)", color: "#fff", borderColor: "#ff6a2a" }
-              : { background: "rgba(8,2,1,.85)", color: "#e8b4ac", borderColor: "rgba(220,38,38,.45)" }
-          }
-        >
-          Compadres
-        </button>
-        <button
-          type="button"
-          onClick={() => setTipoFiltro(tipoFiltro === "pombagira" ? "all" : "pombagira")}
-          title="Ver só as Pombagiras"
-          className="cursor-pointer rounded-full border px-5 py-2 font-serif text-xs font-bold uppercase tracking-[.22em] transition-all"
-          style={
-            tipoFiltro === "pombagira"
-              ? { background: "linear-gradient(180deg,#4c1d95,#2e1065)", color: "#fff", borderColor: "#a78bfa" }
-              : { background: "rgba(8,2,1,.85)", color: "#c9b8e8", borderColor: "rgba(167,139,250,.35)" }
-          }
-        >
-          Comadres
-        </button>
-      </div>
-
-      <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
-        <p className="text-base italic text-stone-300">
-          {filtrando ? (
-            <>
-              {filtradas.length} {filtradas.length === 1 ? "guardião" : "guardiões"} (de {ancestralEntities.length})
-            </>
-          ) : soPrincipais ? (
-            <>
-              14 Entidades principais dos 7 Reinos <span className="not-italic text-stone-500">(prévia gratuita — catálogo completo nos planos)</span>
-            </>
-          ) : (
-            <>
-              {ancestralEntities.length} guardiões nos 7 Reinos · {ancestralEntities.filter((e) => e.type === "exu").length} Compadres · {ancestralEntities.filter((e) => e.type === "pombagira").length} Comadres
-            </>
-          )}
-        </p>
-        {filtrando && (
-          <button type="button" onClick={limparFiltros} className="text-sm font-mono font-bold text-red-300 underline-offset-4 hover:underline cursor-pointer">
-            Limpar filtros
-          </button>
-        )}
-        {soPrincipais && onVerPlanos && (
-          <button type="button" onClick={onVerPlanos} className="text-sm font-mono font-bold text-red-300 underline-offset-4 hover:underline cursor-pointer">
-            Ver planos
-          </button>
-        )}
-      </div>
-
-      <div className="grid items-start gap-4 sm:gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
-      {sel ? (
-        <div ref={detalheRef} className="order-1 sticky top-[124px] max-h-[56vh] scroll-mt-28 overflow-y-auto rounded-2xl border border-red-500/45 bg-black/85 shadow-2xl md:order-2 md:top-24 md:max-h-[calc(100vh-8rem)]">
+  const detalheConteudo = sel ? (
+    <>
           <div className="relative h-52 overflow-hidden sm:h-60 md:h-64">
             <img
               src={imgEntidade(sel)}
@@ -585,9 +515,100 @@ function EntidadesView({ selInicialId, soPrincipais = false, onVerPlanos }: { se
               </p>
             )}
           </div>
+    </>
+  ) : null;
+
+  return (
+    <div className="space-y-6">
+      <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar guardião pelo nome ou fundamento..." className="w-full rounded-full border border-red-500/50 bg-[#120504] px-5 py-3.5 text-base text-stone-100 outline-none focus:border-red-400" />
+
+      <div className="flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 md:flex-wrap md:justify-center md:overflow-visible">
+        {ENT_FILTRO_REINOS.filter((f) => f.id !== "all").map((f) => {
+          const ativo = reinoFiltro === f.id;
+          return (
+            <button
+              key={f.id}
+              type="button"
+              onClick={() => setReinoFiltro(ativo ? "all" : f.id)}
+              title={ativo ? "Ver o catálogo inteiro" : `Ver ${ENT_REINO_LABEL[f.id]}`}
+              className="shrink-0 cursor-pointer whitespace-nowrap rounded-full border px-3 py-1.5 font-serif text-[11px] font-bold uppercase tracking-[.14em] transition-all sm:px-4 sm:py-2 sm:text-[13px]"
+              style={
+                ativo
+                  ? { background: "linear-gradient(180deg,#8f0f04,#4d0502)", color: "#fff", borderColor: "#ff6a2a" }
+                  : { background: "rgba(8,2,1,.85)", color: "#d8c9a8", borderColor: "rgba(255,106,42,.35)" }
+              }
+            >
+              {f.label}
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="flex flex-wrap items-center justify-center gap-2">
+        <button
+          type="button"
+          onClick={() => setTipoFiltro(tipoFiltro === "exu" ? "all" : "exu")}
+          title="Ver só os Exus"
+          className="cursor-pointer rounded-full border px-5 py-2 font-serif text-xs font-bold uppercase tracking-[.22em] transition-all"
+          style={
+            tipoFiltro === "exu"
+              ? { background: "linear-gradient(180deg,#8f0f04,#4d0502)", color: "#fff", borderColor: "#ff6a2a" }
+              : { background: "rgba(8,2,1,.85)", color: "#e8b4ac", borderColor: "rgba(220,38,38,.45)" }
+          }
+        >
+          Compadres
+        </button>
+        <button
+          type="button"
+          onClick={() => setTipoFiltro(tipoFiltro === "pombagira" ? "all" : "pombagira")}
+          title="Ver só as Pombagiras"
+          className="cursor-pointer rounded-full border px-5 py-2 font-serif text-xs font-bold uppercase tracking-[.22em] transition-all"
+          style={
+            tipoFiltro === "pombagira"
+              ? { background: "linear-gradient(180deg,#4c1d95,#2e1065)", color: "#fff", borderColor: "#a78bfa" }
+              : { background: "rgba(8,2,1,.85)", color: "#c9b8e8", borderColor: "rgba(167,139,250,.35)" }
+          }
+        >
+          Comadres
+        </button>
+      </div>
+
+      <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+        <p className="text-base italic text-stone-300">
+          {filtrando ? (
+            <>
+              {filtradas.length} {filtradas.length === 1 ? "guardião" : "guardiões"} (de {ancestralEntities.length})
+            </>
+          ) : soPrincipais ? (
+            <>
+              14 Entidades principais dos 7 Reinos <span className="not-italic text-stone-500">(prévia gratuita — catálogo completo nos planos)</span>
+            </>
+          ) : (
+            <>
+              {ancestralEntities.length} guardiões nos 7 Reinos · {ancestralEntities.filter((e) => e.type === "exu").length} Compadres · {ancestralEntities.filter((e) => e.type === "pombagira").length} Comadres
+            </>
+          )}
+        </p>
+        {filtrando && (
+          <button type="button" onClick={limparFiltros} className="text-sm font-mono font-bold text-red-300 underline-offset-4 hover:underline cursor-pointer">
+            Limpar filtros
+          </button>
+        )}
+        {soPrincipais && onVerPlanos && (
+          <button type="button" onClick={onVerPlanos} className="text-sm font-mono font-bold text-red-300 underline-offset-4 hover:underline cursor-pointer">
+            Ver planos
+          </button>
+        )}
+      </div>
+
+      <p className="text-center text-sm italic text-stone-400 md:hidden">Toque num guardião para abrir a ficha completa.</p>
+      <div className="grid items-start gap-4 sm:gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
+      {sel ? (
+        <div className="hidden md:block order-2 sticky top-24 max-h-[calc(100vh-8rem)] overflow-y-auto rounded-2xl border border-red-500/45 bg-black/85 shadow-2xl">
+          {detalheConteudo}
         </div>
       ) : (
-        <div className="order-1 rounded-2xl border border-red-500/45 bg-black/85 p-8 text-center shadow-2xl md:order-2 md:sticky md:top-24">
+        <div className="order-1 hidden md:block rounded-2xl border border-red-500/45 bg-black/85 p-8 text-center shadow-2xl md:order-2 md:sticky md:top-24">
           <p className="text-base italic text-stone-300 md:text-lg">Nenhuma entidade encontrada para os filtros selecionados.</p>
           <button type="button" onClick={limparFiltros} className="mt-4 rounded-full border border-red-500/70 bg-red-950/80 px-5 py-2.5 font-mono text-xs font-bold text-red-100 transition hover:bg-red-900/80 cursor-pointer">
             Limpar filtros
@@ -632,6 +653,21 @@ function EntidadesView({ selInicialId, soPrincipais = false, onVerPlanos }: { se
           {filtradas.length === 0 && <p className="py-6 text-center text-base italic text-stone-400">Nenhuma entidade encontrada para essa busca.</p>}
         </div>
       </div>
+      {detalheAberto && sel && createPortal(
+        <div className="fixed inset-0 z-[80] md:hidden" role="dialog" aria-modal="true" aria-label={sel.name}>
+          <button type="button" aria-label="Fechar ficha da entidade" onClick={() => setDetalheAberto(false)} className="absolute inset-0 cursor-pointer bg-black/85" />
+          <div className="absolute inset-x-0 bottom-0 max-h-[92dvh] overflow-y-auto overscroll-contain rounded-t-3xl border-t-2 border-red-500/70 bg-[#0a0202] shadow-2xl" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
+            <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-red-900/60 bg-black/95 px-4 py-3">
+              <p className="min-w-0 truncate font-serif text-base font-bold text-white">{sel.name}</p>
+              <button type="button" onClick={() => setDetalheAberto(false)} className="shrink-0 cursor-pointer rounded-full border border-red-500/70 bg-red-950/90 px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-widest text-red-100">
+                Fechar
+              </button>
+            </div>
+            {detalheConteudo}
+          </div>
+        </div>,
+        document.body
+      )}
     </div>
   );
 }
@@ -1591,6 +1627,10 @@ export default function App() {
           </div>
         )}
 
+        {view === "privacidade" && (
+          <PrivacidadeLgpd />
+        )}
+
         {view === "tata" && (
           <div>
             {!planPermissions.canAccessTataStudio ? (
@@ -1620,9 +1660,16 @@ export default function App() {
           KA'AUNA
         </button>
         <div className="mt-3">
+          <button onClick={() => setView("privacidade")} className="cursor-pointer bg-transparent px-3 py-1 font-serif text-xs font-bold uppercase tracking-[.25em] text-stone-400 underline-offset-4 transition-colors hover:text-white hover:underline">
+            Privacidade e LGPD
+          </button>
+        </div>
+        <div className="mt-3">
           <PWAInstallButton />
         </div>
       </footer>
+
+      <CookieNotice onOpenPrivacy={() => setView("privacidade")} />
 
       {!isAdmin && <AntiCopyProtection userEmail={subscription.userEmail} subscriberId={subscription.subscriberId} isAdmin={isAdmin} />}
 
@@ -1631,6 +1678,10 @@ export default function App() {
         onClose={() => setIsSubscriptionModalOpen(false)}
         subscription={subscription}
         onUpdateSubscription={updateSubscription}
+        onOpenPrivacy={() => {
+          setIsSubscriptionModalOpen(false);
+          setView("privacidade");
+        }}
       />
 
       <AdminAccessModal
