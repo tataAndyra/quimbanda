@@ -1,5 +1,6 @@
 import React from 'react';
-import { Sparkles } from 'lucide-react';
+
+import { FlamingSevenStar } from './FlamingSevenStar';
 import {
   CastResult,
   generateCrossedTableSynthesis,
@@ -32,7 +33,7 @@ export const TataCrossedTableSynthesis: React.FC<TataCrossedTableSynthesisProps>
             Cruzamento Global dos 4 Eixos das 7 Caídas
           </span>
           <h3 className="text-lg md:text-xl font-serif font-bold text-amber-200 flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-amber-400 shrink-0" />
+            <FlamingSevenStar size={20} showBorder={false} className="shrink-0" />
             <span>{synthesis.overallVerdictTitle}</span>
           </h3>
         </div>

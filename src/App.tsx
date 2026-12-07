@@ -6,11 +6,11 @@ import { SubscriptionModal, SubscriptionState } from "./components/SubscriptionM
 import { LunarMagicSection } from "./components/LunarMagicSection";
 import { motion, AnimatePresence } from "motion/react";
 import {
-  BookOpen, Compass, Sparkles, Moon, Volume2, Award,
+  BookOpen, Compass, Moon, Volume2, Award,
   ShieldCheck, Heart, Coins, Trees, Activity, Trophy,
   Calendar, Search, Filter, RotateCw, History, Trash2,
   CalendarDays, ChevronRight, Info, Clock, BookMarked,
-  Leaf, Download, Map, Flame, Mountain, Droplets, Wind, Users,
+  Leaf, Download, Map, Mountain, Droplets, Wind, Users,
   QrCode, Zap, Lock, CreditCard, Dices, CheckCircle2, Copy
 } from "lucide-react";
 import { TataConsultationStudio } from "./components/TataConsultationStudio";
@@ -872,7 +872,7 @@ export default function App() {
             onClick={() => setActiveTab("oracle")}
             className={`px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer transition-all duration-200 flex items-center gap-2 ${activeTab === "oracle" ? "bg-amber-950/80 text-amber-300 border border-amber-500/40 shadow-md" : "text-stone-300 hover:text-stone-100 hover:bg-zinc-900/60"}`}
           >
-            <Sparkles className="w-4 h-4" />
+            <FlamingSevenStar size={16} showBorder={false} />
             Oráculo
           </button>
           
@@ -911,7 +911,7 @@ export default function App() {
             }`}
             title="Agendar Consulta com Tata Quimbanda Andyrá & Rosa Kibolongonyo"
           >
-            <Flame className="w-4 h-4 text-amber-400 animate-pulse" />
+            <FlamingSevenStar size={16} showBorder={false} className="animate-pulse" />
             <span>Tata Andyrá & Rosa • Consultas</span>
             <span className="text-[10px] bg-amber-500 text-black px-1.5 py-0.5 rounded uppercase font-bold tracking-wider">
               ORÁCULO
@@ -929,7 +929,7 @@ export default function App() {
               }`}
               title="Gabinete Exclusivo do Tata: Oráculo Interativo Completo, Consultas com I.A., Anotação Caída por Caída, Ervas, Oferendas e Prontuário"
             >
-              <Sparkles className="w-4 h-4 text-amber-400 animate-pulse" />
+              <FlamingSevenStar size={16} showBorder={false} className="animate-pulse" />
               <span>Atendimento do Tata & Oráculo Interativo</span>
               <span className="text-[10px] bg-amber-500 text-black px-1.5 py-0.5 rounded uppercase font-bold tracking-wider">
                 ADMIN
@@ -956,7 +956,7 @@ export default function App() {
       {welcomeBanner && (
         <div className="bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-950 border-b border-emerald-500/60 px-6 py-3 text-xs md:text-sm text-emerald-100 flex items-center justify-between shadow-2xl z-20 animate-fadeIn">
           <div className="flex items-center gap-3">
-            <Sparkles className="w-5 h-5 text-amber-400 shrink-0 animate-pulse" />
+            <FlamingSevenStar size={20} showBorder={false} className="shrink-0 animate-pulse" />
             <span className="font-semibold">{welcomeBanner}</span>
           </div>
           <button
@@ -986,11 +986,11 @@ export default function App() {
               </span>
             ) : !planPermissions.canAccessOracle ? (
               <span className="px-2 py-0.5 rounded bg-red-950/80 border border-red-500/40 text-amber-200 font-mono text-[10px] font-bold uppercase tracking-wider">
-                🔒 Oráculo Restrito ao Plano Anual VIP (R$ 777,00)
+                Oráculo Restrito ao Plano Anual VIP (R$ 777,00)
               </span>
             ) : (
               <span className="px-2 py-0.5 rounded bg-emerald-950/80 border border-emerald-500/50 text-emerald-300 font-mono text-[10px] font-bold uppercase tracking-wider">
-                👑 Acesso Total + Oráculo 777 Liberado
+                Acesso Total + Oráculo 777 Liberado
               </span>
             )}
           </div>
@@ -1008,7 +1008,7 @@ export default function App() {
                 onClick={() => setIsSubscriptionModalOpen(true)}
                 className="px-3 py-1 bg-gradient-to-r from-amber-500 to-red-600 hover:brightness-110 text-black font-bold rounded-lg text-[11px] transition-all cursor-pointer shadow-md"
               >
-                👑 Upgrade p/ Anual 777 (Liberar Oráculo)
+                Upgrade p/ Anual 777 (Liberar Oráculo)
               </button>
             )}
             {isAdmin && (
@@ -1020,8 +1020,8 @@ export default function App() {
                   className="px-3.5 py-1 bg-gradient-to-r from-red-600 via-amber-600 to-yellow-500 hover:brightness-110 text-white font-bold rounded-lg text-[11px] transition-all cursor-pointer flex items-center gap-1.5 shadow-md shadow-amber-900/30"
                   title="Atendimento Sacerdotal & Oráculo Interativo Completo com registro manual caída por caída, parecer da I.A. e prontuário"
                 >
-                  <Sparkles className="w-3.5 h-3.5 text-yellow-300" />
-                  <span>🔮 Atendimento do Tata & Oráculo Interativo</span>
+                  <FlamingSevenStar size={14} showBorder={false} />
+                  <span>Atendimento do Tata & Oráculo Interativo</span>
                 </button>
                 <button
                   onClick={() => setIsBookPdfModalOpen(true)}
@@ -1029,13 +1029,13 @@ export default function App() {
                   title="Exclusivo Tata Andyrá: Gerar e Baixar o Livro/Grimório PDF Completo com todas as imagens e conteúdos"
                 >
                   <Download className="w-3.5 h-3.5 text-black" />
-                  <span>📚 Baixar Livro PDF Completo</span>
+                  <span>Baixar Livro PDF Completo</span>
                 </button>
                 <button
                   onClick={() => setIsAdminModalOpen(true)}
                   className="px-3 py-1 bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/50 text-amber-300 font-bold rounded-lg text-[11px] transition-colors cursor-pointer"
                 >
-                  🔑 Painel do Tata / Registro de Senhas
+                  Painel do Tata / Registro de Senhas
                 </button>
               </>
             )}
@@ -1067,7 +1067,7 @@ export default function App() {
       ) : (
         <div className="bg-amber-950/40 border-b border-amber-500/30 px-6 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs text-amber-200 z-10 shadow-inner select-none">
           <div className="flex items-center gap-2.5">
-            <Flame className="w-4 h-4 text-amber-400 shrink-0 animate-pulse" />
+            <FlamingSevenStar size={16} showBorder={false} className="shrink-0 animate-pulse" />
             <span className="text-stone-300">
               Acesso Visitante Limitado: <strong className="text-amber-300">Assine o Semanal, Mensal, Trimestral ou o Anual VIP 777 (Acesso Total + Oráculo Sagrado)</strong>.
             </span>
@@ -1086,7 +1086,7 @@ export default function App() {
               onClick={() => setIsSubscriptionModalOpen(true)}
               className="px-3.5 py-1 bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white font-bold rounded-lg text-[11px] shadow-md transition-all flex items-center gap-1.5"
             >
-              <Sparkles className="w-3.5 h-3.5" />
+              <FlamingSevenStar size={14} showBorder={false} />
               <span>Ver Planos / Ativar Chave</span>
             </button>
           </div>
@@ -1237,9 +1237,7 @@ export default function App() {
                                     {isSecLocked ? (
                                       <Lock className="w-3 h-3 text-red-400 mt-0.5 shrink-0" />
                                     ) : (
-                                      <span className="text-amber-500/80 font-mono text-[10px] mt-0.5 shrink-0">
-                                        ✦
-                                      </span>
+                                      <FlamingSevenStar size={12} showBorder={false} className="mt-0.5 shrink-0" />
                                     )}
                                     <span className="leading-snug">{sec.title}</span>
                                   </button>
@@ -1275,7 +1273,7 @@ export default function App() {
                         title="Exclusivo Tata: Gerar e baixar o Livro/Grimório Completo em PDF com todas as imagens e 7 Tomos"
                       >
                         <Download className="w-3.5 h-3.5 text-black" />
-                        <span>📚 Baixar Grimório Completo em PDF (Ilustrado)</span>
+                        <span>Baixar Grimório Completo em PDF (Ilustrado)</span>
                       </button>
                       <button
                         onClick={() => {
@@ -1412,7 +1410,7 @@ export default function App() {
                           className="px-4 py-3 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/40 rounded-xl text-right transition-all cursor-pointer ml-auto"
                         >
                           <span className="text-[10px] font-mono uppercase tracking-widest text-amber-400 block">
-                            {!planPermissions.canAccessTreatise ? "🔒 Desbloquear Próximo Capítulo →" : "Próximo Capítulo →"}
+                            {!planPermissions.canAccessTreatise ? "Desbloquear Próximo Capítulo →" : "Próximo Capítulo →"}
                           </span>
                           <span className="text-sm font-serif font-bold text-stone-100">
                             {nextChap.title}
@@ -1469,7 +1467,7 @@ export default function App() {
                 {/* Approach & Teia Definition */}
                 <div className="relative z-10 max-w-4xl mx-auto bg-black/60 border border-amber-500/20 rounded-2xl p-6 md:p-8 shadow-inner space-y-3">
                   <span className="text-xs font-mono uppercase tracking-wider text-amber-400 font-bold block text-center">
-                    ✦ {kingdomsTreatiseIntro.approach} ✦
+                    {kingdomsTreatiseIntro.approach} 
                   </span>
                   <p className="text-sm md:text-base font-serif italic text-amber-100/90 text-center leading-relaxed">
                     "{kingdomsTreatiseIntro.teiaDefinition}"
@@ -1499,7 +1497,7 @@ export default function App() {
                 {/* The 7 Synthesis Questions */}
                 <div className="relative z-10 max-w-5xl mx-auto space-y-3 pt-4 border-t border-zinc-800">
                   <h3 className="text-xs font-mono uppercase tracking-widest text-stone-300 font-bold flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-amber-400" />
+                    <FlamingSevenStar size={16} showBorder={false} />
                     As 7 Perguntas Essenciais dos Reinos
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
@@ -1529,7 +1527,7 @@ export default function App() {
                       <div key={idx} className="bg-zinc-950/70 p-4 rounded-xl border border-zinc-850 space-y-1.5">
                         <div className="flex items-center justify-between">
                           <span className="text-xs font-mono text-amber-400 font-bold uppercase tracking-wider block">
-                            ✦ {r.type}
+                            {r.type}
                           </span>
                           <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-stone-400">
                             {r.badge}
@@ -1548,7 +1546,7 @@ export default function App() {
               <div className="bg-zinc-900/60 border border-zinc-800/80 rounded-3xl p-6 md:p-8 shadow-2xl backdrop-blur-md space-y-4">
                 <div className="text-center space-y-1">
                   <h3 className="text-xs font-mono uppercase tracking-widest text-amber-500 font-bold flex items-center justify-center gap-2">
-                    <Sparkles className="w-4 h-4 text-amber-500" />
+                    <FlamingSevenStar size={16} showBorder={false} />
                     Selecione um Reino para Exibir o Fundamento Integral
                   </h3>
                   <p className="text-xs text-stone-400 font-mono">
@@ -1664,7 +1662,7 @@ export default function App() {
                             bg: "from-red-950/40 via-zinc-900/80 to-zinc-950 border-red-500/30",
                             text: "text-red-400",
                             accentBg: "bg-red-950/40 border-red-800/40",
-                            icon: <Flame className="w-4 h-4 text-red-400" />
+                            icon: <FlamingSevenStar size={16} showBorder={false} />
                           };
                         case 'cruzeiro':
                         case 'cruzeiros':
@@ -1672,7 +1670,7 @@ export default function App() {
                             bg: "from-purple-950/40 via-zinc-900/80 to-zinc-950 border-purple-500/30",
                             text: "text-purple-300",
                             accentBg: "bg-purple-950/40 border-purple-800/40",
-                            icon: <Flame className="w-4 h-4 text-purple-400" />
+                            icon: <FlamingSevenStar size={16} showBorder={false} />
                           };
                         case 'matas':
                           return {
@@ -1693,14 +1691,14 @@ export default function App() {
                             bg: "from-slate-950/70 via-zinc-900/80 to-zinc-950 border-slate-400/30",
                             text: "text-slate-200",
                             accentBg: "bg-slate-900/60 border-slate-700/50",
-                            icon: <Sparkles className="w-4 h-4 text-slate-300" />
+                            icon: <FlamingSevenStar size={16} showBorder={false} />
                           };
                         case 'lira':
                           return {
                             bg: "from-amber-950/40 via-zinc-900/80 to-zinc-950 border-amber-500/30",
                             text: "text-amber-400",
                             accentBg: "bg-amber-950/40 border-amber-800/40",
-                            icon: <Sparkles className="w-4 h-4 text-amber-400" />
+                            icon: <FlamingSevenStar size={16} showBorder={false} />
                           };
                         case 'praia':
                           return {
@@ -1714,7 +1712,7 @@ export default function App() {
                             bg: "from-purple-950/40 via-zinc-900/80 to-zinc-950 border-purple-500/30",
                             text: "text-purple-400",
                             accentBg: "bg-purple-950/40 border-purple-800/40",
-                            icon: <Flame className="w-4 h-4 text-purple-400" />
+                            icon: <FlamingSevenStar size={16} showBorder={false} />
                           };
                       }
                     };
@@ -1782,7 +1780,7 @@ export default function App() {
                         {/* Pergunta Essencial Callout */}
                         <div className="bg-gradient-to-r from-amber-950/40 via-black/80 to-amber-950/40 border border-amber-500/40 rounded-2xl p-6 shadow-xl space-y-2">
                           <span className="text-xs font-mono uppercase tracking-widest text-amber-400 font-bold flex items-center gap-2">
-                            <Sparkles className="w-4 h-4 text-amber-400" />
+                            <FlamingSevenStar size={16} showBorder={false} />
                             A Pergunta Essencial do Reino
                           </span>
                           <p className="text-base sm:text-lg md:text-xl font-serif font-bold text-amber-100 italic">
@@ -1837,7 +1835,7 @@ export default function App() {
                             {/* Tension */}
                             <div className="bg-rose-950/20 border border-rose-800/40 rounded-2xl p-6 space-y-3">
                               <div className="flex items-center gap-2 text-rose-400">
-                                <Flame className="w-5 h-5" />
+                                <FlamingSevenStar size={20} showBorder={false} />
                                 <h5 className="text-base font-serif font-bold">
                                   Quando Atua em Tensão ou Bloqueio (-)
                                 </h5>
@@ -1857,7 +1855,7 @@ export default function App() {
                         {/* SECTION 3: Atuação nos 3 Campos Humanos (Amor, Dinheiro, Espírito) */}
                         <div className="border-t border-zinc-800/80 pt-8 space-y-4">
                           <h4 className="text-sm font-mono uppercase tracking-widest text-amber-400 flex items-center gap-2 font-bold">
-                            <Sparkles className="w-4 h-4 text-amber-400" />
+                            <FlamingSevenStar size={16} showBorder={false} />
                             Atuação nos Três Grandes Campos Humanos
                           </h4>
 
@@ -1885,7 +1883,7 @@ export default function App() {
                             {/* Espiritual */}
                             <div className="bg-black/60 border border-zinc-800/80 rounded-2xl p-6 space-y-2.5">
                               <span className="text-xs font-mono uppercase tracking-wider text-purple-400 font-bold flex items-center gap-1.5">
-                                <Sparkles className="w-4 h-4" /> No Espiritual & Liturgia
+                                <FlamingSevenStar size={16} showBorder={false} /> No Espiritual & Liturgia
                               </span>
                               <p className="text-sm text-stone-300 font-serif leading-relaxed">
                                 {king.domains.spiritual}
@@ -1956,7 +1954,7 @@ export default function App() {
                                     )}
                                   </div>
                                   <div className="flex items-start gap-2">
-                                    <span className="text-amber-500 font-mono font-bold text-sm mt-0.5">✦</span>
+                                    <FlamingSevenStar size={14} showBorder={false} className="mt-0.5 shrink-0" />
                                     <h5 className="text-base font-serif font-bold text-amber-300">
                                       {item.label}
                                     </h5>
@@ -2010,7 +2008,7 @@ export default function App() {
                         <div className="pt-8 border-t border-zinc-800/80 space-y-4">
                           <div className="flex items-center justify-between">
                             <h4 className="text-sm font-mono uppercase tracking-widest text-amber-400 flex items-center gap-2 font-bold">
-                              <Sparkles className="w-4 h-4 text-amber-500" />
+                              <FlamingSevenStar size={16} showBorder={false} />
                               A Interpenetração dos Reinos (Codificação de 63 Povos)
                             </h4>
                             <span className="text-xs font-mono text-stone-400 bg-zinc-900 px-3 py-1 rounded-full border border-zinc-800">
@@ -2186,7 +2184,7 @@ export default function App() {
                                     {caida.tension && (
                                       <div className="bg-rose-950/20 border border-rose-800/40 rounded-xl p-3 space-y-1">
                                         <div className="flex items-center gap-1.5 text-rose-400 text-xs font-mono font-bold uppercase">
-                                          <Flame className="w-3.5 h-3.5" />
+                                          <FlamingSevenStar size={14} showBorder={false} />
                                           <span>Quando Fechado / Bloqueio (-)</span>
                                         </div>
                                         <p className="text-xs text-stone-300 font-serif leading-relaxed">
@@ -2200,7 +2198,7 @@ export default function App() {
                                   {caida.spiritualAction && (
                                     <div className="bg-amber-950/20 border border-amber-800/40 rounded-xl p-3 space-y-1 mt-1">
                                       <div className="flex items-center gap-1.5 text-amber-400 text-[11px] font-mono font-bold uppercase">
-                                        <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                                        <FlamingSevenStar size={14} showBorder={false} />
                                         <span>Ação Espiritual & Prescrição</span>
                                       </div>
                                       <p className="text-xs text-amber-100/90 font-serif leading-relaxed italic">
@@ -2228,7 +2226,7 @@ export default function App() {
                             <div className="pt-8 border-t border-zinc-800/80 space-y-4">
                               <div className="flex items-center justify-between">
                                 <h4 className="text-sm font-mono uppercase tracking-widest text-amber-400 font-bold flex items-center gap-2">
-                                  <Sparkles className="w-4 h-4 text-amber-500" />
+                                  <FlamingSevenStar size={16} showBorder={false} />
                                   Catalogação das Entidades e Chefes de Legião ({kingdomEntities.length})
                                 </h4>
                                 <button 
@@ -2394,7 +2392,7 @@ export default function App() {
                     {readingOrderGuide.examples.map((ex, idx) => (
                       <div key={idx} className="bg-black/60 p-4 rounded-xl border border-zinc-800 space-y-1">
                         <span className="text-xs font-mono text-amber-400 font-bold block">
-                          ✦ {ex.order}
+                          {ex.order}
                         </span>
                         <p className="text-xs text-stone-300 font-serif leading-relaxed">
                           {ex.explanation}
@@ -2515,7 +2513,7 @@ export default function App() {
 
                         <div className="bg-zinc-950 p-4 rounded-xl border border-zinc-850 space-y-1">
                           <span className="text-xs font-mono uppercase text-purple-400 font-bold block flex items-center gap-1">
-                            <Sparkles className="w-3.5 h-3.5" /> No Espiritual:
+                            <FlamingSevenStar size={14} showBorder={false} /> No Espiritual:
                           </span>
                           <p className="text-xs text-stone-300 font-serif leading-relaxed">
                             {activeCombo.spiritual}
@@ -2528,7 +2526,7 @@ export default function App() {
                           {activeCombo.personalityImpact && (
                             <div className="bg-amber-950/20 p-4 rounded-xl border border-amber-800/40 space-y-1">
                               <span className="text-xs font-mono uppercase text-amber-300 font-bold block">
-                                ✦ Arquétipo de Personalidade (1ª Caída):
+                                Arquétipo de Personalidade (1ª Caída):
                               </span>
                               <p className="text-xs md:text-sm text-stone-200 font-serif leading-relaxed">
                                 {activeCombo.personalityImpact}
@@ -2538,7 +2536,7 @@ export default function App() {
                           {activeCombo.ancestralImpact && (
                             <div className="bg-purple-950/25 p-4 rounded-xl border border-purple-800/40 space-y-1">
                               <span className="text-xs font-mono uppercase text-purple-300 font-bold block">
-                                👑 Herança Ancestral & Raiz de Coroa (7ª Caída):
+                                Herança Ancestral & Raiz de Coroa (7ª Caída):
                               </span>
                               <p className="text-xs md:text-sm text-stone-200 font-serif leading-relaxed">
                                 {activeCombo.ancestralImpact}
@@ -2863,7 +2861,7 @@ export default function App() {
                       <div className="bg-zinc-950 p-4 rounded-xl border border-zinc-850 flex flex-col space-y-2">
                         <span className="text-stone-500 text-[9px] uppercase font-mono tracking-wider">Planeta Regente Principal</span>
                         <div className="flex items-center gap-2 border-b border-zinc-900 pb-1.5">
-                          <span className="text-xs text-amber-500">✦</span>
+                          <FlamingSevenStar size={12} showBorder={false} className="shrink-0" />
                           <strong className="text-stone-200 font-serif text-[13px]">{activeHerb.planetaRegente}</strong>
                         </div>
                         <p className="text-[11px] text-stone-400 leading-relaxed">
@@ -2995,27 +2993,27 @@ export default function App() {
                       <h4 className="font-semibold text-amber-500 uppercase tracking-wider font-mono text-xs">Propriedades Vibratórias nos Canais de Magia Positivas</h4>
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
                         <div className="bg-zinc-950 p-4 rounded-xl border border-zinc-850 space-y-1.5">
-                          <span className="text-stone-200 font-bold font-serif text-[11px] block text-amber-500/80">✦ Abertura de Caminhos</span>
+                          <span className="text-stone-200 font-bold font-serif text-[11px] block text-amber-500/80">Abertura de Caminhos</span>
                           <p className="text-stone-400 leading-normal text-[10.5px]">{activeHerb.magiaPositiva.aberturaCaminhos}</p>
                         </div>
                         <div className="bg-zinc-950 p-4 rounded-xl border border-zinc-850 space-y-1.5">
-                          <span className="text-stone-200 font-bold font-serif text-[11px] block text-amber-500/80">✦ Proteção e Contrafeitiço</span>
+                          <span className="text-stone-200 font-bold font-serif text-[11px] block text-amber-500/80">Proteção e Contrafeitiço</span>
                           <p className="text-stone-400 leading-normal text-[10.5px]">{activeHerb.magiaPositiva.protecao}</p>
                         </div>
                         <div className="bg-zinc-950 p-4 rounded-xl border border-zinc-850 space-y-1.5">
-                          <span className="text-stone-200 font-bold font-serif text-[11px] block text-amber-500/80">✦ Prosperidade e Merecimento</span>
+                          <span className="text-stone-200 font-bold font-serif text-[11px] block text-amber-500/80">Prosperidade e Merecimento</span>
                           <p className="text-stone-400 leading-normal text-[10.5px]">{activeHerb.magiaPositiva.prosperidade}</p>
                         </div>
                         <div className="bg-zinc-950 p-4 rounded-xl border border-zinc-850 space-y-1.5">
-                          <span className="text-stone-200 font-bold font-serif text-[11px] block text-amber-500/80">✦ Alinhamento Amoroso</span>
+                          <span className="text-stone-200 font-bold font-serif text-[11px] block text-amber-500/80">Alinhamento Amoroso</span>
                           <p className="text-stone-400 leading-normal text-[10.5px]">{activeHerb.magiaPositiva.amor}</p>
                         </div>
                         <div className="bg-zinc-950 p-4 rounded-xl border border-zinc-850 space-y-1.5">
-                          <span className="text-stone-200 font-bold font-serif text-[11px] block text-amber-500/80">✦ Equilíbrio de Justiça</span>
+                          <span className="text-stone-200 font-bold font-serif text-[11px] block text-amber-500/80">Equilíbrio de Justiça</span>
                           <p className="text-stone-400 leading-normal text-[10.5px]">{activeHerb.magiaPositiva.justica}</p>
                         </div>
                         <div className="bg-zinc-950 p-4 rounded-xl border border-zinc-850 space-y-1.5">
-                          <span className="text-stone-200 font-bold font-serif text-[11px] block text-amber-500/80">✦ Sustentação Mediúnica Base</span>
+                          <span className="text-stone-200 font-bold font-serif text-[11px] block text-amber-500/80">Sustentação Mediúnica Base</span>
                           <p className="text-stone-400 leading-normal text-[10.5px]">{activeHerb.magiaPositiva.mediunidade}</p>
                         </div>
                       </div>
@@ -3405,7 +3403,7 @@ export default function App() {
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
                         <div className="bg-zinc-950 p-4 rounded-xl border border-zinc-850 space-y-2">
                           <span className="text-amber-400 font-mono text-[10px] uppercase font-bold block">
-                            ✦ Significado Literal (Etimologia)
+                            Significado Literal (Etimologia)
                           </span>
                           <p className="text-stone-200 leading-relaxed font-serif">
                             {activeWord.literalMeaning}
@@ -3413,7 +3411,7 @@ export default function App() {
                         </div>
                         <div className="bg-zinc-950 p-4 rounded-xl border border-zinc-850 space-y-2">
                           <span className="text-amber-400 font-mono text-[10px] uppercase font-bold block">
-                            ✦ Significado Cultural & Histórico
+                            Significado Cultural & Histórico
                           </span>
                           <p className="text-stone-300 leading-relaxed font-serif">
                             {activeWord.culturalMeaning}
@@ -3421,7 +3419,7 @@ export default function App() {
                         </div>
                         <div className="bg-zinc-950 p-4 rounded-xl border border-zinc-850 space-y-2">
                           <span className="text-amber-400 font-mono text-[10px] uppercase font-bold block">
-                            ✦ Significado Espiritual & Quimbanda
+                            Significado Espiritual & Quimbanda
                           </span>
                           <p className="text-stone-300 leading-relaxed font-serif">
                             {activeWord.spiritualMeaning}
@@ -3573,7 +3571,7 @@ export default function App() {
 
                 <div className="space-y-3 max-w-2xl">
                   <span className="text-[11px] font-mono uppercase tracking-widest text-amber-300 font-bold bg-amber-500/20 px-4 py-1 rounded-full border border-amber-500/40 inline-block">
-                    👑 EXCLUSIVO DO PLANO ANUAL VIP MESTRE • R$ 777,00
+                    EXCLUSIVO DO PLANO ANUAL VIP MESTRE • R$ 777,00
                   </span>
                   <h2 className="text-3xl md:text-4xl font-serif text-amber-200 font-bold">
                     Oráculo Sagrado das 7 Caídas & Mesa de Jogo Interativa
@@ -3592,7 +3590,7 @@ export default function App() {
                       </li>
                       <li className="flex items-center gap-2">
                         <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                        <span><strong>🎁 BÔNUS SAGRADO:</strong> 1 Jogo de Oráculo Completo Ao Vivo com o Tata Quimbanda Andyrá</span>
+                        <span><strong>BÔNUS SAGRADO:</strong> 1 Jogo de Oráculo Completo Ao Vivo com o Tata Quimbanda Andyrá</span>
                       </li>
                       <li className="flex items-center gap-2">
                         <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
@@ -3607,7 +3605,7 @@ export default function App() {
                     onClick={() => setIsSubscriptionModalOpen(true)}
                     className="px-8 py-4 bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-600 hover:brightness-110 text-black font-black rounded-2xl text-xs md:text-sm uppercase tracking-wider shadow-xl shadow-amber-500/20 transition-all flex items-center gap-2 cursor-pointer"
                   >
-                    <Sparkles className="w-4 h-4 fill-black" />
+                    <FlamingSevenStar size={16} showBorder={false} />
                     Desbloquear Tudo no Plano Anual VIP (R$ 777,00)
                   </button>
                 </div>
@@ -3630,7 +3628,7 @@ export default function App() {
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-zinc-800/80">
                 <div>
                   <h2 className="text-3xl md:text-4xl font-serif text-stone-100 mb-2 flex items-center gap-3">
-                    <Sparkles className="w-7 h-7 text-amber-500" />
+                    <FlamingSevenStar size={28} showBorder={false} />
                     Hierarquia e Catálogo das Entidades Ancestrais
                   </h2>
                   <p className="text-stone-400 text-sm md:text-base">
@@ -3638,7 +3636,7 @@ export default function App() {
                   </p>
                 </div>
                 <div className="flex items-center gap-2 bg-amber-500/10 text-amber-400 px-4 py-2 rounded-xl border border-amber-500/20 text-xs font-mono shrink-0">
-                  <Flame className="w-4 h-4 text-amber-500" />
+                  <FlamingSevenStar size={16} showBorder={false} />
                   <span>CATÁLOGO DE ENTIDADES ANCESTRAIS</span>
                 </div>
               </div>
@@ -3773,10 +3771,10 @@ export default function App() {
                         <div className="text-xs text-stone-200 space-y-0.5">
                           <span className="font-mono uppercase text-[10px] text-amber-400 font-bold block">
                             {planPermissions.planId === "semanal"
-                              ? "⚡ Plano Semanal Ativo • 14 Soberanos Principais Liberados"
+                              ? "Plano Semanal Ativo • 14 Soberanos Principais Liberados"
                               : planPermissions.planId === "mensal"
-                              ? "⭐ Plano Mensal Ativo • Soberanos + Chefes Tradicionais Liberados (32 Guardiões)"
-                              : "🔒 Modo Visitante • Apenas 1 Entidade de Amostra"}
+                              ? "Plano Mensal Ativo • Soberanos + Chefes Tradicionais Liberados (32 Guardiões)"
+                              : "Modo Visitante • Apenas 1 Entidade de Amostra"}
                           </span>
                           <p className="text-stone-300">
                             {planPermissions.planId === "semanal"
@@ -3978,7 +3976,7 @@ export default function App() {
                     onClick={() => setIsAdminModalOpen(true)}
                     className="px-6 py-3 bg-gradient-to-r from-amber-500 to-amber-600 hover:brightness-110 text-black font-bold rounded-xl text-xs uppercase tracking-wider shadow-lg transition-all cursor-pointer"
                   >
-                    🔑 Entrar com Senha Mestra do Tata
+                    Entrar com Senha Mestra do Tata
                   </button>
                   <button
                     onClick={() => setActiveTab("oracle")}

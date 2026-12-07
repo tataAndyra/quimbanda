@@ -2,8 +2,6 @@ import React, { useState, useEffect } from "react";
 import {
   Moon,
   Clock,
-  Sparkles,
-  Flame,
   Calendar,
   Compass,
   BookOpen,
@@ -16,6 +14,7 @@ import {
   Lock,
   Sun,
 } from "lucide-react";
+import { FlamingSevenStar } from './FlamingSevenStar';
 import {
   calculateLunarState,
   calculatePlanetaryHours,
@@ -348,7 +347,7 @@ export const LunarMagicSection: React.FC<LunarMagicSectionProps> = ({
                   : "bg-zinc-900 text-stone-200 border-zinc-800 hover:border-amber-500/40"
               }`}
             >
-              <Sparkles className="w-4 h-4" />
+              <FlamingSevenStar size={16} showBorder={false} />
               <span>3. Numerologia Sagrada & Contagens</span>
             </button>
             <button
@@ -403,7 +402,7 @@ export const LunarMagicSection: React.FC<LunarMagicSectionProps> = ({
               </div>
 
               <p className="text-[11px] text-stone-400 font-serif italic pt-1">
-                🌊 {lunarState.tideType}
+                {lunarState.tideType}
               </p>
             </div>
           </div>
@@ -415,7 +414,7 @@ export const LunarMagicSection: React.FC<LunarMagicSectionProps> = ({
               <div className="bg-black/80 border border-amber-500/30 rounded-2xl p-4 space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-mono uppercase text-amber-400 font-bold">
-                    ⚡ Hora Planetária Vigente ({planetaryState.currentSlot.startHourFormatted} - {planetaryState.currentSlot.endHourFormatted})
+                    Hora Planetária Vigente ({planetaryState.currentSlot.startHourFormatted} - {planetaryState.currentSlot.endHourFormatted})
                   </span>
                   <span className="text-[10px] font-mono bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full border border-amber-500/40">
                     {planetaryState.currentSlot.period} #{planetaryState.currentSlot.hourNumber}
@@ -450,7 +449,7 @@ export const LunarMagicSection: React.FC<LunarMagicSectionProps> = ({
               <div className="bg-black/80 border border-amber-500/30 rounded-2xl p-4 space-y-2 flex flex-col justify-between">
                 <div>
                   <span className="text-[10px] font-mono uppercase text-amber-400 font-bold block">
-                    🔢 Vibração Numerológica ({effectiveDate.toLocaleDateString("pt-BR")})
+                    Vibração Numerológica ({effectiveDate.toLocaleDateString("pt-BR")})
                   </span>
                   <div className="text-lg font-serif font-bold text-stone-100 mt-0.5">
                     Número {lunarState.dayNumerology.number} — {lunarState.dayNumerology.name}
@@ -462,10 +461,10 @@ export const LunarMagicSection: React.FC<LunarMagicSectionProps> = ({
 
                 <div className="grid grid-cols-2 gap-2 pt-2 border-t border-zinc-900 text-[10px] font-mono">
                   <div className="text-amber-200">
-                    🌕 Próx. Lua Cheia: <strong>{lunarState.daysUntilNextFull} dias</strong>
+                    Próx. Lua Cheia: <strong>{lunarState.daysUntilNextFull} dias</strong>
                   </div>
                   <div className="text-purple-300">
-                    🌑 Próx. Lua Nova: <strong>{lunarState.daysUntilNextNew} dias</strong>
+                    Próx. Lua Nova: <strong>{lunarState.daysUntilNextNew} dias</strong>
                   </div>
                 </div>
               </div>
@@ -525,7 +524,7 @@ export const LunarMagicSection: React.FC<LunarMagicSectionProps> = ({
         <div className="relative z-10 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-[11px] font-mono uppercase tracking-widest text-amber-400 font-bold">
-              🌙 Roda Interativa das 8 Passagens de Îasy (Clique em qualquer fase para simular e estudar):
+              Roda Interativa das 8 Passagens de Îasy (Clique em qualquer fase para simular e estudar):
             </span>
             <span className="text-[11px] font-serif italic text-stone-400">
               A fase ativa no céu está destacada com borda dourada
@@ -623,11 +622,11 @@ export const LunarMagicSection: React.FC<LunarMagicSectionProps> = ({
                   </span>
                   {[
                     { id: "all", label: "Todas as 24 Horas" },
-                    { id: "ouro", label: "💰 Ouro, Prosperidade & Coroa" },
-                    { id: "amor", label: "❤️ Amor, Sedução & Vidência" },
+                    { id: "ouro", label: "Ouro, Prosperidade & Coroa" },
+                    { id: "amor", label: "Amor, Sedução & Vidência" },
                     { id: "guerra", label: "⚔️ Guerra, Defesa & Corte" },
-                    { id: "kalunga", label: "💀 Kalunga, Almas & Trancamento" },
-                    { id: "comercio", label: "🗣️ Comércio, Jogo & Estrada" },
+                    { id: "kalunga", label: "Kalunga, Almas & Trancamento" },
+                    { id: "comercio", label: "Comércio, Jogo & Estrada" },
                   ].map((f) => (
                     <button
                       key={f.id}
@@ -648,8 +647,8 @@ export const LunarMagicSection: React.FC<LunarMagicSectionProps> = ({
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs font-mono uppercase text-amber-300 font-bold">
                       {inspectedSlot.isCurrent
-                        ? `⚡ Hora Planetária Ativa neste Momento (${inspectedSlot.period} #${inspectedSlot.hourNumber})`
-                        : `🔍 Inspecionando Hora ${inspectedSlot.period} #${inspectedSlot.hourNumber}`}
+                        ? `Hora Planetária Ativa neste Momento (${inspectedSlot.period} #${inspectedSlot.hourNumber})`
+                        : `Inspecionando Hora ${inspectedSlot.period} #${inspectedSlot.hourNumber}`}
                     </span>
                     <div className="flex items-center gap-2">
                       <span className="text-xs font-mono bg-amber-500 text-black px-3 py-1 rounded-full font-bold">
@@ -678,7 +677,7 @@ export const LunarMagicSection: React.FC<LunarMagicSectionProps> = ({
                     </div>
                     <div className="bg-black/70 border border-zinc-800/90 rounded-xl p-3.5 space-y-1">
                       <strong className="text-amber-400 font-mono uppercase block">
-                        🕯️ Elementos de Sintonia:
+                        Elementos de Sintonia:
                       </strong>
                       <p className="text-stone-200 leading-relaxed">{inspectedSlot.meaning.ritualElements}</p>
                     </div>
@@ -725,7 +724,7 @@ export const LunarMagicSection: React.FC<LunarMagicSectionProps> = ({
                                 </span>
                                 {slot.isCurrent && (
                                   <span className="text-[9px] font-mono uppercase bg-amber-500 text-black px-2 py-0.5 rounded-full font-bold">
-                                    ⚡ AGORA
+                                    AGORA
                                   </span>
                                 )}
                               </div>
@@ -748,7 +747,7 @@ export const LunarMagicSection: React.FC<LunarMagicSectionProps> = ({
                                 </div>
                                 <div className="text-amber-100">
                                   <strong className="text-amber-400 font-mono uppercase text-[10px]">
-                                    🕯️ Elementos:{" "}
+                                    Elementos:{" "}
                                   </strong>
                                   {slot.meaning.ritualElements}
                                 </div>
@@ -799,7 +798,7 @@ export const LunarMagicSection: React.FC<LunarMagicSectionProps> = ({
                                 </span>
                                 {slot.isCurrent && (
                                   <span className="text-[9px] font-mono uppercase bg-amber-500 text-black px-2 py-0.5 rounded-full font-bold">
-                                    ⚡ AGORA
+                                    AGORA
                                   </span>
                                 )}
                               </div>
@@ -822,7 +821,7 @@ export const LunarMagicSection: React.FC<LunarMagicSectionProps> = ({
                                 </div>
                                 <div className="text-amber-100">
                                   <strong className="text-amber-400 font-mono uppercase text-[10px]">
-                                    🕯️ Elementos:{" "}
+                                    Elementos:{" "}
                                   </strong>
                                   {slot.meaning.ritualElements}
                                 </div>
@@ -909,7 +908,7 @@ export const LunarMagicSection: React.FC<LunarMagicSectionProps> = ({
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="bg-zinc-950/90 border border-purple-500/30 rounded-xl p-4 space-y-2.5">
                       <strong className="text-purple-300 font-mono text-xs uppercase flex items-center gap-1.5">
-                        <Flame className="w-4 h-4 text-purple-400" />
+                        <FlamingSevenStar size={16} showBorder={false} />
                         Pombagiras Regentes nesta Lua:
                       </strong>
                       <div className="flex flex-wrap gap-1.5">
@@ -918,7 +917,7 @@ export const LunarMagicSection: React.FC<LunarMagicSectionProps> = ({
                             key={i}
                             className="px-2.5 py-1 rounded-lg bg-purple-950/60 border border-purple-500/40 text-purple-200 text-xs font-serif"
                           >
-                            🌹 {pg}
+                            {pg}
                           </span>
                         ))}
                       </div>
@@ -935,7 +934,7 @@ export const LunarMagicSection: React.FC<LunarMagicSectionProps> = ({
                             key={i}
                             className="px-2.5 py-1 rounded-lg bg-red-950/60 border border-red-500/40 text-amber-200 text-xs font-serif"
                           >
-                            🔱 {ex}
+                            {ex}
                           </span>
                         ))}
                       </div>
@@ -974,7 +973,7 @@ export const LunarMagicSection: React.FC<LunarMagicSectionProps> = ({
                       </div>
                       <div className="pt-3 border-t border-zinc-900">
                         <strong className="text-purple-400 font-mono uppercase block mb-1">
-                          🗝️ Segredo Ritual Antigo:
+                          Segredo Ritual Antigo:
                         </strong>
                         <p className="text-stone-200 leading-relaxed">{activePhase.ritualSecret}</p>
                       </div>
@@ -1070,7 +1069,7 @@ export const LunarMagicSection: React.FC<LunarMagicSectionProps> = ({
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
                     <div className="bg-zinc-950 p-4 rounded-xl border border-zinc-800 space-y-2">
                       <strong className="text-emerald-400 font-mono text-xs uppercase block">
-                        🌿 Folhas e Ervas deste Astro:
+                        Folhas e Ervas deste Astro:
                       </strong>
                       <div className="flex flex-wrap gap-1.5">
                         {activeDayInfo.herbsOfTheAstro.map((herb, i) => (
@@ -1086,7 +1085,7 @@ export const LunarMagicSection: React.FC<LunarMagicSectionProps> = ({
 
                     <div className="bg-zinc-950 p-4 rounded-xl border border-zinc-800 space-y-2">
                       <strong className="text-amber-400 font-mono text-xs uppercase block">
-                        👑 Reinos da Quimbanda Alinhados:
+                        Reinos da Quimbanda Alinhados:
                       </strong>
                       <div className="flex flex-wrap gap-1.5">
                         {activeDayInfo.kingdomsAligned.map((kName, i) => (

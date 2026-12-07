@@ -1,7 +1,5 @@
 import React, { useState } from "react";
 import {
-  Sparkles,
-  Flame,
   Compass,
   Search,
   Eye,
@@ -13,6 +11,7 @@ import {
   Grid,
   Columns
 } from "lucide-react";
+import { FlamingSevenStar } from './FlamingSevenStar';
 import {
   symbologyTreatiseSections,
   sacredSymbols22,
@@ -277,7 +276,7 @@ export const SymbologySection: React.FC<SymbologySectionProps> = ({
                   : "bg-zinc-900 text-stone-200 border-zinc-800 hover:border-amber-500/40"
               }`}
             >
-              <Sparkles className="w-4 h-4 shrink-0" />
+              <FlamingSevenStar size={16} showBorder={false} className="shrink-0" />
               <span>3. Galeria & Alquimia dos 22 Selos</span>
             </button>
           </div>
@@ -604,7 +603,7 @@ export const SymbologySection: React.FC<SymbologySectionProps> = ({
                 }}
                 className="px-6 py-3 bg-amber-500 hover:bg-amber-400 text-black font-bold rounded-xl text-sm transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap shadow-lg"
               >
-                <Sparkles className="w-4 h-4" />
+                <FlamingSevenStar size={16} showBorder={false} />
                 <span>Abrir Galeria dos 22 Selos</span>
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -1263,7 +1262,7 @@ export const SymbologySection: React.FC<SymbologySectionProps> = ({
                 {activeSymbolCombos.length > 0 && (
                   <div className="bg-amber-950/15 border border-amber-500/35 rounded-2xl p-5 space-y-3">
                     <div className="text-xs font-mono uppercase tracking-wider text-amber-300 font-bold flex items-center gap-2">
-                      <Flame className="w-4 h-4 text-amber-400" />
+                      <FlamingSevenStar size={16} showBorder={false} />
                       <span>Cruzamentos Alquímicos Diretos com {activeSymbol.name}:</span>
                     </div>
                     {activeSymbolCombos.map((combo) => {

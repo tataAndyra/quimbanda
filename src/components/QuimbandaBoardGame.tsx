@@ -588,7 +588,7 @@ export const QuimbandaBoardGame: React.FC<QuimbandaBoardGameProps> = ({
             className="flex items-center gap-1.5 px-3 py-1.5 bg-zinc-950 hover:bg-zinc-900 text-amber-300 rounded-lg border border-amber-500/40 transition-colors font-medium text-[11px] shadow-sm hover:scale-[1.02] cursor-pointer"
             title="Ver fotografia em alta resolução dos instrumentos sagrados consagrados (Tridente de Ferro Batido, Búzios e Pemba)"
           >
-            <span>📸 Instrumentos Reais (Foto)</span>
+            <span>Instrumentos Reais (Foto)</span>
           </button>
 
           <button
@@ -600,7 +600,7 @@ export const QuimbandaBoardGame: React.FC<QuimbandaBoardGameProps> = ({
             }`}
             title="Alternar entre Altar Real Fotográfico de Quimbanda e Veludo Preto"
           >
-            <span>🕯️ {usePhotoAltar ? 'Altar Sagrado Real' : 'Pano de Veludo'}</span>
+            <span>{usePhotoAltar ? 'Altar Sagrado Real' : 'Pano de Veludo'}</span>
           </button>
 
           <button
@@ -608,7 +608,7 @@ export const QuimbandaBoardGame: React.FC<QuimbandaBoardGameProps> = ({
             className="flex items-center gap-1.5 px-3 py-1.5 bg-black hover:bg-amber-950/40 text-amber-300 rounded-lg border border-amber-900/40 transition-colors font-medium text-[11px] cursor-pointer"
             title="Inspecionar ambos os lados da moeda (Cara vs Coroa)"
           >
-            <span>🪙 Ver Moeda (2 Lados)</span>
+            <span>Ver Moeda (2 Lados)</span>
           </button>
 
           <button
@@ -626,7 +626,7 @@ export const QuimbandaBoardGame: React.FC<QuimbandaBoardGameProps> = ({
             }`}
             title="Tocar Toque Congo de Ouro nos Atabaques (Rum, Rumpi, Lé e Gã)"
           >
-            <span>🪘 {isCongoPlaying ? 'Toque Congo (Ativo)' : 'Toque Congo (Atabaque)'}</span>
+            <span>{isCongoPlaying ? 'Toque Congo (Ativo)' : 'Toque Congo (Atabaque)'}</span>
           </button>
 
           <button
@@ -657,7 +657,7 @@ export const QuimbandaBoardGame: React.FC<QuimbandaBoardGameProps> = ({
               {isStep7Locked ? (
                 <>
                   <Lock className="w-3.5 h-3.5 text-amber-400" />
-                  <span>🔒 7ª Caída Bloqueada</span>
+                  <span>7ª Caída Bloqueada</span>
                 </>
               ) : (
                 <>
@@ -1511,7 +1511,7 @@ export const QuimbandaBoardGame: React.FC<QuimbandaBoardGameProps> = ({
                 <div>
                   <span className="text-[10px] font-mono text-amber-500 uppercase tracking-widest block">Classificador de Instância</span>
                   <h3 className="text-xl font-serif text-stone-100 flex items-center gap-2 font-semibold">
-                    <span>🪙 Moeda Ritual de Dois Lados</span>
+                    <span>Moeda Ritual de Dois Lados</span>
                   </h3>
                 </div>
                 <button

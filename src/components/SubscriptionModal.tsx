@@ -5,7 +5,6 @@ import {
   QrCode,
   Copy,
   Clock,
-  Sparkles,
   Zap,
   Lock,
   Unlock,
@@ -16,6 +15,7 @@ import {
   Award,
   Key
 } from "lucide-react";
+import { FlamingSevenStar } from './FlamingSevenStar';
 import {
   validateActivation,
   verifyMasterPassword,
@@ -50,7 +50,7 @@ export const PLAN_OPTIONS = [
     price: 47,
     formattedPrice: "R$ 47,00",
     periodLabel: "por 7 dias",
-    badge: "Estudo Base ⚡",
+    badge: "Estudo Base",
     badgeColor: "bg-stone-800 text-amber-300 border-amber-500/40",
     description: "Acesso inicial por 7 dias aos fundamentos teóricos, ervas, línguas e apenas aos Reis e Rainhas principais de cada Reino.",
     days: 7,
@@ -73,7 +73,7 @@ export const PLAN_OPTIONS = [
     price: 147,
     formattedPrice: "R$ 147,00",
     periodLabel: "por 30 dias",
-    badge: "Intermediário ⭐",
+    badge: "Intermediário",
     badgeColor: "bg-amber-500/20 text-amber-300 border-amber-500/50",
     description: "Libera tudo do Semanal + Lua, Astros, Horas Planetárias, Matriarcado e Chefes de Legião tradicionais.",
     days: 30,
@@ -96,14 +96,14 @@ export const PLAN_OPTIONS = [
     price: 333,
     formattedPrice: "R$ 333,00",
     periodLabel: "por 90 dias",
-    badge: "Tudo Menos Oráculo 🔮",
+    badge: "Tudo Menos Oráculo",
     badgeColor: "bg-gradient-to-r from-purple-500/30 to-amber-500/30 text-amber-300 border-purple-400/60 font-bold",
-    description: "🎁 TUDO LIBERADO NO ACERVO DE ESTUDO (MENOS O ORÁCULO) + JOGO BÔNUS PARA DESCOBRIR SUAS ENTIDADES!",
+    description: "TUDO LIBERADO NO ACERVO DE ESTUDO (MENOS O ORÁCULO) + JOGO BÔNUS PARA DESCOBRIR SUAS ENTIDADES!",
     days: 90,
     whatsappUrl:
       "https://wa.me/5551995749630?text=Ol%C3%A1%20Tata%20Andyr%C3%A1%2C%20desejo%20adquirir%20o%20*Plano%20Trimestral%20VIP%20(R%24%20333%2C00)*%20do%20Grim%C3%B3rio%20Quimbanda%20Ypyku%C3%A9ra%20e%20receber%20minha%20chave%20de%20acesso!",
     features: [
-      "🔥 BÔNUS EXCLUSIVO: Jogo Sagrado para Revelação das suas Entidades (Exu e Pombagira)",
+      "BÔNUS EXCLUSIVO: Jogo Sagrado para Revelação das suas Entidades (Exu e Pombagira)",
       "100% de Todo o Acervo de Estudo: Tratado, Ervas, Línguas, Simbologia e Lua/Astros",
       "TODAS as Entidades Ancestrais dos 7 Reinos e 49 Povos Liberadas",
       "Simulador das 28 Matrizes de Cruzamento & Estudo das 7 Caídas nos Reinos",
@@ -118,16 +118,16 @@ export const PLAN_OPTIONS = [
     price: 777,
     formattedPrice: "R$ 777,00",
     periodLabel: "por 365 dias • Acesso Total",
-    badge: "👑 TUDO + ORÁCULO 777",
+    badge: "TUDO + ORÁCULO 777",
     badgeColor: "bg-gradient-to-r from-amber-500/40 to-red-500/40 text-amber-200 border-amber-400 font-bold",
     highlight: true,
-    description: "👑 LIBERAÇÃO 100% TOTAL: ORÁCULO SAGRADO DAS 7 CAÍDAS COMPLETO + TODO O ACERVO + JOGO AO VIVO COM O TATA ANDYRÁ!",
+    description: "LIBERAÇÃO 100% TOTAL: ORÁCULO SAGRADO DAS 7 CAÍDAS COMPLETO + TODO O ACERVO + JOGO AO VIVO COM O TATA ANDYRÁ!",
     days: 365,
     whatsappUrl:
       "https://wa.me/5551995749630?text=Ol%C3%A1%20Tata%20Andyr%C3%A1%2C%20desejo%20adquirir%20o%20*Plano%20Anual%20VIP%20777%20(R%24%20777%2C00)*%20com%20Or%C3%A1culo%20Completo%20e%20receber%20minha%20chave%20de%20acesso!",
     features: [
-      "👑 EXCLUSIVO ANUAL 777: Oráculo Sagrado das 7 Caídas Completo & Mesa de Jogo Interativa",
-      "🔥 BÔNUS SAGRADO: 1 Jogo de Oráculo Completo ao vivo com Tata Quimbanda Andyrá",
+      "EXCLUSIVO ANUAL 777: Oráculo Sagrado das 7 Caídas Completo & Mesa de Jogo Interativa",
+      "BÔNUS SAGRADO: 1 Jogo de Oráculo Completo ao vivo com Tata Quimbanda Andyrá",
       "Exame Total de cada Caída: 7ª Caída (Raiz Ancestral), Personalidade, Padês, Ebós e Firmezas",
       "100% de Todo o Grimório, 7 Reinos, 28 Cruzamentos, Todas as Entidades, Ervas e Dicionário",
     ],
@@ -284,7 +284,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
         {/* Modal Header */}
         <div className="p-6 md:p-8 bg-gradient-to-b from-red-950/40 via-slate-950 to-slate-950 text-center relative border-b border-slate-800/80">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-semibold uppercase tracking-wider mb-3">
-            <Sparkles className="w-3.5 h-3.5" />
+            <FlamingSevenStar size={14} showBorder={false} />
             Planos de Assinatura & Acesso Seguro
           </div>
           
@@ -541,7 +541,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-950/60 hover:bg-emerald-900/80 border border-emerald-500/40 text-emerald-300 rounded-xl text-xs font-semibold transition-all"
                     >
-                      <span>💬 Suporte WhatsApp: (51) 99574-9630</span>
+                      <span>Suporte WhatsApp: (51) 99574-9630</span>
                     </a>
                   </div>
                 </div>

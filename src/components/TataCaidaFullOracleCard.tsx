@@ -1,18 +1,16 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
-  Sparkles,
   ArrowRight,
-  Flame,
   Compass,
   BookOpen,
   Search,
   ChevronDown,
   ChevronUp,
-  Star,
   Edit3,
   RotateCw,
 } from 'lucide-react';
+import { FlamingSevenStar } from './FlamingSevenStar';
 import {
   oracleKingdoms,
   caidasDefinitions,
@@ -604,7 +602,7 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-zinc-900 pb-3">
           <div>
             <div className="flex items-center gap-2">
-              <Flame className="w-5 h-5 text-amber-500 animate-pulse" />
+              <FlamingSevenStar size={20} showBorder={false} className="animate-pulse" />
               <h4 className="text-base md:text-lg font-serif font-bold text-amber-300">
                 Entidades Que Falam no Cruzamento: {rulingKingdom.name} × {directionKingdom.name}
               </h4>
@@ -626,7 +624,7 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
               }`}
               title={`Alternar entre os guardiões deste cruzamento ou todos os ${allCatalogEntities.length} ancestrais do acervo caso o oráculo responda diferente`}
             >
-              {showFullCatalog ? `✦ Exibindo Todo o Acervo (${allCatalogEntities.length})` : `Ver Todos os ${allCatalogEntities.length} Ancestrais`}
+              {showFullCatalog ? `Exibindo Todo o Acervo (${allCatalogEntities.length})` : `Ver Todos os ${allCatalogEntities.length} Ancestrais`}
             </button>
 
             <div className="flex flex-wrap items-center bg-black p-1 rounded-xl border border-zinc-800">
@@ -708,14 +706,14 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
                     className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-2.5 py-1.5 text-xs text-amber-200 focus:border-amber-500 outline-none"
                   >
                     <option value="">Automático do Cruzamento</option>
-                    <optgroup label="🎩 Exus (Todo o Acervo)">
+                    <optgroup label="Exus (Todo o Acervo)">
                       {allCatalogExus.map((e) => (
                         <option key={e.id} value={e.name}>
                           {e.name} ({e.primaryKingdom})
                         </option>
                       ))}
                     </optgroup>
-                    <optgroup label="🌹 Pombagiras (Todo o Acervo)">
+                    <optgroup label="Pombagiras (Todo o Acervo)">
                       {allCatalogPombagiras.map((e) => (
                         <option key={e.id} value={e.name}>
                           {e.name} ({e.primaryKingdom})
@@ -736,7 +734,7 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
               {onUpdateAncestralExu && (
                 <div className="space-y-1">
                   <label className="text-[10px] font-mono text-red-400 uppercase block font-bold">
-                    🎩 Exu Ancestral / Regente ({exuRegente?.name || 'Exu'}):
+                    Exu Ancestral / Regente ({exuRegente?.name || 'Exu'}):
                   </label>
                   <select
                     value={customAncestralExu || exuRegente?.name || ''}
@@ -748,7 +746,7 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
                     </option>
                     {allCatalogExus.map((e) => (
                       <option key={e.id} value={e.name}>
-                        🎩 {e.name} ({e.primaryKingdom})
+                        {e.name} ({e.primaryKingdom})
                       </option>
                     ))}
                   </select>
@@ -765,7 +763,7 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
               {onUpdateAncestralPombagira && (
                 <div className="space-y-1">
                   <label className="text-[10px] font-mono text-purple-300 uppercase block font-bold">
-                    🌹 Pombagira Ancestral / Regente ({pombagiraRegente?.name || 'Pombagira'}):
+                    Pombagira Ancestral / Regente ({pombagiraRegente?.name || 'Pombagira'}):
                   </label>
                   <select
                     value={customAncestralPombagira || pombagiraRegente?.name || ''}
@@ -777,7 +775,7 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
                     </option>
                     {allCatalogPombagiras.map((e) => (
                       <option key={e.id} value={e.name}>
-                        🌹 {e.name} ({e.primaryKingdom})
+                        {e.name} ({e.primaryKingdom})
                       </option>
                     ))}
                   </select>
@@ -872,7 +870,7 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
                       <div className="flex items-center gap-1.5 flex-wrap">
                         {isDirectBridge && (
                           <span className="bg-amber-500/10 text-amber-400 px-1.5 py-0.5 rounded border border-amber-500/30 font-bold">
-                            ✦ Ponte Direta
+                            Ponte Direta
                           </span>
                         )}
                         <span className="text-stone-500">{ent.primaryKingdom.toUpperCase()}</span>
@@ -967,11 +965,7 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
                                   : 'bg-zinc-900 hover:bg-zinc-800 text-amber-300 border border-amber-500/40'
                               }`}
                             >
-                              <Star
-                                className={`w-3.5 h-3.5 ${
-                                  isChosen ? 'fill-slate-950' : 'text-amber-400'
-                                }`}
-                              />
+                              <FlamingSevenStar size={14} showBorder={false} />
                               <span>
                                 {isChosen
                                   ? 'Guardião Fixado na Mesa do Tata'
@@ -1001,10 +995,10 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
         <div className="bg-gradient-to-r from-red-950/60 via-black to-amber-950/50 p-6 md:p-8 rounded-3xl border border-amber-500/60 space-y-5 shadow-2xl">
           <div className="flex items-center justify-between border-b border-amber-900/50 pb-4">
             <div className="flex items-center gap-3">
-              <Sparkles className="w-7 h-7 text-amber-400 animate-pulse shrink-0" />
+              <FlamingSevenStar size={28} showBorder={false} className="animate-pulse shrink-0" />
               <div>
                 <h4 className="text-xl md:text-2xl font-serif font-bold text-amber-300 tracking-wide">
-                  👑 Guardiões de Raiz Ancestral & Coroa do Consulente
+                  Guardiões de Raiz Ancestral & Coroa do Consulente
                 </h4>
                 <p className="text-xs md:text-sm text-stone-300">
                   Revelação da 7ª Caída no Cruzamento {rulingKingdom.name} × {directionKingdom.name}{' '}
@@ -1059,7 +1053,7 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
                       </option>
                       {allCatalogExus.map((e) => (
                         <option key={e.id} value={e.name}>
-                          🎩 {e.name} ({e.primaryKingdom.toUpperCase()})
+                          {e.name} ({e.primaryKingdom.toUpperCase()})
                         </option>
                       ))}
                     </select>
@@ -1179,7 +1173,7 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
                       </option>
                       {allCatalogPombagiras.map((e) => (
                         <option key={e.id} value={e.name}>
-                          🌹 {e.name} ({e.primaryKingdom.toUpperCase()})
+                          {e.name} ({e.primaryKingdom.toUpperCase()})
                         </option>
                       ))}
                     </select>

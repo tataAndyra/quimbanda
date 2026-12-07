@@ -7,8 +7,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
-  Sparkles,
-  Flame,
   ShieldCheck,
   Save,
   Trash2,
@@ -24,11 +22,11 @@ import {
   Edit3,
   X,
   AlertTriangle,
-  Sparkle,
   Compass,
   Leaf,
   Download,
 } from 'lucide-react';
+import { FlamingSevenStar } from './FlamingSevenStar';
 import { exportConsultationPdf } from '../utils/exportConsultationPdf';
 import {
   oracleKingdoms,
@@ -385,7 +383,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
         chosenEntity: chosenGuardian,
       });
       setIsBoardThrowing(false);
-      showToast(`🎲 ${activeCaida.title} sorteada na mesa!`);
+      showToast(`${activeCaida.title} sorteada na mesa!`);
     }, 400);
   };
 
@@ -435,7 +433,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
         return updatedEntry;
       })
     );
-    showToast('🎲 As 7 Caídas foram sorteadas e atualizadas no Dossiê!');
+    showToast('As 7 Caídas foram sorteadas e atualizadas no Dossiê!');
   };
 
   // Sincronização com o Tabuleiro Interativo 2D
@@ -510,7 +508,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
         return nextEntry;
       })
     );
-    showToast(`✦ Guardião "${entityName}" fixado na ${stepNum}ª Caída!`);
+    showToast(`Guardião "${entityName}" fixado na ${stepNum}ª Caída!`);
   };
 
   // ============================================================================
@@ -793,18 +791,18 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
     const c7Comb = getKingdomCombinationByKeys(c7OriginKey, c7TargetKey);
 
     const clientLines: string[] = [
-      `🔱 *LEITURA ORACULAR COMPLETA DAS 7 CAÍDAS — QUIMBANDA YPYKUÉRA (FAMÍLIA KA'AUNA)* 🔱`,
-      `🏛️ *Gabinete Sacerdotal • Tata Quimbanda Andyrá*`,
+      `*LEITURA ORACULAR COMPLETA DAS 7 CAÍDAS — QUIMBANDA YPYKUÉRA (FAMÍLIA KA'AUNA)* `,
+      `*Gabinete Sacerdotal • Tata Quimbanda Andyrá*`,
       `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
-      `👤 *Consulente:* ${targetName}`,
-      ...(targetBirth ? [`🎂 *Data de Nascimento:* ${targetBirth}`] : []),
-      `📅 *Data da Consulta:* ${targetDate}`,
-      `🎯 *Motivo / Propósito da Consulta:* ${targetReason}`,
+      `*Consulente:* ${targetName}`,
+      ...(targetBirth ? [`*Data de Nascimento:* ${targetBirth}`] : []),
+      `*Data da Consulta:* ${targetDate}`,
+      `*Motivo / Propósito da Consulta:* ${targetReason}`,
       `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
       ``,
-      `⚖️ *VISÃO GERAL E CRUZAMENTO DAS PORTAS DO SEU JOGO*`,
+      `*VISÃO GERAL E CRUZAMENTO DAS PORTAS DO SEU JOGO*`,
       `• *Resultado Geral das 7 Caídas:* ${posCount} Caída(s) com Caminho Aberto [+] • ${negCount} Caída(s) em Alerta / Bloqueio [−]`,
-      `• *Seus Guardiões Ancestrais de Raiz (7ª Caída):* 🎩 *${exuRaiz}* & 🌹 *${pombagiraRaiz}*`,
+      `• *Seus Guardiões Ancestrais de Raiz (7ª Caída):* *${exuRaiz}* & *${pombagiraRaiz}*`,
       `• *Diagnóstico Geral da Mesa:* ${vereditoMaioral}`,
       ...(synthesis
         ? [
@@ -819,7 +817,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
         : []),
       ``,
       `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
-      `🎲 *EXAME PROFUNDO DO SEU JOGO — CAÍDA POR CAÍDA (1ª A 7ª CAÍDA)*`,
+      `*EXAME PROFUNDO DO SEU JOGO — CAÍDA POR CAÍDA (1ª A 7ª CAÍDA)*`,
     ];
 
     const caidaCustomHeaders: Record<number, { title: string; subtitle: string }> = {
@@ -951,10 +949,10 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
 
       clientLines.push(
         `\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
-        `🔥 *${headerInfo.title}*`,
+        `*${headerInfo.title}*`,
         `_${headerInfo.subtitle}_`,
         ``,
-        `📍 *1. O Que Respondeu na Mesa e o Fundamento dos 7 Reinos:*`,
+        `*1. O Que Respondeu na Mesa e o Fundamento dos 7 Reinos:*`,
         `• *Queda dos Búzios (Reino de Origem):* *${p.reinoNome}* (${originCatalog?.cowrieSignificance || `${entry?.openCowries || 1} Búzios Abertos`})`,
         `• *Direção do Tridente (Para onde a energia caminha):* *${p.directionKingdomName || p.reinoNome}* (${targetCatalog ? `Princípio: ${targetCatalog.principle} — ${targetCatalog.movement}` : ''})`,
         ...(originCatalog
@@ -971,7 +969,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
       // Bloco da Entidade / Guardião e Povo que respondeu na Caída (para as Caídas 1 a 6; a 7ª tem a seção completa do Casal de Raiz)
       const guardianSubBlock: string[] = [
         ``,
-        `🔱 *3. O Guardião e a Legião que Respondeu nesta Caída:*`,
+        `*3. O Guardião e a Legião que Respondeu nesta Caída:*`,
         `• *Entidade na Frente desta Porta:* *${guardiaoNome}* ${guardiaoObj ? `— _${guardiaoObj.meaning}_` : ''}`,
         ...(matchedPovo
           ? [`• *Falange / Povo nos 7 Reinos (${matchedPovo.name}):* ${matchedPovo.description}`]
@@ -983,7 +981,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
           ? [`• *Influência e Postura que ${guardiaoNome} exige aqui:* ${guardiaoObj.personalityArchetype}`]
           : []),
         ...(guardiaoObj?.oracleVoice || p.entityCaidaReading
-          ? [`• 🗣️ *Palavra Direta de ${guardiaoNome} na Mesa:* _"${guardiaoObj?.oracleVoice || p.entityCaidaReading}"_`]
+          ? [`• *Palavra Direta de ${guardiaoNome} na Mesa:* _"${guardiaoObj?.oracleVoice || p.entityCaidaReading}"_`]
           : []),
       ];
 
@@ -991,7 +989,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
       if (p.caidaNumero === 1) {
         clientLines.push(
           ``,
-          `🧠 *2. Leitura Profunda da Sua Energia, Personalidade e Cabeça Hoje:*`,
+          `*2. Leitura Profunda da Sua Energia, Personalidade e Cabeça Hoje:*`,
           ...(nucleoVal ? [`• *Estrutura da Sua Personalidade (${p.reinoNome}):* ${nucleoVal}`] : []),
           ...(arquetipoVal ? [`• *Seu Arquétipo de Conduta:* ${arquetipoVal}`] : []),
           `• *Como sua energia mental está vibrando agora (${isPos ? 'Em Força e Lucidez [+]' : 'Em Tensão e Sobrecarga [−]'}):* ${isPos ? posVal : negVal}`,
@@ -1014,7 +1012,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
             : []),
           ...guardianSubBlock,
           ``,
-          `🧭 *4. Conselhos e Direcionamento do Oráculo para Sua Cabeça:*`,
+          `*4. Conselhos e Direcionamento do Oráculo para Sua Cabeça:*`,
           ...(conselhoVal ? [`• *Conselho Central do ${p.reinoNome}:* ${conselhoVal}`] : []),
           ...(originKey !== targetKey && targetConselhoVal
             ? [`• *Diretriz de Travessia no ${p.directionKingdomName}:* ${targetConselhoVal}`]
@@ -1030,7 +1028,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
       } else if (p.caidaNumero === 2) {
         clientLines.push(
           ``,
-          `❤️ *2. Tudo o que o Oráculo Vê, Explica e Adverte sobre Sua Vida Amorosa:*`,
+          `*2. Tudo o que o Oráculo Vê, Explica e Adverte sobre Sua Vida Amorosa:*`,
           ...(originCatalog?.domains.love
             ? [`• *A Lei do ${p.reinoNome} nos Seus Afetos:* ${originCatalog.domains.love}`]
             : []),
@@ -1054,7 +1052,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
             : []),
           ...guardianSubBlock,
           ``,
-          `🧭 *4. Previsão, Advertências e Conselhos para o Seu Coração:*`,
+          `*4. Previsão, Advertências e Conselhos para o Seu Coração:*`,
           ...(previsaoVal ? [`• *O que o Oráculo Prevê no Amor:* ${previsaoVal}`] : []),
           ...(conselhoVal ? [`• *Conselho Amoroso do ${p.reinoNome}:* ${conselhoVal}`] : []),
           ...(originKey !== targetKey && targetConselhoVal
@@ -1070,7 +1068,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
       } else if (p.caidaNumero === 3) {
         clientLines.push(
           ``,
-          `💰 *2. Diagnóstico Completo da Sua Vida Material, Trabalho, Dinheiro e Negócios:*`,
+          `*2. Diagnóstico Completo da Sua Vida Material, Trabalho, Dinheiro e Negócios:*`,
           ...(originCatalog?.domains.financial
             ? [`• *Como o ${p.reinoNome} rege seu Dinheiro e Trabalho:* ${originCatalog.domains.financial}`]
             : []),
@@ -1094,7 +1092,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
             : []),
           ...guardianSubBlock,
           ``,
-          `🧭 *4. Previsão e Estratégia Prática para Prosperar:*`,
+          `*4. Previsão e Estratégia Prática para Prosperar:*`,
           ...(previsaoVal ? [`• *Previsão Material e Profissional:* ${previsaoVal}`] : []),
           ...(conselhoVal ? [`• *Conselho Financeiro do ${p.reinoNome}:* ${conselhoVal}`] : []),
           ...(originKey !== targetKey && targetConselhoVal
@@ -1110,7 +1108,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
       } else if (p.caidaNumero === 4) {
         clientLines.push(
           ``,
-          `🛡️ *2. Exame da Sua Saúde Física e da Sua Espiritualidade (Corpo Físico e Corpo Espiritual):*`,
+          `*2. Exame da Sua Saúde Física e da Sua Espiritualidade (Corpo Físico e Corpo Espiritual):*`,
           `• *Estado Atual da Sua Vitalidade e Escudo Espiritual (${isPos ? 'Firme e Protegido [+]' : 'Em Alerta / Desgaste [−]'}):* ${isPos ? posVal : negVal}`,
           `• *${isPos ? 'Cuidado Preventivo para não abrir brechas no corpo' : 'Restauração Vital esperada após a limpeza e o cuidado'}:* ${isPos ? negVal : posVal}`,
           `• *Análise do Corpo Físico × Corpo Espiritual (${isCara ? 'Moeda em Cara — Origem Espiritual / Energética' : 'Moeda em Coroa — Origem Física / Orgânica e Rotina'}):* ${isCara ? caraVal : coroaVal}`,
@@ -1134,7 +1132,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
             : []),
           ...guardianSubBlock,
           ``,
-          `🧭 *4. Conselhos de Preservação da Saúde e Fechamento de Corpo:*`,
+          `*4. Conselhos de Preservação da Saúde e Fechamento de Corpo:*`,
           ...(conselhoVal ? [`• *Conselho do ${p.reinoNome} para Seu Corpo e Espírito:* ${conselhoVal}`] : []),
           ...(originKey !== targetKey && targetConselhoVal
             ? [`• *Recomendação Complementar do ${p.directionKingdomName}:* ${targetConselhoVal}`]
@@ -1173,7 +1171,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
             : []),
           ...guardianSubBlock,
           ``,
-          `🧭 *4. Estratégia de Guerra — Como Vencer e se Defender:*`,
+          `*4. Estratégia de Guerra — Como Vencer e se Defender:*`,
           ...(comoVencerVal ? [`• *Como Vencer no ${p.reinoNome}:* ${comoVencerVal}`] : []),
           ...(originKey !== targetKey && targetConselhoVal
             ? [`• *Estratégia Complementar no ${p.directionKingdomName}:* ${targetConselhoVal}`]
@@ -1188,7 +1186,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
       } else if (p.caidaNumero === 6) {
         clientLines.push(
           ``,
-          `🧭 *2. O Seu Destino e para Onde Seus Caminhos Estão Conduzindo:*`,
+          `*2. O Seu Destino e para Onde Seus Caminhos Estão Conduzindo:*`,
           `• *Horizonte do Seu Futuro Próximo (${isPos ? 'Caminho Aberto [+]' : 'Alerta de Rota [−]'}):* ${isPos ? posVal : negVal}`,
           `• *${isPos ? 'Desvio de Rota que você deve evitar no futuro' : 'O Destino Maior que se abrirá após corrigir esta rota'}:* ${isPos ? negVal : posVal}`,
           `• *O que o Destino cobra de você agora (${isCara ? 'Moeda em Cara — Chamado Espiritual de Destino' : 'Moeda em Coroa — Decisão e Mudança Prática na Vida'}):* ${isCara ? caraVal : coroaVal}`,
@@ -1209,7 +1207,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
             : []),
           ...guardianSubBlock,
           ``,
-          `🗝️ *4. A Chave de Virada do Seu Futuro:*`,
+          `*4. A Chave de Virada do Seu Futuro:*`,
           ...(previsaoVal ? [`• *O que precisa ser feito para selar seu destino (${p.reinoNome}):* ${previsaoVal}`] : []),
           ...(originKey !== targetKey && targetConselhoVal
             ? [`• *Chave de Passagem para o ${p.directionKingdomName}:* ${targetConselhoVal}`]
@@ -1224,7 +1222,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
         const targetPactoVal = getItemVal(targetKingdomCaida, 'Pacto de Raiz');
         clientLines.push(
           ``,
-          `👑 *2. Sua Ancestralidade a Fundo e a História do Seu Sangue Familiar:*`,
+          `*2. Sua Ancestralidade a Fundo e a História do Seu Sangue Familiar:*`,
           ...(posVal
             ? [`• *A Força, o Sangue e os Dons que Você Herdou dos Seus Antepassados (${p.reinoNome}):* ${posVal}`]
             : []),
@@ -1251,10 +1249,10 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
             : []),
           ...(conselhoVal ? [`• *Conselho Ancestral Direto para Sua Vida:* ${conselhoVal}`] : []),
           ``,
-          `🎩🌹 *3. O Casal de Entidades da Sua Raiz (Quem Governa e Protege Sua Coroa na 7ª Caída):*`,
+          `*3. O Casal de Entidades da Sua Raiz (Quem Governa e Protege Sua Coroa na 7ª Caída):*`,
           `Na Quimbanda Ypykuéra, todo ser humano possui um Par de Guardiões de Raiz que sustenta sua coroa espiritual, protege sua caminhada e responde pela sua ancestralidade. No seu jogo, apresentaram-se:`,
           ``,
-          `🎩 *SEU EXU ANCESTRAL DE RAIZ: ${exuRaiz.toUpperCase()}*`,
+          `*SEU EXU ANCESTRAL DE RAIZ: ${exuRaiz.toUpperCase()}*`,
           ...(exuRaizObj
             ? [
                 `• *Título e Reino na Quimbanda:* ${exuRaizObj.meaning} (Reino de Regência: ${exuRaizObj.primaryKingdom.toUpperCase()})`,
@@ -1271,12 +1269,12 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
                   : []),
                 `• *Elementos de Afinidade:* Bebida: ${exuRaizObj.beverage} • Fumo: ${exuRaizObj.smoke} • Ervas: ${exuRaizObj.herbs.join(', ')}`,
                 ...(exuRaizObj.oracleVoice
-                  ? [`• 🗣️ *Recado Direto de ${exuRaiz} para Você:* _"${exuRaizObj.oracleVoice}"_`]
+                  ? [`• *Recado Direto de ${exuRaiz} para Você:* _"${exuRaizObj.oracleVoice}"_`]
                   : []),
               ]
             : []),
           ``,
-          `🌹 *SUA POMBAGIRA ANCESTRAL DE RAIZ: ${pombagiraRaiz.toUpperCase()}*`,
+          `*SUA POMBAGIRA ANCESTRAL DE RAIZ: ${pombagiraRaiz.toUpperCase()}*`,
           ...(pombagiraRaizObj
             ? [
                 `• *Título e Reino na Quimbanda:* ${pombagiraRaizObj.meaning} (Reino de Regência: ${pombagiraRaizObj.primaryKingdom.toUpperCase()})`,
@@ -1293,7 +1291,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
                   : []),
                 `• *Elementos de Afinidade:* Bebida: ${pombagiraRaizObj.beverage} • Fumo: ${pombagiraRaizObj.smoke} • Ervas: ${pombagiraRaizObj.herbs.join(', ')}`,
                 ...(pombagiraRaizObj.oracleVoice
-                  ? [`• 🗣️ *Recado Direto de ${pombagiraRaiz} para Você:* _"${pombagiraRaizObj.oracleVoice}"_`]
+                  ? [`• *Recado Direto de ${pombagiraRaiz} para Você:* _"${pombagiraRaizObj.oracleVoice}"_`]
                   : []),
               ]
             : [])
@@ -1301,7 +1299,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
       }
 
       if (entry?.sacerdotalNotes) {
-        clientLines.push(`• 📌 *Observação Sacerdotal do Tata Andyrá nesta Caída:* ${entry.sacerdotalNotes}`);
+        clientLines.push(`• *Observação Sacerdotal do Tata Andyrá nesta Caída:* ${entry.sacerdotalNotes}`);
       }
     });
 
@@ -1417,7 +1415,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
 
     clientLines.push(
       `\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
-      `🕯️ *RECOMENDAÇÕES GERAIS DO JOGO, CUIDADOS DIÁRIOS, BANHOS E COMO SE CONECTAR DE VERDADE*`,
+      `*RECOMENDAÇÕES GERAIS DO JOGO, CUIDADOS DIÁRIOS, BANHOS E COMO SE CONECTAR DE VERDADE*`,
       `_(Orientações do Tata Quimbanda Andyrá para você aplicar no seu dia a dia com segurança)_`,
       ``,
       `*1. COMO SE CONECTAR DE VERDADE COM SEUS GUARDIÕES (DÚVIDAS NORMAIS DE QUEM BUSCA APOIO ESPIRITUAL):*`,
@@ -1444,7 +1442,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
       ...(ervasCorteList.length > 0
         ? [
             ``,
-            `🛁 *PASSO 1 — Banho de Limpeza e Descarrego (Fazer Primeiro para Tirar Peso e Inveja):*`,
+            `*PASSO 1 — Banho de Limpeza e Descarrego (Fazer Primeiro para Tirar Peso e Inveja):*`,
             `• *Ervas indicadas pelo seu jogo (escolha 3 delas, respeitando os avisos de segurança acima):* *${ervasCorteList.slice(0, 6).join(', ')}*`,
             `• *Para que serve cada folha na sua limpeza e cuidados ao usar:*`,
             ...explainHerbsForClient(ervasCorteList, false),
@@ -1454,7 +1452,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
       ...(ervasFirmezaList.length > 0
         ? [
             ``,
-            `✨ *PASSO 2 — Banho de Abertura, Atração, Doçura e Força (Fazer Após o Banho de Limpeza):*`,
+            `*PASSO 2 — Banho de Abertura, Atração, Doçura e Força (Fazer Após o Banho de Limpeza):*`,
             `• *Ervas indicadas pelo seu jogo (escolha 3 delas):* *${ervasFirmezaList.slice(0, 6).join(', ')}*`,
             `• *Para que serve cada folha na sua abertura:*`,
             ...explainHerbsForClient(ervasFirmezaList, true),
@@ -1479,12 +1477,12 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
         : [
             `• ✅ *Caminhos sem Bloqueio Crítico:* Todas as 7 caídas responderam positivas [+], não exigindo trabalhos pesados de desmanche.`,
           ]),
-      `• 🔥 *Direcionamento para o Seu Objetivo Principal ("${targetReason}"):*`,
+      `• *Direcionamento para o Seu Objetivo Principal ("${targetReason}"):*`,
       `  ◦ Converse diretamente com o **Tata Quimbanda Andyrá** para alinhar os trabalhos espirituais no Terreiro na força de **${exuRaiz}**, **${pombagiraRaiz}** e dos Guardiões que responderam na sua mesa.`,
       ``,
       `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
       `*Ngunzo! Laroyê Exu! Mojubá Pombagira!*`,
-      `🔱 *Tata Quimbanda Andyrá — Quimbanda Ypykuéra (Família Ka'auna)*`
+      `*Tata Quimbanda Andyrá — Quimbanda Ypykuéra (Família Ka'auna)*`
     );
 
     // ------------------------------------------------------------------------
@@ -1557,8 +1555,8 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
     navigator.clipboard.writeText(textToCopy);
     showToast(
       fullSecret
-        ? '🔒 Cópia Completa do Tata (Prontuário & Chão) copiada!'
-        : '📱 Cópia do Cliente (WhatsApp organizado) copiada!'
+        ? 'Cópia Completa do Tata (Prontuário & Chão) copiada!'
+        : 'Cópia do Cliente (WhatsApp organizado) copiada!'
     );
   };
 
@@ -1622,8 +1620,8 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
 
     showToast(
       mode === 'client'
-        ? `📄 PDF da Consulta do Cliente baixado (${savedFile})!`
-        : `📄 PDF do Prontuário do Tata baixado (${savedFile})!`
+        ? `PDF da Consulta do Cliente baixado (${savedFile})!`
+        : `PDF do Prontuário do Tata baixado (${savedFile})!`
     );
   };
 
@@ -1746,18 +1744,18 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
         const fallbackText = buildLocalStructuredSupport();
         setAiResultText(fallbackText);
         setIsEditingAiText(false);
-        showToast('📜 Parecer Sacerdotal montado com base nas 7 Caídas da mesa!');
+        showToast('Parecer Sacerdotal montado com base nas 7 Caídas da mesa!');
         return;
       }
 
       setAiResultText(data.rawText);
       setIsEditingAiText(false);
-      showToast('✨ Parecer Sacerdotal gerado com sucesso!');
+      showToast('Parecer Sacerdotal gerado com sucesso!');
     } catch {
       const fallbackText = buildLocalStructuredSupport();
       setAiResultText(fallbackText);
       setIsEditingAiText(false);
-      showToast('📜 Parecer Sacerdotal montado com base nas 7 Caídas da mesa!');
+      showToast('Parecer Sacerdotal montado com base nas 7 Caídas da mesa!');
     } finally {
       setIsAiLoading(false);
     }
@@ -1843,7 +1841,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
             exit={{ opacity: 0, y: -20 }}
             className="fixed top-6 right-6 z-[100000] px-4 py-3 bg-zinc-900 border border-amber-500/80 rounded-2xl shadow-2xl text-amber-200 text-xs font-semibold flex items-center gap-2"
           >
-            <Sparkle className="w-4 h-4 text-amber-400 animate-spin" />
+            <FlamingSevenStar size={16} showBorder={false} className="animate-spin" />
             <span>{toastMessage}</span>
           </motion.div>
         )}
@@ -1859,7 +1857,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
             </span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-serif text-amber-100 font-bold flex items-center gap-2.5">
-            <Flame className="w-6 h-6 text-amber-500 shrink-0" />
+            <FlamingSevenStar size={24} showBorder={false} className="shrink-0" />
             Atendimento do Tata & Oráculo Interativo
           </h2>
         </div>
@@ -1873,7 +1871,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
               title="Abrir Gerador e Registro de Todas as Senhas / Chaves Liberadas"
             >
               <ShieldCheck className="w-4 h-4 text-amber-400" />
-              <span>🔑 Gerar & Registro de Senhas</span>
+              <span>Gerar & Registro de Senhas</span>
             </button>
           )}
 
@@ -1899,7 +1897,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
                 : 'bg-zinc-900 hover:bg-zinc-800 text-amber-300 border-zinc-700'
             }`}
           >
-            <Sparkles className="w-4 h-4 text-amber-400" />
+            <FlamingSevenStar size={16} showBorder={false} />
             <span>Reza de Abertura</span>
           </button>
 
@@ -2051,7 +2049,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
             className="bg-black border border-zinc-700 rounded-lg px-2.5 py-1 text-[11px] font-mono text-amber-300 outline-none"
           >
             <option value="em_andamento">● Em Andamento</option>
-            <option value="ebos_pendentes">⚡ Trabalhos Pendentes</option>
+            <option value="ebos_pendentes">Trabalhos Pendentes</option>
             <option value="concluida">✓ Consulta Concluída</option>
           </select>
         </div>
@@ -2117,7 +2115,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-[11px] font-mono uppercase text-amber-300 font-bold flex items-center gap-1.5">
               <Edit3 className="w-3.5 h-3.5 text-amber-400" />
-              👑 Ancestrais de Raiz & Coroa do Consulente (7ª Caída — Editável se o Oráculo responder diferente):
+              Ancestrais de Raiz & Coroa do Consulente (7ª Caída — Editável se o Oráculo responder diferente):
             </span>
             {(caida7Entry?.customAncestralExu || caida7Entry?.customAncestralPombagira) && (
               <button
@@ -2137,14 +2135,14 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="bg-black/80 p-2.5 rounded-xl border border-red-900/50 space-y-1.5">
               <label className="block text-[10px] font-mono uppercase text-red-400 font-bold">
-                🎩 Exu Ancestral de Raiz (Atual: {rootExuName})
+                Exu Ancestral de Raiz (Atual: {rootExuName})
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                 <select
                   value={caida7Entry?.customAncestralExu || rootExuName}
                   onChange={(e) => {
                     updateCaidaStep(7, { customAncestralExu: e.target.value });
-                    showToast(`🎩 Exu Ancestral de Raiz atualizado: ${e.target.value || 'Automático'}`);
+                    showToast(`Exu Ancestral de Raiz atualizado: ${e.target.value || 'Automático'}`);
                   }}
                   className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-2.5 py-1.5 text-xs text-amber-200 focus:border-red-500 outline-none"
                 >
@@ -2153,7 +2151,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
                   </option>
                   {allCatalogExus.map((e) => (
                     <option key={e.id} value={e.name}>
-                      🎩 {e.name} ({e.primaryKingdom})
+                      {e.name} ({e.primaryKingdom})
                     </option>
                   ))}
                 </select>
@@ -2169,14 +2167,14 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
 
             <div className="bg-black/80 p-2.5 rounded-xl border border-purple-900/50 space-y-1.5">
               <label className="block text-[10px] font-mono uppercase text-purple-300 font-bold">
-                🌹 Pombagira Ancestral de Raiz (Atual: {rootPombagiraName})
+                Pombagira Ancestral de Raiz (Atual: {rootPombagiraName})
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                 <select
                   value={caida7Entry?.customAncestralPombagira || rootPombagiraName}
                   onChange={(e) => {
                     updateCaidaStep(7, { customAncestralPombagira: e.target.value });
-                    showToast(`🌹 Pombagira Ancestral de Raiz atualizada: ${e.target.value || 'Automático'}`);
+                    showToast(`Pombagira Ancestral de Raiz atualizada: ${e.target.value || 'Automático'}`);
                   }}
                   className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-2.5 py-1.5 text-xs text-amber-200 focus:border-purple-500 outline-none"
                 >
@@ -2185,7 +2183,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
                   </option>
                   {allCatalogPombagiras.map((e) => (
                     <option key={e.id} value={e.name}>
-                      🌹 {e.name} ({e.primaryKingdom})
+                      {e.name} ({e.primaryKingdom})
                     </option>
                   ))}
                 </select>
@@ -2451,7 +2449,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
                       }`}
                       title="Direita e Acima — Polaridade Masculina (Exu)"
                     >
-                      🎩 Dir./Acima (Exu)
+                      Dir./Acima (Exu)
                     </button>
                     <button
                       type="button"
@@ -2463,7 +2461,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
                       }`}
                       title="Esquerda e Abaixo — Polaridade Feminina (Pombagira)"
                     >
-                      🌹 Esq./Abaixo (Pomb.)
+                      Esq./Abaixo (Pomb.)
                     </button>
                   </div>
                 </div>
@@ -2490,24 +2488,24 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
                       className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-2.5 py-1.5 text-xs text-amber-300 focus:border-amber-500 outline-none"
                     >
                       <option value="">Automático do Cruzamento...</option>
-                      <optgroup label="✦ Guardiões Deste Cruzamento">
+                      <optgroup label="Guardiões Deste Cruzamento">
                         {activeEntitiesList.map((ent) => (
                           <option key={`cross-${ent.id}`} value={ent.name}>
-                            {ent.type === 'exu' ? '🎩 Exu' : '🌹 Pombagira'}: {ent.name}
+                            {ent.type === 'exu' ? 'Exu' : 'Pombagira'}: {ent.name}
                           </option>
                         ))}
                       </optgroup>
-                      <optgroup label="🎩 Todos os Exus do Acervo">
+                      <optgroup label="Todos os Exus do Acervo">
                         {allCatalogExus.map((ent) => (
                           <option key={`all-exu-${ent.id}`} value={ent.name}>
-                            🎩 {ent.name} ({ent.primaryKingdom})
+                            {ent.name} ({ent.primaryKingdom})
                           </option>
                         ))}
                       </optgroup>
-                      <optgroup label="🌹 Todas as Pombagiras do Acervo">
+                      <optgroup label="Todas as Pombagiras do Acervo">
                         {allCatalogPombagiras.map((ent) => (
                           <option key={`all-pg-${ent.id}`} value={ent.name}>
-                            🌹 {ent.name} ({ent.primaryKingdom})
+                            {ent.name} ({ent.primaryKingdom})
                           </option>
                         ))}
                       </optgroup>
@@ -2524,7 +2522,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
                   {/* Exu Ancestral da Caída */}
                   <div className="space-y-1">
                     <label className="block text-[10px] font-mono text-red-400 uppercase font-bold">
-                      🎩 Exu Ancestral na Caída:
+                      Exu Ancestral na Caída:
                     </label>
                     <select
                       value={
@@ -2540,7 +2538,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
                       </option>
                       {allCatalogExus.map((ent) => (
                         <option key={ent.id} value={ent.name}>
-                          🎩 {ent.name} ({ent.primaryKingdom})
+                          {ent.name} ({ent.primaryKingdom})
                         </option>
                       ))}
                     </select>
@@ -2556,7 +2554,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
                   {/* Pombagira Ancestral da Caída */}
                   <div className="space-y-1">
                     <label className="block text-[10px] font-mono text-purple-300 uppercase font-bold">
-                      🌹 Pombagira Ancestral na Caída:
+                      Pombagira Ancestral na Caída:
                     </label>
                     <select
                       value={
@@ -2574,7 +2572,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
                       </option>
                       {allCatalogPombagiras.map((ent) => (
                         <option key={ent.id} value={ent.name}>
-                          🌹 {ent.name} ({ent.primaryKingdom})
+                          {ent.name} ({ent.primaryKingdom})
                         </option>
                       ))}
                     </select>
@@ -2723,7 +2721,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
             <div className="bg-black/80 p-2.5 rounded-2xl border border-zinc-800 space-y-2">
               <div className="flex items-center justify-between px-1">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-amber-400 font-bold">
-                  📲 Copiar Relatório Organizado p/ WhatsApp:
+                  Copiar Relatório Organizado p/ WhatsApp:
                 </span>
                 <button
                   type="button"
@@ -2769,7 +2767,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
               {/* EXPORTAÇÃO EM PDF ORGANIZADO E LEGÍVEL */}
               <div className="pt-2 border-t border-zinc-800/80 space-y-1.5">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-amber-300 font-bold block px-1">
-                  📄 Exportar PDF Oficial (Mais Legível & Organizado):
+                  Exportar PDF Oficial (Mais Legível & Organizado):
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <button
@@ -2780,7 +2778,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
                   >
                     <span className="flex items-center gap-1.5">
                       <Download className="w-3.5 h-3.5 text-black" />
-                      <span>📄 PDF p/ Cliente</span>
+                      <span>PDF p/ Cliente</span>
                     </span>
                     <span className="text-[9px] font-semibold text-black/80">
                       Dossiê das 7 Caídas + Banhos
@@ -2795,7 +2793,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
                   >
                     <span className="flex items-center gap-1.5">
                       <Download className="w-3.5 h-3.5 text-amber-400" />
-                      <span>📄 PDF p/ Mim (Tata)</span>
+                      <span>PDF p/ Mim (Tata)</span>
                     </span>
                     <span className="text-[9px] font-normal text-stone-400">
                       Prontuário de Chão em PDF
@@ -2818,7 +2816,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
                 </>
               ) : (
                 <>
-                  <Sparkles className="w-4 h-4 text-amber-400" />
+                  <FlamingSevenStar size={16} showBorder={false} />
                   <span>{aiResultText ? 'Atualizar MAIORAL' : 'Invocar MAIORAL — Cérebro Oracular'}</span>
                 </>
               )}
@@ -2848,7 +2846,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
         <div className="bg-zinc-950 p-5 rounded-3xl border border-amber-500/50 shadow-2xl space-y-3">
           <div className="flex items-center justify-between border-b border-zinc-800 pb-2">
             <span className="text-xs font-mono uppercase text-amber-400 font-bold flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-amber-400" />
+              <FlamingSevenStar size={16} showBorder={false} />
               Parecer Sacerdotal de Apoio (Aberto para Edição do Tata)
             </span>
             <div className="flex items-center gap-3">
@@ -2973,8 +2971,8 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
               <div className="flex-1 flex flex-col min-h-[340px]">
                 <label className="text-[11px] font-mono text-stone-400 mb-1.5 block">
                   {copyPreviewModal.activeTab === 'client'
-                    ? '📱 Texto da Cópia do Cliente (você pode ajustar qualquer palavra abaixo antes de copiar):'
-                    : '🔒 Texto da Cópia Interna do Tata (você pode ajustar qualquer detalhe abaixo antes de copiar):'}
+                    ? 'Texto da Cópia do Cliente (você pode ajustar qualquer palavra abaixo antes de copiar):'
+                    : 'Texto da Cópia Interna do Tata (você pode ajustar qualquer detalhe abaixo antes de copiar):'}
                 </label>
                 <textarea
                   value={
@@ -3000,7 +2998,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
                     type="button"
                     onClick={() => {
                       navigator.clipboard.writeText(copyPreviewModal.clientText);
-                      showToast('📱 Cópia do Cliente copiada para a área de transferência!');
+                      showToast('Cópia do Cliente copiada para a área de transferência!');
                     }}
                     className="px-3.5 py-2.5 bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs rounded-xl flex items-center gap-1.5 transition-all cursor-pointer shadow-lg"
                   >
@@ -3016,14 +3014,14 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
                     className="px-3.5 py-2.5 bg-gradient-to-r from-amber-500 to-yellow-500 hover:brightness-110 text-black font-bold text-xs rounded-xl flex items-center gap-1.5 transition-all cursor-pointer shadow-lg"
                   >
                     <Download className="w-4 h-4 text-black" />
-                    <span>📄 Baixar PDF do Cliente</span>
+                    <span>Baixar PDF do Cliente</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => {
                       navigator.clipboard.writeText(copyPreviewModal.tataText);
-                      showToast('🔒 Cópia Completa do Tata copiada para a área de transferência!');
+                      showToast('Cópia Completa do Tata copiada para a área de transferência!');
                     }}
                     className="px-3.5 py-2.5 bg-zinc-800 hover:bg-zinc-700 border border-amber-500/50 text-amber-300 font-bold text-xs rounded-xl flex items-center gap-1.5 transition-all cursor-pointer shadow-lg"
                   >
@@ -3039,7 +3037,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
                     className="px-3.5 py-2.5 bg-zinc-900 hover:bg-zinc-800 border border-amber-500/40 text-amber-200 font-bold text-xs rounded-xl flex items-center gap-1.5 transition-all cursor-pointer shadow-lg"
                   >
                     <Download className="w-4 h-4 text-amber-400" />
-                    <span>📄 Baixar PDF do Tata</span>
+                    <span>Baixar PDF do Tata</span>
                   </button>
                 </div>
 

@@ -7,8 +7,6 @@ import {
   Upload,
   Search,
   Calendar,
-  Sparkles,
-  Flame,
   CheckCircle2,
   X,
   ChevronRight,
@@ -20,6 +18,7 @@ import {
   RotateCw,
   Copy
 } from "lucide-react";
+import { FlamingSevenStar } from './FlamingSevenStar';
 import { PastReading, PastReadingStep } from "../types";
 
 interface OracleHistoryModalProps {
@@ -49,19 +48,19 @@ export const OracleHistoryModal: React.FC<OracleHistoryModalProps> = ({
     if (e) e.stopPropagation();
     const dateStr = new Date(reading.timestamp).toLocaleString("pt-BR");
     const lines: string[] = [
-      `🔥 ORÁCULO QUIMBANDA YPYKUÉRA — FAMÍLIA KA'AUNA 🔥`,
+      `ORÁCULO QUIMBANDA YPYKUÉRA — FAMÍLIA KA'AUNA `,
       `Data: ${dateStr}`,
       `Consulta: ${reading.question || "Consulta Oracular de 7 Caídas"}`,
     ];
     if (reading.ancestralExu || reading.ancestralPombagira) {
       lines.push(
-        `\n👑 GUARDIÕES DE RAIZ (7ª CAÍDA):`,
+        `\nGUARDIÕES DE RAIZ (7ª CAÍDA):`,
         `Exu de Raiz: ${reading.ancestralExu || "—"}`,
         `Pombagira de Raiz: ${reading.ancestralPombagira || "—"}`
       );
     }
     if (reading.caidasSummary && reading.caidasSummary.length > 0) {
-      lines.push(`\n🎲 DETALHAMENTO DAS CAÍDAS:`);
+      lines.push(`\nDETALHAMENTO DAS CAÍDAS:`);
       reading.caidasSummary.forEach((s) => {
         lines.push(
           `${s.step}ª Caída (${s.title}): Origem ${s.rulingKingdom} (${s.openCowries} búzios) ➔ Alvo ${s.directionKingdom} | Búzio Negro: ${
@@ -71,7 +70,7 @@ export const OracleHistoryModal: React.FC<OracleHistoryModalProps> = ({
       });
     }
     if (reading.notes) {
-      lines.push(`\n📝 ANOTAÇÕES SACERDOTAIS:\n${reading.notes}`);
+      lines.push(`\nANOTAÇÕES SACERDOTAIS:\n${reading.notes}`);
     }
     navigator.clipboard.writeText(lines.join("\n"));
     showNotice("Texto completo da consulta copiado para a área de transferência!");
@@ -288,7 +287,7 @@ export const OracleHistoryModal: React.FC<OracleHistoryModalProps> = ({
         {actionNotice && (
           <div className="bg-amber-950/80 border-b border-amber-500/40 text-amber-200 px-4 py-2 text-xs flex items-center justify-between">
             <span className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-amber-400" />
+              <FlamingSevenStar size={16} showBorder={false} />
               {actionNotice}
             </span>
             <button onClick={() => setActionNotice(null)} className="text-amber-400 hover:text-white">
@@ -367,7 +366,7 @@ export const OracleHistoryModal: React.FC<OracleHistoryModalProps> = ({
                 {(selectedReading.ancestralExu || selectedReading.ancestralPombagira) && (
                   <div className="bg-gradient-to-r from-red-950/70 via-black to-purple-950/70 p-4 md:p-5 rounded-2xl border border-amber-500/50 space-y-3">
                     <div className="flex items-center gap-2 text-xs font-serif font-bold text-amber-300">
-                      <Sparkles className="w-4 h-4 text-amber-400" />
+                      <FlamingSevenStar size={16} showBorder={false} />
                       <span>Guardiões Revelados na 7ª Caída (Ancestralidade & Raiz)</span>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
@@ -421,7 +420,7 @@ export const OracleHistoryModal: React.FC<OracleHistoryModalProps> = ({
                                     : "bg-red-950/80 text-red-300 border-red-800"
                                 }`}
                               >
-                                {isPos ? <CheckCircle2 className="w-3 h-3 text-emerald-400" /> : <Flame className="w-3 h-3 text-red-400" />}
+                                {isPos ? <CheckCircle2 className="w-3 h-3 text-emerald-400" /> : <FlamingSevenStar size={12} showBorder={false} />}
                                 Búzio Negro: {isPos ? "Maioral (+)" : "Maioral (−)"}
                               </span>
                             </div>
@@ -541,7 +540,7 @@ export const OracleHistoryModal: React.FC<OracleHistoryModalProps> = ({
 
                       {hasAncestral && (
                         <div className="text-xs text-amber-300/90 font-serif flex items-center gap-1 bg-amber-950/30 px-2.5 py-1 rounded-lg border border-amber-900/40">
-                          <Sparkles className="w-3 h-3 text-amber-400 shrink-0" />
+                          <FlamingSevenStar size={12} showBorder={false} className="shrink-0" />
                           <span className="truncate">
                             Raiz: {reading.ancestralExu || ""} {reading.ancestralPombagira ? `& ${reading.ancestralPombagira}` : ""}
                           </span>

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Sparkles, ArrowRight, RotateCw, Dices, Flame, CheckCircle2, ShieldCheck, Compass, Lock, QrCode, Unlock, History, BookMarked, BookOpen, Save, Filter, Search, ChevronDown, ChevronUp, Star, UserCheck, Copy, Download } from 'lucide-react';
+import { ArrowRight, RotateCw, Dices, CheckCircle2, ShieldCheck, Compass, Lock, QrCode, Unlock, History, BookMarked, BookOpen, Save, Filter, Search, ChevronDown, ChevronUp, UserCheck, Copy, Download } from 'lucide-react';
+import { FlamingSevenStar } from './FlamingSevenStar';
 import { exportConsultationPdf } from '../utils/exportConsultationPdf';
 import { oracleKingdoms, caidasDefinitions, CastResult, generateCast, getEntitiesForCast, isCoinSpiritual, getKingdomCombinationByKeys, getMacumbaFundamentoForCast, generateCrossedTableSynthesis, normalizeKingdomKey, getKingdomShortName } from '../data/oracle';
 import { kingdoms } from '../data/kingdoms';
@@ -75,13 +76,13 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
       const pombagiraRaiz = pombagiraRaizObj?.name || 'Pombagira de Raiz';
 
       const clientLines: string[] = [
-        `🔱 *LEITURA ORACULAR COMPLETA DAS 7 CAÍDAS — QUIMBANDA YPYKUÉRA (FAMÍLIA KA'AUNA)* 🔱`,
-        `🏛️ *Gabinete Sacerdotal • Tata Quimbanda Andyrá*`,
+        `*LEITURA ORACULAR COMPLETA DAS 7 CAÍDAS — QUIMBANDA YPYKUÉRA (FAMÍLIA KA'AUNA)* `,
+        `*Gabinete Sacerdotal • Tata Quimbanda Andyrá*`,
         `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
-        `📅 *Data da Consulta:* ${new Date().toLocaleDateString('pt-BR')}`,
-        `🎲 *Resultado das 7 Caídas:* ${posCount} Caída(s) com Caminho Aberto [+] • ${negCount} Caída(s) em Alerta / Bloqueio [−]`,
-        `👑 *Guardiões Ancestrais de Raiz (7ª Caída):* 🎩 *${exuRaiz}* & 🌹 *${pombagiraRaiz}*`,
-        ...(synth ? [`⚖️ *Sentença Geral:* ${synth.overallVerdictTitle} — ${synth.overallVerdictSummary.replace(/macumba de corte/gi, 'intervenção espiritual de corte')}`] : []),
+        `*Data da Consulta:* ${new Date().toLocaleDateString('pt-BR')}`,
+        `*Resultado das 7 Caídas:* ${posCount} Caída(s) com Caminho Aberto [+] • ${negCount} Caída(s) em Alerta / Bloqueio [−]`,
+        `*Guardiões Ancestrais de Raiz (7ª Caída):* *${exuRaiz}* & *${pombagiraRaiz}*`,
+        ...(synth ? [`*Sentença Geral:* ${synth.overallVerdictTitle} — ${synth.overallVerdictSummary.replace(/macumba de corte/gi, 'intervenção espiritual de corte')}`] : []),
         `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
       ];
 
@@ -144,14 +145,14 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
 
         clientLines.push(
           `\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
-          `🔥 *${def.title.toUpperCase()}*`,
-          `📍 *O que saiu no seu jogo nesta caída:*`,
+          `*${def.title.toUpperCase()}*`,
+          `*O que saiu no seu jogo nesta caída:*`,
           `• *Reino que Respondeu:* ${rKing.name} (${cast.openCowries} Búzios) caminhando para ${dKing.name} (Princípio: ${dKing.principle} — ${dKing.movement})`,
           `• *Resposta do Oráculo:* ${isPos ? '✅ CAMINHO ABERTO / POSITIVO [+]' : '⚠️ EM ALERTA / BLOQUEIO [−]'}`,
           `• *Onde está a raiz da questão:* ${isSpirit ? 'No Campo Espiritual (energia, intuição, feitiço ou espiritualidade)' : 'No Campo Material (atitudes práticas, convivência, rotina ou decisões)'}`,
           `• *Entidade na Frente desta Caída:* *${chosenEnt?.name || 'Legião do Reino'}*`,
           ``,
-          `📜 *O que o Oráculo Vê, Explica e Adverte nesta Área:*`,
+          `*O que o Oráculo Vê, Explica e Adverte nesta Área:*`,
           ...(nucleoVal ? [`• *Essência / Personalidade:* ${nucleoVal}`] : []),
           `• *Situação Real (${isPos ? 'Positivo [+]' : 'Em Alerta [−]'}):* ${isPos ? posVal : negVal}`,
           `• *Causa (${isSpirit ? 'Espiritual' : 'Material'}):* ${isSpirit ? caraVal : coroaVal}`,
@@ -160,27 +161,27 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
           ...(comb ? [`• *Cruzamento dos Caminhos (${comb.title}):* ${comb.summary} (${isPos ? comb.positive : comb.tension})`] : []),
           ...(previsaoVal ? [`• *Previsão / Tendência:* ${previsaoVal}`] : []),
           `• *Conselho Direto para Você:* ${conselhoVal ? `${conselhoVal} ` : ''}${exam.diretrizPraticaConsulente}`,
-          ...(chosenEnt?.oracleVoice ? [`• 🗣️ *Recado de ${chosenEnt.name}:* _"${chosenEnt.oracleVoice}"_`] : [])
+          ...(chosenEnt?.oracleVoice ? [`• *Recado de ${chosenEnt.name}:* _"${chosenEnt.oracleVoice}"_`] : [])
         );
 
         if (def.id === 7 && (exuRaizObj || pombagiraRaizObj)) {
           clientLines.push(
             ``,
-            `🎩🌹 *O Casal de Entidades da Sua Raiz (Seus Guardiões de Coroa):*`,
+            `*O Casal de Entidades da Sua Raiz (Seus Guardiões de Coroa):*`,
             ...(exuRaizObj
               ? [
-                  `🎩 *Seu Exu de Raiz: ${exuRaizObj.name}* (${exuRaizObj.meaning}) — ${exuRaizObj.description}`,
+                  `*Seu Exu de Raiz: ${exuRaizObj.name}* (${exuRaizObj.meaning}) — ${exuRaizObj.description}`,
                   ...(exuRaizObj.personalityArchetype ? [`• *Na sua personalidade:* ${exuRaizObj.personalityArchetype}`] : []),
                   ...(exuRaizObj.ancestralRootRole ? [`• *Na sua linhagem:* ${exuRaizObj.ancestralRootRole}`] : []),
-                  ...(exuRaizObj.oracleVoice ? [`• 🗣️ *Recado de ${exuRaizObj.name}:* _"${exuRaizObj.oracleVoice}"_`] : []),
+                  ...(exuRaizObj.oracleVoice ? [`• *Recado de ${exuRaizObj.name}:* _"${exuRaizObj.oracleVoice}"_`] : []),
                 ]
               : []),
             ...(pombagiraRaizObj
               ? [
-                  `🌹 *Sua Pombagira de Raiz: ${pombagiraRaizObj.name}* (${pombagiraRaizObj.meaning}) — ${pombagiraRaizObj.description}`,
+                  `*Sua Pombagira de Raiz: ${pombagiraRaizObj.name}* (${pombagiraRaizObj.meaning}) — ${pombagiraRaizObj.description}`,
                   ...(pombagiraRaizObj.personalityArchetype ? [`• *Nos seus sentimentos e intuição:* ${pombagiraRaizObj.personalityArchetype}`] : []),
                   ...(pombagiraRaizObj.ancestralRootRole ? [`• *Na sua história:* ${pombagiraRaizObj.ancestralRootRole}`] : []),
-                  ...(pombagiraRaizObj.oracleVoice ? [`• 🗣️ *Recado de ${pombagiraRaizObj.name}:* _"${pombagiraRaizObj.oracleVoice}"_`] : []),
+                  ...(pombagiraRaizObj.oracleVoice ? [`• *Recado de ${pombagiraRaizObj.name}:* _"${pombagiraRaizObj.oracleVoice}"_`] : []),
                 ]
               : [])
           );
@@ -192,7 +193,7 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
 
       clientLines.push(
         `\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
-        `🕯️ *ORIENTAÇÕES PRÁTICAS*`,
+        `*ORIENTAÇÕES PRÁTICAS*`,
         `• *Guardiões:* Saudação simples: *"Laroyê ${exuRaiz}! Mojubá ${pombagiraRaiz}!"*`,
         `• *Segredo:* Não exponha planos antes de realizá-los.`,
         `• *Ervas:* Uso apenas externo. Cuidado com urtiga, aroeira, pinhão-roxo e mamona.`,
@@ -206,7 +207,7 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
         `• *Atendimento no terreiro:* Trabalhos de corte e abertura são feitos exclusivamente pelo Tata Quimbanda Andyrá.`,
         `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
         `*Ngunzo! Laroyê Exu! Mojubá Pombagira!*`,
-        `🔱 *Tata Quimbanda Andyrá — Família Ka'auna*`
+        `*Tata Quimbanda Andyrá — Família Ka'auna*`
       );
 
       if (exportPdf) {
@@ -220,18 +221,18 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
           negCount,
           mode: 'client',
         });
-        setAdminCopyNotice('📄 PDF do Cliente baixado!');
+        setAdminCopyNotice('PDF do Cliente baixado!');
         setTimeout(() => setAdminCopyNotice(null), 3000);
         return;
       }
 
-      handleAdminCopyText(clientLines.join('\n'), '📱 Cópia do Cliente copiada!');
+      handleAdminCopyText(clientLines.join('\n'), 'Cópia do Cliente copiada!');
       return;
     }
 
     // CÓPIA TÉCNICA DO TATA
     const lines: string[] = [
-      `🔒 *PRONTUÁRIO INTERNO DO TATA — QUIMBANDA YPYKUÉRA (KA'AUNA)* 🔒`,
+      `*PRONTUÁRIO INTERNO DO TATA — QUIMBANDA YPYKUÉRA (KA'AUNA)* `,
       `==================================================`,
       `• *Data/Hora:* ${new Date().toLocaleString('pt-BR')}`,
       `• *Balanço das Caídas (${completedCaidas.length}/7):* ${posCount} Positivas [+] vs ${negCount} Negativas [−]\n`,
@@ -250,7 +251,7 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
           : entInfo.ancestralEntities.pombagiraAncestral);
       lines.push(
         `==================================================`,
-        `🔥 *${def.id}ª CAÍDA — ${(def.theme || def.title).toUpperCase()}*`,
+        `*${def.id}ª CAÍDA — ${(def.theme || def.title).toUpperCase()}*`,
         `• *Reino de Origem:* ${rKing.name} (${cast.openCowries} búzios) ➔ *Tridente:* ${dKing.name} (Princípio: ${dKing.principle} — ${dKing.movement})`,
         `• *Búzio Negro (Maioral):* ${cast.maioral === 'positive' ? 'POSITIVO [+] (Firmeza)' : 'NEGATIVO [−] (Corte / Ebó)'}`,
         `• *Polaridade:* ${cast.polarity === 'exu' ? 'Direita/Acima — Exu' : 'Esquerda/Abaixo — Pombagira'} | *Moeda:* ${isCoinSpiritual(cast.coin) ? 'Cara (Espiritual)' : 'Coroa (Material)'}`,
@@ -267,19 +268,19 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
     if (synth) {
       lines.push(
         `==================================================`,
-        `👑 *${synth.overallVerdictTitle}*`,
+        `*${synth.overallVerdictTitle}*`,
         `• *Veredito:* ${synth.overallVerdictSummary}`,
         `1. *${synth.headVsDemandDiagnosis.title}:* ${synth.headVsDemandDiagnosis.analysis}`,
         `2. *${synth.loveAndGoldDiagnosis.title}:* ${synth.loveAndGoldDiagnosis.analysis}`,
         `3. *${synth.bodyAndHealthDiagnosis.title}:* ${synth.bodyAndHealthDiagnosis.analysis}`,
         `4. *${synth.ancestralCrownEcho.title}:* ${synth.ancestralCrownEcho.analysis}`,
-        `\n⚡ *Ordem Sacerdotal de Execução:*`
+        `\n*Ordem Sacerdotal de Execução:*`
       );
       synth.priorityOrder.forEach((p) => {
         lines.push(`• *${p.title}:* ${p.instruction}`);
       });
     }
-    handleAdminCopyText(lines.join('\n'), '🔒 Cópia Completa do Tata copiada!');
+    handleAdminCopyText(lines.join('\n'), 'Cópia Completa do Tata copiada!');
   };
 
   const activeCast = completedCaidas.length > 0 ? completedCaidas[completedCaidas.length - 1] : null;
@@ -518,7 +519,7 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
               <span className="text-amber-500 font-bold font-mono">{cast.openCowries} Abertos ({getKingdomShortName(rulingKingdom.name)})</span>
             </div>
             <div className={`px-3 py-1 rounded-full border flex items-center gap-2 ${isPositive ? 'bg-emerald-950/30 border-emerald-900/50' : 'bg-red-950/30 border-red-900/50'}`}>
-              {isPositive ? <CheckCircle2 className="w-4 h-4 text-emerald-500" /> : <Flame className="w-4 h-4 text-red-500" />}
+              {isPositive ? <CheckCircle2 className="w-4 h-4 text-emerald-500" /> : <FlamingSevenStar size={16} showBorder={false} />}
               <span className={`font-bold font-mono ${isPositive ? 'text-emerald-500' : 'text-red-500'}`}>
                 Búzio Negro: {isPositive ? 'Maioral (+) Aberto' : 'Maioral (−) Fechado'}
               </span>
@@ -588,7 +589,7 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
                 <div className={`p-3 rounded-xl border ${isPositive ? 'bg-emerald-950/30 border-emerald-700/50 text-emerald-200' : 'bg-red-950/30 border-red-800/50 text-red-200'}`}>
                   <strong className="font-mono uppercase text-[10px] block mb-1 tracking-wider">
-                    {isPositive ? '✦ Polo Luminoso Ativo no Cruzamento:' : '⚠ Tensão & Sombra Ativa no Cruzamento:'}
+                    {isPositive ? 'Polo Luminoso Ativo no Cruzamento:' : '⚠ Tensão & Sombra Ativa no Cruzamento:'}
                   </strong>
                   <span className="leading-relaxed">{isPositive ? crossingTreaty.positive : crossingTreaty.tension}</span>
                 </div>
@@ -596,21 +597,21 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
                 {definition.id === 1 && crossingTreaty.personalityImpact ? (
                   <div className="p-3 rounded-xl border bg-amber-950/20 border-amber-800/40 text-amber-100">
                     <strong className="font-mono uppercase text-[10px] text-amber-400 block mb-1 tracking-wider">
-                      ✦ Impacto na Personalidade & Psique:
+                      Impacto na Personalidade & Psique:
                     </strong>
                     <span className="leading-relaxed">{crossingTreaty.personalityImpact}</span>
                   </div>
                 ) : definition.id === 7 && crossingTreaty.ancestralImpact ? (
                   <div className="p-3 rounded-xl border bg-purple-950/25 border-purple-800/50 text-purple-100">
                     <strong className="font-mono uppercase text-[10px] text-purple-300 block mb-1 tracking-wider">
-                      👑 Herança Ancestral & Raiz de Coroa no Cruzamento:
+                      Herança Ancestral & Raiz de Coroa no Cruzamento:
                     </strong>
                     <span className="leading-relaxed">{crossingTreaty.ancestralImpact}</span>
                   </div>
                 ) : (
                   <div className="p-3 rounded-xl border bg-zinc-900/60 border-zinc-800 text-stone-300">
                     <strong className="font-mono uppercase text-[10px] text-amber-400 block mb-1 tracking-wider">
-                      ✦ Reflexo Específico ({definition.theme}):
+                      Reflexo Específico ({definition.theme}):
                     </strong>
                     <span className="leading-relaxed">
                       {definition.id === 2
@@ -813,7 +814,7 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-zinc-900 pb-3">
                 <div>
                   <div className="flex items-center gap-2">
-                    <Flame className="w-5 h-5 text-amber-500 animate-pulse" />
+                    <FlamingSevenStar size={20} showBorder={false} className="animate-pulse" />
                     <h4 className="text-base md:text-lg font-serif font-bold text-amber-300">
                       Entidades Que Falam no Cruzamento: {rulingKingdom.name} × {directionKingdom.name}
                     </h4>
@@ -884,7 +885,7 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
               {currentChosen && (
                 <div className="bg-gradient-to-r from-amber-950/60 via-black to-red-950/60 border border-amber-500/60 rounded-2xl p-4 flex items-center justify-between flex-wrap gap-2 shadow-lg animate-fadeIn">
                   <div className="flex items-center gap-2.5">
-                    <Star className="w-5 h-5 text-amber-400 fill-amber-400 shrink-0" />
+                    <FlamingSevenStar size={20} showBorder={false} className="shrink-0" />
                     <div>
                       <span className="text-[10px] font-mono uppercase text-amber-400 font-bold block">
                         Guardião de Firmatura Ativo na {definition.title}:
@@ -950,7 +951,7 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
                             <div className="flex items-center gap-1.5 flex-wrap">
                               {isDirectBridge && (
                                 <span className="bg-amber-500/10 text-amber-400 px-1.5 py-0.5 rounded border border-amber-500/30 font-bold">
-                                  ✦ Ponte Direta
+                                  Ponte Direta
                                 </span>
                               )}
                               <span className="text-stone-500">
@@ -1024,7 +1025,7 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
                                       : 'bg-zinc-900 hover:bg-zinc-800 text-amber-300 border border-amber-500/40'
                                   }`}
                                 >
-                                  <Star className={`w-3.5 h-3.5 ${isChosen ? 'fill-slate-950' : 'text-amber-400'}`} />
+                                  <FlamingSevenStar size={14} showBorder={false} />
                                   <span>{isChosen ? 'Guardião Firmatório Desta Caída' : 'Escolher como Firmatura Desta Caída'}</span>
                                 </button>
                               </div>
@@ -1049,10 +1050,10 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
           <div className="bg-gradient-to-r from-red-950/60 via-black to-amber-950/50 p-6 md:p-8 rounded-3xl border border-amber-500/60 space-y-5 shadow-2xl">
             <div className="flex items-center justify-between border-b border-amber-900/50 pb-4">
               <div className="flex items-center gap-3">
-                <Sparkles className="w-7 h-7 text-amber-400 animate-pulse shrink-0" />
+                <FlamingSevenStar size={28} showBorder={false} className="animate-pulse shrink-0" />
                 <div>
                   <h4 className="text-xl md:text-2xl font-serif font-bold text-amber-300 tracking-wide">
-                    👑 Guardiões de Raiz Ancestral & Coroa do Consulente
+                    Guardiões de Raiz Ancestral & Coroa do Consulente
                   </h4>
                   <p className="text-xs md:text-sm text-stone-300">
                     Revelação da 7ª Caída no Cruzamento {rulingKingdom.name} × {directionKingdom.name} ({isPositive ? 'Maioral + Concordância' : 'Maioral − Cobrança de Raiz'})
@@ -1249,7 +1250,7 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
       <div className="bg-black p-4 rounded-3xl border border-zinc-900 shadow-2xl space-y-4">
         <div className="flex items-center justify-between flex-wrap gap-2">
           <div className="flex items-center gap-2">
-            <Flame className="w-5 h-5 text-red-500" />
+            <FlamingSevenStar size={20} showBorder={false} />
             <span className="text-stone-100 font-serif text-lg font-bold">Oráculo Tradicional Quimbanda Ypykuéra</span>
           </div>
 
@@ -1262,7 +1263,7 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
                   : 'bg-zinc-950 text-stone-300 hover:bg-zinc-900 border-zinc-800'
               }`}
             >
-              <Flame className="w-4 h-4 text-red-500" />
+              <FlamingSevenStar size={16} showBorder={false} />
               <span>{hasSubscription ? '1. Consulta Ritual (7 Caídas)' : '1. Prévia do Jogo (6 Caídas)'}</span>
             </button>
 
@@ -1294,7 +1295,7 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
               }`}
               title="Reza de Abertura da Mesa Oracular Ka'auna (Fundamento Dikenga, Kalunga-Mpambu e Anguéra)"
             >
-              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+              <FlamingSevenStar size={14} showBorder={false} />
               <span>Reza de Abertura</span>
             </button>
 
@@ -1305,8 +1306,8 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
                 className="text-xs px-3.5 py-1.5 rounded-xl border font-bold flex items-center gap-1.5 transition-all cursor-pointer shadow-md bg-gradient-to-r from-amber-950/70 to-red-950/70 text-amber-300 hover:brightness-125 border-amber-500/60"
                 title="Abrir Atendimento do Tata & Oráculo Interativo Completo"
               >
-                <Sparkles className="w-4 h-4 text-amber-400" />
-                <span>🔮 Atendimento do Tata (Oráculo Interativo & I.A.)</span>
+                <FlamingSevenStar size={16} showBorder={false} />
+                <span>Atendimento do Tata (Oráculo Interativo & I.A.)</span>
               </button>
             )}
 
@@ -1479,7 +1480,7 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
                     className="w-full flex items-center justify-center gap-3 py-4 px-6 rounded-2xl font-serif text-base md:text-lg font-bold tracking-wide shadow-2xl border transition-all bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-600 hover:from-amber-500 hover:to-yellow-500 text-slate-950 border-amber-300 shadow-amber-950/80 cursor-pointer animate-pulse hover:scale-[1.02]"
                   >
                     <Lock className="w-6 h-6 text-black" />
-                    <span>🔒 DESBLOQUEAR 7ª CAÍDA (EXU & POMBAGIRA DE RAIZ)</span>
+                    <span>DESBLOQUEAR 7ª CAÍDA (EXU & POMBAGIRA DE RAIZ)</span>
                   </button>
                 ) : (
                   <button
@@ -1491,11 +1492,11 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
                         : 'bg-gradient-to-r from-red-800 via-red-700 to-amber-700 hover:from-red-700 hover:to-amber-600 text-white border-amber-500/40 hover:scale-[1.02] shadow-red-950/80'
                     }`}
                   >
-                    <Flame className="w-6 h-6 text-amber-300 animate-pulse" />
+                    <FlamingSevenStar size={24} showBorder={false} className="animate-pulse" />
                     <span>
                       {isThrowing
                         ? 'Invocando e Lançando Búzios...'
-                        : `⚡ LANÇAR BÚZIOS PARA A ETAPA ${currentStep}: ${caidasDefinitions[currentStep - 1].title}`}
+                        : `LANÇAR BÚZIOS PARA A ETAPA ${currentStep}: ${caidasDefinitions[currentStep - 1].title}`}
                     </span>
                   </button>
                 )
@@ -1543,7 +1544,7 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
                       title="Baixar PDF limpo, legível e organizado para enviar ao Cliente"
                     >
                       <Download className="w-3.5 h-3.5 text-black" />
-                      <span>📄 PDF p/ Cliente</span>
+                      <span>PDF p/ Cliente</span>
                     </button>
                     <button
                       onClick={() => handleAdminCopyFullReport('client')}
@@ -1573,7 +1574,7 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
 
             {completedCaidas.length === 0 ? (
               <div className="p-8 text-center bg-black border border-zinc-900 rounded-3xl space-y-3">
-                <Flame className="w-8 h-8 text-red-500 mx-auto opacity-60" />
+                <FlamingSevenStar size={32} showBorder={false} className="mx-auto opacity-60" />
                 <h4 className="text-stone-300 font-serif font-semibold text-lg">O Jogo Está Pronto para Começar</h4>
                 <p className="text-stone-400 text-xs max-w-md mx-auto leading-relaxed">
                   Clique no botão vermelho acima para efetuar o 1º Lançamento (Etapa 1: Personalidade & Estado Atual). A cada jogada, o relatório da caída será construído aqui passo a passo!
@@ -1599,7 +1600,7 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
                             Cruzamento Global das 7 Caídas • Visão de Tata / Nganga
                           </span>
                           <h3 className="text-xl md:text-2xl font-serif font-bold text-amber-200 flex items-center gap-2">
-                            <Sparkles className="w-6 h-6 text-amber-400 shrink-0" />
+                            <FlamingSevenStar size={24} showBorder={false} className="shrink-0" />
                             <span>{synthesis.overallVerdictTitle}</span>
                           </h3>
                         </div>

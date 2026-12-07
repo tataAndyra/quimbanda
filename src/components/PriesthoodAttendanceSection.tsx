@@ -2,8 +2,6 @@ import React, { useState, useEffect } from "react";
 import tataAndyraBundled from "../assets/tata.jpeg";
 import rosaKibolongonyoBundled from "../assets/rosa_kibolongonyo.jpeg";
 import {
-  Sparkles,
-  Flame,
   ShieldCheck,
   MessageCircle,
   Award,
@@ -15,6 +13,7 @@ import {
   ScrollText,
   Crown,
 } from "lucide-react";
+import { FlamingSevenStar } from './FlamingSevenStar';
 
 interface PriesthoodAttendanceSectionProps {
   isAdmin?: boolean;
@@ -324,7 +323,7 @@ export const PriesthoodAttendanceSection: React.FC<PriesthoodAttendanceSectionPr
                 onClick={onOpenTataStudio}
                 className="px-4 py-2 bg-gradient-to-r from-amber-500 to-yellow-500 hover:brightness-110 text-black font-bold rounded-xl text-xs flex items-center gap-1.5 cursor-pointer shadow-md"
               >
-                <Sparkles className="w-3.5 h-3.5" />
+                <FlamingSevenStar size={14} showBorder={false} />
                 <span>Abrir Gabinete de Jogo do Tata</span>
               </button>
             )}
@@ -591,7 +590,7 @@ export const PriesthoodAttendanceSection: React.FC<PriesthoodAttendanceSectionPr
             {/* Name & Lineage Plaque Below Portrait (Never covers the photo) */}
             <div className="bg-gradient-to-r from-zinc-950 via-red-950/30 to-zinc-950 border border-amber-500/40 rounded-2xl p-4 sm:p-5 text-center space-y-1.5 shadow-inner">
               <span className="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-amber-400 font-bold block">
-                ✦ {content.tataLineage}
+                {content.tataLineage}
               </span>
               <h3 className="text-2xl sm:text-3xl font-serif font-bold text-amber-200 drop-shadow">
                 {content.tataName}
@@ -604,7 +603,7 @@ export const PriesthoodAttendanceSection: React.FC<PriesthoodAttendanceSectionPr
             {/* Bio */}
             <div className="bg-black/60 border border-zinc-800/90 rounded-2xl p-5 space-y-3">
               <h4 className="text-xs font-mono uppercase tracking-widest text-amber-400 font-bold flex items-center gap-2">
-                <Flame className="w-4 h-4 text-red-500" />
+                <FlamingSevenStar size={16} showBorder={false} />
                 Fundamento, Linhagem & Direção Espiritual
               </h4>
               <p className="text-sm sm:text-base text-stone-200 leading-relaxed font-serif text-justify">
@@ -685,7 +684,7 @@ export const PriesthoodAttendanceSection: React.FC<PriesthoodAttendanceSectionPr
             {/* Name & Lineage Plaque Below Portrait (Never covers the photo) */}
             <div className="bg-gradient-to-r from-zinc-950 via-purple-950/30 to-zinc-950 border border-purple-500/40 rounded-2xl p-4 sm:p-5 text-center space-y-1.5 shadow-inner">
               <span className="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-purple-300 font-bold block">
-                ✦ {content.rosaLineage}
+                {content.rosaLineage}
               </span>
               <h3 className="text-2xl sm:text-3xl font-serif font-bold text-amber-200 drop-shadow">
                 {content.rosaName}
@@ -698,7 +697,7 @@ export const PriesthoodAttendanceSection: React.FC<PriesthoodAttendanceSectionPr
             {/* Bio */}
             <div className="bg-black/60 border border-zinc-800/90 rounded-2xl p-5 space-y-3">
               <h4 className="text-xs font-mono uppercase tracking-widest text-purple-300 font-bold flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-purple-400" />
+                <FlamingSevenStar size={16} showBorder={false} />
                 Mesa de Oráculo, Aconselhamento & Força Ancestral
               </h4>
               <p className="text-sm sm:text-base text-stone-200 leading-relaxed font-serif text-justify">

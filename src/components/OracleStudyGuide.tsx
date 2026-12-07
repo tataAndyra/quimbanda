@@ -2,13 +2,12 @@ import React, { useState } from "react";
 import {
   BookOpen,
   Compass,
-  Flame,
-  Sparkles,
   CheckCircle2,
   ArrowRight,
   ShieldCheck,
   Search
 } from "lucide-react";
+import { FlamingSevenStar } from './FlamingSevenStar';
 import {
   caidasDefinitions,
   oracleKingdoms,
@@ -72,7 +71,7 @@ export const OracleStudyGuide: React.FC<OracleStudyGuideProps> = ({
             onClick={onGoToRitual}
             className="px-5 py-3 bg-gradient-to-r from-amber-500 to-amber-600 hover:brightness-110 text-black font-bold rounded-xl text-xs uppercase tracking-wider flex items-center gap-2 cursor-pointer shrink-0 shadow-lg"
           >
-            <Flame className="w-4 h-4" />
+            <FlamingSevenStar size={16} showBorder={false} />
             <span>Ir para a Mesa de Jogo</span>
             <ArrowRight className="w-4 h-4" />
           </button>
@@ -237,7 +236,7 @@ export const OracleStudyGuide: React.FC<OracleStudyGuideProps> = ({
       <div className="space-y-4 pt-4 border-t border-zinc-800">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <span className="text-xs font-mono uppercase tracking-wider text-stone-300 font-bold flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-amber-500" />
+            <FlamingSevenStar size={16} showBorder={false} />
             <span>Catálogo Rápido das 28 Matrizes ({filteredCombos.length})</span>
           </span>
           <div className="relative w-full sm:w-72">

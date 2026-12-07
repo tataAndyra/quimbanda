@@ -4,9 +4,7 @@ import {
   BookOpen,
   Download,
   X,
-  Sparkles,
   CheckCircle2,
-  Flame,
   FileText,
   Image as ImageIcon,
   Loader2,
@@ -15,6 +13,7 @@ import {
   Type,
   LayoutGrid,
 } from 'lucide-react';
+import { FlamingSevenStar } from './FlamingSevenStar';
 import { jsPDF } from 'jspdf';
 import { historyChapters, ORACLE_OPENING_PRAYER } from '../data/history';
 import {
@@ -237,7 +236,7 @@ function normalizeForPdf(input: string | string[] | undefined | null): string {
     .replace(/[ùÙ]/g, (m) => (m === 'ù' ? 'u' : 'U'))
     .replace(/[òÒ]/g, (m) => (m === 'ò' ? 'o' : 'O'))
     .replace(/[èÈ]/g, (m) => (m === 'è' ? 'e' : 'E'))
-    .replace(/[✦•●▪▸►]/g, '-')
+    .replace(/[•●▪▸►]/g, '-')
     .replace(/[➔→]/g, '->')
     .replace(/[×]/g, 'x')
     .replace(/[−–—]/g, '-')
@@ -2126,7 +2125,7 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
                   }`}
                 >
                   <div className="w-8 h-8 rounded-xl bg-black border-2 border-amber-500 flex items-center justify-center shrink-0 mt-0.5">
-                    <Flame className="w-4 h-4 text-amber-400" />
+                    <FlamingSevenStar size={16} showBorder={false} />
                   </div>
                   <div>
                     <span className="text-xs font-serif font-bold text-amber-300 block">

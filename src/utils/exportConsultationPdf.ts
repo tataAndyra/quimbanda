@@ -279,10 +279,9 @@ export function exportConsultationPdf(
     }
 
     // -----------------------------------------------------------------------
-    // A. CAÍDA BANNER (`🔥 *1ª CAÍDA ...*`)
+    // A. CAÍDA BANNER (`*1ª CAÍDA ...*`)
     // -----------------------------------------------------------------------
     if (
-      trimmed.startsWith('🔥') ||
       /^\*?[1-7]ª CA[ÍI]DA/i.test(trimmed.replace(/^[^\w*]+/, ''))
     ) {
       // Look ahead up to 10 lines to see if this Caída is Positive [+] or Negative [−]
@@ -367,14 +366,11 @@ export function exportConsultationPdf(
     }
 
     // -----------------------------------------------------------------------
-    // B. MAJOR SECTION HEADERS (`⚖️ *VISÃO GERAL...*`, `🕯️ *RECOMENDAÇÕES...*`, `🎲 *EXAME...*`)
+    // B. MAJOR SECTION HEADERS (`*VISÃO GERAL...*`, `*RECOMENDAÇÕES...*`, `*EXAME...*`, `*2. ...*`, `*3. ...*`)
     // -----------------------------------------------------------------------
     if (
-      trimmed.startsWith('⚖️') ||
-      trimmed.startsWith('🕯️') ||
-      trimmed.startsWith('🎲') ||
-      trimmed.startsWith('🌿 *3.') ||
-      trimmed.startsWith('🔱 *2.')
+      /^\*?\s*(VISÃO GERAL|EXAME PROFUNDO|RECOMENDAÇÕES GERAIS)/i.test(trimmed) ||
+      /^\*\s*[23]\.\s/.test(trimmed)
     ) {
       const secTitle = cleanPdfText(trimmed);
       let secSub = '';
@@ -441,10 +437,10 @@ export function exportConsultationPdf(
 
     // -----------------------------------------------------------------------
     // D. SUB-HEADERS INSIDE CAÍDAS OR RECOMMENDATIONS
-    // (`📍 *1. ...*`, `🧠 *2. ...*`, `🎩 *SEU EXU...*`, `🌹 *SUA POMBAGIRA...*`, `🛁 *PASSO 1...*`, `✨ *PASSO 2...*`, `*1. COMO SE CONECTAR...*`)
+    // (`*1. ...*`, `*SEU EXU...*`, `*SUA POMBAGIRA...*`, `*PASSO 1...*`, `*PASSO 2...*`, `*Ordem Sacerdotal...*`)
     // -----------------------------------------------------------------------
     const isSubHeader =
-      /^(📍|🧠|❤️|💰|🌿|⚔️|🧭|👑|🗣️|🗝️|🎩|🌹|🛁|✨|❓|⚡)/.test(trimmed) ||
+      (/^\*(PASSO|SEU EXU|SUA POMBAGIRA|SEU GUARDIÃO|SUA GUARDIÃ|ORDEM SACERDOTAL)/i.test(trimmed) && trimmed.endsWith('*')) ||
       (/^\*[0-9]+\./.test(trimmed) && trimmed.endsWith('*')) ||
       (trimmed.startsWith('*Como as áreas') && trimmed.endsWith('*'));
 

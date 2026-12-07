@@ -6,7 +6,6 @@ import {
   Key,
   Copy,
   CheckCircle2,
-  Sparkles,
   Send,
   Trash2,
   Search,
@@ -15,6 +14,7 @@ import {
   FileText,
   AlertTriangle,
 } from 'lucide-react';
+import { FlamingSevenStar } from './FlamingSevenStar';
 import { SubscriptionState } from './SubscriptionModal';
 import {
   generateClientKey,
@@ -206,7 +206,7 @@ export const AdminAccessModal: React.FC<AdminAccessModalProps> = ({
   const buildWhatsappMessage = (email: string, key: string, pName: string) => {
     const displayEmail =
       email && !email.startsWith("Token Pré-Pago") ? email : "(Seu E-mail de Compra)";
-    return `🔥 *QUIMBANDA YPYKUÉRA - ACESSO LIBERADO* 🔥\n\nOlá! Seu acesso ao Grimório Sagrado e Oráculo foi ativado com sucesso.\n\n📧 *Seu E-mail:* ${displayEmail}\n🔑 *Sua Chave Oficial:* ${key}\n📦 *Plano:* ${pName}\n\n👉 *Acesse agora no site oficial e insira seu e-mail e chave para desbloquear!*`;
+    return `*QUIMBANDA YPYKUÉRA - ACESSO LIBERADO* \n\nOlá! Seu acesso ao Grimório Sagrado e Oráculo foi ativado com sucesso.\n\n*Seu E-mail:* ${displayEmail}\n*Sua Chave Oficial:* ${key}\n*Plano:* ${pName}\n\n*Acesse agora no site oficial e insira seu e-mail e chave para desbloquear!*`;
   };
 
   const handleCopyRecordKey = (record: IssuedLicenseRecord) => {
@@ -333,7 +333,7 @@ export const AdminAccessModal: React.FC<AdminAccessModalProps> = ({
                     onClick={handleUnlockSelf}
                     className="px-3 py-1.5 bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 rounded-lg text-xs font-bold text-amber-300 transition-all flex items-center gap-1.5"
                   >
-                    <Sparkles className="w-3.5 h-3.5" />
+                    <FlamingSevenStar size={14} showBorder={false} />
                     Liberar Meu Aparelho
                   </button>
                 </div>
@@ -349,7 +349,7 @@ export const AdminAccessModal: React.FC<AdminAccessModalProps> = ({
                     <div className="p-4 bg-gradient-to-r from-red-950/70 via-black to-amber-950/70 border border-amber-500/60 rounded-2xl flex flex-col justify-between gap-3 shadow-lg">
                       <div>
                         <span className="text-[10px] font-mono uppercase tracking-wider text-amber-400 font-bold block flex items-center gap-1.5">
-                          <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                          <FlamingSevenStar size={14} showBorder={false} />
                           Gabinete Sacerdotal • Oráculo do Tata
                         </span>
                         <h4 className="text-sm font-serif font-bold text-stone-100 mt-0.5">
@@ -367,7 +367,7 @@ export const AdminAccessModal: React.FC<AdminAccessModalProps> = ({
                         }}
                         className="w-full py-2.5 bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-600 hover:brightness-110 text-black font-bold text-xs rounded-xl shadow-lg shadow-amber-500/20 cursor-pointer"
                       >
-                        🔮 Abrir Gabinete do Tata
+                        Abrir Gabinete do Tata
                       </button>
                     </div>
                   )}
@@ -393,7 +393,7 @@ export const AdminAccessModal: React.FC<AdminAccessModalProps> = ({
                         }}
                         className="w-full py-2.5 bg-gradient-to-r from-amber-500 to-yellow-500 hover:brightness-110 text-black font-bold text-xs rounded-xl shadow-lg cursor-pointer"
                       >
-                        📚 Fabricar Livro PDF
+                        Fabricar Livro PDF
                       </button>
                     </div>
                   )}
@@ -630,7 +630,7 @@ export const AdminAccessModal: React.FC<AdminAccessModalProps> = ({
                               <div className="bg-zinc-950/90 border border-zinc-800/90 rounded-lg px-3 py-2 flex items-center justify-between gap-2">
                                 <div className="min-w-0">
                                   <span className="text-[9px] font-mono uppercase tracking-wider text-stone-500 block">
-                                    📧 E-mail Liberado:
+                                    E-mail Liberado:
                                   </span>
                                   <span className="text-xs font-mono text-stone-100 font-semibold break-all select-all">
                                     {record.email}
@@ -642,7 +642,7 @@ export const AdminAccessModal: React.FC<AdminAccessModalProps> = ({
                               <div className="bg-zinc-950/90 border border-amber-500/30 rounded-lg px-3 py-2 flex items-center justify-between gap-2">
                                 <div className="min-w-0">
                                   <span className="text-[9px] font-mono uppercase tracking-wider text-amber-400/80 block">
-                                    🔑 Chave / Senha:
+                                    Chave / Senha:
                                   </span>
                                   <span className="text-xs sm:text-sm font-mono text-amber-300 font-bold tracking-wider select-all">
                                     {record.key}
