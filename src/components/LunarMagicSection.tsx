@@ -368,13 +368,6 @@ export const LunarMagicSection: React.FC<LunarMagicSectionProps> = ({
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-zinc-950/90 border border-amber-500/30 rounded-3xl p-6 md:p-8 shadow-inner">
           {/* Coluna Esquerda: Orbe Lunar Interativo em Tempo Real */}
           <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center gap-6 border-b lg:border-b-0 lg:border-r border-zinc-800/80 pb-6 lg:pb-0 lg:pr-6">
-            <InteractiveMoonOrb
-              cycleFraction={lunarState.cycleFraction}
-              illuminationPercent={lunarState.illuminationPercent}
-              size={175}
-              isInteractivePreview={isSimulating}
-            />
-
             <div className="space-y-2.5 text-center sm:text-left">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 text-[11px] font-mono font-bold uppercase">
                 <span>{lunarState.illuminationPercent}% Iluminada</span>
@@ -548,11 +541,7 @@ export const LunarMagicSection: React.FC<LunarMagicSectionProps> = ({
                       : "bg-zinc-950/80 border-zinc-800/80 hover:border-amber-500/40 hover:bg-zinc-900/70"
                   }`}
                 >
-                  <InteractiveMoonOrb
-                    cycleFraction={stage.fraction}
-                    illuminationPercent={stageIllum}
-                    size={44}
-                  />
+                  <span className="block font-mono text-[12px] font-bold text-red-300">{stageIllum}% iluminada</span>
                   <div className="space-y-0.5">
                     <span className="text-[11px] font-serif font-bold text-stone-100 block leading-tight">
                       {stage.name}

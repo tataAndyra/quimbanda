@@ -107,7 +107,7 @@ const DEFAULT_CONTENT: PriesthoodCustomContent = {
   manifestoQuote:
     "“Na Quimbanda Ypykuéra da Família Ka'auna, nenhum passo é dado no escuro: antes de qualquer ritual, o Oráculo fala, a Raiz Ancestral revela a verdade e os Soberanos dos 7 Reinos determinam o caminho.”",
   manifestoBody:
-    "Nosso atendimento une a sabedoria herdada das raízes originárias da terra (Pajelança e Tronco Tupi), a força ancestral do tronco Kongo/Bantu e Kimbundu, e a ciência litúrgica tradicional dos 7 Reinos da Quimbanda Brasileira. Cada consulente é atendido com seriedade absoluta, sigilo sacerdotal e diagnóstico cirúrgico através da Mesa do Oráculo Sagrado das 7 Caídas, recebendo seu Prontuário Espiritual detalhado diretamente no WhatsApp.",
+    "Nosso atendimento une a sabedoria herdada das raízes originárias da terra (Pajelança e Tronco Tupi), a força ancestral do tronco Kongo/Bantu e Kimbundu, e a ciência litúrgica tradicional dos 7 Reinos da Quimbanda Brasileira. Cada consulente é atendido com seriedade absoluta, sigilo sacerdotal e diagnóstico cirúrgico através da Mesa do Oráculo Sagrado das 7 Caídas, recebendo sua consulta em áudio e escrita diretamente no WhatsApp.",
   tataName: "Tata Quimbanda Andyrá",
   tataRole: "Sacerdote Mestre • Dirigente da Família Ka'auna & Guardião do Tratado Ypykuéra",
   tataLineage: "Raiz Originária Ka'auna • Tradição Afro-Indígena, Bantu/Kikongo & Quimbanda Tradicional",
@@ -305,7 +305,7 @@ export const PriesthoodAttendanceSection: React.FC<PriesthoodAttendanceSectionPr
       )}
 
       {/* Hero Banner */}
-      <div className="relative bg-gradient-to-b from-red-950/40 via-zinc-950 to-black border border-amber-500/40 rounded-3xl p-6 sm:p-10 md:p-14 shadow-2xl overflow-hidden">
+      <div className="relative bg-gradient-to-b from-zinc-900/70 via-zinc-950 to-black border border-amber-500/40 rounded-3xl p-6 sm:p-10 md:p-14 shadow-2xl overflow-hidden">
         <div className="absolute -top-24 -left-24 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-red-600/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -321,7 +321,7 @@ export const PriesthoodAttendanceSection: React.FC<PriesthoodAttendanceSectionPr
             {onOpenTataStudio && (
               <button
                 onClick={onOpenTataStudio}
-                className="px-4 py-2 bg-gradient-to-r from-amber-500 to-yellow-500 hover:brightness-110 text-black font-bold rounded-xl text-xs flex items-center gap-1.5 cursor-pointer shadow-md"
+                className="px-4 py-2 border-2 border-amber-500/80 bg-black/90 hover:bg-stone-900 text-amber-100 font-bold rounded-xl text-xs flex items-center gap-1.5 cursor-pointer shadow-md"
               >
                 <FlamingSevenStar size={14} showBorder={false} />
                 <span>Abrir Gabinete de Jogo do Tata</span>
@@ -336,7 +336,7 @@ export const PriesthoodAttendanceSection: React.FC<PriesthoodAttendanceSectionPr
             {content.headerBadge}
           </span>
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-amber-200 tracking-wide leading-tight">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold tracking-wide leading-tight" style={{ color: "#f3e2b3", textShadow: "0 2px 16px rgba(0,0,0,.85)" }}>
             {content.headerTitle}
           </h2>
 
@@ -358,18 +358,18 @@ export const PriesthoodAttendanceSection: React.FC<PriesthoodAttendanceSectionPr
               href={tataWhatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-3.5 bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-600 hover:brightness-110 text-black font-black text-xs sm:text-sm uppercase tracking-wider rounded-2xl shadow-xl shadow-amber-500/20 flex items-center gap-2.5 transition-all cursor-pointer"
+              className="wa-btn-tata px-6 py-3.5 border-2 border-amber-500/80 bg-black/90 hover:bg-stone-900 text-amber-100 font-black text-xs sm:text-sm uppercase tracking-wider rounded-2xl shadow-xl flex items-center gap-2.5 transition-all cursor-pointer"
             >
-              <MessageCircle className="w-4 h-4 fill-black/15" />
+              <MessageCircle className="w-4 h-4" />
               <span>WhatsApp Tata Andyrá • (51) 99574-9630</span>
             </a>
             <a
               href={rosaWhatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-3.5 bg-gradient-to-r from-purple-700 via-purple-600 to-amber-600 hover:brightness-110 text-white font-black text-xs sm:text-sm uppercase tracking-wider rounded-2xl shadow-xl shadow-purple-900/30 flex items-center gap-2.5 transition-all cursor-pointer"
+              className="wa-btn-rosa px-6 py-3.5 border-2 border-purple-400/70 bg-black/90 hover:bg-purple-950/60 text-purple-100 font-black text-xs sm:text-sm uppercase tracking-wider rounded-2xl shadow-xl flex items-center gap-2.5 transition-all cursor-pointer"
             >
-              <MessageCircle className="w-4 h-4 fill-white/15" />
+              <MessageCircle className="w-4 h-4" />
               <span>WhatsApp Rosa Kibolongonyo • (51) 99683-6128</span>
             </a>
           </div>
@@ -636,9 +636,9 @@ export const PriesthoodAttendanceSection: React.FC<PriesthoodAttendanceSectionPr
               href={tataWhatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full py-4 px-5 bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-600 hover:brightness-110 text-black font-black text-xs sm:text-sm uppercase tracking-wider rounded-2xl shadow-xl shadow-amber-500/20 flex items-center justify-center gap-2.5 transition-all cursor-pointer"
+              className="wa-btn-tata w-full py-4 px-5 border-2 border-amber-500/80 bg-black/90 hover:bg-stone-900 text-amber-100 font-black text-xs sm:text-sm uppercase tracking-wider rounded-2xl shadow-xl flex items-center justify-center gap-2.5 transition-all cursor-pointer"
             >
-              <MessageCircle className="w-5 h-5 fill-black/15" />
+              <MessageCircle className="w-5 h-5" />
               <span>Falar com Tata Andyrá • (51) 99574-9630</span>
             </a>
           </div>
@@ -730,9 +730,9 @@ export const PriesthoodAttendanceSection: React.FC<PriesthoodAttendanceSectionPr
               href={rosaWhatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full py-4 px-5 bg-gradient-to-r from-purple-700 via-purple-600 to-amber-600 hover:brightness-110 text-white font-black text-xs sm:text-sm uppercase tracking-wider rounded-2xl shadow-xl shadow-purple-900/30 flex items-center justify-center gap-2.5 transition-all cursor-pointer"
+              className="wa-btn-rosa w-full py-4 px-5 border-2 border-purple-400/70 bg-black/90 hover:bg-purple-950/60 text-purple-100 font-black text-xs sm:text-sm uppercase tracking-wider rounded-2xl shadow-xl flex items-center justify-center gap-2.5 transition-all cursor-pointer"
             >
-              <MessageCircle className="w-5 h-5 fill-white/15" />
+              <MessageCircle className="w-5 h-5" />
               <span>Falar com Rosa Kibolongonyo • (51) 99683-6128</span>
             </a>
           </div>
@@ -795,16 +795,16 @@ export const PriesthoodAttendanceSection: React.FC<PriesthoodAttendanceSectionPr
               04
             </div>
             <h4 className="text-base font-serif font-bold text-red-300">
-              Prontuário Oficial no WhatsApp
+              Áudio e Escrita da Consulta no WhatsApp
             </h4>
             <p className="text-xs text-stone-300 leading-relaxed">
-              Ao final do atendimento, você recebe diretamente no seu WhatsApp o registro estruturado da sua consulta caída por caída, para ler, guardar e seguir todas as orientações com clareza e segurança.
+              Ao final do atendimento, você recebe no seu WhatsApp a consulta completa do Oráculo em áudio e escrita, com o que foi revelado e suas 3 perguntas objetivas respondidas — para ouvir, ler, guardar e seguir todas as orientações com clareza e segurança.
             </p>
           </div>
         </div>
 
         {/* Bottom CTA Box with both WhatsApp numbers */}
-        <div className="bg-gradient-to-r from-amber-950/50 via-black to-purple-950/50 border border-amber-500/40 rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row items-center justify-between gap-6">
+        <div className="bg-black/80 border border-amber-500/40 rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row items-center justify-between gap-6">
           <div className="space-y-1.5 text-center lg:text-left">
             <span className="text-[10px] font-mono uppercase tracking-widest text-amber-400 font-bold flex items-center justify-center lg:justify-start gap-1.5">
               <ScrollText className="w-3.5 h-3.5" />
@@ -823,18 +823,18 @@ export const PriesthoodAttendanceSection: React.FC<PriesthoodAttendanceSectionPr
               href={tataWhatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-5 py-3.5 bg-amber-500 hover:bg-amber-400 text-black font-black text-xs uppercase tracking-wider rounded-2xl shadow-xl flex items-center gap-2 transition-all cursor-pointer"
+              className="wa-btn-tata px-5 py-3.5 border-2 border-amber-500/80 bg-black/90 hover:bg-stone-900 hover:text-white text-amber-100 font-black text-xs uppercase tracking-wider rounded-2xl shadow-xl flex items-center gap-2 transition-all cursor-pointer"
             >
-              <MessageCircle className="w-4 h-4 fill-black/20" />
+              <MessageCircle className="w-4 h-4" />
               <span>Tata Andyrá: (51) 99574-9630</span>
             </a>
             <a
               href={rosaWhatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-5 py-3.5 bg-purple-600 hover:bg-purple-500 text-white font-black text-xs uppercase tracking-wider rounded-2xl shadow-xl flex items-center gap-2 transition-all cursor-pointer"
+              className="wa-btn-rosa px-5 py-3.5 border-2 border-purple-400/70 bg-black/90 hover:bg-purple-950/60 hover:text-white text-purple-100 font-black text-xs uppercase tracking-wider rounded-2xl shadow-xl flex items-center gap-2 transition-all cursor-pointer"
             >
-              <MessageCircle className="w-4 h-4 fill-white/20" />
+              <MessageCircle className="w-4 h-4" />
               <span>Rosa Kibolongonyo: (51) 99683-6128</span>
             </a>
           </div>

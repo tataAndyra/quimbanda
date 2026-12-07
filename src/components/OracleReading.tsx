@@ -1299,18 +1299,6 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
               <span>Reza de Abertura</span>
             </button>
 
-            {isAdmin && onOpenTataStudio && (
-              <button
-                type="button"
-                onClick={onOpenTataStudio}
-                className="text-xs px-3.5 py-1.5 rounded-xl border font-bold flex items-center gap-1.5 transition-all cursor-pointer shadow-md bg-gradient-to-r from-amber-950/70 to-red-950/70 text-amber-300 hover:brightness-125 border-amber-500/60"
-                title="Abrir Atendimento do Tata & Oráculo Interativo Completo"
-              >
-                <FlamingSevenStar size={16} showBorder={false} />
-                <span>Atendimento do Tata (Oráculo Interativo & I.A.)</span>
-              </button>
-            )}
-
             {isAdmin && (
               <button
                 onClick={() => setIsHistoryModalOpen(true)}

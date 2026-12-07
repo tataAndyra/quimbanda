@@ -266,7 +266,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-[99990] flex items-center justify-center p-2 sm:p-4 bg-black/90 backdrop-blur-md overflow-y-auto animate-fadeIn select-none">
-      <div className="relative w-full max-w-5xl bg-slate-950 border border-amber-500/40 rounded-3xl shadow-2xl shadow-red-950/60 overflow-hidden my-auto max-h-[95vh] flex flex-col">
+      <div className="relative w-full max-w-5xl bg-black border border-red-500/40 rounded-3xl shadow-[0_0_70px_rgba(255,60,0,.22)] overflow-hidden my-auto max-h-[95vh] flex flex-col">
         
         {/* Top Glow & Close Button */}
         <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-red-600 via-amber-500 to-red-600" />
@@ -282,17 +282,17 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
         )}
 
         {/* Modal Header */}
-        <div className="p-6 md:p-8 bg-gradient-to-b from-red-950/40 via-slate-950 to-slate-950 text-center relative border-b border-slate-800/80">
+        <div className="p-6 md:p-8 bg-gradient-to-b from-zinc-950 via-black to-black text-center relative border-b border-red-900/50">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-semibold uppercase tracking-wider mb-3">
             <FlamingSevenStar size={14} showBorder={false} />
             Planos de Assinatura & Acesso Seguro
           </div>
           
-          <h2 className="text-2xl md:text-3xl font-serif text-amber-100 font-bold mb-2">
+          <h2 className="text-2xl md:text-3xl font-serif text-stone-100 font-bold mb-2">
             {forceLockScreen ? "Acesso Restrito ao Conteúdo Sagrado" : "Escolha Seu Plano de Acesso"}
           </h2>
           <p className="text-slate-400 text-xs md:text-sm max-w-2xl mx-auto leading-relaxed">
-            Libere o Oráculo das 7 Caídas, os 7 Reinos da Quimbanda, Botânica Oculta e todo o acervo sagrado. Para adquirir seu plano e receber sua Chave de Acesso, fale diretamente pelo WhatsApp: <strong className="text-emerald-400">(51) 99574-9630</strong>.
+            Libere o Oráculo das 7 Caídas, os 7 Reinos da Quimbanda, Botânica Oculta e todo o acervo sagrado. Para adquirir seu plano e receber sua Chave de Acesso, fale diretamente pelo WhatsApp: <strong className="text-amber-300">(51) 99574-9630</strong>.
           </p>
 
           {/* Current Status Pill if Active */}
@@ -318,12 +318,12 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                       onClick={() => setSelectedPlanId(plan.id)}
                       className={`relative cursor-pointer rounded-2xl p-4 sm:p-5 border transition-all flex flex-col justify-between ${
                         isSelected
-                          ? "bg-slate-900 border-amber-500 shadow-xl shadow-amber-500/10 ring-1 ring-amber-500/50 scale-[1.01]"
-                          : "bg-slate-900/40 border-slate-800 hover:border-slate-700 hover:bg-slate-900/70"
+                          ? "bg-black border-red-400 shadow-xl shadow-[0_0_30px_rgba(255,60,0,.25)] ring-1 ring-red-400/60 scale-[1.01]"
+                          : "bg-black/70 border-red-900/40 hover:border-red-500/50 hover:bg-zinc-950"
                       }`}
                     >
                       {plan.highlight && (
-                        <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 bg-gradient-to-r from-amber-500 to-amber-600 text-black text-[10px] font-bold rounded-full shadow-lg uppercase tracking-wider whitespace-nowrap">
+                        <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 bg-gradient-to-r from-red-800 to-red-950 border border-red-400/70 text-white text-[10px] font-bold rounded-full shadow-lg uppercase tracking-wider whitespace-nowrap">
                           Mais Escolhido
                         </div>
                       )}
@@ -381,9 +381,9 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={(e) => e.stopPropagation()}
-                          className="w-full py-3 px-4 rounded-xl font-bold text-xs tracking-wider transition-all flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-500 via-emerald-400 to-teal-500 hover:brightness-110 text-slate-950 shadow-lg shadow-emerald-500/20 uppercase"
+                          className="wa-btn-tata w-full py-3 px-4 rounded-xl font-bold text-xs tracking-wider transition-all flex items-center justify-center gap-2 border-2 border-amber-500/80 bg-black/90 hover:bg-stone-900 text-amber-100 shadow-lg uppercase"
                         >
-                          <Zap className="w-4 h-4 fill-black text-black" />
+                          <Zap className="w-4 h-4" />
                           COMPRAR NO WHATSAPP ({plan.formattedPrice})
                         </a>
                       </div>
@@ -393,7 +393,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
               </div>
 
               {/* Bottom Navigation & Activation Trigger */}
-              <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+              <div className="bg-black/80 border border-red-900/40 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
                 <div className="flex items-center gap-3">
                   <ShieldCheck className="w-5 h-5 text-amber-400 shrink-0" />
                   <span>
@@ -412,7 +412,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => setCheckoutStep("activate")}
-                    className="px-4 py-2 bg-amber-500/20 text-amber-300 border border-amber-500/40 rounded-xl hover:bg-amber-500/30 font-semibold whitespace-nowrap flex items-center gap-1.5 transition-colors"
+                    className="px-4 py-2 bg-black/80 text-amber-200 border border-amber-500/50 rounded-xl hover:bg-stone-900 font-semibold whitespace-nowrap flex items-center gap-1.5 transition-colors"
                   >
                     <Key className="w-4 h-4 text-amber-400" />
                     Já paguei / Ativar com Código
@@ -431,7 +431,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
 
                       <button
                         onClick={onClose}
-                        className="px-4 py-2 bg-slate-800 text-slate-300 rounded-xl hover:bg-slate-700 font-medium whitespace-nowrap"
+                        className="px-4 py-2 bg-black/80 text-stone-200 border border-red-900/50 rounded-xl hover:bg-stone-900 font-medium whitespace-nowrap"
                       >
                         Continuar Usando
                       </button>
@@ -450,7 +450,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                 ← Voltar para a tabela de planos
               </button>
 
-              <div className="bg-slate-900 border border-amber-500/40 rounded-2xl p-6 sm:p-8 shadow-2xl text-center relative space-y-6">
+              <div className="bg-black border border-red-500/40 rounded-2xl p-6 sm:p-8 shadow-2xl text-center relative space-y-6">
                 <div className="w-12 h-12 bg-amber-500/10 border border-amber-500/30 rounded-full flex items-center justify-center mx-auto">
                   <Key className="w-6 h-6 text-amber-400" />
                 </div>
@@ -473,7 +473,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                       value={activationEmail}
                       onChange={(e) => setActivationEmail(e.target.value)}
                       placeholder="exemplo@gmail.com"
-                      className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-amber-500 transition-colors"
+                      className="w-full bg-black border-red-900/60 rounded-xl px-4 py-3 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-amber-500 transition-colors"
                       onKeyDown={(e) => e.key === "Enter" && handleValidateActivation()}
                     />
                   </div>
@@ -488,12 +488,12 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                       value={activationCode}
                       onChange={(e) => setActivationCode(e.target.value)}
                       placeholder="Ex: QMB-MEN-XXXX-YYYY ou TOK-MEN-XXXXXX-YYYY"
-                      className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm font-mono text-amber-300 uppercase tracking-wider placeholder-slate-600 focus:outline-none focus:border-amber-500 transition-colors"
+                      className="w-full bg-black border-red-900/60 rounded-xl px-4 py-3 text-sm font-mono text-amber-300 uppercase tracking-wider placeholder-slate-600 focus:outline-none focus:border-amber-500 transition-colors"
                       onKeyDown={(e) => e.key === "Enter" && handleValidateActivation()}
                     />
                   </div>
 
-                  <div className="p-2.5 bg-slate-950/80 border border-slate-800/80 rounded-xl text-[11px] text-slate-400 flex items-start gap-2">
+                  <div className="p-2.5 bg-black/80 border border-red-900/40 rounded-xl text-[11px] text-slate-400 flex items-start gap-2">
                     <ShieldCheck className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                     <span>Acesso pessoal e intransferível vinculado com segurança ao seu e-mail e dispositivo.</span>
                   </div>
@@ -515,7 +515,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                   <button
                     onClick={handleValidateActivation}
                     disabled={isValidating}
-                    className="w-full py-3.5 px-6 bg-gradient-to-r from-amber-500 via-amber-400 to-amber-600 hover:brightness-110 text-black font-bold text-sm rounded-xl shadow-lg shadow-amber-500/20 transition-all flex items-center justify-center gap-2 uppercase tracking-wider"
+                    className="wa-btn-tata w-full py-3.5 px-6 border-2 border-amber-500/80 bg-black/90 hover:bg-stone-900 text-amber-100 font-bold text-sm rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 uppercase tracking-wider"
                   >
                     {isValidating ? (
                       <>

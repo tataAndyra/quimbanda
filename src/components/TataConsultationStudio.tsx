@@ -80,6 +80,9 @@ function conciseDossierText(text: string, maxLength = 180): string {
   return `${cleanText.slice(0, maxLength - 1).trimEnd()}…`;
 }
 
+const KINGDOM_COLORS: Record<number, string> = { 1: "#dc2626", 2: "#7e22ce", 3: "#15803d", 4: "#57534e", 5: "#1d4ed8", 6: "#b45309", 7: "#0f766e" };
+const KINGDOM_COLORS_LIGHT: Record<number, string> = { 1: "#f87171", 2: "#c084fc", 3: "#4ade80", 4: "#a8a29e", 5: "#60a5fa", 6: "#fbbf24", 7: "#2dd4bf" };
+
 // Calcula a prescrição unificada exata (100% fiel ao Reino de Origem, Cruzamento do Tridente, Moeda, Macumba da Caída e Guardião)
 function computeUnifiedPrescription(c: TataCaidaEntry): TataPrescriptionItem {
   const cast: CastResult = {
@@ -2310,7 +2313,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
                   <span className="text-stone-300 font-semibold">
                     1. Búzios Abertos (Reino de Origem):
                   </span>
-                  <span className="font-mono text-amber-300 font-bold">
+                  <span className="font-mono font-bold" style={{ color: KINGDOM_COLORS_LIGHT[activeCaida.openCowries] }}>
                     {activeCaida.openCowries} Búzio(s) — {activeRulingKingdom.name}
                   </span>
                 </div>
@@ -2320,10 +2323,11 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
                       key={k.number}
                       type="button"
                       onClick={() => updateActiveCaida({ openCowries: k.number })}
-                      className={`py-1.5 px-2 rounded-xl text-center border text-[11px] font-mono transition-all cursor-pointer ${
+                      style={{ "--kcor": KINGDOM_COLORS[k.number], "--kcorl": KINGDOM_COLORS_LIGHT[k.number] } as React.CSSProperties}
+                      className={`kbtn py-1.5 px-2 rounded-xl text-center border text-[11px] font-mono transition-all cursor-pointer ${
                         activeCaida.openCowries === k.number
-                          ? 'bg-amber-500 text-black font-bold border-yellow-400'
-                          : 'bg-zinc-900 border-zinc-800 text-stone-400 hover:text-stone-200'
+                          ? 'sel font-bold'
+                          : 'bg-zinc-900 border-zinc-800 hover:text-stone-200'
                       }`}
                     >
                       {k.number}. {getKingdomShortName(k.name)}
@@ -2338,7 +2342,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
                   <span className="text-stone-300 font-semibold">
                     2. Tridente Único (Reino Alvo & Polaridade):
                   </span>
-                  <span className="font-mono text-purple-300 font-bold">
+                  <span className="font-mono font-bold" style={{ color: KINGDOM_COLORS_LIGHT[activeDirectionKingdom.number] }}>
                     {activeDirectionKingdom.name} •{' '}
                     <span
                       className={
@@ -2362,14 +2366,15 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
                         key={k.number}
                         type="button"
                         onClick={() => updateActiveCaida({ tridentDirection: k.number })}
-                        className={`py-1.5 px-2 rounded-xl text-center border text-[11px] font-mono transition-all cursor-pointer ${
+                      style={{ "--kcor": KINGDOM_COLORS[k.number], "--kcorl": KINGDOM_COLORS_LIGHT[k.number] } as React.CSSProperties}
+                        className={`kbtn py-1.5 px-2 rounded-xl text-center border text-[11px] font-mono transition-all cursor-pointer ${
                           activeCaida.tridentDirection === k.number
-                            ? 'bg-purple-600 text-white font-bold border-purple-400'
-                            : 'bg-zinc-900 border-zinc-800 text-stone-400 hover:text-stone-200'
+                            ? 'sel font-bold'
+                            : 'bg-zinc-900 border-zinc-800 hover:text-stone-200'
                         }`}
                         title={`${k.name} — ${kPol === 'pombagira' ? 'Esquerda e Abaixo (Feminino / Pombagira)' : 'Direita e Acima (Masculino / Exu)'}`}
                       >
-                        {k.number}. {getKingdomShortName(k.name)} {kPol === 'pombagira' ? '♀' : '♂'}
+                        {k.number}. {getKingdomShortName(k.name)} <span style={{ color: kPol === 'pombagira' ? '#ff8fb0' : '#ff7a3c', fontWeight: 700 }}>{kPol === 'pombagira' ? '♀' : '♂'}</span>
                       </button>
                     );
                   })}
