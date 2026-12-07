@@ -1,4 +1,5 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { calculateLunarState, calculatePlanetaryHours } from "../data/lunar_astro";
 
 const PHASES = [
   { name: "Lua Nova", illum: "0%", tip: "Tempo de plantar a intenção e guardar a semente no escuro.", side: "left", w: 100 },
@@ -12,10 +13,25 @@ const PHASES = [
 ] as const;
 
 export const Moon3D: React.FC = () => {
-  const [phase, setPhase] = useState(4);
+  const [now, setNow] = useState<Date>(() => new Date());
+  const [manual, setManual] = useState<number | null>(null);
   const [tilt, setTilt] = useState("perspective(720px) rotateY(0deg) rotateX(0deg)");
   const stageRef = useRef<HTMLDivElement>(null);
+
+  // Relógio da lua: atualiza sozinho (a cada 30s confere a data)
+  useEffect(() => {
+    const t = setInterval(() => setNow(new Date()), 30000);
+    return () => clearInterval(t);
+  }, []);
+
+  const calc = calculateLunarState(now);
+  const planetario = calculatePlanetaryHours(now);
+  const aoVivo = manual === null;
+  const phase = aoVivo ? calc.eightPhaseIndex : manual;
   const p = PHASES[phase];
+  const illumTxt = aoVivo ? `${calc.illuminationPercent}%` : p.illum;
+  const sombraLargura = aoVivo ? Math.round((1 - calc.illuminationPercent / 100) * 100) : p.w;
+  const sombraLado = aoVivo ? (calc.isWaxing ? "left" : "right") : p.side;
 
   const onMove = (e: React.MouseEvent) => {
     const el = stageRef.current;
@@ -27,17 +43,17 @@ export const Moon3D: React.FC = () => {
   };
 
   const shadowStyle: React.CSSProperties =
-    p.side === "left"
+    sombraLado === "left"
       ? {
           left: 0,
           right: "auto",
-          width: `${p.w}%`,
-          background: p.w >= 100 ? "#030303" : "linear-gradient(90deg,#030303 78%,transparent)",
+          width: `${sombraLargura}%`,
+          background: sombraLargura >= 99 ? "#030303" : "linear-gradient(90deg,#030303 78%,transparent)",
         }
       : {
           right: 0,
           left: "auto",
-          width: `${p.w}%`,
+          width: `${sombraLargura}%`,
           background: "linear-gradient(270deg,#030303 78%,transparent)",
         };
 
@@ -88,13 +104,16 @@ export const Moon3D: React.FC = () => {
         <p className="text-[11px] font-semibold uppercase tracking-[.4em] text-red-400">Observatório da casa</p>
         <h3 className="mt-3 font-serif text-2xl font-bold tracking-wide text-white">Magia Lunar &amp; Horas Planetárias</h3>
         <p className="mt-3 text-lg italic leading-relaxed text-stone-200">
-          {p.name} — iluminação {p.illum}. {p.tip}
+          {p.name} — iluminação {illumTxt}. {p.tip}
+        </p>
+        <p className="mt-2 font-mono text-xs uppercase tracking-widest text-stone-400">
+          {aoVivo ? `Lua de hoje · idade ${calc.synodicAgeDays} dias · atualiza sozinha` : "Fase escolhida por você"}
         </p>
         <div className="mt-6 flex flex-wrap gap-2">
           {PHASES.map((ph, i) => (
             <button
               key={ph.name}
-              onClick={() => setPhase(i)}
+              onClick={() => setManual(i)}
               className={`rounded-full border px-4 py-2 text-sm italic transition ${
                 i === phase
                   ? "border-red-400 bg-gradient-to-b from-red-700 to-red-900 text-white shadow-[0_0_18px_rgba(255,70,8,.4)]"
@@ -104,13 +123,22 @@ export const Moon3D: React.FC = () => {
               {ph.name.replace("Lua ", "")}
             </button>
           ))}
+          {manual !== null && (
+            <button
+              onClick={() => setManual(null)}
+              className="rounded-full border border-amber-400/70 bg-black/70 px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider text-amber-200 transition hover:bg-amber-950/60"
+            >
+              Ver a lua de hoje
+            </button>
+          )}
         </div>
         <div className="mt-5 flex flex-wrap gap-2 text-sm text-red-100">
           <span className="rounded-full border border-red-500/60 bg-red-950/60 px-4 py-2">
-            <b className="font-serif text-white">Hora Planetária</b> vigente agora
+            <b className="font-serif text-white">Hora Planetária vig. agora:</b> {planetario.currentSlot.meaning.symbol}{" "}
+            {planetario.currentSlot.planet} · {planetario.currentSlot.startHourFormatted}–{planetario.currentSlot.endHourFormatted}
           </span>
           <span className="rounded-full border border-red-500/60 bg-red-950/60 px-4 py-2">
-            <b className="font-serif text-white">24h</b> caldeias
+            <b className="font-serif text-white">Regente do dia:</b> {planetario.dayRuler}
           </span>
         </div>
       </div>
