@@ -828,19 +828,6 @@ export default function App() {
     tata: "/quimbanda_oracle_altar.jpg",
   };
 
-  const TAB_META: Record<string, { eyebrow: string; title: string; sub: string }> = {
-    book: { eyebrow: "Tratado completo", title: "O Livro dos 7 Reinos", sub: "Sete reinos e seus povos na íntegra — o tratado da casa, capítulo por capítulo." },
-    kingdoms: { eyebrow: "Território sagrado", title: "Os 7 Reinos", sub: "Cada reino, uma mata. Cada mata, um povo que guarda a casa." },
-    symbology: { eyebrow: "Pontos riscados", title: "Simbologia Sagrada", sub: "Os sinais que a casa risca na pemba e guarda na raiz." },
-    oracle: { eyebrow: "Jogo sagrado", title: "Oráculo das 7 Caídas", sub: "Sete portas na terra: do primeiro sinal à revelação da coroa." },
-    geomancy: { eyebrow: "Tabuleiro", title: "Geomancia", sub: "Os pontos da terra respondem no tabuleiro da casa." },
-    lunar: { eyebrow: "Observatório da casa", title: "Magia Lunar & Horas Planetárias", sub: "Fases da lua e horas caldeias — firmar trabalho no tempo certo." },
-    tupi: { eyebrow: "Língua da casa", title: "Dicionário Ritual", sub: "Tupi antigo, kimbundu e kikongo: a palavra com fundamento." },
-    herbs: { eyebrow: "Guia de Ka'a", title: "Ervas Sagradas", sub: "Folha pra cada demanda: banhos, defumações e firmezas." },
-    entities: { eyebrow: "Catálogo da casa", title: "Exus e Pombagiras", sub: "Guardiões de coroa e de frente dos 7 reinos." },
-    priesthood: { eyebrow: "Atendimento sacerdotal", title: "Consultas", sub: "Quem conduz o jogo e quem escuta a tua chegada." },
-    tata: { eyebrow: "Gabinete sacerdotal", title: "Área do Tata", sub: "Consultas, prontuário e o livro completo da casa." },
-  };
 
   return (
     <div id="quimbanda-app-root" className="min-h-screen bg-transparent text-stone-100 flex flex-col font-sans selection:bg-red-600/30 selection:text-white">
@@ -1143,17 +1130,6 @@ export default function App() {
 
       {/* Main Content Area */}
       <main id="quimbanda-main-view" className="flex-1 w-full max-w-7xl mx-auto px-4 py-8 z-10">
-        {activeTab !== "inicio" && TAB_META[activeTab] && (
-          <section className="tab-banner">
-            <img src={TAB_BG[activeTab] || TAB_BG.inicio} alt="" className="tab-banner-img" />
-            <div className="tab-banner-shade" />
-            <div className="tab-banner-inner">
-              <p className="tab-banner-eyebrow">{TAB_META[activeTab].eyebrow}</p>
-              <h2 className="tab-banner-title">{TAB_META[activeTab].title}</h2>
-              <p className="tab-banner-sub">{TAB_META[activeTab].sub}</p>
-            </div>
-          </section>
-        )}
         
         {/* NOVA PÁGINA INICIAL — migração visual Fase 1 (casca + home) */}
         {activeTab === "inicio" && (
@@ -1588,6 +1564,51 @@ export default function App() {
           
           return (
             <div id="tab-kingdoms" className="space-y-12">
+              {/* Layout novo: território sagrado + cards + detalhe do reino (dados reais) */}
+              <figure className="relative overflow-hidden rounded-2xl border border-red-500/40 shadow-2xl">
+                <img src="/reino_cemiterio.jpg" alt="" className="h-[340px] w-full object-cover" style={{ filter: "brightness(.65) sepia(.5) hue-rotate(-16deg) saturate(1.3) contrast(1.2)" }} />
+                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/70 to-transparent px-6 pb-5 pt-16 text-center font-serif text-sm uppercase tracking-[.3em] text-white" style={{ textShadow: "0 2px 12px #000" }}>
+                  Território Sagrado · Kalunga Pequena
+                </figcaption>
+              </figure>
+
+              <div className="grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-7">
+                {kingdomsData.map((k, idx) => (
+                  <button
+                    key={k.id}
+                    onClick={() => showKingdomDataDetails(k.id)}
+                    className={`group relative h-48 overflow-hidden rounded-lg border text-left shadow-xl ${k.id === activeKingdomDataId ? "border-red-400 shadow-[0_0_24px_rgba(255,60,0,.35)]" : "border-red-900/50"}`}
+                  >
+                    <img
+                      src={{ encruzilhada: "/reino_encruzilhada.jpg", cruzeiro: "/reino_cruzeiro.jpg", cruzeiros: "/reino_cruzeiro.jpg", matas: "/reino_matas.jpg", cemiterio: "/reino_cemiterio.jpg", almas: "/reino_almas.jpg", lira: "/reino_lira.jpg", praia: "/reino_aguas.jpg" }[k.id] || "/reino_almas.jpg"}
+                      alt=""
+                      className="absolute inset-0 h-full w-full object-cover brightness-[.65] sepia-[.3] transition duration-500 group-hover:scale-110 group-hover:brightness-90"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/70 to-transparent px-3 pb-3 pt-10 text-center">
+                      <span className="font-serif text-[11px] tracking-[.3em] text-red-400">{["I", "II", "III", "IV", "V", "VI", "VII"][idx] || ""}</span>
+                      <span className="block font-serif text-sm font-bold uppercase tracking-wide text-white">{k.name}</span>
+                    </div>
+                  </button>
+                ))}
+              </div>
+
+              {(() => {
+                const k = kingdomsData.find((x) => x.id === activeKingdomDataId) || kingdomsData[0];
+                return (
+                  <div className="rounded-2xl border border-red-500/40 bg-black/70 p-6 text-center shadow-2xl md:p-8" style={{ backdropFilter: "blur(4px)" }}>
+                    <p className="text-[11px] font-semibold uppercase tracking-[.45em] text-red-400">Reino selecionado</p>
+                    <h3 className="mt-3 font-serif text-2xl font-bold text-white md:text-3xl" style={{ textShadow: "0 3px 16px #000" }}>{k.name}</h3>
+                    <p className="mt-1 text-base italic text-stone-300">{k.subhead}</p>
+                    <p className="mx-auto mt-4 max-w-3xl text-base leading-relaxed text-stone-200">{k.fundamento}</p>
+                    <div className="mx-auto mt-5 grid max-w-3xl gap-2 text-left text-sm text-stone-200 md:text-base">
+                      <p><strong className="text-red-300">Princípio:</strong> {k.principle}</p>
+                      <p><strong className="text-red-300">Movimento:</strong> {k.movement}</p>
+                      <p><strong className="text-red-300">Guardiões:</strong> {k.rulersTradition.exu} · {k.rulersTradition.pombagira}</p>
+                    </div>
+                  </div>
+                );
+              })()}
+
               {/* Grand Cosmology Treaty Header */}
               <div className="bg-gradient-to-b from-zinc-900/90 via-zinc-950/90 to-black border border-amber-500/30 rounded-3xl p-6 sm:p-8 md:p-12 shadow-2xl backdrop-blur-md relative overflow-hidden space-y-8">
                 <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/5 rounded-full blur-3xl pointer-events-none" />
