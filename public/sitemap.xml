@@ -1,42 +1,50 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://oraculoquimbanda.vercel.app/</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://oraculoquimbanda.vercel.app/?secao=consultas-tata-andyra-rosa-kibolongonyo</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://oraculoquimbanda.vercel.app/?secao=oraculo-7-caidas-quimbanda</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://oraculoquimbanda.vercel.app/?secao=tratado-quimbanda-ypykuera</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://oraculoquimbanda.vercel.app/?secao=7-reinos-da-quimbanda</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://oraculoquimbanda.vercel.app/?secao=lua-astros-horas-planetarias-matriarcado</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://oraculoquimbanda.vercel.app/?secao=guia-ervas-banhos-quimbanda</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://oraculoquimbanda.vercel.app/?secao=entidades-exus-pombagiras</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
