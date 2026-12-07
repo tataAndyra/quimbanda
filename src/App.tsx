@@ -1133,7 +1133,7 @@ export default function App() {
                 />
                 <p className="mt-6 text-[12px] font-semibold uppercase tracking-[.5em] text-red-400">Família Ka'auna · Quimbanda Ypykuéra</p>
                 <h2 className="mt-3 font-serif text-4xl font-black leading-none text-white md:text-6xl" style={{ textShadow: "0 3px 0 #000, 0 6px 26px #000" }}>
-                  TRATADO QUIMBANDA
+                  QUIMBANDA
                   <span className="mt-2 block text-3xl tracking-[.14em] md:text-5xl" style={{ color: "transparent", WebkitTextStroke: "1.6px #fff" }}>YPYKUÉRA</span>
                 </h2>
                 <p className="mt-4 max-w-2xl text-lg italic leading-relaxed text-stone-200" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
