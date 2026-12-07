@@ -3,9 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import {
   Sparkles,
   ArrowRight,
-  Dices,
   Flame,
-  CheckCircle2,
   Compass,
   BookOpen,
   Search,
@@ -23,7 +21,6 @@ import {
   isCoinSpiritual,
   getKingdomCombinationByKeys,
   getMacumbaFundamentoForCast,
-  getKingdomShortName,
 } from '../data/oracle';
 import { kingdoms } from '../data/kingdoms';
 import { entities as allCatalogEntities } from '../data/entities';
@@ -32,6 +29,31 @@ import {
   generateCompleteCaidaExamination,
   CAIDA_FOUR_STATE_MATRIX,
 } from '../data/tataMasterCodex';
+import { getTataPrescriptionForCaida } from '../data/tataPrescriptions';
+import { KingdomCaidaBlockGrid } from './KingdomCaidaBlockGrid';
+
+const LOVE_STATUS_LENSES = [
+  {
+    label: 'Solteiro(a)',
+    guidance:
+      'A leitura descreve disponibilidade, padrões e abertura. Uma aproximação só se torna vínculo com tempo, reciprocidade e escolha mútua.',
+  },
+  {
+    label: 'Paquera ou conhecendo alguém',
+    guidance:
+      'Observe reciprocidade, clareza e coerência entre fala e atitude. Química, sozinha, não confirma compromisso.',
+  },
+  {
+    label: 'Namoro, união ou casamento',
+    guidance:
+      'Observe a presença, o cuidado, o diálogo e a troca real entre as duas pessoas.',
+  },
+  {
+    label: 'Separação, ex ou retorno',
+    guidance:
+      'Diferencie saudade e passado de intenção recíproca e mudança concreta.',
+  },
+] as const;
 
 export interface TataCaidaFullOracleCardProps {
   cast: CastResult;
@@ -39,12 +61,9 @@ export interface TataCaidaFullOracleCardProps {
   chosenEntityName?: string;
   customAncestralExu?: string;
   customAncestralPombagira?: string;
-  customQuestion?: string;
-  onCustomQuestionChange?: (question: string) => void;
   onSelectGuardian?: (entityName: string, entity?: AncestralEntity) => void;
   onUpdateAncestralExu?: (name: string) => void;
   onUpdateAncestralPombagira?: (name: string) => void;
-  onOpenStudyGuideForCaida?: (caidaId: number) => void;
 }
 
 export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = ({
@@ -53,12 +72,9 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
   chosenEntityName,
   customAncestralExu,
   customAncestralPombagira,
-  customQuestion,
-  onCustomQuestionChange,
   onSelectGuardian,
   onUpdateAncestralExu,
   onUpdateAncestralPombagira,
-  onOpenStudyGuideForCaida,
 }) => {
   const [entityFilter, setEntityFilter] = useState<'all' | 'exu' | 'pombagira'>('all');
   const [showFullCatalog, setShowFullCatalog] = useState<boolean>(false);
@@ -100,8 +116,8 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
       primaryKingdom: rulingKingdom.id,
       secondaryKingdoms: [directionKingdom.id],
       meaning: fallback?.meaning || `Guardião confirmado pelo Oráculo no ${rulingKingdom.name}`,
-      beverage: fallback?.beverage || 'Marafo de alambique consagrado',
-      smoke: fallback?.smoke || (defaultType === 'exu' ? 'Charuto de folha escura' : 'Cigarrilha de palha'),
+      beverage: fallback?.beverage || 'Cachaça',
+      smoke: fallback?.smoke || (defaultType === 'exu' ? 'Charuto' : 'Cigarrilha'),
       offerings: fallback?.offerings || `Padê tradicional de fundamento do ${rulingKingdom.name}`,
       herbs: fallback?.herbs || ['Arruda', 'Guiné', 'Aroeira'],
       description:
@@ -197,7 +213,7 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
     if (isPositive) {
       thematicGuidance = `${ancestralBase} Com Maioral Aberto (+), a linhagem ancestral e os Guardiões de Raiz (${exuRegente?.name || 'Exu'} e ${pombagiraRegente?.name || 'Pombagira'}) estão em plena aliança com a coroa do consulente na instância ${isSpiritual ? 'Sacerdotal e Mediúnica (Moeda Cara)' : 'Patrimonial e Familiar (Moeda Coroa)'}.`;
       actionRecommendation = `Assuma sua herança espiritual sem medo: sua intuição, sua força de comando e sua resistência vêm de quem caminhou antes de você. ${exuRegente?.ancestralRootRole ? `Papel de ${exuRegente.name} na sua coroa: ${exuRegente.ancestralRootRole}` : ''}`;
-      spiritualCounsel = `Firmeza de honra à Raiz Ancestral no ${rulingKingdom.name} (${exuRegente?.offerings || 'Vela, padê, bebida e fumo ritual'}). ${pombagiraRegente?.oracleVoice ? `Sentença de ${pombagiraRegente.name}: "${pombagiraRegente.oracleVoice}"` : ''}`;
+      spiritualCounsel = `Firmeza de honra à Raiz Ancestral no ${rulingKingdom.name} (${exuRegente?.offerings || 'Vela, padê, bebida e fumo'}). ${pombagiraRegente?.oracleVoice ? `Sentença de ${pombagiraRegente.name}: "${pombagiraRegente.oracleVoice}"` : ''}`;
     } else {
       thematicGuidance = `${ancestralBase} Com Maioral Fechado (−), a 7ª Caída aponta cobrança de fundamento, afastamento da própria raiz ou repetição da dívida de sangue ou cobrança dos antepassados não resolvidos (${isSpiritual ? 'chamado aos ancestrais ignorado ou quizila de raiz (Moeda Cara)' : 'padrão hereditário de perdas, conflitos ou escassez (Moeda Coroa)'}).`;
       actionRecommendation = `Interrompa imediatamente a repetição das dores dos seus antepassados. Reconcilie-se com sua história e dê lugar de honra à sua proteção espiritual. ${pombagiraRegente?.ancestralRootRole ? `Atuação de ${pombagiraRegente.name} na sua linhagem: ${pombagiraRegente.ancestralRootRole}` : ''}`;
@@ -215,10 +231,158 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
   const macumba = getMacumbaFundamentoForCast(normalizedCast, chosenEntityName);
   const totalExam = generateCompleteCaidaExamination(
     normalizedCast,
-    chosenEntityName,
-    customQuestion
+    chosenEntityName
+  );
+  const practicalTiming = getTataPrescriptionForCaida(
+    definition.id,
+    definition.title,
+    rulingKingdom.id,
+    rulingKingdom.name,
+    cast.maioral,
+    cast.polarity,
+    {
+      directionKingdomKey: directionKingdom.id,
+      directionKingdomName: directionKingdom.name,
+      coinFace: isSpiritual ? 'cara' : 'coroa',
+      chosenEntityName: totalExam.activeGuardian.name,
+    }
   );
   const fourStates = CAIDA_FOUR_STATE_MATRIX[definition.id] || CAIDA_FOUR_STATE_MATRIX[1];
+  const caidaItems = kingdomCaida?.items || [];
+  const fallbackForecasts: Partial<Record<number, { positive: string; negative: string }>> = {
+    1: {
+      positive:
+        'Com Maioral aberto, a escolha que hoje concentra sua energia tende a ganhar forma quando você define uma prioridade e conclui o que começou. Sustente o avanço sem dispersar força em caminhos incompatíveis.',
+      negative:
+        'Se indecisão e dispersão permanecerem, pendências podem se acumular e uma oportunidade perder o tempo certo. Reduza as opções e conclua um passo de cada vez para interromper esse ciclo.',
+    },
+    2: {
+      positive:
+        'Com reciprocidade, uma conversa franca tende a aproximar ou esclarecer o vínculo. Se palavras e atitudes não caminharem juntas, a relação pode ficar apenas na atração inicial.',
+      negative:
+        'Sem clareza e troca equilibrada, mal-entendidos tendem a se repetir e gerar afastamento. Observe atitudes concretas antes de insistir em promessas ou numa dinâmica que já causa desgaste.',
+    },
+    3: {
+      positive:
+        'Uma proposta, venda ou acordo pode evoluir quando preço, prazo e responsabilidades ficam claros. A iniciativa tende a trazer melhora gradual se houver planejamento e acompanhamento.',
+      negative:
+        'Se decisões financeiras forem tomadas sem conferir as condições, atrasos ou perdas podem crescer. Revise valores, prazos e compromissos antes de assumir novos custos.',
+    },
+    4: {
+      positive:
+        'Se os cuidados atuais forem mantidos, a tendência é preservar energia e atravessar a fase com mais equilíbrio. Observe o corpo e procure atendimento diante de sintomas persistentes.',
+      negative:
+        'Se os sinais de desgaste forem ignorados, o cansaço e o desequilíbrio podem aumentar. Priorize avaliação de saúde, descanso e redução da sobrecarga.',
+    },
+    5: {
+      positive:
+        'Com discrição e limites claros, a tendência é atravessar disputas sem ampliar o conflito e consolidar sua posição. Confirme acordos e avance com estratégia.',
+      negative:
+        'Se a tensão continuar sem limites, conflitos e prejuízos podem crescer. Confirme os fatos, proteja seus pertences e informações e procure apoio confiável.',
+    },
+    7: {
+      positive:
+        'Ao cuidar dos vínculos com sua história e manter os aprendizados que lhe fazem bem, a tendência é fortalecer o senso de pertencimento e interromper repetições antigas.',
+      negative:
+        'Se padrões familiares dolorosos forem ignorados, eles podem voltar a influenciar escolhas e relações. Reconheça o que se repete e busque apoio seguro para construir outra resposta.',
+    },
+    6: {
+      positive:
+        'Ao escolher uma rota e agir com constância, uma passagem ou mudança tende a se concretizar. A etapa nova ganha força quando as pendências anteriores são concluídas.',
+      negative:
+        'Se uma decisão continuar sendo adiada ou a mesma estratégia insistir em falhar, a barreira pode se repetir e atrasar a mudança. Revise o plano à luz dos fatos e escolha um próximo passo possível.',
+    },
+  };
+  const fallbackForecast = fallbackForecasts[definition.id];
+  const hasPositiveForecast = caidaItems.some(({ key }) =>
+    /^previsão positiva$/i.test(key.trim())
+  );
+  const hasNegativeForecast = caidaItems.some(({ key }) =>
+    /^previsão negativa$/i.test(key.trim())
+  );
+  const addedForecasts = fallbackForecast
+    ? [
+        ...(!hasPositiveForecast
+          ? [{ key: 'Previsão Positiva', value: fallbackForecast.positive }]
+          : []),
+        ...(!hasNegativeForecast
+          ? [{ key: 'Previsão Negativa', value: fallbackForecast.negative }]
+          : []),
+      ]
+    : [];
+  const displayedCaidaItems = [...caidaItems, ...addedForecasts];
+  const activeStateReading = isPositive
+    ? isSpiritual
+      ? fourStates.plusCara
+      : fourStates.plusCoroa
+    : isSpiritual
+      ? fourStates.minusCara
+      : fourStates.minusCoroa;
+  const activeCrossingReading = crossingTreaty
+    ? isPositive
+      ? crossingTreaty.positive
+      : crossingTreaty.tension
+    : '';
+  const activeGuardianObservation = caidaItems.find(({ key }) => {
+    const normalizedKey = key.toLowerCase();
+    if (definition.id === 1 && (normalizedKey.includes('núcleo') || normalizedKey.includes('personalidade'))) {
+      return true;
+    }
+
+    return isPositive
+      ? normalizedKey.includes('positivo') ||
+          normalizedKey.includes('maioral +') ||
+          normalizedKey.includes('vitória')
+      : normalizedKey.includes('negativo') ||
+          normalizedKey.includes('maioral −') ||
+          normalizedKey.includes('maioral -') ||
+          normalizedKey.includes('derrota');
+  })?.value || (isPositive ? kingdomCaida?.positive : kingdomCaida?.tension) || '';
+  const coinImpactNote =
+    !isPositive && isSpiritual
+      ? 'Este resultado pede limpeza energética e reforço da proteção. O sinal indica atenção espiritual, mas não confirma sozinho feitiço nem uma causa específica.'
+      : '';
+  const practicalTheme =
+    definition.id === 1
+      ? 'sua energia e seu estado atual'
+      : definition.id === 2
+        ? 'seus vínculos afetivos'
+        : definition.id === 3
+          ? 'sua vida profissional e financeira'
+          : definition.id === 4
+            ? 'sua saúde e seu equilíbrio espiritual'
+            : definition.id === 5
+              ? 'sua proteção e suas disputas'
+              : definition.id === 6
+                ? 'seus caminhos e escolhas'
+                : 'sua raiz ancestral';
+  const practicalAction =
+    definition.id === 1
+          ? isPositive
+            ? isSpiritual
+                ? 'Fortaleça sua energia e use a sensibilidade para perceber o que precisa de atenção.'
+                : 'Escolha uma prioridade, organize seus passos e conclua uma tarefa antes de abrir outra.'
+            : isSpiritual
+                ? 'Faça limpeza energética, reforce a proteção e estabilize o descanso e a rotina. O alerta não confirma sozinho feitiço ou uma causa específica.'
+                : 'Reduza a dispersão, organize as pendências e conclua uma tarefa antes de assumir novos compromissos.'
+          : isPositive
+            ? isSpiritual
+              ? `Fortaleça e proteja a energia que sustenta ${practicalTheme}.`
+              : `Aproveite a abertura com uma ação concreta em ${practicalTheme} e acompanhe o resultado.`
+            : isSpiritual
+              ? `Faça limpeza energética e reforce a proteção de ${practicalTheme}. O alerta pede cuidado, mas não confirma sozinho feitiço ou uma causa específica.`
+              : `Corrija primeiro o ponto prático que está travando ${practicalTheme}; evite assumir novos compromissos antes de esclarecer perdas ou atrasos.`;
+  const guardianAdvice = caidaItems.find(({ key }) =>
+      ['conselho', 'como vencer', 'o que pode mudar'].some((label) =>
+        key.toLowerCase().includes(label)
+      )
+    )?.value || '';
+  const practicalDays = practicalTiming.diaDaSemana
+    .split('•')[0]
+    .replace(/\s*\([^)]*\)/g, '')
+    .trim();
+  const practicalMoon =
+    practicalTiming.faseDaLua.match(/^[^(:]+/)?.[0].trim() || practicalTiming.faseDaLua;
   const allEntities = showFullCatalog
     ? allCatalogEntities
     : entityResult.allCrossingEntities || [];
@@ -252,564 +416,190 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <span className="text-[10px] font-mono uppercase bg-amber-950 text-amber-300 px-2.5 py-0.5 rounded border border-amber-800/60 font-bold">
-              Tratado Oracular Completo • Etapa {definition.id} de 7
+              Caída {definition.id} de 7
             </span>
             <h3 className="text-xl md:text-2xl font-bold font-serif text-transparent bg-clip-text bg-gradient-to-r from-amber-200 to-amber-500">
               {definition.title}
             </h3>
-          </div>
-          <p className="text-stone-400 text-xs md:text-sm">{definition.description}</p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <div className="px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 flex items-center gap-2">
-            <Dices className="w-4 h-4 text-amber-500" />
-            <span className="text-amber-500 font-bold font-mono text-xs">
-              {cast.openCowries} Abertos ({getKingdomShortName(rulingKingdom.name)})
-            </span>
-          </div>
-          <div
-            className={`px-3 py-1 rounded-full border flex items-center gap-2 ${
-              isPositive
-                ? 'bg-emerald-950/30 border-emerald-900/50'
-                : 'bg-red-950/30 border-red-900/50'
-            }`}
-          >
-            {isPositive ? (
-              <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-            ) : (
-              <Flame className="w-4 h-4 text-red-500" />
-            )}
-            <span
-              className={`font-bold font-mono text-xs ${
-                isPositive ? 'text-emerald-500' : 'text-red-500'
-              }`}
-            >
-              Búzio Negro: {isPositive ? 'Maioral (+) Aberto' : 'Maioral (−) Fechado'}
-            </span>
-          </div>
-          <div className="px-3 py-1 rounded-full bg-purple-950/40 border border-purple-800/50 flex items-center gap-1.5 text-purple-300 font-mono text-xs">
-            <span>{isSpiritual ? 'Moeda: Cara (Espiritual)' : 'Moeda: Coroa (Material)'}</span>
           </div>
         </div>
       </div>
 
       {/* Dynamic Interpretation Blocks */}
       <div className="space-y-4">
-        {/* EXAME TOTAL CIRÚRGICO DA CAÍDA OU PERGUNTA FEITA AO JOGO */}
-        <div
-          className={`p-4 md:p-5 rounded-2xl border space-y-4 shadow-xl ${
+        <section
+          className={`rounded-2xl border p-4 md:p-5 space-y-4 ${
             isPositive
-              ? 'bg-gradient-to-br from-emerald-950/30 via-black to-zinc-950 border-emerald-700/50'
-              : 'bg-gradient-to-br from-red-950/35 via-black to-zinc-950 border-red-700/50'
+              ? 'bg-emerald-950/20 border-emerald-700/40'
+              : 'bg-red-950/20 border-red-700/40'
           }`}
         >
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-zinc-800/80 pb-3">
+          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-zinc-800/80 pb-3">
             <div>
-              <span className="text-[10px] font-mono uppercase tracking-widest text-amber-400 font-bold block">
-                Exame Total de Jogo • Anatomia Cirúrgica da {definition.title}
+              <span className="text-[10px] font-mono uppercase tracking-widest text-amber-400 font-bold">
+                Leitura integrada do jogo
               </span>
-              <h4 className="text-base md:text-lg font-serif font-bold text-stone-100 mt-0.5">
-                {totalExam.stateLabel}
-              </h4>
-            </div>
-            <span
-              className={`px-3 py-1 rounded-lg text-xs font-mono font-bold uppercase border shrink-0 ${
-                isPositive
-                  ? 'bg-emerald-950/90 text-emerald-200 border-emerald-600/60'
-                  : 'bg-red-950/90 text-red-200 border-red-600/60'
-              }`}
-            >
-              Estado Ativo: {totalExam.stateCode} ({isPositive ? 'Caminho Aberto' : 'Corte Exigido'})
-            </span>
-          </div>
-
-          {/* Campo de Pergunta Específica feita a esta Caída */}
-          {onCustomQuestionChange && (
-            <div className="bg-black/80 p-3 rounded-xl border border-zinc-800/80 space-y-1.5">
-              <label className="text-[10px] font-mono uppercase tracking-wider text-amber-400 font-bold block">
-                Pergunta Específica Feita a Esta Caída (Opcional — deixe em branco para leitura do setor padrão):
-              </label>
-              <input
-                type="text"
-                value={customQuestion || ''}
-                onChange={(e) => onCustomQuestionChange(e.target.value)}
-                placeholder={`Ex.: Pergunta direta cravada na ${definition.title}...`}
-                className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2 text-xs text-stone-100 placeholder-stone-500 focus:outline-none focus:border-amber-500/60"
-              />
-            </div>
-          )}
-
-          {/* Veredito Direto na Lata */}
-          <div className="bg-black/90 p-4 rounded-xl border border-amber-500/30 space-y-1.5">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-amber-400 font-bold block">
-              1. Sentença Direta da Mesa ({totalExam.stateCode}):
-            </span>
-            <p className="text-xs md:text-sm text-stone-100 font-serif leading-relaxed font-medium">
-              {totalExam.vereditoDireto}
-            </p>
-          </div>
-
-          {/* Matriz dos 4 Estados Cirúrgicos da Caída (Maioral × Moeda) */}
-          <div className="space-y-2">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-stone-400 font-bold block">
-              2. Os 4 Estados Cirúrgicos Desta Caída (Comparativo Maioral × Moeda):
-            </span>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
-              <div
-                className={`p-3 rounded-xl border transition-all ${
-                  isPositive && isSpiritual
-                    ? 'bg-emerald-950/60 border-emerald-400 text-emerald-100 ring-1 ring-emerald-400/50 shadow-md'
-                    : 'bg-zinc-950/60 border-zinc-800/80 text-stone-400 opacity-65'
-                }`}
-              >
-                <div className="flex items-center justify-between mb-1">
-                  <strong className="font-mono uppercase text-[10px] text-emerald-300">
-                    + CARA (Maioral + • Espiritual / Ku-Mpemba)
-                  </strong>
-                  {isPositive && isSpiritual && (
-                    <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-400 text-slate-950 font-bold uppercase">
-                      Cravado na Mesa
-                    </span>
-                  )}
-                </div>
-                <p className="leading-relaxed">{fourStates.plusCara}</p>
-              </div>
-
-              <div
-                className={`p-3 rounded-xl border transition-all ${
-                  isPositive && !isSpiritual
-                    ? 'bg-emerald-950/60 border-amber-400 text-amber-100 ring-1 ring-amber-400/50 shadow-md'
-                    : 'bg-zinc-950/60 border-zinc-800/80 text-stone-400 opacity-65'
-                }`}
-              >
-                <div className="flex items-center justify-between mb-1">
-                  <strong className="font-mono uppercase text-[10px] text-amber-300">
-                    + COROA (Maioral + • Material / Ku-Nseke)
-                  </strong>
-                  {isPositive && !isSpiritual && (
-                    <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 font-bold uppercase">
-                      Cravado na Mesa
-                    </span>
-                  )}
-                </div>
-                <p className="leading-relaxed">{fourStates.plusCoroa}</p>
-              </div>
-
-              <div
-                className={`p-3 rounded-xl border transition-all ${
-                  !isPositive && isSpiritual
-                    ? 'bg-red-950/60 border-purple-400 text-purple-100 ring-1 ring-purple-400/50 shadow-md'
-                    : 'bg-zinc-950/60 border-zinc-800/80 text-stone-400 opacity-65'
-                }`}
-              >
-                <div className="flex items-center justify-between mb-1">
-                  <strong className="font-mono uppercase text-[10px] text-purple-300">
-                    − CARA (Maioral − • Demanda Espiritual / Ku-Mpemba)
-                  </strong>
-                  {!isPositive && isSpiritual && (
-                    <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-purple-400 text-slate-950 font-bold uppercase">
-                      Cravado na Mesa
-                    </span>
-                  )}
-                </div>
-                <p className="leading-relaxed">{fourStates.minusCara}</p>
-              </div>
-
-              <div
-                className={`p-3 rounded-xl border transition-all ${
-                  !isPositive && !isSpiritual
-                    ? 'bg-red-950/60 border-red-400 text-red-100 ring-1 ring-red-400/50 shadow-md'
-                    : 'bg-zinc-950/60 border-zinc-800/80 text-stone-400 opacity-65'
-                }`}
-              >
-                <div className="flex items-center justify-between mb-1">
-                  <strong className="font-mono uppercase text-[10px] text-red-300">
-                    − COROA (Maioral − • Conduta / Material / Ku-Nseke)
-                  </strong>
-                  {!isPositive && !isSpiritual && (
-                    <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-red-400 text-slate-950 font-bold uppercase">
-                      Cravado na Mesa
-                    </span>
-                  )}
-                </div>
-                <p className="leading-relaxed">{fourStates.minusCoroa}</p>
-              </div>
-            </div>
-          </div>
-
-          {/* Anatomia da Causa & Selos Gráficos Ypykuéra + Tempo Astromágico */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-            <div className="bg-black/80 p-3.5 rounded-xl border border-zinc-800 space-y-1.5">
-              <strong className="text-[10px] font-mono uppercase text-amber-400 block">
-                3. Anatomia da Raiz & Movimento no Tabuleiro:
-              </strong>
-              <p className="text-stone-200 leading-relaxed">{totalExam.anatomiaDaCausa}</p>
-              <p className="text-stone-300 leading-relaxed pt-1 border-t border-zinc-900">
-                {totalExam.movimentoDoTabuleiro}
+              <p className="text-sm text-stone-200 mt-1">
+                {cast.openCowries} búzios abertos • {rulingKingdom.name} → {directionKingdom.name}
               </p>
             </div>
-
-            <div className="bg-black/80 p-3.5 rounded-xl border border-zinc-800 space-y-1.5">
-              <strong className="text-[10px] font-mono uppercase text-amber-400 block">
-                4. Guardião Ativo & Geometria do Tridente ({totalExam.tridentGeometry.name}):
-              </strong>
-              <p className="text-stone-200 leading-relaxed">
-                <strong className="text-amber-300">{totalExam.activeGuardian.name}:</strong>{' '}
-                {totalExam.activeGuardian.archetypeOrRoot}
-              </p>
-              <p className="text-amber-200/90 font-serif italic pt-1 border-t border-zinc-900">
-                Sentença: "{totalExam.activeGuardian.oracleVoice}"
-              </p>
-            </div>
-
-            <div className="bg-zinc-950/90 p-3.5 rounded-xl border border-amber-800/40 space-y-1.5">
-              <strong className="text-[10px] font-mono uppercase text-amber-400 block">
-                5. Selos Gráficos Ypykuéra Desta Operação (Para Riscar / Firmar):
-              </strong>
-              <p className="text-stone-200 leading-relaxed">
-                <strong className="text-amber-300">
-                  Selo Principal — {totalExam.ypykueraSeal.name} (Nº {totalExam.ypykueraSeal.number}):
-                </strong>{' '}
-                {totalExam.ypykueraSeal.tupiEtymology} • {totalExam.ypykueraSeal.ritualApplication}
-              </p>
-              <p className="text-stone-300 leading-relaxed">
-                <strong className="text-amber-300">
-                  Selo Temático da Caída — {totalExam.secondarySeal.name}:
-                </strong>{' '}
-                {totalExam.secondarySeal.subtitle}
-              </p>
-              <p className="text-[11px] font-serif italic text-amber-200 pt-1 border-t border-zinc-900">
-                Reza de Ignição do Selo: "{totalExam.ypykueraSeal.invocationMantra}"
-              </p>
-            </div>
-
-            <div className="bg-zinc-950/90 p-3.5 rounded-xl border border-purple-800/40 space-y-1.5">
-              <strong className="text-[10px] font-mono uppercase text-purple-300 block">
-                6. Tempo Astromágico Exato (Astro, Dia, Lua, Velas & Resinas):
-              </strong>
-              <p className="text-stone-200 leading-relaxed">
-                <strong className="text-purple-200">Dia & Astro:</strong>{' '}
-                {totalExam.astroLunarTiming.planetaryDay} ({totalExam.astroLunarTiming.planetName} —{' '}
-                {totalExam.astroLunarTiming.tupiStarName})
-              </p>
-              <p className="text-stone-200 leading-relaxed">
-                <strong className="text-purple-200">Velas & Defumação do Astro:</strong> Velas:{' '}
-                {totalExam.astroLunarTiming.candleColors} • Incensos/Resinas:{' '}
-                {totalExam.astroLunarTiming.incenseAndResins}
-              </p>
-              <p className="text-stone-300 leading-relaxed pt-1 border-t border-zinc-900">
-                <strong className="text-amber-300">Fase Lunar Ideal:</strong>{' '}
-                {totalExam.astroLunarTiming.lunarPhaseName} ({totalExam.astroLunarTiming.bantuConcept}
-                ) — {totalExam.astroLunarTiming.lunarSecret}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Tratado da Caída no Reino */}
-        <div className="bg-zinc-900/40 p-4 rounded-xl border border-zinc-800/50 space-y-3">
-          <div className="flex items-center justify-between border-b border-zinc-800 pb-2">
-            <h4 className="text-xs font-mono uppercase tracking-wider text-amber-400 font-bold">
-              {primaryInsightTitle}
-            </h4>
-            {onOpenStudyGuideForCaida && (
-              <button
-                type="button"
-                onClick={() => onOpenStudyGuideForCaida(definition.id)}
-                className="text-[11px] text-amber-400 hover:text-amber-300 font-serif flex items-center gap-1 transition-colors cursor-pointer"
-                title="Abrir compêndio didático desta caída"
-              >
-                <BookOpen className="w-3.5 h-3.5" />
-                <span>Abrir no Estudo das 7 Caídas</span>
-              </button>
-            )}
-          </div>
-
-          {kingdomCaida && kingdomCaida.items ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-1">
-              {kingdomCaida.items.map((item, i) => {
-                let colorClass = 'text-stone-300 border-zinc-800';
-                let isCurrentActive = false;
-
-                if (
-                  item.key.includes('Positivo') ||
-                  item.key.includes('Maioral +') ||
-                  item.key.includes('Vitória')
-                ) {
-                  colorClass = isPositive
-                    ? 'text-emerald-300 border-emerald-500/60 bg-emerald-950/40'
-                    : 'text-stone-400 border-zinc-800 opacity-60';
-                  if (isPositive) isCurrentActive = true;
-                } else if (
-                  item.key.includes('Negativo') ||
-                  item.key.includes('Maioral −') ||
-                  item.key.includes('Maioral -') ||
-                  item.key.includes('Derrota')
-                ) {
-                  colorClass = !isPositive
-                    ? 'text-red-300 border-red-500/60 bg-red-950/40'
-                    : 'text-stone-400 border-zinc-800 opacity-60';
-                  if (!isPositive) isCurrentActive = true;
-                } else if (item.key.includes('Cara')) {
-                  colorClass = isSpiritual
-                    ? 'text-purple-300 border-purple-500/60 bg-purple-950/40'
-                    : 'text-stone-400 border-zinc-800 opacity-60';
-                  if (isSpiritual) isCurrentActive = true;
-                } else if (item.key.includes('Coroa')) {
-                  colorClass = !isSpiritual
-                    ? 'text-amber-300 border-amber-500/60 bg-amber-950/40'
-                    : 'text-stone-400 border-zinc-800 opacity-60';
-                  if (!isSpiritual) isCurrentActive = true;
-                } else if (item.key.includes('Conselho') || item.key.includes('Como vencer')) {
-                  colorClass = 'text-sky-300 border-sky-800/60 bg-sky-950/30';
-                } else if (item.key.includes('Núcleo')) {
-                  colorClass = 'text-stone-100 border-zinc-700 bg-zinc-900/60 md:col-span-2';
-                }
-
-                return (
-                  <div
-                    key={i}
-                    className={`text-xs md:text-sm font-sans p-2.5 rounded-xl border flex flex-col justify-between gap-1 transition-all ${colorClass} ${
-                      isCurrentActive ? 'ring-1 ring-amber-500/50 shadow-sm' : ''
-                    }`}
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="uppercase text-[10px] md:text-[11px] tracking-wider font-bold">
-                        {item.key}
-                      </span>
-                      {isCurrentActive && (
-                        <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-amber-500 text-slate-950 font-bold uppercase">
-                          Ativo na Mesa
-                        </span>
-                      )}
-                    </div>
-                    <span className="leading-relaxed">{item.value}</span>
-                  </div>
-                );
-              })}
-            </div>
-          ) : null}
-        </div>
-
-        {/* TRATADO DO CRUZAMENTO DE REINOS (ORIGEM × TRIDENTE) */}
-        {crossingTreaty && (
-          <div className="bg-gradient-to-r from-zinc-950 via-black to-zinc-950 p-4 rounded-xl border border-amber-900/40 space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-900 pb-2">
-              <div className="flex items-center gap-2">
-                <Compass className="w-4 h-4 text-amber-400 shrink-0" />
-                <span className="text-xs font-mono uppercase tracking-wider text-amber-300 font-bold">
-                  Alquimia do Cruzamento: {crossingTreaty.title}
-                </span>
-              </div>
-              <span className="text-[10px] font-mono px-2.5 py-0.5 rounded bg-amber-950/80 text-amber-200 border border-amber-700/50 font-semibold">
-                {crossingTreaty.formula}
-              </span>
-            </div>
-
-            <p className="text-xs md:text-sm text-stone-300 leading-relaxed">
-              {crossingTreaty.summary}
-            </p>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
-              <div
-                className={`p-3 rounded-xl border ${
+            <div className="flex flex-wrap gap-2">
+              <span
+                className={`rounded-full border px-3 py-1 text-[11px] font-mono font-bold ${
                   isPositive
-                    ? 'bg-emerald-950/30 border-emerald-700/50 text-emerald-200'
-                    : 'bg-red-950/30 border-red-800/50 text-red-200'
+                    ? 'bg-emerald-950 text-emerald-200 border-emerald-700'
+                    : 'bg-red-950 text-red-200 border-red-700'
                 }`}
               >
-                <strong className="font-mono uppercase text-[10px] block mb-1 tracking-wider">
-                  {isPositive
-                    ? '✦ Polo Luminoso Ativo no Cruzamento:'
-                    : '⚠ Tensão & Sombra Ativa no Cruzamento:'}
-                </strong>
-                <span className="leading-relaxed">
-                  {isPositive ? crossingTreaty.positive : crossingTreaty.tension}
-                </span>
-              </div>
+                Maioral {isPositive ? '(+) aberto' : '(−) fechado'}
+              </span>
+              <span className="rounded-full border border-purple-800 bg-purple-950/50 px-3 py-1 text-[11px] font-mono text-purple-200">
+                Moeda {isSpiritual ? 'Cara · Ku-Mpemba' : 'Coroa · Ku-Nseke'}
+              </span>
+              <span className="rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1 text-[11px] font-mono text-stone-200">
+                {totalExam.tridentGeometry.polarity}
+              </span>
+            </div>
+          </div>
 
-              {definition.id === 1 && crossingTreaty.personalityImpact ? (
-                <div className="p-3 rounded-xl border bg-amber-950/20 border-amber-800/40 text-amber-100">
-                  <strong className="font-mono uppercase text-[10px] text-amber-400 block mb-1 tracking-wider">
-                    ✦ Impacto na Personalidade & Psique:
-                  </strong>
-                  <span className="leading-relaxed">{crossingTreaty.personalityImpact}</span>
-                </div>
-              ) : definition.id === 7 && crossingTreaty.ancestralImpact ? (
-                <div className="p-3 rounded-xl border bg-purple-950/25 border-purple-800/50 text-purple-100">
-                  <strong className="font-mono uppercase text-[10px] text-purple-300 block mb-1 tracking-wider">
-                    👑 Herança Ancestral & Raiz de Coroa no Cruzamento:
-                  </strong>
-                  <span className="leading-relaxed">{crossingTreaty.ancestralImpact}</span>
-                </div>
-              ) : (
-                <div className="p-3 rounded-xl border bg-zinc-900/60 border-zinc-800 text-stone-300">
-                  <strong className="font-mono uppercase text-[10px] text-amber-400 block mb-1 tracking-wider">
-                    ✦ Reflexo Específico ({definition.theme}):
-                  </strong>
-                  <span className="leading-relaxed">
-                    {definition.id === 2
-                      ? crossingTreaty.love
-                      : definition.id === 3
-                      ? crossingTreaty.financial
-                      : crossingTreaty.spiritual}
-                  </span>
+          <div className="space-y-5 divide-y divide-zinc-800/80">
+            <section className="space-y-3">
+              <h4 className="text-base md:text-lg font-bold text-amber-300">
+                1. Blocos da caída
+              </h4>
+              <p className="text-sm md:text-base text-stone-100 leading-relaxed">
+                <strong className="text-amber-200">Síntese desta combinação:</strong>{' '}
+                {activeStateReading || totalExam.vereditoDireto}
+              </p>
+              <KingdomCaidaBlockGrid
+                items={displayedCaidaItems}
+                isPositive={isPositive}
+                isSpiritual={isSpiritual}
+              />
+              {coinImpactNote && (
+                <p className="text-sm text-stone-300 leading-relaxed">{coinImpactNote}</p>
+              )}
+              {definition.id === 2 && (
+                <div className="space-y-2 border-t border-zinc-800/80 pt-3">
+                  <h5 className="text-sm font-bold uppercase tracking-wide text-rose-300">
+                    Aplicação conforme o momento afetivo
+                  </h5>
+                  <div className="grid gap-2 sm:grid-cols-2">
+                    {LOVE_STATUS_LENSES.map((lens) => (
+                      <article
+                        key={lens.label}
+                        className="rounded-lg border border-zinc-800 bg-black/40 p-3"
+                      >
+                        <h6 className="text-sm font-bold text-rose-200">{lens.label}</h6>
+                        <p className="mt-1 text-sm leading-relaxed text-stone-300">
+                          {lens.guidance}
+                        </p>
+                      </article>
+                    ))}
+                  </div>
                 </div>
               )}
-            </div>
-          </div>
-        )}
+            </section>
 
-        {/* SÍNTESE DO TEMA DA CAÍDA E ORIENTAÇÕES PRÁTICAS */}
-        <div className="bg-black/90 p-4 rounded-xl border border-zinc-800/90 space-y-2">
-          <span className="text-xs uppercase font-mono text-amber-400 font-bold block">
-            Diagnóstico Oracular do Tema ({definition.theme}):
-          </span>
-          <p className="text-xs md:text-sm text-stone-200 font-serif leading-relaxed italic border-l-2 border-amber-500/60 pl-3">
-            "{thematicGuidance}"
-          </p>
-        </div>
+            {crossingTreaty && (
+              <section className="space-y-2 pt-5">
+                <h4 className="text-base md:text-lg font-bold text-amber-300">
+                  2. Significado do cruzamento
+                </h4>
+                <p className="text-sm text-stone-200 leading-relaxed">
+                  <strong className="text-amber-200">{crossingTreaty.title}</strong>
+                  {` · ${rulingKingdom.name} → ${directionKingdom.name}`}
+                  {crossingTreaty.formula ? ` · ${crossingTreaty.formula}` : ''}
+                </p>
+                <p className="text-sm md:text-base text-stone-300 leading-relaxed">
+                  {crossingTreaty.summary}
+                </p>
+                {activeCrossingReading && (
+                  <p className="text-sm md:text-base text-stone-200 leading-relaxed">
+                    <strong className="text-amber-200">
+                      {isPositive ? 'Com Maioral positivo:' : 'Com Maioral negativo:'}
+                    </strong>{' '}
+                    {activeCrossingReading}
+                  </p>
+                )}
+              </section>
+            )}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
-          <div className="bg-black/80 p-3.5 rounded-xl border border-zinc-900 space-y-1">
-            <strong className="text-xs uppercase font-mono text-emerald-400 block font-bold">
-              Ação Prática no Material:
-            </strong>
-            <p className="text-xs md:text-sm text-stone-300 leading-relaxed">
-              {actionRecommendation}
-            </p>
-          </div>
-
-          <div className="bg-black/80 p-3.5 rounded-xl border border-zinc-900 space-y-1">
-            <strong className="text-xs uppercase font-mono text-red-400 block font-bold">
-              Prescrição Espiritual & Firmatura:
-            </strong>
-            <p className="text-xs md:text-sm text-stone-300 leading-relaxed">{spiritualCounsel}</p>
-          </div>
-        </div>
-
-        {/* CHAVE TÉCNICA E REINOS DO TABULEIRO */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="bg-black rounded-2xl p-4 border border-zinc-900 space-y-2">
-            <h4 className="text-[11px] uppercase tracking-wider text-amber-500 font-mono font-bold">
-              Cruzamento no Tabuleiro
-            </h4>
-            <ul className="space-y-1.5 text-xs text-stone-300">
-              <li className="flex justify-between items-center border-b border-zinc-900/60 pb-1">
-                <span className="text-stone-400">Reino dos Búzios (Origem):</span>
-                <span className="text-red-400 font-bold">
-                  {rulingKingdom.name} ({cast.openCowries})
-                </span>
-              </li>
-              <li className="flex justify-between items-center border-b border-zinc-900/60 pb-1">
-                <span className="text-stone-400">Tridente Aponta (Alvo):</span>
-                <span className="text-blue-400 font-bold">
-                  {directionKingdom.name} (Reino {cast.tridentDirection})
-                </span>
-              </li>
-            </ul>
-          </div>
-
-          <div className="bg-black rounded-2xl p-4 border border-zinc-900 space-y-1 flex flex-col justify-between">
-            <h4 className="text-[11px] uppercase tracking-wider text-amber-500 font-mono font-bold">
-              Chave de Fundamento
-            </h4>
-            <div className="my-auto">
-              <p className="text-base font-serif text-amber-300 font-bold">
-                {rulingKingdom.name} <ArrowRight className="inline w-3.5 h-3.5 text-stone-500" />{' '}
-                {directionKingdom.name}
-              </p>
-              <p className="text-xs italic text-stone-400 font-serif">
-                "{rulingKingdom.keyPhrase}"
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* FUNDAMENTO PRÁTICO DE FEITIÇARIA, FIRMEZA & MACUMBA DESTA CAÍDA */}
-        <div
-          className={`rounded-2xl p-5 border space-y-4 shadow-xl ${
-            isPositive
-              ? 'bg-gradient-to-br from-emerald-950/30 via-black to-zinc-950 border-emerald-800/50'
-              : 'bg-gradient-to-br from-rose-950/40 via-black to-zinc-950 border-rose-800/60'
-          }`}
-        >
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-zinc-800/80 pb-3">
-            <div>
-              <span
-                className={`text-[10px] font-mono uppercase tracking-widest font-bold block ${
-                  isPositive ? 'text-emerald-400' : 'text-rose-400'
-                }`}
-              >
-                {macumba.tipoOperacao}
-              </span>
-              <h4 className="text-sm md:text-base font-serif font-bold text-amber-300 mt-0.5">
-                {macumba.subtituloOperacao}
+            <section className="space-y-2 pt-5">
+              <h4 className="text-base md:text-lg font-bold text-amber-300">
+                3. Visão do guardião para o Tata
               </h4>
-            </div>
-            <span
-              className={`text-[10px] font-mono uppercase px-2.5 py-1 rounded-lg border font-bold shrink-0 ${
-                isPositive
-                  ? 'bg-emerald-950/80 text-emerald-200 border-emerald-700/60'
-                  : 'bg-rose-950/80 text-rose-200 border-rose-700/60'
-              }`}
-            >
-              {isPositive ? 'Firmeza / Sustentação (+)' : 'Macumba de Corte / Descarrego (−)'}
-            </span>
+              <p className="text-base text-stone-200">
+                <strong className="text-amber-200">{totalExam.activeGuardian.name}</strong>
+                {totalExam.activeGuardian.archetypeOrRoot
+                  ? ` · ${totalExam.activeGuardian.archetypeOrRoot}`
+                  : ''}
+              </p>
+              <p className="text-sm md:text-base text-stone-200 leading-relaxed">
+                <strong className="text-amber-200">O que vê:</strong>{' '}
+                {activeGuardianObservation}
+              </p>
+              {guardianAdvice && (
+                <p className="text-sm md:text-base text-stone-200 leading-relaxed">
+                  <strong className="text-emerald-300">Conselho:</strong> {guardianAdvice}
+                </p>
+              )}
+              {totalExam.activeGuardian.oracleVoice && (
+                <blockquote className="border-l-2 border-amber-500/60 pl-3 text-base text-amber-100 italic leading-relaxed">
+                  Frase de força: “{totalExam.activeGuardian.oracleVoice}”
+                </blockquote>
+              )}
+            </section>
+
+            <section className="space-y-3 pt-5">
+              <h4 className="text-base md:text-lg font-bold text-amber-300">4. Direção prática desta caída</h4>
+              <p className="text-base text-stone-200">
+                <strong className="text-amber-200">Ação:</strong> {practicalAction}
+              </p>
+              <p className="text-base text-stone-200 leading-relaxed">
+                <strong className="text-amber-200">Ponto de força:</strong> {macumba.localDeEntrega}
+              </p>
+              <p className="text-sm text-stone-200 leading-relaxed">
+                <strong className="text-purple-200">Quando:</strong>{' '}
+                {practicalDays} · {practicalMoon}
+              </p>
+              {macumba.ervasRecommendadas.length > 0 && (
+                <p className="text-sm text-stone-200 leading-relaxed">
+                  <strong className="text-emerald-300">Ervas do fundamento:</strong>{' '}
+                  {macumba.ervasRecommendadas.join(', ')}
+                </p>
+              )}
+              <p className="text-sm text-stone-200 leading-relaxed">
+                <strong className="text-emerald-300">Banho e defumação:</strong>{' '}
+                {macumba.banhoEDefumacao}
+              </p>
+            </section>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-            <div className="bg-black/90 p-3.5 rounded-xl border border-zinc-900 space-y-1">
-              <strong className="text-[10px] font-mono uppercase text-amber-400 block">
-                1. Ponto de Força & Local de Entrega:
-              </strong>
-              <p className="text-stone-200 leading-relaxed">{macumba.localDeEntrega}</p>
-            </div>
-
-            <div className="bg-black/90 p-3.5 rounded-xl border border-zinc-900 space-y-1">
-              <strong className="text-[10px] font-mono uppercase text-amber-400 block">
-                2. Toque do Cruzamento ({rulingKingdom.name} × {directionKingdom.name}):
-              </strong>
-              <p className="text-stone-200 leading-relaxed">{macumba.complementoDoCruzamento}</p>
-            </div>
-
-            <div className="bg-black/90 p-3.5 rounded-xl border border-zinc-900 space-y-1 md:col-span-2">
-              <strong className="text-[10px] font-mono uppercase text-amber-400 block">
-                3. Padê, Alquimia Material & Elementos no Alguidar ({rulingKingdom.name}):
-              </strong>
-              <p className="text-stone-200 leading-relaxed">{macumba.padeEAlquimiaMaterial}</p>
-            </div>
-
-            <div className="bg-black/90 p-3.5 rounded-xl border border-zinc-900 space-y-1 md:col-span-2">
-              <strong className="text-[10px] font-mono uppercase text-red-400 block">
-                4. Ato Litúrgico Específico da {definition.title}:
-              </strong>
-              <p className="text-stone-200 leading-relaxed">{macumba.atoLiturgicoDaCaida}</p>
-            </div>
-
-            <div className="bg-zinc-950/90 p-3.5 rounded-xl border border-emerald-900/40 space-y-1.5 md:col-span-2">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <strong className="text-[10px] font-mono uppercase text-emerald-400 block">
-                  5. Ervas de Fundamento, Banho & Defumação de Petum:
-                </strong>
-                <div className="flex flex-wrap gap-1">
-                  {macumba.ervasRecommendadas.map((herb, hIdx) => (
-                    <span
-                      key={hIdx}
-                      className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-950/70 text-emerald-200 border border-emerald-800/50"
-                    >
-                      {herb}
-                    </span>
-                  ))}
-                </div>
-              </div>
-              <p className="text-stone-300 leading-relaxed">{macumba.banhoEDefumacao}</p>
+          <div className="flex items-center gap-3 rounded-xl border border-amber-800/40 bg-black/50 p-3">
+            <img
+              src={totalExam.ypykueraSeal.file}
+              alt={`Selo ${totalExam.ypykueraSeal.name}`}
+              className="h-16 w-16 shrink-0 rounded-lg bg-white p-1 object-contain"
+            />
+            <div>
+              <h5 className="text-xs font-bold text-amber-300">Selo desta caída</h5>
+              <p className="text-sm text-stone-100">
+                {totalExam.ypykueraSeal.name} · Nº {totalExam.ypykueraSeal.number}
+              </p>
+              <p className="text-xs text-stone-300 mt-1">{totalExam.ypykueraSeal.subtitle}</p>
             </div>
           </div>
-        </div>
+        </section>
+
       </div>
 
       {/* ENTIDADES QUE FALAM NO CRUZAMENTO */}
+      <details className="rounded-xl border border-zinc-800 bg-zinc-950/70 p-4">
+        <summary className="cursor-pointer text-sm font-semibold text-amber-300">
+          Ver Guardiões do cruzamento e edição sacerdotal
+        </summary>
+        <div className="pt-4">
       <div className="bg-zinc-950/80 p-5 rounded-3xl border border-zinc-900 shadow-2xl space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-zinc-900 pb-3">
           <div>
@@ -1203,6 +993,8 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
           </div>
         )}
       </div>
+        </div>
+      </details>
 
       {/* REVELAÇÃO DA RAIZ ANCESTRAL DA COROA NA 7ª CAÍDA */}
       {isStep7 && (

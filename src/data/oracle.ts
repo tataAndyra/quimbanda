@@ -33,29 +33,29 @@ export const oracleKingdoms: Record<number, OracleKingdom> = {
     essentialQuestion: 'Que caminhos existem e qual deles será escolhido?',
     movement: 'Escolher, abrir, fechar, redirecionar',
     humanField: 'Decisões, oportunidades, negociação, estratégia',
-    essence: 'Interseção • Escolha • Possibilidade • Abertura e Fechamento • Circulação • Redirecionamento',
-    keyPhrase: 'A Encruzilhada conecta e exige escolha: para onde você vai direcionar seu passo?',
+    essence: 'Escolhas • Caminhos • Negociação • Redirecionamento',
+    keyPhrase: 'A Encruzilhada mostra opções e pede uma escolha.',
     positive: [
       'novas possibilidades abertas',
-      'oportunidade inesperada e vantajosa',
-      'solução alternativa para situação travada',
-      'saída estratégica e capacidade lúcida de escolher',
-      'aumento de contatos e negociação favorável',
-      'comunicação eficiente e destravamento'
+      'oportunidade que pode ser aproveitada',
+      'alternativa para uma situação travada',
+      'clareza para escolher entre caminhos',
+      'novos contatos ou negociação favorável',
+      'comunicação mais direta'
     ],
     negative: [
-      'indecisão paralisante',
+      'indecisão ou dificuldade para avançar',
       'dispersão de forças em múltiplos rumos',
       'excesso de opções sem concretização',
-      'escolha mal calculada e caminhos concorrentes',
-      'interferência externa e promessas contraditórias',
+      'escolha sem avaliar as consequências',
+      'promessas contraditórias ou informação incompleta',
       'movimentação desordenada sem direção'
     ],
-    lovePositive: 'A Encruzilhada pergunta para onde a relação está indo. Em polaridade aberta (+), traz diálogo claro, reaproximação sincera, superação de indefinições e a escolha mútua e consciente de permanecer e construir juntos.',
-    loveNegative: 'Indecisão afetiva severa, presença de terceiros ou triangulações, promessas não cumpridas e a sensação de estar dividido entre partir ou continuar em um ciclo vicioso.',
-    workPositive: 'Abertura imediata de caminhos comerciais, novos clientes surgindo, propostas profissionais e êxito em negociações e vendas.',
-    workNegative: 'Muitas propostas na mesa sem nenhum contrato fechado, falta de foco operacional e dispersão de recursos e tempo.',
-    spiritual: 'Trânsito e abertura de caminhos na tronqueira; necessidade de discernimento para identificar qual força espiritual está no comando.'
+    lovePositive: 'Favorece conversa clara e decisão mútua sobre o rumo da relação.',
+    loveNegative: 'Pode indicar indecisão, promessas não cumpridas ou dificuldade para escolher entre permanecer e partir.',
+    workPositive: 'Pode favorecer contatos, propostas e negociações.',
+    workNegative: 'Aponta dispersão, propostas sem conclusão ou falta de foco.',
+    spiritual: 'Associa-se à abertura e escolha de caminhos; leia junto das demais caídas.'
   },
   2: {
     id: 'cruzeiro',
@@ -65,27 +65,27 @@ export const oracleKingdoms: Record<number, OracleKingdom> = {
     essentialQuestion: 'O que precisa ser atravessado para chegar ao outro lado?',
     movement: 'Atravessar, comunicar, transferir, mediar',
     humanField: 'Passagem, mediação, proteção, orientação, transição de estado',
-    essence: 'Passagem • Limiar • Travessia • Mediação • Proteção de Fronteira • Ponto de Referência',
-    keyPhrase: 'O Cruzeiro atravessa e media: a barreira só é vencida quando se aceita a transição.',
+    essence: 'Passagem • Limites • Mediação • Transição',
+    keyPhrase: 'O Cruzeiro trata de passagens, limites e mediação.',
     positive: [
-      'passagem permitida e proteção de fronteira',
-      'superação de obstáculo difícil ou burocracia',
-      'transição bem-sucedida de um estado para outro',
-      'mediação justa e orientação espiritual segura',
-      'resolução de situação limítrofe e quebra de demandas'
+      'passagem e proteção durante uma transição',
+      'possibilidade de superar um obstáculo',
+      'mudança de uma etapa para outra',
+      'mediação ou orientação',
+      'resolução de uma situação de limite'
     ],
     negative: [
-      'passagem bloqueada por negligência ou demanda',
-      'pessoa presa entre dois mundos ou duas situações',
-      'dificuldade angustiante em concluir uma transição iniciada',
-      'influência espiritual atravessada ou desordenada',
-      'limite pessoal invadido e falta de firmeza na guarda'
+      'passagem bloqueada ou etapa incompleta',
+      'dificuldade para decidir entre duas situações',
+      'atraso para concluir uma transição',
+      'falta de clareza sobre a mediação necessária',
+      'limites pessoais que precisam ser definidos'
     ],
-    lovePositive: 'Superação de uma crise aguda. Transição de status: uma amizade que vira compromisso, uma reconciliação selada com perdão ou a capacidade madura de superar um trauma passado.',
-    loveNegative: 'Relação travada na soleira da porta: conflitos constantes, incapacidade de perdoar o que passou e desconfiança que impede o vínculo de avançar.',
-    workPositive: 'Transição profissional bem-sucedida, mudança de cargo com aumento de autoridade e superação de barreiras institucionais.',
-    workNegative: 'Processos travados em órgãos burocráticos, disputas de território com colegas e sensação de estar estagnado no meio da ponte.',
-    spiritual: 'Firmeza e assentamento nos cruzeiros; proteção dos guardiões e encaminhamento com autoridade na mediação entre os planos.'
+    lovePositive: 'Pode indicar avanço ou mudança de etapa na relação.',
+    loveNegative: 'Aponta dificuldade para resolver conflitos ou definir o rumo do vínculo.',
+    workPositive: 'Pode indicar mudança de função ou passagem para uma nova etapa profissional.',
+    workNegative: 'Aponta atrasos, barreiras ou disputa de responsabilidades.',
+    spiritual: 'Associa-se à mediação e à proteção em passagens; siga o fundamento da casa.'
   },
   3: {
     id: 'matas',
@@ -95,27 +95,27 @@ export const oracleKingdoms: Record<number, OracleKingdom> = {
     essentialQuestion: 'O que está vivo, crescendo, escondido ou buscando sobreviver?',
     movement: 'Crescer, ocultar, regenerar, caçar, sobreviver',
     humanField: 'Saúde, conhecimento prático, autonomia, subsistência, matéria-prima',
-    essence: 'Vitalidade Territorial • Força Primal • Raízes • Cura & Veneno • Crescimento Orgânico • Sobrevivência',
-    keyPhrase: 'A Mata nutre e devora: o que cria raízes firmes resiste a qualquer tempestade.',
+    essence: 'Matas • Raízes • Recursos • Crescimento • Proteção',
+    keyPhrase: 'A Mata fala de crescimento, recursos e proteção do território.',
     positive: [
-      'recuperação rápida da vitalidade e saúde',
-      'crescimento orgânico e consistente de projetos',
+      'recuperação gradual de forças',
+      'crescimento consistente de projetos',
       'fortalecimento da autonomia e resistência pessoal',
       'conhecimento prático aplicado com sabedoria',
-      'fertilidade, abundância e descoberta de recursos valiosos'
+      'recursos disponíveis e conhecimento prático'
     ],
     negative: [
-      'coisa escondida ou traição agindo em silêncio',
+      'informação oculta ou situação ainda não esclarecida',
       'terreno desconhecido enfrentado sem preparo',
-      'instinto predatório descontrolado e agressividade',
-      'crescimento invasivo que sufoca quem está ao redor',
-      'perigo camuflado e isolamento excessivo'
+      'reação impulsiva ou conflito por território',
+      'crescimento que prejudica outras áreas',
+      'isolamento ou falta de preparo'
     ],
-    lovePositive: 'Vínculo que cria raízes profundas, atração instintiva e leal, companheirismo nos momentos de prova e crescimento conjunto a longo prazo.',
-    loveNegative: 'Ciúme doentio e territorialismo excessivo; relação sufocante onde um tenta controlar a liberdade do outro, ou segredos graves ocultados.',
-    workPositive: 'Desenvolvimento sólido e gradual de uma carreira ou negócio; cultivo de patrimônio real e valorização de conhecimento técnico.',
-    workNegative: 'Desgaste físico e mental por excesso de trabalho em ambiente predatório; projetos que custam a dar frutos por falta de adubo correto.',
-    spiritual: 'Magia de folhas, cascas e raízes amargas; força telúrica das florestas para blindagem do corpo e corte de feitiçarias.'
+    lovePositive: 'Pode indicar lealdade, cuidado e crescimento conjunto.',
+    loveNegative: 'Aponta ciúme, controle ou segredos que afetam a relação.',
+    workPositive: 'Favorece crescimento gradual, autonomia e uso do conhecimento prático.',
+    workNegative: 'Aponta desgaste, falta de recursos ou condições que dificultam o avanço.',
+    spiritual: 'Associa-se a folhas, raízes e proteção das Matas; as práticas seguem o fundamento da casa.'
   },
   4: {
     id: 'cemiterio',
@@ -125,27 +125,27 @@ export const oracleKingdoms: Record<number, OracleKingdom> = {
     essentialQuestion: 'O que terminou, precisa morrer ou está sendo transformado?',
     movement: 'Morrer, desfazer, transformar, nivelar',
     humanField: 'Fim de ciclos, desapego, perdas, profundidade, desmanche de ilusões',
-    essence: 'Encerramento • Decomposição Sagrada • Transformação • Retorno da Matéria • Silêncio • Transmutação',
-    keyPhrase: 'O Cemitério ensina a verdade do tempo: existem coisas que precisam morrer para que a vida continue.',
+    essence: 'Encerramento • Transformação • Retorno da Matéria',
+    keyPhrase: 'A Kalunga Pequena trata de encerramentos e transformações.',
     positive: [
-      'encerramento necessário e libertador de um ciclo podre',
-      'corte definitivo de padrões tóxicos e vícios',
+      'encerramento de uma etapa que já não funciona',
+      'interrupção de um padrão ou hábito prejudicial',
       'transformação profunda da estrutura de vida',
-      'amadurecimento forjado na superação lúcida de perdas',
-      'reconstrução sólida e sem dívidas após descarte do inútil'
+      'aprendizado a partir de uma perda',
+      'reorganização após o encerramento'
     ],
     negative: [
-      'estagnação absoluta e recusa obstinada em aceitar o fim',
-      'luto patológico que paralisa a vontade de viver',
+      'dificuldade para aceitar um encerramento',
+      'luto ou tristeza que requer apoio',
       'deterioração de recursos e energia por insistir no que morreu',
-      'obsessão mórbida e ressentimentos que consomem a saúde',
-      'situação insustentável mantida artificialmente'
+      'ressentimento que dificulta seguir adiante',
+      'manutenção de uma situação que já não funciona'
     ],
-    lovePositive: 'Morte de uma dinâmica infantil ou doentia para que o relacionamento renasça em bases adultas e verdadeiras, ou separação pacífica e libertadora.',
-    loveNegative: 'Relacionamento esgotado e tóxico mantido por medo da solidão ou chantagem emocional; incapacidade de enterrar o que já acabou.',
-    workPositive: 'Fechamento cirúrgico de setores deficitários, liquidação de dívidas e reestruturação total da atividade com corte de desperdícios.',
-    workNegative: 'Demissões inevitáveis, falência de projetos mal estruturados e perda financeira por não saber a hora de parar.',
-    spiritual: 'Descarrego fundo na terra da Kalunga Pequena; desmanche cabal de amarrações e sepultamento de demandas nocivas sob a autoridade de Exu Rei / Omulu e da Rainha do Cemitério.'
+    lovePositive: 'Pode indicar encerramento de uma dinâmica ou separação acordada.',
+    loveNegative: 'Aponta desgaste, medo de encerrar ou conflitos que precisam ser vistos com clareza.',
+    workPositive: 'Favorece fechar o que dá prejuízo e reorganizar dívidas ou projetos.',
+    workNegative: 'Pode indicar perdas ou dificuldade para encerrar um projeto inviável.',
+    spiritual: 'Associa-se à Kalunga Pequena e a trabalhos de encerramento; leia junto das demais caídas.'
   },
   5: {
     id: 'almas',
@@ -155,27 +155,27 @@ export const oracleKingdoms: Record<number, OracleKingdom> = {
     essentialQuestion: 'O que do passado continua presente?',
     movement: 'Lembrar, conduzir, influenciar, reparar',
     humanField: 'Ancestralidade, memória, sofrimento, vínculos antigos, herança familiar',
-    essence: 'Memória • Ancestralidade • Continuidade • Laços de Sangue • Intuição • Resgate Espiritual',
-    keyPhrase: 'As Almas guardam o registro do sangue: o passado não some, ele educa quem sabe ouvir.',
+    essence: 'Memória • Ancestralidade • Continuidade',
+    keyPhrase: 'As Almas trazem a memória e a ancestralidade para a leitura.',
     positive: [
-      'proteção e bênção direta dos ancestrais da sua linhagem',
+      'amparo e orientação ancestral',
       'aprendizado profundo com os erros do passado',
       'reconciliação pacífica com a própria história e raízes',
-      'intuição aguçada e percepção clara do invisível',
+      'atenção à intuição e às lembranças',
       'quebra consciente de padrões de dor herdados da família'
     ],
     negative: [
       'passado interferindo de forma desordenada no presente',
       'culpa crônica, remorso e apego doentio a lembranças',
-      'repetição cega de tragédias e desgraças familiares',
-      'influência de obsessores espirituais ou almas perturbadas',
+      'repetição de padrões familiares difíceis',
+      'questões espirituais que precisam de confirmação',
       'incapacidade de viver o hoje por estar preso ao que já se foi'
     ],
-    lovePositive: 'Vínculo afetivo profundo e maduro, baseado em lealdade, compreensão das feridas mútuas e construção de um lar seguro.',
-    loveNegative: 'Ex-parceiros ou mágoas antigas sabotando o relacionamento atual; cobranças injustas motivadas por traumas familiares.',
-    workPositive: 'Negócios ou profissões guiados pela sabedoria prática e tradição familiar; respeito e integridade que atraem clientes fiéis.',
-    workNegative: 'Herança de dívidas ou litígios familiares; crenças de escassez e medo de prosperar transmitidos pelos antepassados.',
-    spiritual: 'Culto e obrigações aos Bakulu/ancestrais; orações e firmatura na lomba das Almas para equilíbrio e proteção mediúnica.'
+    lovePositive: 'Pode indicar vínculo sustentado por lealdade e história compartilhada.',
+    loveNegative: 'Aponta mágoas antigas ou questões familiares que afetam a relação.',
+    workPositive: 'Pode indicar apoio em conhecimentos e práticas transmitidos pela família.',
+    workNegative: 'Aponta pendências familiares ou crenças que afetam decisões financeiras.',
+    spiritual: 'Associa-se aos Bakulu e à memória ancestral; confirme qualquer encaminhamento no jogo.'
   },
   6: {
     id: 'lira',
@@ -185,27 +185,27 @@ export const oracleKingdoms: Record<number, OracleKingdom> = {
     essentialQuestion: 'O que está sendo desejado, negociado, comunicado ou colocado em circulação entre pessoas?',
     movement: 'Atrair, persuadir, trocar, conquistar, negociar',
     humanField: 'Dinheiro, sexo, arte, comércio, boemia, fama, diplomacia, visibilidade',
-    essence: 'Circulação Social • Desejo & Magnetismo • Dinheiro • Poder da Palavra • Conquista • Visibilidade',
-    keyPhrase: 'A Lira negocia o valor e o desejo: quem domina a palavra e a imagem governa a praça.',
+    essence: 'Circulação social • Desejo • Dinheiro • Comunicação • Visibilidade',
+    keyPhrase: 'A Lira trata de valor, desejo, comunicação e vida social.',
     positive: [
-      'comunicação magnética, carisma e poder de persuasão',
-      'forte entrada de dinheiro e multiplicação de vendas',
-      'visibilidade profissional, prestígio e reconhecimento público',
-      'habilidade diplomática impecável para desatar nós e acordos',
-      'prazer compartilhado, alegria e celebração das vitórias'
+      'boa comunicação e capacidade de negociação',
+      'oportunidades de venda ou circulação de dinheiro',
+      'visibilidade profissional e reconhecimento',
+      'diplomacia para negociar acordos',
+      'prazer e convivência social'
     ],
     negative: [
       'aparência enganosa, promessas vazias e manipulação',
-      'relações baseadas puramente em interesse financeiro ou sexual',
+      'relações baseadas apenas em interesse financeiro ou sexual',
       'ostentação fútil, descontrole nos gastos e endividamento',
       'compulsões, vícios da noite e necessidade de aprovação alheia',
-      'superficialidade que corrói compromissos sérios'
+      'falta de compromisso ou de clareza'
     ],
-    lovePositive: 'Forte química física, erotismo refinado, atração magnética, encontros inesquecíveis e dinamismo na relação a dois.',
-    loveNegative: 'Sedução barata, infidelidade, mentiras descaradas e relacionamentos superficiais onde o prazer oculta o vazio de compromisso.',
-    workPositive: 'Momento excepcional para comércio, fechamento de vendas, contratos publicitários, marketing, artes e expansão de clientes.',
-    workNegative: 'Gastos impulsivos para manter aparências, perdas por apostas arriscadas e sociedade com pessoas desonestas.',
-    spiritual: 'Trabalhos de encanto, atração e abertura do magnetismo pessoal sob o comando de Exus e Pombagiras da Lira.'
+    lovePositive: 'Pode favorecer atração, prazer e convivência.',
+    loveNegative: 'Aponta falta de compromisso, infidelidade ou diferença de expectativas.',
+    workPositive: 'Pode favorecer comércio, vendas, artes e comunicação.',
+    workNegative: 'Aponta gastos por aparência, apostas arriscadas ou acordos pouco claros.',
+    spiritual: 'Associa-se a trabalhos de encanto e atração da Lira, conforme o fundamento da casa.'
   },
   7: {
     id: 'praia',
@@ -215,27 +215,27 @@ export const oracleKingdoms: Record<number, OracleKingdom> = {
     essentialQuestion: 'O que está se movimentando, chegando, partindo ou mudando de forma?',
     movement: 'Movimentar, transportar, dissolver, renovar, expandir',
     humanField: 'Viagens, distância, emoções, comércio exterior, adaptação, novos ciclos',
-    essence: 'Fluxo Contínuo • Fronteira Móvel • Renovação Emocional • Distância • Deslocamento • Dissolução',
-    keyPhrase: 'A Praia é a fronteira viva da maré: o que é rígido quebra, o que flui chega ao destino.',
+    essence: 'Fluxo • Deslocamento • Renovação • Distância',
+    keyPhrase: 'A Praia trata de movimento, distância e renovação.',
     positive: [
       'expansão de horizontes e oportunidades vindas de longe',
-      'viagens bem-sucedidas e mudanças de cidade favoráveis',
-      'renovação emocional profunda e alívio de mágoas represadas',
-      'grande fluxo de dinheiro através de comércio e parcerias amplas',
-      'alta flexibilidade e capacidade de adaptação aos novos tempos'
+      'viagens ou mudanças que podem abrir possibilidades',
+      'renovação emocional e alívio de tensões',
+      'circulação de dinheiro por comércio ou parcerias',
+      'adaptação a novas condições'
     ],
     negative: [
-      'instabilidade crônica e falta de chão firme',
-      'emoções tempestuosas que afogam a razão e a disciplina',
-      'recursos ou pessoas escapando como água entre as mãos',
+      'instabilidade ou falta de direção',
+      'emoções intensas que dificultam decisões',
+      'recursos que se dispersam',
       'inconstância nos planos e incapacidade de fixação',
-      'oscilação constante de altos e baixos emocionais e materiais'
+      'oscilações emocionais ou materiais'
     ],
-    lovePositive: 'Relacionamento que ganha novo ar e renovação emocional; viagens a dois prazerosas ou início de um romance com alguém de fora.',
-    loveNegative: 'Insegurança causada por distâncias físicas ou afetivas; inconstância e falta de clareza sobre o futuro da relação.',
-    workPositive: 'Expansão de mercado para outras regiões, comércio à distância, turismo e negócios em grande fluxo de circulação.',
-    workNegative: 'Dinheiro que entra rápido mas escorre com facilidade; instabilidade nos contratos e indefinição de metas.',
-    spiritual: 'Descarrego profundo nas águas salgadas; quebra de quizilas pelo sal do mar e invocação das falanges dos Marinheiros e Mestres do Mar.'
+    lovePositive: 'Pode indicar renovação da relação, viagem ou aproximação à distância.',
+    loveNegative: 'Aponta insegurança, distância ou falta de clareza sobre o futuro do vínculo.',
+    workPositive: 'Pode favorecer negócios com outras regiões, turismo ou comércio à distância.',
+    workNegative: 'Aponta instabilidade financeira, contratos incertos ou metas pouco claras.',
+    spiritual: 'Associa-se às águas da Kalunga Grande e ao Povo do Mar; siga o fundamento da casa.'
   }
 };
 
@@ -600,11 +600,11 @@ const KINGDOM_MACUMBA_BASE: Record<
     positivePade:
       'Farinha de mandioca torrada traçada com azeite de dendê morno ou mel silvestre em alguidar de barro forrado com folha de mamona; bife bovino passado no dendê com 7 rodelas de cebola roxa; 7 moedas correntes lavadas em cachaça de alambique (marafo); charuto de folha escura ou cigarrilha; coité de marafo e vela bicolor vermelha e preta (cores do Reino: Vermelho, Preto e Cinza Chumbo).',
     negativeMacumba:
-      'Ebó de corte e destrancamento de rua na Encruzilhada: alguidar de barro sem verniz com padê seco de farinha de mandioca crua, cachaça de alambique, azeite de dendê quente, 7 grãos de pimenta-da-costa socados e 3 pimentas malaguetas; 7 bolas de farinha com água e carvão vegetal moído (passadas nos pulsos, nuca e tornozelos para recolher trancamento de caminho); 3 a 7 ovos caipiras crus para absorver miasma; bife bovino cru com pimenta-do-reino preta para reter a demanda no solo; ponto de fogo (tuia/pólvora) e vela preta e vermelha.',
+      'Ebó de corte e destrancamento de rua na Encruzilhada: alguidar de barro sem verniz com padê seco de farinha de mandioca crua, cachaça de alambique, azeite de dendê, 7 grãos de pimenta-da-costa socados e 3 pimentas malaguetas; 7 bolas de farinha com água e carvão vegetal moído para recolher trancamento de caminho; 3 a 7 ovos caipiras crus para absorver miasma; bife bovino cru com pimenta-do-reino preta para reter a demanda no solo; vela preta e vermelha.',
     crossingTouchPositive:
       'Riscar o ponto de chamada com pemba (Mpemba), firmar 3 pimentas-da-costa na borda do alguidar, soprar 3 baforadas de Petum (tabaco) e borrifar marafo em cruz abrindo os 4 rumos.',
     crossingTouchNegative:
-      'Cortar os 4 cantos com faca/punhal de aço ou pemba preta e vermelha, estalar o ponto de fogo (tuia) para quebrar a amarra e retirar-se da encruzilhada sem olhar para trás.',
+      'A forma de corte e o encerramento do trabalho devem seguir o fundamento confirmado pelo Tata; não presumir uso de armas ou pólvora.',
     defaultHerbsPositive: ['Abre-Caminho', 'Manjericão-Roxo', 'Gengibre', 'Pinhão-Roxo'],
     defaultHerbsNegative: ['Arruda', 'Guiné', 'Espada-de-São-Jorge', 'Aroeira']
   },
@@ -709,9 +709,9 @@ export const CAIDA_RITUAL_SPECIFICS: Record<
     positiveMaterial:
       '1ª Caída (Cabeça & Personalidade) em Coroa (Material): Toque as 7 moedas na fronte e nas palmas das mãos antes de depositá-las no padê, firmando clareza estratégica, comando de palavra e pulso firme nas decisões.',
     negativeSpiritual:
-      '1ª Caída (Cabeça & Personalidade) em Cara (Espiritual): Há nuvem astral, feitiço sobre o juízo ou espírito obsessor perturbando os pensamentos. Passe as bolas de farinha e os ovos especialmente ao redor da cabeça e nuca (sem derramar bebida alcoólica no topo da coroa) para arrancar a confusão mental.',
+      '1ª Caída (Cabeça & Personalidade) em Cara (Espiritual): Alerta no campo espiritual que pede leitura junto das demais caídas. Esta caída, sozinha, não confirma feitiço nem presença de obsessor.',
     negativeMaterial:
-      '1ª Caída (Cabeça & Personalidade) em Coroa (Material): O bloqueio nasce de impulsividade, teimosia ou autossabotagem prática. Ao arriar o trabalho de corte, declare em voz firme o hábito, vício ou indecisão que está sendo cortado naquele chão.'
+      '1ª Caída (Cabeça & Personalidade) em Coroa (Material): O alerta se manifesta no campo material, conforme a sombra específica do Reino que saiu. Oriente corte de hábito ou conduta somente quando a interpretação desta caída indicar o que deve ser corrigido.'
   },
   2: {
     positiveSpiritual:
@@ -719,9 +719,9 @@ export const CAIDA_RITUAL_SPECIFICS: Record<
     positiveMaterial:
       '2ª Caída (Amor & Alianças) em Coroa (Material): Firme duas velas lado a lado no mesmo alguidar (ou perfume o trabalho) para consolidar presença física, lealdade, desejo recíproco e estabilidade sob o mesmo teto.',
     negativeSpiritual:
-      '2ª Caída (Amor & Alianças) em Cara (Espiritual): Indica amarração, olho-gordo sobre o casal, sombra de ex-parceiro ou espírito obsessor causando brigas do nada. Passe os elementos de corte na altura do peito e ventre para rasgar o laço astral parasitário.',
+      '2ª Caída (Amor & Alianças) em Cara (Espiritual): Aponta tensão no campo espiritual do vínculo, mas não confirma amarração, inveja ou interferência de terceiros. Compare com as outras caídas e as anotações do Tata.',
     negativeMaterial:
-      '2ª Caída (Amor & Alianças) em Coroa (Material): Conflito concreto, traição, frieza ou relação desigual. Use a macumba de corte para esfriar brigas destrutivas ou para separar definitivamente quem traz humilhação e atraso.'
+      '2ª Caída (Amor & Alianças) em Coroa (Material): Aponta conflito ou desequilíbrio concreto na relação. Observe os fatos, os limites e a reciprocidade antes de decidir o próximo passo.'
   },
   3: {
     positiveSpiritual:
@@ -729,9 +729,9 @@ export const CAIDA_RITUAL_SPECIFICS: Record<
     positiveMaterial:
       '3ª Caída (Trabalho & Ouro) em Coroa (Material): Retire 1 das 7 moedas já consagradas no padê após a vela queimar e guarde-a na carteira, cofre ou gaveta do comércio como imã físico de faturamento contínuo.',
     negativeSpiritual:
-      '3ª Caída (Trabalho & Ouro) em Cara (Espiritual): Inveja pesada, feitiço de trancamento de porta ou praga lançada sobre o sustento. Defume a entrada do local de trabalho e as ferramentas profissionais após despachar o trabalho de quebra.',
+      '3ª Caída (Trabalho & Ouro) em Cara (Espiritual): Alerta para obstáculos no campo espiritual ligados ao trabalho; não confirma inveja, feitiço ou praga sem confirmação nas demais caídas.',
     negativeMaterial:
-      '3ª Caída (Trabalho & Ouro) em Coroa (Material): Sangria financeira, dívida, sociedade furada ou estagnação comercial. Passe as moedas e as trouxas de limpeza nas mãos de trabalho para quebrar a maré de prejuízo.'
+      '3ª Caída (Trabalho & Ouro) em Coroa (Material): Pode apontar dívida, prejuízo ou problema em acordos. Confira contas e contratos para localizar o ponto concreto de perda.'
   },
   4: {
     positiveSpiritual:
@@ -739,9 +739,9 @@ export const CAIDA_RITUAL_SPECIFICS: Record<
     positiveMaterial:
       '4ª Caída (Saúde & Vitalidade) em Coroa (Material): Peça sustentação para o sangue, nervos e órgãos físicos, aliando a firmeza ritual ao cuidado médico e fortalecimento do vigor diário.',
     negativeSpiritual:
-      '4ª Caída (Saúde & Vitalidade) em Cara (Espiritual): Carga espiritual densa ou espírito obsessor drenando a vitalidade física (dores sem causa clínica, exaustão súbita, insônia). O bife/miúdo e os ovos do trabalho atuam como "troca vital" no chão do Reino: o miasma sai da carne do consulente e fica preso na matéria entregue.',
+      '4ª Caída (Saúde & Vitalidade) em Cara (Espiritual): Alerta no campo espiritual relacionado à saúde. A caída não determina a causa de sintomas nem substitui avaliação médica.',
     negativeMaterial:
-      '4ª Caída (Saúde & Vitalidade) em Coroa (Material): Alerta de desgaste orgânico real, inflamação ou somatização severa. Execute o sacudimento do pescoço aos pés para aliviar o peso corporal e busque acompanhamento clínico sem negligência.'
+      '4ª Caída (Saúde & Vitalidade) em Coroa (Material): Pede atenção à saúde física. Sintomas devem ser avaliados por um profissional de saúde; o jogo não é diagnóstico clínico.'
   },
   5: {
     positiveSpiritual:
@@ -749,9 +749,9 @@ export const CAIDA_RITUAL_SPECIFICS: Record<
     positiveMaterial:
       '5ª Caída (Vitória & Demanda) em Coroa (Material): Vitória concreta em disputas judiciais, comerciais ou territoriais. Firme o ponto com pulso de comando para selar a supremacia sobre concorrentes.',
     negativeSpiritual:
-      '5ª Caída (Vitória & Demanda) em Cara (Espiritual): Demanda espiritual ativa, feitiçaria enviada ou trabalho arriado contra o consulente. A macumba deve ser feita como Contrafeitiço e Virada de Ponto, cravando pimenta-da-costa e tuia (pólvora) ou ferro para que a carga retorne à origem.',
+      '5ª Caída (Vitória & Demanda) em Cara (Espiritual): Alerta para conflito no campo espiritual, sem confirmar por si só feitiço ou trabalho enviado. A leitura não autoriza retaliação nem devolução de carga contra alguém; a confirmação e o encaminhamento cabem ao Tata.',
     negativeMaterial:
-      '5ª Caída (Vitória & Demanda) em Coroa (Material): Perseguição declarada, traição de pessoas próximas, armadilha jurídica ou calúnia. Use o trabalho de corte para trancar a língua e as mãos dos opositores terrenos.'
+      '5ª Caída (Vitória & Demanda) em Coroa (Material): Alerta para disputa ou oposição no campo material. Confirme os fatos e proteja seus direitos por meios adequados; não presuma perseguição ou traição.'
   },
   6: {
     positiveSpiritual:
@@ -759,9 +759,9 @@ export const CAIDA_RITUAL_SPECIFICS: Record<
     positiveMaterial:
       '6ª Caída (Destino & Caminhos) em Coroa (Material): Caminho material pavimentado para mudanças, viagens, contratos e expansão; passe os pés próximos à firmeza pedindo passos firmes e prósperos.',
     negativeSpiritual:
-      '6ª Caída (Destino & Caminhos) em Cara (Espiritual): Sombra espiritual atravessada no futuro próximo tentando desviar o consulente do seu propósito. O sacudimento funciona como limpeza preventiva de estrada.',
+      '6ª Caída (Destino & Caminhos) em Cara (Espiritual): Aponta incerteza ou obstáculo no campo espiritual dos caminhos. A caída não identifica a causa sem confirmação nas demais peças do jogo.',
     negativeMaterial:
-      '6ª Caída (Destino & Caminhos) em Coroa (Material): Risco de passo em falso, mudança precipitada ou emboscada material à frente. Faça o trabalho de redirecionamento antes de assinar papéis ou mudar de rumo.'
+      '6ª Caída (Destino & Caminhos) em Coroa (Material): Pede cautela com decisões, mudanças e compromissos. Confira as condições concretas antes de assumir um caminho.'
   },
   7: {
     positiveSpiritual:
@@ -769,9 +769,9 @@ export const CAIDA_RITUAL_SPECIFICS: Record<
     positiveMaterial:
       '7ª Caída (Ancestralidade & Coroa) em Coroa (Material): A força ancestral sustenta o patrimônio, a casa e a dignidade física da família. Firme o agrado aos Guardiões de Raiz para manter a linhagem próspera e protegida.',
     negativeSpiritual:
-      '7ª Caída (Ancestralidade & Coroa) em Cara (Espiritual): Cobrança de ancestralidade, morto familiar sem luz (Anguéra perturbado) ou afastamento dos Guardiões de Raiz. O trabalho exige separar a mesa: primeiro pacificar e encaminhar a dor dos mortos antigos, depois alimentar o Exu e a Pombagira de Coroa.',
+      '7ª Caída (Ancestralidade & Coroa) em Cara (Espiritual): Pede atenção à ancestralidade e à raiz da questão. Não confirma cobrança, perturbação de morto ou afastamento dos Guardiões sem confirmação no jogo.',
     negativeMaterial:
-      '7ª Caída (Ancestralidade & Coroa) em Coroa (Material): Repetição de maldição familiar na matéria (ciclos de falência, abandono, vício ou doença que se repetem de pais para filhos). O trabalho de corte na 7ª Caída visa estancar a herança de atraso no sangue.'
+      '7ª Caída (Ancestralidade & Coroa) em Coroa (Material): Pode apontar padrões familiares que afetam a vida material. Observe a história e as condições atuais sem concluir que há maldição.'
   }
 };
 
@@ -912,6 +912,12 @@ export function generateCrossedTableSynthesis(
   const k7 = oracleKingdoms[c7.openCowries];
   const k7Target = oracleKingdoms[c7.tridentDirection];
   const c7Entities = getEntitiesForCast(c7);
+  const c1NegativeReading = kingdoms
+    .find(kingdom => kingdom.id === k1.id)
+    ?.oracleCaidas7.find(caida => caida.caidaNumber === 1)
+    ?.items.find(item =>
+      ['Negativo', 'Maioral −', 'Maioral -'].includes(item.key)
+    )?.value;
 
   // 1. Veredito Geral da Mesa
   let overallVerdictTitle = '';
@@ -935,8 +941,8 @@ export function generateCrossedTableSynthesis(
   };
 
   if (c1.maioral === 'negative' && c5.maioral === 'positive') {
-    headVsDemandDiagnosis.badge = 'CAUSA INTERNA';
-    headVsDemandDiagnosis.analysis = `Cabeça em ${k1.name} negativa; demanda em ${k5.name} positiva. O maior bloqueio vem da própria conduta/mente (${isCoinSpiritual(c1.coin) ? 'perturbação interna' : 'impulsividade'}), não de ataque externo.`;
+    headVsDemandDiagnosis.badge = 'ALERTA NA 1ª CAÍDA';
+    headVsDemandDiagnosis.analysis = `A 1ª caída está em alerta no ${k1.name}: ${c1NegativeReading || 'consulte a interpretação específica do Maioral (−) neste Reino.'} A 5ª caída está positiva no ${k5.name}; esse contraste, sozinho, não define a causa do alerta. Leia-o junto da moeda e dos fundamentos dos dois Reinos.`;
   } else if (c1.maioral === 'positive' && c5.maioral === 'negative') {
     headVsDemandDiagnosis.badge = 'ATAQUE EXTERNO';
     headVsDemandDiagnosis.analysis = `Cabeça lúcida em ${k1.name}, mas demanda ativa em ${k5.name} (${isCoinSpiritual(c5.coin) ? 'feitiçaria/olho-gordo' : 'traição/perseguição'}). Necessário corte específico.`;

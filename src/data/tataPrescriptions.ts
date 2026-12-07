@@ -590,11 +590,8 @@ export function getTataPrescriptionForCaida(
   const banho = isPos ? data.banhoPositivo : data.banhoNegativo;
   const defumacao = isPos ? data.defumacaoPositiva : data.defumacaoNegativa;
 
-  const sacrificio = isPos
-    ? polarity === 'exu'
-      ? data.sacrificioExu
-      : data.sacrificioPombagira
-    : data.sacrificioCortePesado;
+  const sacrificio =
+    'Não indicado automaticamente. Se o Maioral pedir, a confirmação é feita em jogo separado de quatro búzios.';
 
   // 9. Leitura específica do Reino naquela Caída (oracleCaidas7 de kingdoms.ts) + Voz da Entidade (entities.ts)
   const kingdomCaidaObj = originCatalogKingdom?.oracleCaidas7?.find((c) => c.caidaNumber === caidaNumero);

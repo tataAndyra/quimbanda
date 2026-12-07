@@ -119,7 +119,6 @@ export interface TataCaidaEntry {
   stepNumber: number; // 1 to 7
   title: string;
   theme: string;
-  customQuestion?: string;
   isMounted?: boolean;
   isCustomPrescription?: boolean;
   openCowries: number; // 1 to 7

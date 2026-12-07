@@ -260,62 +260,60 @@ export const symbologyTreatiseSections: SymbologyTreatiseSection[] = [
   {
     id: "arquitetura-dos-simbolos",
     numeral: "III",
-    title: "O Heptagrama Flamejante e a Escrita das Correntes de Energia",
-    subtitle: "A geometria septenária da coroa Ka'auna e os 22 grafismos autorais de forças primordiais",
-    epigraph:
-      "Cada traço nascido da mão de quem carrega o sangue antigo é uma chave que destranca o invisível: ali dormem o fogo, a onça, a moeda, o casulo e a morte.",
+    title: "O Heptagrama e os Grafismos Ypykuéra",
+    subtitle: "Relação do heptagrama e dos 22 grafismos com os fundamentos da casa.",
+    epigraph: "Cada grafismo tem uma função e uma correspondência próprias no acervo Ypykuéra.",
     epigraphAuthor: "Tata Andyrá — Família Ka'auna",
     paragraphs: [
-      "No topo da nossa arquitetura simbólica brilha o Heptagrama Flamejante — a Estrela de 7 Pontas. Diferente das figuras pares que repousam em equilíbrio estático, o número sete é assimétrico, ígneo e perpétuo: ele mantém a roda do destino em giro constante sob a chama central do Maioral.",
-      "Integrados a essa visão, os 22 Grafismos Autorais Ypykuéra foram desenhados pela própria mão do fundador como a escrita visual das forças que movem a Quimbanda e a natureza bruta. Cada símbolo condensa uma corrente específica de espíritos em comum energia: desde a rebeldia cósmica de Anhangá e o fogo infernal de Anhangaratá, até a metamorfose silenciosa do casulo de Ysoko, a balança de riqueza e pobreza de Caramenguá, o fascínio noturno do cabaré em Syguaraiy e a sorte nos jogos de Tecoara-Itaiúba.",
-      "Contemplar, traçar ou consagrar um desses selos durante um estudo ou ritual é invocar diretamente a qualidade energética que ele encerra: a fúria da guerra (Guarini), o instinto animal e entomológico da floresta (Îaguara), a ciência das poções (Posanongara) ou a resistência indestrutível do sangue ancestral indígena e preto (Abaúna)."
+      "O Heptagrama — a estrela de sete pontas — representa a organização dos sete Reinos sob o Maioral na tradição Ypykuéra.",
+      "Os 22 grafismos autorais do acervo foram criados pelo fundador. Cada um corresponde a uma força ou tema, como fogo (Anhangaratá), mata (Îaguara), cura (Posanongara), transformação (Ysoko) e sorte (Tecoara-Itaiúba).",
+      "A escolha e o uso de cada selo dependem da função do trabalho e do fundamento da casa."
     ],
     keyPrinciples: [
       {
         term: "Heptagrama Flamejante",
         origin: "Selo Maior da Tradição",
         definition:
-          "A estrela sagrada de 7 pontas que governa o movimento perpétuo da Quimbanda Ypykuéra sob a chama do Maioral."
+          "Símbolo de sete pontas que representa os sete Reinos sob o Maioral na tradição Ypykuéra."
       },
       {
         term: "Grafismo de Corrente Energética",
         origin: "Escrita Mágica Autoral",
         definition:
-          "Símbolo que sintetiza a natureza vibratória de um agrupamento de espíritos em comum energia (fogo, mata, sorte, cabaré, metamorfose, morte, cura ou guerra)."
+          "Símbolo ligado a uma força ou tema específico, conforme o registro da casa."
       }
     ]
   },
   {
     id: "ciencia-pontos-riscados-marabo",
     numeral: "IV",
-    title: "Ciência Ancestral e Sabedoria Herdada pelo Grande Marabô nos Pontos Riscados",
-    subtitle: "O fundamento tradicional dos tridentes (quadrado, redondo, em V e duplo), da geometria sagrada e da identificação de firmas na Quimbanda",
-    epigraph:
-      "Na Ciência Ancestral e na Sabedoria Herdada pelo Grande Marabô, nenhum risco de pemba é jogado ao acaso: o tridente quadrado crava a lei do homem na terra, o tridente redondo abre o cálice da mulher no astral, e cada cruzamento tem nome, reino e função.",
+    title: "Pontos Riscados e Leitura do Tridente",
+    subtitle: "Identificação de firmas, Reinos e funções no fundamento da casa.",
+    epigraph: "A leitura do ponto considera o desenho completo e o fundamento da casa.",
     epigraphAuthor: "Ciência Ancestral — Sabedoria Herdada pelo Grande Marabô",
     paragraphs: [
-      "Na verdadeira Quimbanda, um Ponto Riscado jamais é um desenho aleatório ou uma invenção vaidosa. Ele é uma escritura jurídica espiritual, um circuito eletromagnético e a assinatura de identidade (firma) de um espírito coroado. Na Ciência Ancestral e na Sabedoria Herdada pelo Grande Marabô — o grande comandante das Sete Encruzilhadas e dos trilhos, senhor das línguas, da alta estratégia e da sabedoria escrita dos antigos mestres africanos — o quimbandeiro tem a obrigação de saber ler cada traço riscado no chão ou na tábua.",
-      "A primeira chave de identificação está na anatomia do Tridente (o Garfo de Exu e Pombagira). As três pontas do tridente representam a tríade fundamental do movimento mágico: Impulso, Caminho e Realização (ou Terra, Fogo e Astral). Quando a base do tridente é QUADRADA (reta, em ângulos de 90 graus), ela revela polaridade masculina, telúrica, estrutural e direta: é a marca de Exu, da guarda firme de porteira, da lei reta e da ação concreta na matéria. Quando a base do tridente é REDONDA (em meia-lua ou cálice), ela revela polaridade feminina, magnética, receptiva e envolvente: é a marca inconfundível de Pombagira e das forças lunares e fluídicas que operam pelo encantamento, pela sedução e pela transmutação interna.",
-      "Ao redor do tridente, cada figura geométrica e cada ferramenta acoplada narra quem é a entidade, de qual dos 7 Reinos ela responde e o que aquele ponto está executando: se o ponto está contido dentro de um círculo (guarda, concentração e escudo) ou aberto para o mundo (expansão, busca e ataque); se carrega a cruz do Cruzeiro e das Almas, a caveira e a foice da Kalunga Pequena, a seta e a cobra das Matas, a moeda e a taça da Lira, ou as ondas da Kalunga Grande. Conhecer essa gramática ancestral é honrar a inteligência dos nossos mais velhos e impedir que a sabedoria sagrada se perca em rabiscos sem fundamento."
+      "O ponto riscado funciona como firma e marca de identificação. Seus sinais representam o Guardião, o Reino ou a função indicada pelo fundamento.",
+      "A forma do tridente e os elementos ao redor podem indicar polaridade e função. A leitura deve seguir a chave usada pela casa, não uma regra presumida para todos os pontos.",
+      "Círculos, cruzes, caveiras, setas, moedas e ondas podem compor o ponto. A interpretação depende do desenho completo e da orientação do Tata."
     ],
     keyPrinciples: [
       {
         term: "Tridente Quadrado (Reto)",
         origin: "Polaridade Masculina / Exu",
         definition:
-          "Base em ângulo reto de 90º. Indica força telúrica, estrutura material, guarda direta de tronqueira, comando hierárquico e ação incisiva de Exu."
+          "A base reta pode indicar força telúrica, estrutura material ou guarda de Exu, conforme o fundamento do ponto."
       },
       {
         term: "Tridente Redondo (Meia-Lua)",
         origin: "Polaridade Feminina / Pombagira",
         definition:
-          "Base curva em forma de cálice ou lua. Indica força magnética, receptiva, astral, domínio emocional e feitiçaria envolvente de Pombagira."
+          "A base curva pode indicar força receptiva ou astral ligada a Pombagira, conforme o fundamento do ponto."
       },
       {
         term: "Ciência Ancestral — Sabedoria Herdada pelo Grande Marabô",
         origin: "Alta Ciência Gráfica & Estratégica",
         definition:
-          "Sabedoria ancestral herdada pelo Grande Marabô que exige rigor absoluto no risco da pemba: leitura exata de polaridades, reinos, armas, astros e vetores."
+          "A leitura considera polaridades, Reinos e elementos do ponto conforme a chave ensinada na casa."
       },
       {
         term: "Campo Fechado vs. Aberto",
@@ -328,15 +326,15 @@ export const symbologyTreatiseSections: SymbologyTreatiseSection[] = [
   {
     id: "alquimia-cores-pemba-pigmentos",
     numeral: "V",
-    title: "As Sete Cores da Pemba e a Alquimia Mineral, Vegetal e de Sangue do Traço",
-    subtitle: "Por que a substância física com que você risca o ponto determina qual camada de Ku-Mpemba e qual Reino responde ao chamado",
+    title: "As Sete Cores da Pemba",
+    subtitle: "Relação das cores com os fundamentos e Reinos da casa.",
     epigraph:
-      "Quem risca ponto sem conhecer o sangue da terra com que escreve é como quem tenta acender fogo debaixo d'água: a argila branca chama o osso do morto, o carvão esconde na noite, o urucum e o sangue acordam a guerra.",
+      "A cor da pemba acompanha a função definida para o ponto e o fundamento da casa.",
     epigraphAuthor: "Fundamento Litúrgico Ka'auna",
     paragraphs: [
-      "Na Quimbanda de raiz e na feitiçaria originária de Pindorama, a matéria com que o símbolo é traçado nunca é neutra. O traço gráfico é o corpo geométrico da ordem, mas o pigmento (a substância mineral, vegetal ou animal que toca o chão, a tábua ou a pele) é o sangue condutor que alimenta esse circuito. Antes da industrialização dos gizes comerciais, nossos antigos extraíam cada cor diretamente das entranhas da terra, da seiva das árvores e das brasas da fogueira ritual.",
-      "A Pemba Branca (Mpemba / Tabatinga), retirada do barro branco do fundo dos rios, carrega a frieza luminosa dos ossos dos antepassados e da própria Kalunga: ela ilumina o invisível, abre a comunicação com o Reino das Almas e do Cruzeiro, firma a paz de guarda e chama a clareza oracular. Já a Pemba Preta (feita da brasa de madeira de lei apagada no marafo ou do sumo oxidado do Jenipapo) é o veículo de Pytuna: oculta o feiticeiro, fecha o corpo contra olhos inimigos, sela trabalhos de Kalunga Pequena e tranca passagens no escuro.",
-      "Quando o trabalho exige calor, vitalidade combativa, paixão ou cobrança imediata, entra em cena a Pemba Vermelha (consagrada com Urucum, pó de telha queimada, sangue ritual ou dendê): ela acorda instantaneamente a corrente de Tatá, Guarini e Syguaraiy nas Encruzilhadas e na Lira. Do mesmo modo, a Pemba Amarela (ocre dourado / Itaiúba) atrai a frequência solar do ouro e da fortuna; a Pemba Verde (folha macerada / Ka'a) desperta os espíritos curadores e caçadores das Matas; a Pemba Roxa sintoniza a transmutação profunda de Ysoko e das Almas; e o traço de Pólvora com Enxofre (Tuia) funciona como o raio de Anhangaratá que explode miasmas e devolve feitiços na mesma hora."
+      "Na Quimbanda Ypykuéra, as cores da pemba têm relações com funções e Reinos. A escolha depende do ponto e do fundamento da casa.",
+      "A Pemba Branca (Mpemba / Tabatinga) se relaciona com Almas e Cruzeiro. A Pemba Preta se relaciona com Pytuna, ocultamento e trabalhos de Kalunga Pequena.",
+      "A Pemba Vermelha se relaciona com Tatá, Guarini e Syguaraiy; a amarela, com Itaiúba e Lira; a verde, com Ka'a e Matas; e a roxa, com Ysoko e Almas. O uso de materiais e a execução de cada trabalho seguem a orientação do Tata."
     ],
     keyPrinciples: [
       {
@@ -352,16 +350,16 @@ export const symbologyTreatiseSections: SymbologyTreatiseSection[] = [
           "Pigmento de absorção e ocultamento (Pytuna). Tranca caminhos de inimigos, oculta o rastro espiritual e rege operações severas de Kalunga e Meia-Noite."
       },
       {
-        term: "Urucum, Tijolo & Menga (Vermelho)",
-        origin: "Seiva Rubra & Força Vital",
+        term: "Urucum, Tijolo & Dendê (Vermelho)",
+        origin: "Pigmentos minerais e vegetais",
         definition:
-          "Condutor de calor, guerra (Guarini), desejo (Syguaraiy) e movimento imediato. Acorda os guardiões de Encruzilhada e Lira para ação rápida."
+          "Cor associada a Tatá, Guarini e Syguaraiy; seu uso depende do fundamento do ponto."
       },
       {
-        term: "Tuia de Pólvora & Enxofre",
-        origin: "Alquimia Ígnea de Choque",
+        term: "Fogo (Anhangaratá)",
+        origin: "Correspondência do Reino",
         definition:
-          "Traçado explosivo usado sobre pontos de desmanche e demanda (Anhangaratá) para romper larvas astrais, quebrar amarrações e expulsar cargas."
+          "Associado a trabalhos de fogo e corte. O preparo e a execução não são orientados por este guia."
       }
     ]
   },
@@ -375,7 +373,7 @@ export const symbologyTreatiseSections: SymbologyTreatiseSection[] = [
     epigraphAuthor: "Tradição de Forja & Assentamento Ypykuéra",
     paragraphs: [
       "Todo estudante sério de Quimbanda precisa compreender a ponte sagrada entre o Ponto Riscado e a Ferramenta de Assentamento (o Ferro de Exu e Pombagira). Quando um espírito dá seu ponto riscado na pemba, ele está revelando a sua anatomia energética. Quando chega o momento de assentar essa força (criar o seu trono físico, a sua Nganga ou panela de fundamento), aquele mesmo desenho deixa de ser apenas um traço no chão e é forjado no ferro em brasa pelo ferreiro ritual.",
-      "O Ferro (extraído das entranhas da rocha Itá e domado pelo fogo Tatá a golpes de marreta) é o metal supremo de Exu porque possui condutividade magnética, resistência secular e memória vibratória. Uma ferramenta de Exu ou Pombagira legítima reproduz fielmente no ferro a morfologia do seu ponto: a base quadrada ou redonda, o número exato de tridentes, a direção das setas, a espada, a chave, a foice, a moeda ou a serpente soldada na haste. Cravado dentro do alguidar de barro ou da panela de ferro — sobre a carga secreta de terras dos 7 Reinos, pós vegetais (Ka'a), minerais, ouro, prata e o sacrifício vital — o ferro funciona como uma antena parabólica espiritual que mantém a presença da entidade ancorada 24 horas por dia.",
+      "O ferro é usado nas ferramentas de Exu e Pombagira. A forma da ferramenta acompanha o ponto do guardião: base, tridentes, setas e outros elementos indicados pelo fundamento. Colocado no alguidar ou na panela junto dos elementos prescritos, compõe a firmeza do assentamento.",
       "Ao lado do ferro e do barro, a arte ancestral também consagra a Madeira (Yvyra) e a Cabaça (Kuia). Os bastões de comando, os cabos de punhais, as tábuas de jogo e os maracás indígenas-quimbandeiros são gravados a fogo (pirografia ritual) ou entalhados na lâmina com os 22 Selos Ypykuéra e as firmas dos Guardiões. Assim, ferro, barro, pedra e madeira tornam-se extensões vivas do próprio corpo do Tata e da falange espiritual."
     ],
     keyPrinciples: [
@@ -383,7 +381,7 @@ export const symbologyTreatiseSections: SymbologyTreatiseSection[] = [
         term: "Ferramenta de Ferro Forjado",
         origin: "Metalurgia Sagrada de Exu",
         definition:
-          "Materialização tridimensional do Ponto Riscado em ferro batido no fogo; funciona como antena magnética e esqueleto físico do assentamento."
+          "Materialização do ponto riscado em ferro; integra a ferramenta e a estrutura do assentamento."
       },
       {
         term: "Nganga / Panela de Fundamento",
@@ -408,15 +406,15 @@ export const symbologyTreatiseSections: SymbologyTreatiseSection[] = [
   {
     id: "quatro-classes-operativas-pontos",
     numeral: "VII",
-    title: "As Quatro Classes Operativas de Pontos Riscados e o Segredo de Sua Ativação",
-    subtitle: "A diferença prática entre Ponto de Chamada, Ponto de Firmeza, Ponto de Trancamento e Ponto de Demanda, e como acender e recolher cada um",
+    title: "Quatro Classes de Pontos Riscados",
+    subtitle: "Diferenças entre pontos de chamada, firmeza, trancamento e corte.",
     epigraph:
-      "Riscar a pemba sem soprar o fumo, sem pingar o marafo e sem cravar a vela no nó da linha é desenhar um corpo sem soprar-lhe a alma.",
+      "A função do ponto e sua execução dependem do fundamento da casa.",
     epigraphAuthor: "Preceito de Chão da Quimbanda",
     paragraphs: [
-      "Dentro do barracão e no trabalho de campo (encruzilhada, mata, cemitério, cruzeiro ou praia), os Pontos Riscados dividem-se em quatro grandes classes operativas que jamais devem ser confundidas pelo sacerdote. A primeira é o PONTO DE CHAMADA (ou Ponto de Incorporação e Consulta): geralmente aberto ou semi-aberto, focado na assinatura pessoal (firma) da entidade e no eixo do seu Reino, desenhado diante do trono ou da mesa de jogo para abrir o canal imediato de voz e presença do espírito.",
-      "A segunda classe é o PONTO DE FIRMEZA E GUARDA: obrigatoriamente fechado por um círculo, escudo, quadrado ou heptagrama protetor, onde as armas (espadas, chaves, tridentes) apontam para a entrada do recinto ou cercam o nome de quem está sendo protegido; sua função é blindar o terreiro, a casa ou o comércio contra invasores. A terceira classe é o PONTO DE TRANCAMENTO, AMARRAÇÃO OU CONTENÇÃO: utiliza quadrados duplos, cruzes de catacumba, chaves viradas, correntes e tridentes voltados para dentro ou para baixo, servindo tanto para amarrar uma situação afetiva/financeira quanto para prender e isolar a ação de um inimigo declarado.",
-      "A quarta e mais severa classe é o PONTO DE DEMANDA, CORTE E DESMANCHE (Ponto de Fogo): desenhado sem círculo de retenção, com tridentes em 'V' (ponta de lança), flechas, foices e ângulos agudos apontados para o alvo externo, quase sempre carregado com Tuia de Pólvora e Enxofre. Para ativar qualquer um desses pontos após o risco da pemba, cumpre-se a tríade de ignição: crava-se a vela acesa exatamente sobre os nós de cruzamento do traço (Tatá), saúda-se com três pingos de bebida ritual (marafo, uísque ou espumante) nas pontas do ponto e sopra-se a fumaça do charuto ou cachimbo (Ybytu/Petum) três vezes sobre o desenho, pronunciando a chamada da falange."
+      "Os pontos de chamada identificam o Guardião ou apoiam a consulta, conforme o uso da casa.",
+      "Os pontos de firmeza e guarda estão ligados à proteção. Os de trancamento e contenção representam limites ou retenção; o sentido exato depende do fundamento.",
+      "Os pontos de corte e desmanche pertencem a trabalhos específicos. Este material não define alvo, materiais ou modo de execução; consulte o Tata."
     ],
     keyPrinciples: [
       {
@@ -441,22 +439,22 @@ export const symbologyTreatiseSections: SymbologyTreatiseSection[] = [
         term: "4. Ponto de Demanda & Fogo",
         origin: "Operação Marcial / Desmanche",
         definition:
-          "Traçado projetivo em ponta de lança, ativado com fogo, faca ou pólvora para quebrar bruxarias pesadas e devolver ataques à origem."
+          "Ponto associado a trabalhos de corte e desmanche. O fundamento da casa define sua interpretação e execução."
       }
     ]
   },
   {
     id: "escrita-corpo-patuas-tabuas",
     numeral: "VIII",
-    title: "O Fechamento de Corpo na Pele, os Patuás de Sangue e os Selos nos Objetos Rituais",
-    subtitle: "Como os 22 Grafismos Ypykuéra e as firmas ancestrais são inscritos no corpo do iniciado, nas quartinhas, nos tambores e nos talismãs",
+    title: "Fechamento de Corpo, Patuás e Selos Rituais",
+    subtitle: "Uso dos grafismos e firmas no corpo e nos objetos da casa.",
     epigraph:
-      "Quando o símbolo está riscado apenas no chão, você sai do terreiro e deixa o ponto lá; quando o símbolo é cruzado no seu peito, na sola do seu pé e dentro do seu patuá, a encruzilhada caminha com você.",
+      "Os grafismos podem ser riscados no chão, no corpo ou em objetos, conforme o fundamento da casa.",
     epigraphAuthor: "Ensinamento de Fechamento de Corpo Ka'auna",
     paragraphs: [
-      "A maior herança da arte indígena de Pindorama (Ku'atipó / Pire-Anga) preservada na Quimbanda Ypykuéra é a certeza de que o próprio corpo humano é o primeiro altar e a primeira tábua sagrada. Nos ritos de confirmação, cruzamento de coroa e fechamento de corpo, os símbolos não ficam restritos ao chão: com a pemba molhada no marafo, com o sumo negro do jenipapo, com o urucum ou com a seiva das ervas maceradas, o Tata traça os selos de poder diretamente sobre os pontos vitais do iniciado — na testa (visão de Iasy-Tatá-Guasu), na nuca (guarda contra traição), no peito (couraça de Guarini e Abaúna), nos pulsos (força de mando) e na planta dos pés (firmeza em Yby).",
-      "Da mesma ciência nasce a confecção dos legítimos Patuás, Breves e Talismãs de Quimbanda. Um patuá verdadeiro nunca é um saquinho vazio de comércio: dentro do couro ou do pano da cor do Reino, deposita-se o Selo Ypykuéra ou a firma do Guardião riscada em couro fino, folha seca, metal ou pergaminho virgem, acompanhada da carga de raiz, pó de erva, olho-de-cabra, moeda antiga ou lasca de pedra Itá, tudo costurado ponto a ponto sob reza, fumaça de petum e gotas de bebida ou menga.",
-      "Por fim, toda peça litúrgica de um terreiro vivo deve carregar a marca gráfica da sua função: o fundo interno do alguidar recebe o ponto riscado antes de receber a terra e o padê; a sola do sapato ou bota de quem vai pisar em terreno de demanda recebe a cruz de proteção; o couro do tambor e a cabaça do maracá recebem os selos de Ybytu e Tatá para que o som viaje no astral; e a porta de entrada da casa recebe no batente superior o selo discreto que avisa a todo espírito errante que ali mora quem tem Rei, tem Pombagira e tem Ancestral."
+      "Na Quimbanda Ypykuéra, os selos podem ser traçados no corpo em ritos de confirmação e fechamento, conforme o fundamento da casa.",
+      "Patuás e breves podem conter o selo Ypykuéra ou a firma do Guardião, além dos elementos definidos pelo fundamento. A montagem e a consagração seguem a orientação do Tata.",
+      "O fundamento da casa define quais objetos recebem ponto riscado, selo ou firma e para qual função."
     ],
     keyPrinciples: [
       {
@@ -574,17 +572,16 @@ export const sacredPigments7: SacredPigment[] = [
   },
   {
     id: "tuia-polvora-enxofre-fogo",
-    name: "7. Pólvora & Enxofre (O Traço de Fogo / Anhangaratá)",
-    indigenousAndBantuName: "Anhangaratá (Fogo de Anhangá) · Tuia de Fundanga",
+    name: "7. Fogo (Anhangaratá)",
+    indigenousAndBantuName: "Anhangaratá (Fogo de Anhangá)",
     colorHex: "#f97316",
     badgeClass: "bg-orange-950/60 text-orange-300 border-orange-500/60",
-    materialOrigin: "Pólvora negra (fundanga) misturada ao enxofre amarelo e raspa de carvão sobre o risco da pemba.",
-    spiritualEssence:
-      "Não é um traço passivo, mas um raio aprisionado no chão: quando aceso na ponta do charuto ou da vela, provoca um deslocamento brusco no éter que desintegra miasmas, larvas e amarras.",
+    materialOrigin: "Correspondência simbólica de fogo registrada no acervo.",
+    spiritualEssence: "Associado a Anhangaratá e a trabalhos de fogo e corte.",
     whenToUse:
-      "Descarregos pesados de pessoas enfeitiçadas, limpeza de casas sob ataque, quebra de demandas mortais e envio de resposta imediata pela corrente de Anhangaratá.",
+      "A indicação depende do fundamento confirmado pelo Tata; este guia não descreve preparo nem uso de materiais explosivos.",
     rulingKingdoms: "Reino das Encruzilhadas, Reino das Matas e Kalunga Pequena.",
-    prohibitionOrTaboo: "Jamais coloque o rosto ou o corpo diretamente sobre as tuias no ato da ignição; use sempre quantidade medida com segurança e firmeza."
+    prohibitionOrTaboo: "Não prepare nem acenda pólvora com base neste guia."
   }
 ];
 
@@ -659,7 +656,7 @@ export const sacredSymbols22: SacredSymbol22[] = [
     category: "Fogo, Guerra & Comando",
     element: "Ferro Forjado, Sangue & Fogo de Batalha",
     commonEnergy:
-      "Agrupa a energia dos espíritos de guerra ancestral, defesa de porteira e ataque certeiro. São as legiões que empunham lança, facão, tridente e tacape no astral para derrubar inimigos declarados e sustentar o filho de fé no meio do conflito.",
+      "Agrupa a energia dos espíritos de guerra ancestral e defesa de porteira, conforme o fundamento da casa.",
     graphicAnatomy:
       "Traços retos, angulares e incisivos que remetem às armas de corte, escudos e pinturas corporais de guerra.",
     ancestralArtRoot:
@@ -674,20 +671,20 @@ export const sacredSymbols22: SacredSymbol22[] = [
     number: 5,
     name: "ANHANGARATÁ",
     tupiEtymology: "Anhanga + Ratá / Tatá (O Fogo Ardente de Anhangá / Fogo do Inferno)",
-    subtitle: "Símbolo do Fogo Infernal, da Punição Implacável e da Combustão de Feitiçaria",
+    subtitle: "Símbolo do Fogo e dos Trabalhos de Corte",
     file: "/anhangarata.png",
     category: "Fogo, Guerra & Comando",
-    element: "Enxofre, Pólvora & Labareda Subterrânea",
+    element: "Fogo e correspondências de Anhangaratá",
     commonEnergy:
-      "Representa a corrente mais quente e implacável do fogo subterrâneo — o Fogo Infernal de Anhangá. Atua onde a justiça comum falha, queimando pela raiz magias pesadas, perseguições covardes e inimigos que atentam contra a vida do quimbandeiro.",
+      "Representa a corrente de fogo associada a Anhangaratá e a trabalhos de defesa e corte, conforme o fundamento da casa.",
     graphicAnatomy:
       "Projeções agressivas em pontas de fogo e garfos de combustão, desenhadas para irradiar calor astral extremo e choque imediato.",
     ancestralArtRoot:
       "A fusão do espírito primordial Anhangá com a brasa devoradora (Ratá/Tatá), temida pelos colonizadores como o próprio fogo do inferno nativo.",
     kingdomResonance: ["encruzilhada", "cemiterio", "matas"],
     ritualApplication:
-      "Desmanche com pólvora (tuia) e enxofre, devolução de demandas mortais e purificação pelo fogo de ambientes gravemente contaminados.",
-    invocationMantra: "No fogo bravo de Anhangaratá, toda maldade contra mim vira cinza!"
+      "Trabalhos de defesa e corte, conforme indicação do Tata. Este guia não orienta uso de pólvora ou retaliação.",
+    invocationMantra: "Que Anhangaratá fortaleça a defesa e o equilíbrio da casa."
   },
   {
     id: "yby",
@@ -1086,7 +1083,7 @@ export const tridentTypologies: TridentTypology[] = [
     geometryDescription:
       "As hastes laterais abrem-se em diagonal aguda diretamente a partir da haste central, formando um 'V' afiado semelhante a uma lança tripla, pé de ave de rapina ou flecha.",
     esotericMeaning:
-      "Concentra toda a força espiritual em um único vértice de propulsão, funcionando como uma flecha disparada no arco. É a geometria da velocidade, do bote certeiro, da caça no astral e do rompimento violento de barreiras, feitiços e amarras.",
+      "Concentra a força em um vértice e pode indicar movimento rápido, direção ou corte, conforme o fundamento do ponto.",
     identificationKey:
       "Identifica falanges guerreiras, Exus das Matas, Exus caçadores e pontos riscados voltados para ataque espiritual, desmanche imediato de demandas pesadas e defesa agressiva de território.",
     associatedLineages:
@@ -1194,7 +1191,7 @@ export const tridentTypologies: TridentTypology[] = [
     identificationKey:
       "Assinatura exclusiva de Chefes de Cabeça, Reis dos 7 Reinos, Pombagiras Rainhas Coroadas e pontos de alta hierarquia ligados ao Maioral.",
     associatedLineages:
-      "Exu Maioral, Exu Lúcifer, Exu Rei das 7 Encruzilhadas, Exu Marabô, Exu Rei da Kalunga, Pombagira Rainha das 7 Encruzilhadas, Rainha das Almas.",
+      "Exu Maioral, Exu Lucifér, Exu Rei das 7 Encruzilhadas, Exu Marabô, Exu Rei da Kalunga, Pombagira Rainha das 7 Encruzilhadas, Rainha das Almas.",
     svgPaths: [
       "M 32 58 L 32 8",
       "M 12 36 L 52 36",
@@ -1301,7 +1298,7 @@ export const pontoRiscadoElements: PontoRiscadoElement[] = [
     howToIdentify:
       "Pontos riscados construídos dentro ou sobre um triângulo indicam alta magia de comando mental, invocação de fogo purificador/punitivo ou condensação direta de uma falange.",
     kingdomsAndEntities:
-      "Muito utilizado nas firmas de Exu Marabô, Exu Maioral, Exu Lúcifer, Exu Pinga Fogo, Exu Tiriri e Pombagiras Rainhas.",
+      "Muito utilizado nas firmas de Exu Marabô, Exu Maioral, Exu Lucifér, Exu Pinga Fogo, Exu Tiriri e Pombagiras Rainhas.",
     svgPaths: [
       "M 32 8 L 54 46 L 10 46 Z",
       "M 16 20 L 48 20 L 32 54 Z",
@@ -1465,7 +1462,7 @@ export const pontoRiscadoElements: PontoRiscadoElement[] = [
     howToIdentify:
       "Aparecem como pequenos círculos marcados (moedas), cubos pontilhados (dados) ou pratos suspensos (balança) ao lado dos tridentes.",
     kingdomsAndEntities:
-      "Reino da Lira e das Encruzilhadas: Exu do Ouro, Exu Chama Dinheiro, Exu Lúcifer, Zé Pelintra, Exu Marabô, Pombagira Cigana do Ouro e Maria Padilha.",
+      "Reino da Lira e das Encruzilhadas: Exu do Ouro, Exu Chama Dinheiro, Exu Lucifér, Zé Pelintra, Exu Marabô, Pombagira Cigana do Ouro e Maria Padilha.",
     svgPaths: [
       "M 32 10 L 32 52",
       "M 22 52 L 42 52",
@@ -1507,7 +1504,7 @@ export const pontoRiscadoElements: PontoRiscadoElement[] = [
     howToIdentify:
       "Quando Sol e Lua aparecem juntos no mesmo Ponto Riscado, indicam que a entidade governa as 24 horas do dia (a luz e a escuridão) e possui visão total sobre o visível e o invisível.",
     kingdomsAndEntities:
-      "Exu Meia-Noite, Exu Marabô, Exu Lúcifer, Exu Veludo, Exu das Sete Sombras, Pombagira Dama da Noite, Rainha das 7 Encruzilhadas e Pombagira Cigana.",
+      "Exu Meia-Noite, Exu Marabô, Exu Lucifér, Exu Veludo, Exu das Sete Sombras, Pombagira Dama da Noite, Rainha das 7 Encruzilhadas e Pombagira Cigana.",
     svgPaths: [
       "M 28 14 C 14 14, 10 30, 18 42 C 22 48, 30 50, 34 48 C 22 44, 20 22, 28 14 Z",
       "M 38 24 A 7 7 0 1 0 52 24 A 7 7 0 1 0 38 24 Z",
@@ -1655,7 +1652,7 @@ export const pontoRiscadoElements: PontoRiscadoElement[] = [
     howToIdentify:
       "Arco duplo amendoado com pupila central radiante, isolado no topo do ponto ou dentro de um triângulo.",
     kingdomsAndEntities:
-      "Exu Maioral, Exu Lúcifer, Exu Marabô, Exu Meia-Noite, Exu Sete Sombras, Pombagira Rainha e Oráculo das 7 Caídas.",
+      "Exu Maioral, Exu Lucifér, Exu Marabô, Exu Meia-Noite, Exu Sete Sombras, Pombagira Rainha e Oráculo das 7 Caídas.",
     svgPaths: [
       "M 32 8 L 56 50 L 8 50 Z",
       "M 16 36 C 24 26, 40 26, 48 36 C 40 46, 24 46, 16 36 Z",
@@ -1687,13 +1684,12 @@ export const pontoRiscadoElements: PontoRiscadoElement[] = [
   },
   {
     id: "tuia-polvora-raio",
-    name: "O Raio e as Tuias de Pólvora (Ponto de Fogo)",
+    name: "O Raio (Ponto de Fogo)",
     category: "Astros, Elementos & Sinais",
-    subtitle: "O Choque Elétrico de Anhangaratá e a Detonação de Cargas",
+    subtitle: "Correspondência do raio com Anhangaratá",
     meaning:
-      "O Raio em zigue-zague descendente acompanhado de pequenos cones ou círculos marcados com 'X' (local exato onde se depositam as tuias de pólvora e enxofre) indica um Ponto de Fogo e Desmanche. Não é um ponto para ficar aceso por dias, mas uma operação cirúrgica de choque imediato para estourar demandas, limpar médiuns carregados e expulsar espíritos invasores.",
-    howToIdentify:
-      "Linhas quebradas em zigue-zague agudo (raio) cercadas por 3, 7 ou 21 marcações circulares/cruzadas de pólvora.",
+      "O raio pode representar fogo, corte ou movimento rápido. A interpretação depende do desenho completo e do fundamento da casa.",
+    howToIdentify: "Zigue-zague associado ao símbolo do raio.",
     kingdomsAndEntities:
       "Corrente de Anhangaratá, Exu Pinga Fogo, Exu Brasa, Exu Sete Pedras, Exu Quebra Galho, Exu Tiriri e Exu Arranca Toco.",
     svgPaths: [
@@ -1794,7 +1790,7 @@ export const kingdomSignatureArchetypes7: KingdomSignatureArchetype[] = [
     activationProtocol:
       "Riscar com Pemba Verde, Branca e Carvão sobre terra de mata ou folha de mamona; acender velas verdes, pretas e brancas; servir cachaça curtida com raízes/mel, melado e soprar fumaça densa de cachimbo com tabaco de corda e jurema.",
     magicalPurpose:
-      "Desmanche de bruxarias enterradas, cura de doenças espirituais e físicas, caça implacável de inimigos ocultos e despertar da força xamânica originária.",
+      "Trabalhos de proteção e encerramento no fundamento das Matas; não substituem cuidados de saúde.",
     svgPaths: [
       "M 32 56 L 32 8",
       "M 32 34 L 14 14",
@@ -1858,7 +1854,7 @@ export const kingdomSignatureArchetypes7: KingdomSignatureArchetype[] = [
       "Cruzes das Almas, Lua e Estrela Guia no Topo: A guarda dos espíritos antigos que iluminam a meia-noite e abrem a vidência do sacerdote."
     ],
     activationProtocol:
-      "Riscar com Pemba Branca, Preta e Roxa; acender velas brancas, pretas e roxas; servir vinho moscatel, cachaça branca ou licor fino e soprar fumaça de cachimbo ou cigarro de palha com incenso de olíbano e mirra.",
+      "Riscar com Pemba Branca, Preta e Roxa; acender velas brancas, pretas e roxas; servir vinho, cachaça branca ou licor e soprar fumaça de cachimbo ou fumo de corda com incenso de olíbano e mirra.",
     magicalPurpose:
       "Harmonização e força da ancestralidade de sangue, cura de angústias, traumas e obsessões psíquicas, elevação espiritual e transmutação de vida.",
     svgPaths: [
@@ -1889,7 +1885,7 @@ export const kingdomSignatureArchetypes7: KingdomSignatureArchetype[] = [
     kingdomId: "lira",
     kingdomName: "6. Reino da Lira (Cabaré, Ouro & Boemia)",
     signatureTitle: "Ponto Real da Taça de Syguaraiy, do Cofre de Caramenguá e da Sorte",
-    subtitle: "Matriz gráfica de Exu Rei da Lira (Lúcifer/Sete Liras), Exu do Ouro, Zé Pelintra, Maria Padilha, Cigana e Dama da Noite",
+    subtitle: "Matriz gráfica de Exu Rei da Lira (Lucifér/Sete Liras), Exu do Ouro, Zé Pelintra, Maria Padilha, Cigana e Dama da Noite",
     rulingPair: "Exu Rei das 7 Liras & Pombagira Rainha das 7 Liras (Maria Padilha)",
     geometryBreakdown: [
       "Tridente Redondo em Cálice Cruzado com Tridente Quadrado Dourado: A fusão do fascínio irresistível do Cabaré com o poder financeiro e estratégico da praça.",
@@ -1898,7 +1894,7 @@ export const kingdomSignatureArchetypes7: KingdomSignatureArchetype[] = [
       "Estrela Real e Coroa Radiante: O brilho solar e noturno de quem nasceu para reinar nos salões da vida."
     ],
     activationProtocol:
-      "Riscar com Pemba Vermelha e Amarela (Dourada); acender velas vermelhas, amarelas/douradas e pretas; servir champanhe/espumante, uísque, conhaque ou licor de anis, moedas correntes, rosas vermelhas e cigarrilha/charuto fino.",
+      "Riscar com Pemba Vermelha e Amarela (Dourada); acender velas vermelhas, amarelas/douradas e pretas; servir champanhe, uísque, conhaque ou licor, moedas correntes, rosas vermelhas e cigarrilha ou charuto.",
     magicalPurpose:
       "Prosperidade financeira rápida, abertura de comércio e vendas, sorte em jogos e negócios, sedução, união amorosa ardente e brilho social.",
     svgPaths: [
@@ -1959,10 +1955,10 @@ export const sealSynergyCombos: SealSynergyCombo[] = [
     title: "Lança de Fogo Infernal & Corte de Demanda Mortal",
     formula: "GUARINI (#04) + ANHANGARATÁ (#05)",
     purpose:
-      "Defesa bélica implacável, contra-ataque espiritual imediato, destruição de feitiços de morte e expulsão violenta de inimigos que atentam contra a casa ou a vida do quimbandeiro.",
+      "Associação de Guarini e Anhangaratá com defesa, coragem e corte de situações que ameaçam a casa.",
     ritualExecution:
-      "Riscar Guarini no centro e Anhangaratá ao redor com pemba vermelha e preta; cercar com 7 tuias de pólvora e enxofre, cravar um punhal virgem no meio e acender 3 velas pretas e vermelhas na meia-noite.",
-    invocation: "Pela lança de Guarini eu corto a emboscada; no fogo bravo de Anhangaratá toda demanda vira cinza!"
+      "A execução não é descrita neste material; siga o fundamento confirmado pelo Tata.",
+    invocation: "Que Guarini e Anhangaratá fortaleçam a defesa da casa."
   },
   {
     id: "combo-caramengua-tecoara",
@@ -1983,7 +1979,7 @@ export const sealSynergyCombos: SealSynergyCombo[] = [
     title: "Chama do Cabaré, Sedução Irresistível & Domínio Passional",
     formula: "SYGUARAIY (#07) + TATÁ (#21)",
     purpose:
-      "Acende o fogo sexual, afetivo e magnético ao grau máximo: indicado para reacender casamentos frios, atrair paixão ardente, dominar o pensamento da pessoa amada e brilhar na noite.",
+      "Associado a trabalhos de atração, autoestima e cuidado afetivo, sem coerção de outra pessoa.",
     ritualExecution:
       "Riscar com pemba vermelha sobre prato de barro ou vidro; colocar maçã vermelha, rosas sem espinhos, mel com canela, perfume pessoal, taça de espumante ou licor e acender 7 velas vermelhas.",
     invocation: "Arde Tatá no coração e no sangue; reina Syguaraiy no desejo, no olhar e na vontade!"

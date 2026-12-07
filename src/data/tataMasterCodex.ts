@@ -1,4 +1,4 @@
-﻿// ============================================================================
+// ============================================================================
 // QUIMBANDA YPYKUÉRA (FAMÍLIA KA'AUNA) — PROTOCOLO MESTRE DE INTELIGÊNCIA
 // E MOTOR DE EXAME TOTAL DE JOGO POR CAÍDA (OS 4 ESTADOS CIRÚRGICOS DA MESA)
 // Em honra ao sangue dos ancestrais Indígenas de Pindorama e Pretos Banto-Kongo
@@ -41,13 +41,11 @@ export interface CaidaTotalExamination {
   caidaNumber: number;
   caidaTitle: string;
   caidaTheme: string;
-  customQuestion?: string;
   stateCode: '+CARA' | '+COROA' | '-CARA' | '-COROA';
   stateLabel: string;
   vereditoDireto: string;
   anatomiaDaCausa: string;
   movimentoDoTabuleiro: string;
-  exameDoSetorOuPergunta: string;
   diretrizPraticaConsulente: string;
   ordemSacerdotalTata: string;
   activeGuardian: {
@@ -135,10 +133,10 @@ export const YPYKUERA_INTELLIGENCE_CODEX: {
         "• ESTADO 1 — MAIORAL (+) + MOEDA CARA (ESPIRITUAL): A vitória, proteção ou abertura já está decretada no plano espiritual (Ku-Mpemba). Os guardiões e ancestrais estão na frente abrindo a visão e blindando o caminho. Pede Firmeza de confirmação espiritual.",
         "• ESTADO 2 — MAIORAL (+) + MOEDA COROA (MATERIAL): A força já desceu para a Terra (Ku-Nseke). Indica resultado concreto, dinheiro na mão, saúde firme, contrato fechado ou aliança física leal. Pede Firmeza de imantação material (moedas, ferramentas, corpo).",
         "• ESTADO 3 — MAIORAL (−) + MOEDA CARA (ESPIRITUAL): O bloqueio vem do plano espiritual — feitiçaria plantada, demanda enviada, olho-gordo pesado, espírito parasita (kiumba) ou cobrança de morto/guardião. Pede Ebó de Corte, Sacudimento, Troca Vital e Virada de Ponto.",
-        "• ESTADO 4 — MAIORAL (−) + MOEDA COROA (MATERIAL): O bloqueio nasce na matéria — autossabotagem, teimosia, imprudência financeira, traição humana concreta, desgaste biológico ou porta aberta por má conduta. Pede Corte de hábito/laço terreno + Ebó de retificação."
+        "• ESTADO 4 — MAIORAL (−) + MOEDA COROA (MATERIAL): O alerta se manifesta no campo material. Interprete pelo assunto da caída e pela sombra específica do Reino; não atribua ao consulente uma conduta que a leitura não apontou."
       ],
       operationalDirective:
-        "Nunca tratar Maioral (−) em Cara da mesma forma que Maioral (−) em Coroa: Cara corta-se o feitiço/espírito; Coroa corrige-se a conduta/matéria junto com o descarrego."
+        "Nunca tratar Maioral (−) em Cara da mesma forma que Maioral (−) em Coroa: Cara investiga o fundamento espiritual; Coroa situa a leitura no campo material. Em ambos os casos, a orientação deve seguir a interpretação específica da caída e do Reino."
     },
     {
       id: "leitura-cruzada-7-caidas",
@@ -146,7 +144,7 @@ export const YPYKUERA_INTELLIGENCE_CODEX: {
       title: "A Teia das 7 Caídas e a Soberania da 7ª Caída (Coroa & Raiz)",
       subtitle: "Como as 7 Caídas conversam entre si no Dossiê Sacerdotal",
       rules: [
-        "• 1ª Caída (Cabeça/Personalidade) × 5ª Caída (Demanda/Guerra): Se a 1ª está (−) e a 5ª está (+), o inimigo é a própria cabeça do consulente. Se a 1ª está (+) e a 5ª está (−), o consulente está lúcido mas sofre ataque externo real. Se ambas estão (−), a demanda já invadiu a mente.",
+        "• 1ª Caída (Cabeça/Personalidade) × 5ª Caída (Demanda/Guerra): Compare as interpretações específicas dos Reinos e das moedas. A combinação dos sinais, sozinha, não define a causa do alerta nem confirma ataque externo. Descreva apenas o que as duas caídas sustentam.",
         "• 4ª Caída (Saúde/Corpo) × 5ª Caída (Demanda): Se ambas estão (−), o ataque espiritual já somatizou na carne, exigindo troca vital imediata (bife/fígado/ovos/sacudimento).",
         "• 2ª Caída (Amor/Alianças) × 3ª Caída (Trabalho/Ouro): Revela se a vida afetiva sustenta ou drena a prosperidade material.",
         "• 7ª Caída (Ancestralidade/Coroa) × 1ª e 6ª Caídas: Quando o Reino da 7ª Caída se repete na 1ª (Cabeça) ou na 6ª (Destino), os Guardiões de Raiz (Exu e Pombagira de Coroa) assumiram o comando direto da vida do consulente."
@@ -165,10 +163,10 @@ export const CAIDA_FOUR_STATE_MATRIX: Record<number, CaidaFourStateMatrix> = {
     plusCara: "Cabeça alinhada no astral. Intuição clara e guardiões orientando.",
     plusCoroa: "Comando prático. Decisões acertadas e postura firme.",
     minusCara: "Perturbação astral. Confusão, insônia ou influência externa.",
-    minusCoroa: "Autossabotagem. Impulsividade e erros de conduta."
+    minusCoroa: "Alerta no campo material. A manifestação depende da leitura específica do Reino e da caída."
   },
   2: {
-    plusCara: "Aliança espiritual. Magnetismo limpo e proteção sobre o vínculo.",
+    plusCara: "Magnetismo e proteção sobre os vínculos.",
     plusCoroa: "Estabilidade concreta. Reciprocidade e construção prática.",
     minusCara: "Interferência oculta. Amarração ou inveja afetiva.",
     minusCoroa: "Desgaste real. Falta de respeito ou relação esgotada."
@@ -233,12 +231,11 @@ function findSealById(id: string): SacredSymbol22 {
 }
 
 // ============================================================================
-// 4. MOTOR DE EXAME TOTAL DE JOGO POR CAÍDA (OU PERGUNTA ESPECÍFICA)
+// 4. MOTOR DE EXAME TOTAL DE JOGO POR CAÍDA
 // ============================================================================
 export function generateCompleteCaidaExamination(
   cast: CastResult,
-  chosenEntityName?: string,
-  customQuestion?: string
+  chosenEntityName?: string
 ): CaidaTotalExamination {
   const stepNum = cast.fallNumber >= 1 && cast.fallNumber <= 7 ? cast.fallNumber : 1;
   const def = caidasDefinitions.find((c) => c.id === stepNum) || caidasDefinitions[0];
@@ -267,15 +264,6 @@ export function generateCompleteCaidaExamination(
     ? 'Maioral (−) Fechado × Moeda Cara (Demanda / Espiritual / Ku-Mpemba)'
     : 'Maioral (−) Fechado × Moeda Coroa (Trava na Matéria / Conduta / Ku-Nseke)';
 
-  const matrix = CAIDA_FOUR_STATE_MATRIX[stepNum] || CAIDA_FOUR_STATE_MATRIX[1];
-  const vereditoBase = isPos
-    ? isCara
-      ? matrix.plusCara
-      : matrix.plusCoroa
-    : isCara
-    ? matrix.minusCara
-    : matrix.minusCoroa;
-
   // Lookup Kingdom & 21 Combinations from kingdoms.ts
   const originCatalog = kingdoms.find((k) => k.id === originKey);
   const targetCatalog = kingdoms.find((k) => k.id === targetKey);
@@ -294,6 +282,7 @@ export function generateCompleteCaidaExamination(
     kingdomCaida?.items?.find((i) => (isCara ? i.key.includes('Cara') : i.key.includes('Coroa')))?.value || '';
   const caidaConselhoItem =
     kingdomCaida?.items?.find((i) => i.key.includes('Conselho') || i.key.includes('Como vencer'))?.value || '';
+  const vereditoDireto = isPos ? 'SIM' : 'NÃO';
 
   // Entities for this cast
   const entitiesInfo = getEntitiesForCast(cast);
@@ -305,14 +294,6 @@ export function generateCompleteCaidaExamination(
       ? entitiesInfo.ancestralEntities.exuAncestral
       : entitiesInfo.ancestralEntities.pombagiraAncestral;
   const activeEntity = explicitEntity || fallbackEntity || entities[0];
-
-  // Connect entity oracleVoice to kingdom meaning for contextual depth
-  const entityKingdomMeaning = activeEntity.primaryKingdom
-    ? ` — ${activeEntity.meaning} (${activeEntity.primaryKingdom})`
-    : '';
-  const entityVoiceText = activeEntity.oracleVoice 
-    ? `${activeEntity.oracleVoice} ${entityKingdomMeaning}`.trim() 
-    : `Quem caminha na lei da encruza não anda sozinho${entityKingdomMeaning}.`;
 
   // Polaridade Geométrica do Tridente Único no Tabuleiro (< Esquerda e Abaixo = Feminino/Pombagira | Direita e Acima = Masculino/Exu >)
   const tridentGeometry =
@@ -374,12 +355,6 @@ export function generateCompleteCaidaExamination(
   const lunarMatch = lunarPhasesCatalog.find((l) => l.id === lunarId) || lunarPhasesCatalog[0];
 
   // Build surgical texts
-  const vereditoDireto = customQuestion?.trim()
-    ? `RESPOSTA DIRETA À PERGUNTA ("${customQuestion.trim()}"): ${
-        isPos ? 'SIM — CAMINHO ABERTO E CONFIRMADO PELO MAIORAL (+)' : 'NÃO / ALERTA DE BLOQUEIO — MAIORAL FECHADO (−) EXIGE CORTE ANTES DE AVANÇAR'
-      }. ${vereditoBase}`
-    : vereditoBase;
-
   const anatomiaDaCausa = `${caidaNucleo ? `${caidaNucleo} • ` : ''}Na raiz do ${originKingdom.name} (${originKingdom.principle}: "${originKingdom.essentialQuestion}"), o Maioral respondeu ${
     isPos ? 'ABERTO (+)' : 'FECHADO (−)'
   } (${caidaMaioralItem || (isPos ? originKingdom.positive.slice(0, 3).join(', ') : originKingdom.negative.slice(0, 3).join(', '))}) e a Moeda caiu em ${
@@ -394,27 +369,6 @@ export function generateCompleteCaidaExamination(
       : `CRUZAMENTO DE FORÇAS (${originKingdom.name} ➔ ${targetKingdom.name}): A questão nasce no ${originKingdom.name} (${originKingdom.movement}) e corre na direção do ${targetKingdom.name} (${targetKingdom.movement}). ${
           comb ? `Pelo Tratado de ${comb.title} (${comb.formula}): ${isPos ? comb.positive : comb.tension}` : ''
         }`;
-
-  const sectorSpecificText =
-    stepNum === 1
-      ? comb?.personalityImpact || originCatalog?.fundamento || 'Este é o ponto de partida: as encruzilhadas abrem mútiplas rotas. O consulente precisa decidir para onde seguir, com clareza e discernimento.'
-      : stepNum === 2
-      ? `${isPos ? originKingdom.lovePositive : originKingdom.loveNegative} ${comb?.love || ''} ${isPos ? 'Tendência: novidades afetivas ou reconfiguração de vínculos nos próximos dias.' : 'Tendência: reassessment of relationships and emotional patterns.'}`
-      : stepNum === 3
-      ? `${isPos ? originKingdom.workPositive : originKingdom.workNegative} ${comb?.financial || ''} ${isPos ? 'Tendência: oportunidades de ganho ou reestruturação profissional.' : 'Tendência: revisão de metas e recursos.'}`
-      : stepNum === 4
-      ? `${isPos ? originKingdom.spiritual : 'Descarrego e proteção'}${comb?.spiritual || ''} ${isPos ? 'Tendência: recuperação da vitalidade e reestruturação de hábitos.' : 'Tendência: necessidade de limpeza e descanso.'}`
-      : stepNum === 5
-      ? `${isPos ? originKingdom.spiritual : 'Equilíbrio ancestral'}${comb?.spiritual || ''} ${isPos ? 'Tendência: quebra de padrões e honra aos ancestros.' : 'Tendência: necessidade de resolver pendências familiares.'}`
-      : stepNum === 6
-      ? `${comb?.spiritual || 'Direcionamento'}${isPos ? 'Tendência: confirmação de caminho e novas portas se abrindo.' : 'Tendência: reavaliação de rumos e conclusão de ciclos.'}`
-      : stepNum === 7
-      ? `${comb?.ancestralImpact || originKingdom.spiritual} ${activeEntity.ancestralRootRole || ''} ${isPos ? 'Tendência: consolidação da linhagem e fortalecimento da coroa.' : 'Tendência: libertação de pesos familiares e nova raiz.'}`
-      : '';
-
-  const exameDoSetorOuPergunta = customQuestion?.trim()
-    ? `Exame específico para "${customQuestion.trim()}" na ${def.title}: ${sectorSpecificText}`
-    : `${sectorSpecificText}`;
 
   const cleanConselho = caidaConselhoItem ? caidaConselhoItem.replace(/\.+$/, '') : '';
   const diretrizPraticaConsulente = `${
@@ -431,13 +385,11 @@ export function generateCompleteCaidaExamination(
     caidaNumber: stepNum,
     caidaTitle: def.title,
     caidaTheme: def.theme,
-    customQuestion: customQuestion?.trim() || undefined,
     stateCode,
     stateLabel,
     vereditoDireto,
     anatomiaDaCausa,
     movimentoDoTabuleiro,
-    exameDoSetorOuPergunta,
     diretrizPraticaConsulente,
     ordemSacerdotalTata,
     activeGuardian: {
@@ -470,8 +422,3 @@ export function generateCompleteCaidaExamination(
     prescription
   };
 }
-
-
-
-
-

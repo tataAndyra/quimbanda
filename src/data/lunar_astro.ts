@@ -153,10 +153,10 @@ export const PLANET_HOUR_MEANINGS: Record<PlanetKey, PlanetHourMeaning> = {
     symbol: "♂",
     title: "Hora de Marte (Guarini / Tatá)",
     categoryTag: "guerra",
-    vibration: "Ferro, Fogo, Guerra, Corte de Demanda, Coragem e Ataque",
+    vibration: "Ferro, fogo, defesa, corte de demanda e coragem",
     bestFor:
-      "Quebra de feitiços e amarrações inimigas, defesa pesada de tronqueira, sacudimentos de fogo e pólvora (tuia), vitória em disputas e consagração de punhais, espadas e tridentes.",
-    ritualElements: "Vela vermelha e preta, ferro forjado, pimenta-da-costa, dendê quente, aroeira e espada-de-são-jorge.",
+      "Trabalhos de defesa, corte e firmeza; decisões que exigem coragem e clareza.",
+    ritualElements: "Vela vermelha ou preta, ferro, pimenta-da-costa, dendê e aroeira.",
     caution:
       "Não realize trabalhos de conciliação, adoçamento ou paz familiar nesta hora, pois a corrente é marcial e cortante.",
     colorClass: "text-red-400",
@@ -184,7 +184,7 @@ export const PLANET_HOUR_MEANINGS: Record<PlanetKey, PlanetHourMeaning> = {
     vibration: "Expansão, Fartura, Justiça Real, Favores de Poderosos e Riqueza Sólida",
     bestFor:
       "Trabalhos de grande prosperidade, abertura de cofres, causas judiciais justas, acordos comerciais de alto valor, confirmação de coroa sacerdotal e pedidos aos Exus Reis e Pombagiras Rainhas.",
-    ritualElements: "Vela dourada, roxa ou vermelha/preta, uísque ou vinho fino, folhas de louro, abre-caminho e noz-moscada.",
+    ritualElements: "Vela dourada, roxa ou vermelha/preta, uísque ou vinho, folhas de louro, abre-caminho e noz-moscada.",
     caution:
       "Evite mesquinharia; Júpiter exige dignidade, postura real e palavra cumprida.",
     colorClass: "text-purple-300",
@@ -195,12 +195,12 @@ export const PLANET_HOUR_MEANINGS: Record<PlanetKey, PlanetHourMeaning> = {
     symbol: "♀",
     title: "Hora de Vênus (Syguaraiy / Estrela d'Alva)",
     categoryTag: "amor",
-    vibration: "Sedução, Paixão, Beleza, Luxo, Perfume, Magnetismo Sexual e Encanto",
+    vibration: "Amor, desejo, beleza, atração e encanto",
     bestFor:
-      "Todos os trabalhos de Pombagira e Exus da Lira voltados para atração amorosa, domínio passional, fascínio pessoal, adoçamento, perfumes consagrados e magnetismo na noite.",
-    ritualElements: "Vela vermelha ou rosa, rosas vermelhas, champanhe/licor, mel ou açúcar mascavo, canela, hibisco e perfume fino.",
+      "Trabalhos de Pombagira e Exus da Lira ligados a relações, atração, autoestima e encanto.",
+    ritualElements: "Vela vermelha ou rosa, rosas vermelhas, champanhe ou licor, mel ou açúcar mascavo, canela, hibisco e perfume.",
     caution:
-      "Evite ritos fúnebres ou de guerra bruta nesta hora; opere pelo encanto, pelo perfume e pela força do desejo.",
+      "Priorize trabalhos de atração e cuidado afetivo; para outros fundamentos, siga a orientação da casa.",
     colorClass: "text-rose-300",
     badgeBgClass: "bg-rose-500/15 border-rose-500/40 text-rose-300"
   },
@@ -211,10 +211,10 @@ export const PLANET_HOUR_MEANINGS: Record<PlanetKey, PlanetHourMeaning> = {
     categoryTag: "kalunga",
     vibration: "Silêncio da Cova, Tempo, Ancestralidade, Rocha, Trancamento e Fim de Ciclo",
     bestFor:
-      "Trabalhos pesados na Kalunga Pequena (Cemitério) e Reino das Almas, encerramento definitivo de vícios ou inimigos, trancamento de porteira, proteção pelos mortos e imantação de pedras (Otás).",
-    ritualElements: "Vela preta ou roxa, pemba branca/preta, chumbo, pedra (Itá), terra de firmeza, cipreste, arruda e pinhão-roxo.",
+      "Trabalhos de encerramento, proteção e ancestralidade ligados à Kalunga Pequena e ao Reino das Almas.",
+    ritualElements: "Vela preta ou roxa, pemba branca ou preta, pedra (Itá), terra de firmeza, cipreste, arruda e pinhão-roxo.",
     caution:
-      "Jamais inaugure comércios ou peça crescimento rápido nesta hora; Saturno é lento, implacável, pesado e definitivo.",
+      "Esta hora é associada a trabalhos de limite e encerramento; não a trate como regra para decisões comerciais.",
     colorClass: "text-stone-300",
     badgeBgClass: "bg-stone-500/15 border-stone-500/40 text-stone-300"
   }
@@ -509,8 +509,8 @@ export const lunarPhasesCatalog: LunarPhaseInfo[] = [
       "Trabalhos de ocultamento, invisibilidade espiritual e fechamento de corpo (camuflagem de Jenipapo e Pemba Preta)",
       "Feitiços secretos de incubação (plantar uma semente de intenção que ninguém pode descobrir antes de brotar)",
       "Ritos profundos na Kalunga Pequena (Cemitério) e no Reino das Almas",
-      "Iniciações, juramentos de sangue, recolhimento no casulo (Ysoko) e pactos silenciosos",
-      "Desmanche oculto de inimigos que agem na traição e nas sombras"
+      "Recolhimento, estudo e encerramento de ciclos, conforme o fundamento da casa",
+      "Trabalhos de proteção e afastamento de conflitos, sem retaliação contra pessoas"
     ],
     avoidMagic: [
       "Trabalhos que busquem fama imediata, exposição pública ou inauguração barulhenta de comércio"
@@ -518,7 +518,7 @@ export const lunarPhasesCatalog: LunarPhaseInfo[] = [
     herbHarvestRule:
       "Colhem-se as RAÍZES, tubérculos e cascas subterrâneas na calada da noite, pois toda a força vital (Ngunzo) da planta desceu para debaixo da terra.",
     ritualSecret:
-      "Na Lua Nova, a terra está faminta e receptiva: tudo o que é enterrado ou firmado no pé de uma árvore antiga ou na terra preta cria raiz indestrutível."
+      "A Lua Nova é associada a recolhimento e início de ciclos; o trabalho e o local devem seguir o fundamento da casa."
   },
   {
     id: "crescente",
@@ -576,7 +576,7 @@ export const lunarPhasesCatalog: LunarPhaseInfo[] = [
       "Pombagira Cigana do Ouro"
     ],
     exuRegency: [
-      "Exu Lúcifer",
+      "Exu Lucifér",
       "Exu Rei da Lira",
       "Exu do Ouro",
       "Exu Marabô",
@@ -598,7 +598,7 @@ export const lunarPhasesCatalog: LunarPhaseInfo[] = [
     herbHarvestRule:
       "Colhem-se as FLORES, FRUTOS e FOLHAS AROMÁTICAS no auge do perfume e dos óleos essenciais (especialmente à meia-noite de Lua Cheia).",
     ritualSecret:
-      "A água ou o perfume deixado em uma taça ou coité (Kuia) sob os raios da Lua Cheia torna-se um elixir magnético poderoso de Pombagira para encantar os olhos de quem se deseja."
+      "Na Lua Cheia, água ou perfume em taça ou coité pode compor uma firmeza de Pombagira ligada à atração, conforme o fundamento da casa."
   },
   {
     id: "minguante",
@@ -629,8 +629,8 @@ export const lunarPhasesCatalog: LunarPhaseInfo[] = [
     favorableMagic: [
       "Ebós de corte, sacudimentos pesados, quebra de feitiços, pragas, olho-gordo e demandas (−)",
       "Banhos de descarrego com ervas quentes para arrancar larvas astrais, miasmas e obsessores",
-      "Secagem de vícios, paixões doentias, perseguições de inimigos e doenças espirituais",
-      "Afastamento de rivais, limpeza de casas/comércios carregados e devolução de maldades",
+      "Encerramento de hábitos nocivos e afastamento de situações que causam conflito",
+      "Limpeza de casas e comércios, conforme o fundamento da casa, sem devolver dano a terceiros",
       "Poda de árvores sagradas e colheita de madeiras que não devem apodrecer nem dar cupim"
     ],
     avoidMagic: [
@@ -654,7 +654,7 @@ export const sevenPlanetaryDays: PlanetaryDayInfo[] = [
     ancestralAstronomy:
       "Para os antigos Pajés e Ngangas, a Lua (Îasy / Ngonde) é a rainha imediata do céu noturno: ela governa o regime das chuvas, o movimento dos peixes, a subida da seiva, a menstruação feminina e a abertura do portal das Almas na primeira noite útil da semana.",
     sacredNumber: 2,
-    metal: "Prata & Chumbo Branco",
+    metal: "Prata",
     stoneMineral: "Pedra da Lua, Quartzo Branco, Pérola & Selenita",
     element: "Água ('Y) & Éter Noturno (Pytuna)",
     candleColors: "Preta, Branca, Prateada ou Roxa",
@@ -682,7 +682,7 @@ export const sevenPlanetaryDays: PlanetaryDayInfo[] = [
     planetSymbol: "♂",
     tupiStarName: "Tatá-Guarini (Estrela Vermelha da Guerra e do Ferro)",
     ancestralAstronomy:
-      "Conhecido pelos antigos pela sua luz rubra de brasa viva no firmamento, o astro de Marte sempre foi associado ao sangue em combate, ao ferro forjado na brasa, à ponta da lança (Guarini) e ao fogo devorador de demandas (Anhangaratá).",
+      "Na correspondência da casa, Marte se liga ao ferro, à coragem, à defesa e ao corte de demandas.",
     sacredNumber: 9,
     metal: "Ferro Forjado & Aço Temperado",
     stoneMineral: "Hematita, Granada Vermelha, Jaspe Sanguíneo & Minério de Ferro",
@@ -690,16 +690,16 @@ export const sevenPlanetaryDays: PlanetaryDayInfo[] = [
     candleColors: "Vermelha e Preta",
     incenseAndResins: "Sangue-de-Dragão, Enxofre Vegetal, Pimenta-da-Costa e Casca de Alho",
     energeticEssence:
-      "Dia de Marte — o planeta do ferro, do sangue combativo, da coragem inabalável e do corte implacável de demandas.",
+      "Dia de Marte, associado ao ferro, à coragem, à defesa e ao corte de demandas.",
     magicalDomination:
-      "Ataque e defesa espiritual, quebra de feitiçaria hostil, vitória em disputas, proteção armada de tronqueira e fortalecimento do vigor combativo.",
+      "Defesa espiritual, corte de feitiçaria hostil, proteção da tronqueira e firmeza diante de disputas.",
     kingdomsAligned: ["Reino das Encruzilhadas", "Reino das Matas"],
     rulingEntities:
       "Exu Tiriri, Exu Quebra Galho, Exu Sete Facadas, Exu Arranca Toco, Exu Pinga Fogo, Exu Tranca Ruas, Pombagira Maria Quitéria.",
     idealWorks: [
-      "Defesa pesada de tronqueira e blindagem contra inimigos declarados",
-      "Quebra de demandas com ferro, fogo, pimenta e pólvora (tuia)",
-      "Consagração de facas, punhais (mbele) e ferramentas de ferro"
+      "Trabalhos de defesa e firmeza da tronqueira",
+      "Corte de demandas conforme o fundamento da casa",
+      "Trabalhos com ferramentas de ferro, sob orientação do Tata"
     ],
     avoidWorks: "Rituais delicados de reconciliação amorosa ou acordos pacíficos.",
     herbsOfTheAstro: ["Aroeira", "Comigo-Ninguém-Pode", "Espada-de-São-Jorge", "Urtiga", "Pimenta-Malagueta", "Cansanção"]
@@ -782,7 +782,7 @@ export const sevenPlanetaryDays: PlanetaryDayInfo[] = [
     energeticEssence:
       "A grande noite de Vênus: o dia supremo das Pombagiras, do Reino da Praia (Kalunga Grande) e das noites ardentes do Reino da Lira, regendo o amor, a sedução, a beleza e o feitiço que domina corações.",
     magicalDomination:
-      "Atração sexual e amorosa, encantamento, fluidez magnética das águas, luxo, autoestima soberana, domínio mental pelo desejo e alegria boêmia.",
+      "Atração, autoestima, encanto e cuidado das relações, sem coerção de outra pessoa.",
     kingdomsAligned: ["Reino da Praia (Kalunga Grande)", "Reino da Lira", "Reino das Encruzilhadas"],
     rulingEntities:
       "Pombagira da Praia, Exu Marechal da Praia, Pombagira Maria Padilha, Rainha das Sete Encruzilhadas, Rainha do Cabaré, Sete Saias, Dama da Noite, Cigana, Rosa Vermelha, Exu Sete da Lira.",
@@ -845,7 +845,7 @@ export const sevenPlanetaryDays: PlanetaryDayInfo[] = [
       "Sucesso público, autoridade, vitalidade física, iluminação da mente, riqueza dourada e revelação de inimigos ocultos.",
     kingdomsAligned: ["Reino da Lira", "Reino dos Cruzeiros", "Reino da Praia"],
     rulingEntities:
-      "Exu Lúcifer, Exu do Ouro, Exu Sol da Meia-Noite, Exu Rei dos Sete Cruzeiros, Pombagira Rainha do Sol e da Lira, Cigana do Ouro.",
+      "Exu Lucifér, Exu do Ouro, Exu Sol da Meia-Noite, Exu Rei dos Sete Cruzeiros, Pombagira Rainha do Sol e da Lira, Cigana do Ouro.",
     idealWorks: [
       "Banhos de vigor vital, brilho pessoal, sucesso e superação de depressão/esgotamento",
       "Trabalhos de revelação da verdade (derrubar máscaras de traidores)",
@@ -974,7 +974,7 @@ export const ancestralNumerology: NumerologyVibration[] = [
       "Representa a lei implacável de ação e reação na feitiçaria: tudo o que é plantado é colhido. Governa tanto a grande fortuna patrimonial quanto a cobrança severa de inimigos.",
     ritualCountGuide: "8 Moedas de alto valor, 8 Pedras (Otás) de contenção ou 8 Velas em roda de justiça.",
     ritualApplication:
-      "Processos judiciais, cobrança de dívidas, devolução de demandas injustas e consolidação de impérios materiais.",
+      "Processos judiciais, cobrança de dívidas, encerramento de demandas injustas e consolidação material.",
     shadowWarning: "Avareza ou tentar cobrar justiça sem estar de mãos limpas."
   },
   {

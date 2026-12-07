@@ -5,10 +5,10 @@ const entitiesData = `import { AncestralEntity } from "../types";
 export const entities: AncestralEntity[] = [
   // LIRA
   {
-    id: 'lucifer', name: 'Exu Lúcifer / Rei da Lira', type: 'exu',
+    id: 'lucifer', name: 'Exu Lucifér / Rei da Lira', type: 'exu',
     primaryKingdom: 'lira', secondaryKingdoms: [],
     meaning: 'Rei do Reino da Lira',
-    beverage: 'Vinho Tinto Licoroso, Conhaque', smoke: 'Charutos espessos',
+    beverage: 'Vinho, Conhaque, Whisky', smoke: 'Charuto, Fumo de corda, Cigarro de filtro vermelho',
     offerings: 'Ouro, Moedas, Bife Mal Passado', herbs: ['Sândalo', 'Alecrim'],
     description: 'Governa o Reino da Lira, triunfo sobre a matéria, poder aquisitivo e altruísmo.'
   },
@@ -16,7 +16,7 @@ export const entities: AncestralEntity[] = [
     id: 'padilha-lira', name: 'Maria Padilha Rainha da Lira', type: 'pombagira',
     primaryKingdom: 'lira', secondaryKingdoms: [],
     meaning: 'Rainha do Reino da Lira',
-    beverage: 'Champagne, Vinho', smoke: 'Cigarrilhas finas',
+    beverage: 'Champagne, Vinho', smoke: 'Cigarrilha',
     offerings: 'Rosas vermelhas, Maçãs', herbs: ['Rosa Vermelha', 'Canela'],
     description: 'Rainha da Lira, atua na sabedoria, consciência e elevação dos pensamentos.'
   },
@@ -40,7 +40,7 @@ export const entities: AncestralEntity[] = [
     id: 'rei-cabare', name: 'Exu Rei dos Cabarés', type: 'exu',
     primaryKingdom: 'lira', secondaryKingdoms: [],
     meaning: 'Chefe do Povo do Cabaré (Lira)',
-    beverage: 'Bebidas requintadas', smoke: 'Charuto',
+    beverage: 'Bebidas', smoke: 'Charuto',
     offerings: 'Moedas, Padê Frio', herbs: ['Hortelã'],
     description: 'Antigos banqueiros, políticos e magnatas. Exímios negociadores.'
   },
@@ -56,8 +56,8 @@ export const entities: AncestralEntity[] = [
     id: 'ze-pelintra', name: 'Zé Pelintra', type: 'exu',
     primaryKingdom: 'lira', secondaryKingdoms: [],
     meaning: 'Chefe do Povo dos Malandros (Lira)',
-    beverage: 'Cerveja, Cachaça', smoke: 'Cigarro',
-    offerings: 'Padê, Fitas vermelhas e brancas', herbs: ['Alevante'],
+    beverage: 'Cerveja, Cachaça, Batida de coco, Licor de coco', smoke: 'Cigarro, Charuto, Fumo de corda',
+    offerings: 'Padê com carne seca, Bolinho de carne, Farofa com carne seca, Fitas vermelhas e brancas, Velas bicolores ou tricolores, Cravo', herbs: ['Alevante', 'Manjericão', 'Guiné', 'Cravo', 'Jurema'],
     description: 'Ser que tem a capacidade de apaziguar grandes confusões com a dita Lábia.'
   },
   {
@@ -65,7 +65,7 @@ export const entities: AncestralEntity[] = [
     primaryKingdom: 'lira', secondaryKingdoms: [],
     meaning: 'Chefe do Povo dos Malandros (Lira)',
     beverage: 'Cerveja, Sidra', smoke: 'Cigarro',
-    offerings: 'Padê, Navalhas, Moedas', herbs: ['Pimenta'],
+    offerings: 'Padê, Navalhas, Moedas', herbs: ['Pimenta', 'Guiné', 'Saião'],
     description: 'Grandes estrategistas, sabem onde pisar e o exato momento de agir.'
   },
   {
@@ -80,7 +80,7 @@ export const entities: AncestralEntity[] = [
     id: 'oriente-pomba', name: 'Pombogira do Oriente', type: 'pombagira',
     primaryKingdom: 'lira', secondaryKingdoms: [],
     meaning: 'Chefe do Povo do Oriente (Lira)',
-    beverage: 'Vinhos doces', smoke: 'Cigarrilha',
+    beverage: 'Vinho', smoke: 'Cigarrilha',
     offerings: 'Perfumes, Especiarias', herbs: ['Mirra'],
     description: 'Trazem fertilidade, vitalidade e curas.'
   },
@@ -96,24 +96,24 @@ export const entities: AncestralEntity[] = [
     id: 'pombogira-chama-dinheiro', name: 'Pombogira Chama Dinheiro', type: 'pombagira',
     primaryKingdom: 'lira', secondaryKingdoms: [],
     meaning: 'Chefe do Povo do Ouro (Lira)',
-    beverage: 'Champagne, Licores', smoke: 'Cigarrilhas',
+    beverage: 'Champagne, Licor', smoke: 'Cigarrilha',
     offerings: 'Joias, Frutas', herbs: ['Canela'],
     description: 'Propiciam grande conforto e realizações materiais.'
   },
   {
-    id: 'veludo-lira', name: 'Exu Veludo da Lira', type: 'exu',
+    id: 'veludo-lira', name: 'Exu Veludo', type: 'exu',
     primaryKingdom: 'lira', secondaryKingdoms: [],
     meaning: 'Chefe do Povo das Praças (Lira)',
     beverage: 'Whisky, Conhaque', smoke: 'Charuto',
-    offerings: 'Padê, Tecido Veludo', herbs: ['Alecrim'],
+    offerings: 'Padê, Tecido Veludo', herbs: ['Alecrim', 'Cravo'],
     description: 'Ligados diretamente a vitalidade das cidades, habilidade em negociações e comunicações.'
   },
   {
     id: 'sete-saias-praca', name: 'Pombogira Sete Saias', type: 'pombagira',
     primaryKingdom: 'lira', secondaryKingdoms: [],
     meaning: 'Chefe do Povo das Praças (Lira) e Povo do Comércio',
-    beverage: 'Champagne, Licores', smoke: 'Cigarrilhas',
-    offerings: 'Sete rosas, Perfumes', herbs: ['Rosas de cores variadas'],
+    beverage: 'Champagne, Licor', smoke: 'Cigarrilha',
+    offerings: '7 rosas, Perfumes', herbs: ['Rosas de cores variadas', 'Trombeta do Diabo'],
     description: 'Capazes de unir e trabalhar com as mais diversas energias, possibilitando realizações.'
   },
   {
@@ -137,7 +137,7 @@ export const entities: AncestralEntity[] = [
     id: 'rainha-almas', name: 'Pombogira Rainha das Almas', type: 'pombagira',
     primaryKingdom: 'almas', secondaryKingdoms: [],
     meaning: 'Rainha do Reino das Almas',
-    beverage: 'Vinho doce', smoke: 'Cigarrilhas',
+    beverage: 'Vinho', smoke: 'Cigarrilha',
     offerings: 'Rosas brancas, Perfumes', herbs: ['Artemísia'],
     description: 'Faz ligação com o mental, imaginação e nossa parte ancestral.'
   },
@@ -153,7 +153,7 @@ export const entities: AncestralEntity[] = [
     id: 'maria-mulambo-lombas', name: 'Maria Mulambo das Sete Lombas', type: 'pombagira',
     primaryKingdom: 'almas', secondaryKingdoms: [],
     meaning: 'Chefe do Povo da Lomba (Almas)',
-    beverage: 'Vinho tinto', smoke: 'Cigarrilha',
+    beverage: 'Vinho', smoke: 'Cigarrilha',
     offerings: 'Padê, Rosas velhas', herbs: ['Figueira'],
     description: 'Fortalecendo a vontade para a verdadeira transformação. Leva a lugares desconhecidos.'
   },
@@ -163,13 +163,13 @@ export const entities: AncestralEntity[] = [
     meaning: 'Chefe do Povo dos Velórios (Almas)',
     beverage: 'Cachaça', smoke: 'Charuto',
     offerings: 'Padê, Velas brancas', herbs: ['Cipreste'],
-    description: 'Auxilia na passagem da vida para a morte, desvinculando recém desencarnados de suas dores.'
+    description: 'Guardião das passagens e da memória ancestral. Acompanha os mortos e resguarda os vivos. Sua força não se limita ao luto: também é fé, proteção e continuidade das raízes que atravessaram terras e mares.'
   },
   {
     id: 'pombogira-almas', name: 'Pombogira das Almas', type: 'pombagira',
     primaryKingdom: 'almas', secondaryKingdoms: [],
     meaning: 'Chefe do Povo dos Velórios (Almas) e Encruzilhadas da Lomba',
-    beverage: 'Vinho', smoke: 'Cigarrilhas',
+    beverage: 'Vinho', smoke: 'Cigarrilha',
     offerings: 'Rosas, Velas', herbs: ['Rosas brancas'],
     description: 'Condução dos mortos para correntes energéticas de acordo com as características.'
   },
@@ -177,7 +177,7 @@ export const entities: AncestralEntity[] = [
     id: 'curador', name: 'Exu Curador', type: 'exu',
     primaryKingdom: 'almas', secondaryKingdoms: [],
     meaning: 'Chefe do Povo dos Hospitais e Templos (Almas)',
-    beverage: 'Água mineral, Cachaça com mel', smoke: 'Charuto',
+    beverage: 'Água, Cachaça', smoke: 'Charuto',
     offerings: 'Padê branco, Ervas curativas', herbs: ['Hortelã', 'Alecrim'],
     description: 'Atendem almas que buscam tratamento físico ou espiritual, acalmando dores.'
   },
@@ -185,7 +185,7 @@ export const entities: AncestralEntity[] = [
     id: 'maria-quiteria', name: 'Pombogira Maria Quitéria', type: 'pombagira',
     primaryKingdom: 'almas', secondaryKingdoms: [],
     meaning: 'Chefe do Povo dos Hospitais e Templos (Almas)',
-    beverage: 'Vinho seco', smoke: 'Cigarrilha',
+    beverage: 'Vinho', smoke: 'Cigarrilha',
     offerings: 'Rosas, Punhais, Bife', herbs: ['Manjericão'],
     description: 'Operadores de milagres. Inteligência e lógica aplicada com ciência espiritual.'
   },
@@ -193,7 +193,7 @@ export const entities: AncestralEntity[] = [
     id: 'exu-matas', name: 'Exu das Matas', type: 'exu',
     primaryKingdom: 'almas', secondaryKingdoms: [],
     meaning: 'Chefe do Povo das Almas da Mata',
-    beverage: 'Cachaça de raiz', smoke: 'Charuto',
+    beverage: 'Cachaça', smoke: 'Charuto',
     offerings: 'Milho, Frutas', herbs: ['Guiné'],
     description: 'Cuidam de cemitérios antigos dentro das matas. Orientam mortos por acidentes.'
   },
@@ -210,7 +210,7 @@ export const entities: AncestralEntity[] = [
     primaryKingdom: 'almas', secondaryKingdoms: [],
     meaning: 'Chefe do Povo das Almas da Kalunga Pequena',
     beverage: 'Cachaça', smoke: 'Charuto',
-    offerings: 'Padê, Carne, Pimenta', herbs: ['Aroeira'],
+    offerings: 'Padê de dendê com pimenta, Carne de porco com osso, Carne de gado com osso, Cebola roxa, Limão em rodelas', herbs: ['Aroeira', 'Pimenta', 'Mamona', 'Folha de Fogo', 'Barba-de-Velho'],
     description: 'Orientação e acolhimento dos recém desencarnados. Ajudam no desapego do mundo material.'
   },
   {
@@ -218,7 +218,7 @@ export const entities: AncestralEntity[] = [
     primaryKingdom: 'almas', secondaryKingdoms: [],
     meaning: 'Chefe do Povo das Almas da Kalunga Pequena',
     beverage: 'Vinho', smoke: 'Cigarrilha',
-    offerings: 'Rosas com espinhos, Padê', herbs: ['Rosas vermelhas'],
+    offerings: 'Rosas vermelhas com espinhos, Padê de mel, Pipoca, Coração de galinha, Pé de frango, Miúdos de frango, Velas bicolores', herbs: ['Rosas vermelhas'],
     description: 'Reciclam energias dando calor e movimento. Quebram feitiços e demandas.'
   },
   {
@@ -249,7 +249,7 @@ export const entities: AncestralEntity[] = [
     id: 'pombogira-sete-poeiras', name: 'Pombogira Sete Poeiras', type: 'pombagira',
     primaryKingdom: 'almas', secondaryKingdoms: [],
     meaning: 'Chefe do Povo das Almas do Oriente',
-    beverage: 'Vinho doce', smoke: 'Cigarrilha',
+    beverage: 'Vinho', smoke: 'Cigarrilha',
     offerings: 'Perfumes orientais, Pós', herbs: ['Mirra'],
     description: 'Usam das medicinas exóticas para tratar todo tipo de doença e trauma energético.'
   },
@@ -290,7 +290,7 @@ export const entities: AncestralEntity[] = [
     id: 'sete-cruzeiros-lira', name: 'Exu Sete Cruzeiros da Lira', type: 'exu',
     primaryKingdom: 'cruzeiros', secondaryKingdoms: [],
     meaning: 'Chefe do Povo dos Cruzeiros da Lira',
-    beverage: 'Bebidas finas', smoke: 'Charuto',
+    beverage: 'Bebidas', smoke: 'Charuto',
     offerings: 'Moedas, Padê', herbs: ['Alecrim'],
     description: 'Pontos de força em grandes Teatros, Restaurantes e Bibliotecas. Trazem a força de vontade.'
   },
@@ -314,7 +314,7 @@ export const entities: AncestralEntity[] = [
     id: 'maria-padilha-almas', name: 'Maria Padilha das Almas', type: 'pombagira',
     primaryKingdom: 'cruzeiros', secondaryKingdoms: [],
     meaning: 'Chefe do Povo dos Cruzeiros das Almas',
-    beverage: 'Vinho tinto, Champagne', smoke: 'Cigarrilhas',
+    beverage: 'Vinho, Champagne', smoke: 'Cigarrilha',
     offerings: 'Rosas vermelhas, Padê', herbs: ['Rosas'],
     description: 'Conselheiras e protetoras. Trazem paciência para provações e conforto.'
   },
@@ -356,13 +356,13 @@ export const entities: AncestralEntity[] = [
     meaning: 'Chefe do Povo dos Cruzeiros da Praça',
     beverage: 'Cachaça', smoke: 'Charuto',
     offerings: 'Padê', herbs: ['Alecrim'],
-    description: 'Ligados aos monumentos erguidos em praças públicas. Seres de influência e auxílio nas escolhas.'
+    description: 'Guarda os cruzeiros das praças, lugares de encontro, decisão e organização coletiva. Na leitura desta casa, seu nome evoca o kilombo: união e força comunitária. Protege quem se reúne para defender sua voz, autonomia e espaço.'
   },
   {
     id: 'pombogira-cruzeiro-praca', name: 'Pombogira do Cruzeiro da Praça', type: 'pombagira',
     primaryKingdom: 'cruzeiros', secondaryKingdoms: [],
     meaning: 'Chefe do Povo dos Cruzeiros da Praça',
-    beverage: 'Vinho, Licores', smoke: 'Cigarrilha',
+    beverage: 'Vinho, Licor', smoke: 'Cigarrilha',
     offerings: 'Rosas, Velas', herbs: ['Artemísia'],
     description: 'Inspiradores, atendem de curas de doenças a vitórias em meios judiciais.'
   },
@@ -395,7 +395,7 @@ export const entities: AncestralEntity[] = [
     id: 'rainha-sete-encruzilhadas', name: 'Rainha das Sete Encruzilhadas', type: 'pombagira',
     primaryKingdom: 'encruzilhada', secondaryKingdoms: [],
     meaning: 'Rainha do Reino das Encruzilhadas',
-    beverage: 'Champagne, Licores', smoke: 'Cigarrilhas',
+    beverage: 'Champagne, Licor', smoke: 'Cigarrilha',
     offerings: 'Rosas vermelhas, Frutas', herbs: ['Canela'],
     description: 'Equilíbrio físico e espiritual. Traz dinamismo, virilidade e astúcia incomparável.'
   },
@@ -411,7 +411,7 @@ export const entities: AncestralEntity[] = [
     id: 'maria-padilha-encruzilhadas', name: 'Maria Padilha Das Encruzilhadas', type: 'pombagira',
     primaryKingdom: 'encruzilhada', secondaryKingdoms: [],
     meaning: 'Chefe do Povo das Encruzilhadas das Ruas/Estradas',
-    beverage: 'Vinho tinto, Champagne', smoke: 'Cigarrilhas',
+    beverage: 'Vinho, Champagne', smoke: 'Cigarrilha',
     offerings: 'Rosas vermelhas, Maçãs', herbs: ['Rosas vermelhas'],
     description: 'São como andarilhos que trazem todo tipo de respostas.'
   },
@@ -427,7 +427,7 @@ export const entities: AncestralEntity[] = [
     id: 'pombogira-sete-encruzilhadas', name: 'Pombogira Sete Encruzilhadas', type: 'pombagira',
     primaryKingdom: 'encruzilhada', secondaryKingdoms: [],
     meaning: 'Chefe do Povo das Encruzilhadas da Lira',
-    beverage: 'Vinho doce', smoke: 'Cigarrilhas',
+    beverage: 'Vinho', smoke: 'Cigarrilha',
     offerings: 'Sete rosas, Frutas', herbs: ['Arruda'],
     description: 'Ação propícia para quebra de vícios e resolução de negociações prósperas.'
   },
@@ -475,7 +475,7 @@ export const entities: AncestralEntity[] = [
     id: 'pombogira-sete-caveiras', name: 'Pombogira Sete Caveiras', type: 'pombagira',
     primaryKingdom: 'encruzilhada', secondaryKingdoms: [],
     meaning: 'Chefe do Povo das Encruzilhadas da Kalunga Pequena',
-    beverage: 'Vinho tinto', smoke: 'Cigarrilha',
+    beverage: 'Vinho', smoke: 'Cigarrilha',
     offerings: 'Sete rosas pretas e vermelhas', herbs: ['Comigo-ninguém-pode'],
     description: 'Estes senhores não se importam "como" curam ou atacam, cumprem ordens de forma brutal.'
   },
@@ -491,7 +491,7 @@ export const entities: AncestralEntity[] = [
     id: 'sete-gargalhadas', name: 'Pomboria Sete Gargalhadas', type: 'pombagira',
     primaryKingdom: 'encruzilhada', secondaryKingdoms: [],
     meaning: 'Chefe do Povo das Encruzilhadas da Kalunga Grande',
-    beverage: 'Champagne, Licores doces', smoke: 'Cigarrilhas',
+    beverage: 'Champagne, Licor', smoke: 'Cigarrilha',
     offerings: 'Frutas cristalizadas, Rosas', herbs: ['Alfazema'],
     description: 'Exímios orientadores que traçam novos rumos aos que perderam suas antigas embarcações (esperanças).'
   },
@@ -500,7 +500,7 @@ export const entities: AncestralEntity[] = [
     id: 'pantera-negra', name: 'Exu Pantera Negra', type: 'exu',
     primaryKingdom: 'matas', secondaryKingdoms: [],
     meaning: 'Rei do Reino das Matas',
-    beverage: 'Cachaça, Licores de ervas', smoke: 'Charuto',
+    beverage: 'Cachaça, Licor', smoke: 'Charuto',
     offerings: 'Frutas, Milho, Padê', herbs: ['Guiné'],
     description: 'Ligado à justiça, verdade e honestidade. O equilíbrio, lei e sabedoria dentro do caos selvagem.'
   },
@@ -508,7 +508,7 @@ export const entities: AncestralEntity[] = [
     id: 'rainha-matas', name: 'Pombogia Rainha das Matas', type: 'pombagira',
     primaryKingdom: 'matas', secondaryKingdoms: [],
     meaning: 'Rainha do Reino das Matas',
-    beverage: 'Vinhos com mel, Cidra', smoke: 'Cigarrilha',
+    beverage: 'Vinho, Cidra', smoke: 'Cigarrilha',
     offerings: 'Flores silvestres, Maçãs', herbs: ['Samambaia'],
     description: 'Boa saúde e equilíbrio das emoções. Energia latente de cura, fertilidade e fartura.'
   },
@@ -526,7 +526,7 @@ export const entities: AncestralEntity[] = [
     meaning: 'Chefe do Povo dos Parques (Matas)',
     beverage: 'Cachaça, Vinho', smoke: 'Charuto',
     offerings: 'Padê, Carnes', herbs: ['Mamona'],
-    description: 'Filtram qualquer energia que circunda praças e parques urbanos, ligando a comércios.'
+    description: 'Chefe do Povo dos Parques, simboliza a visão que atravessa a noite, a escuta atenta, a observação e os segredos ocultos. No fundamento desta casa, traz uma força ancestral xamânica.'
   },
   {
     id: 'maria-farrapo-praca', name: 'Maria Farrapo da Praça', type: 'pombagira',
@@ -542,7 +542,7 @@ export const entities: AncestralEntity[] = [
     meaning: 'Chefe do Povo das Matas da Praia (Kalunga Grande)',
     beverage: 'Cachaça, Whisky', smoke: 'Charuto',
     offerings: 'Padê, Moedas, Búzios', herbs: ['Arruda'],
-    description: 'Matas costeiras. Energias de movimentação comercial trazidas por marinheiros, piratas e conquistadores.'
+    description: 'Guarda as passagens entre mata, mangue e mar. No fundamento desta casa, simboliza o labirinto da alma e rege a circulação de saberes e trocas pelas rotas costeiras.'
   },
   {
     id: 'campina', name: 'Exu Campina', type: 'exu',
@@ -556,7 +556,7 @@ export const entities: AncestralEntity[] = [
     id: 'pombogira-campinas', name: 'Pombogira das Campinas', type: 'pombagira',
     primaryKingdom: 'matas', secondaryKingdoms: [],
     meaning: 'Chefe do Povo das Campinas (Matas)',
-    beverage: 'Vinho, Licores doces', smoke: 'Cigarrilha',
+    beverage: 'Vinho, Licor', smoke: 'Cigarrilha',
     offerings: 'Flores do campo, Frutas', herbs: ['Alecrim'],
     description: 'Ajudam no crescimento de caminhos e filtram energias de prosperidade aberta.'
   },
@@ -580,7 +580,7 @@ export const entities: AncestralEntity[] = [
     id: 'sete-montanhas', name: 'Exu Sete Montanhas', type: 'exu',
     primaryKingdom: 'matas', secondaryKingdoms: [],
     meaning: 'Chefe do Povo das Montanhas (Matas)',
-    beverage: 'Cachaça, Vinho tinto', smoke: 'Charuto',
+    beverage: 'Cachaça, Vinho', smoke: 'Charuto',
     offerings: 'Padê, Moedas de alto valor', herbs: ['Guiné'],
     description: 'Máxima concentração de poderes e superação. Controlam emoções como ansiedade e agressividade.'
   },
@@ -597,7 +597,7 @@ export const entities: AncestralEntity[] = [
     id: 'rainha-praias', name: 'Pombogira Rainha das Praias', type: 'pombagira',
     primaryKingdom: 'praia', secondaryKingdoms: [],
     meaning: 'Rainha do Reino da Kalunga Grande (Praia)',
-    beverage: 'Champagne, Licores finos', smoke: 'Cigarrilhas',
+    beverage: 'Champagne, Licor', smoke: 'Cigarrilha',
     offerings: 'Rosas brancas, Espelhos, Conchas', herbs: ['Alfazema', 'Rosas'],
     description: 'Influência do sagrado feminino: fertilidade, sedução, beleza, autoestima e prosperidade fluida.'
   },
@@ -605,7 +605,7 @@ export const entities: AncestralEntity[] = [
     id: 'exu-rios', name: 'Exu dos Rios', type: 'exu',
     primaryKingdom: 'praia', secondaryKingdoms: [],
     meaning: 'Chefe do Povo dos Rios (Kalunga Grande)',
-    beverage: 'Cachaça com mel', smoke: 'Charuto',
+    beverage: 'Cachaça', smoke: 'Charuto',
     offerings: 'Peixe assado, Moedas', herbs: ['Folhas de riacho'],
     description: 'Capacidade de locomoção e de contornar percalços. Pescadores e antigos indígenas.'
   },
@@ -629,7 +629,7 @@ export const entities: AncestralEntity[] = [
     id: 'pombogira-pedra-preta', name: 'Pombogira da Pedra Preta', type: 'pombagira',
     primaryKingdom: 'praia', secondaryKingdoms: [],
     meaning: 'Chefe do Povo das Pedras (Kalunga Grande)',
-    beverage: 'Vinho seco', smoke: 'Cigarrilha',
+    beverage: 'Vinho', smoke: 'Cigarrilha',
     offerings: 'Rosas, Pedras negras', herbs: ['Arruda'],
     description: 'Exploração dos recursos ocultos e proteção densa à beira mar.'
   },
@@ -637,7 +637,7 @@ export const entities: AncestralEntity[] = [
     id: 'marinheiro', name: 'Exu Marinheiro', type: 'exu',
     primaryKingdom: 'praia', secondaryKingdoms: [],
     meaning: 'Chefe do Povo dos Marinheiros (Kalunga Grande)',
-    beverage: 'Cachaça de boa qualidade, Rum', smoke: 'Charuto',
+    beverage: 'Cachaça, Rum', smoke: 'Charuto',
     offerings: 'Peixes, Padê, Fitas azuis', herbs: ['Alfazema'],
     description: 'Conhecidos pela abundância, contatos multiculturais e comunicação fluida sem medos.'
   },
@@ -645,7 +645,7 @@ export const entities: AncestralEntity[] = [
     id: 'maria-cais', name: 'Pombogira Maria do Cais', type: 'pombagira',
     primaryKingdom: 'praia', secondaryKingdoms: [],
     meaning: 'Chefe do Povo dos Marinheiros (Kalunga Grande)',
-    beverage: 'Champagne, Licores doces', smoke: 'Cigarrilhas',
+    beverage: 'Champagne, Licor', smoke: 'Cigarrilha',
     offerings: 'Rosas, Joias, Conchas', herbs: ['Rosas brancas'],
     description: 'Extremamente influentes em comércios e seduções portuárias.'
   },
@@ -653,7 +653,7 @@ export const entities: AncestralEntity[] = [
     id: 'exu-lodo', name: 'Exu do Lodo', type: 'exu',
     primaryKingdom: 'praia', secondaryKingdoms: [],
     meaning: 'Chefe do Povo do Lodo (Kalunga Grande)',
-    beverage: 'Cachaça forte', smoke: 'Charuto',
+    beverage: 'Cachaça', smoke: 'Charuto',
     offerings: 'Padê de dendê, Moedas oxidadas', herbs: ['Guiné'],
     description: 'Mestres da reciclagem de energia. Usam a podridão e matérias densas para refazer a vitalidade.'
   },
@@ -677,7 +677,7 @@ export const entities: AncestralEntity[] = [
     id: 'rosa-ventos', name: 'Pombogira Rosa dos Ventos', type: 'pombagira',
     primaryKingdom: 'praia', secondaryKingdoms: [],
     meaning: 'Chefe do Povo dos Ventos (Kalunga Grande)',
-    beverage: 'Vinhos suaves', smoke: 'Cigarrilha',
+    beverage: 'Vinho', smoke: 'Cigarrilha',
     offerings: 'Rosas de todas as cores', herbs: ['Rosas'],
     description: 'Traz a mudança e o direcionamento exato no momento de caos.'
   },
@@ -686,7 +686,7 @@ export const entities: AncestralEntity[] = [
     id: 'omulu', name: 'Exu Rei / Omulu', type: 'exu',
     primaryKingdom: 'cemiterio', secondaryKingdoms: [],
     meaning: 'Rei da Kalunga Pequena (Cemitério)',
-    beverage: 'Cachaça, Água mineral', smoke: 'Charuto',
+    beverage: 'Cachaça, Água', smoke: 'Charuto',
     offerings: 'Pipoca, Padê, Bife, Moedas', herbs: ['Mamona', 'Aroeira'],
     description: 'A perfeição intrínseca. Ligado ao oculto, solidez, saúde plena, seriedade e à sabedoria silenciosa.'
   },
@@ -694,7 +694,7 @@ export const entities: AncestralEntity[] = [
     id: 'rainha-cemiterio', name: 'Pombogira Rainha do Cemitério', type: 'pombagira',
     primaryKingdom: 'cemiterio', secondaryKingdoms: [],
     meaning: 'Rainha da Kalunga Pequena (Cemitério)',
-    beverage: 'Vinho Tinto Seco', smoke: 'Cigarrilhas de fumo escuro',
+    beverage: 'Vinho', smoke: 'Cigarrilha',
     offerings: 'Sete rosas vermelhas e pretas, Padê, Pipoca', herbs: ['Rosas Escuras', 'Arruda'],
     description: 'Rege as transformações profundas e a reciclagem energética dentro dos portais da morte.'
   },
@@ -718,7 +718,7 @@ export const entities: AncestralEntity[] = [
     id: 'pinga-fogo', name: 'Exu Pinga Fogo', type: 'exu',
     primaryKingdom: 'cemiterio', secondaryKingdoms: [],
     meaning: 'Chefe do Povo do Forno (Kalunga Pequena)',
-    beverage: 'Cachaça com Pimenta', smoke: 'Charuto',
+    beverage: 'Cachaça', smoke: 'Charuto',
     offerings: 'Padê quente, Dendê, Pimentas', herbs: ['Pimenta'],
     description: 'Atuam sobre a cremação (queima do corpo para cinzas), orientando almas traumatizadas pelo fogo.'
   },
@@ -726,7 +726,7 @@ export const entities: AncestralEntity[] = [
     id: 'rainha-forno', name: 'Pombogira Rainha do Forno', type: 'pombagira',
     primaryKingdom: 'cemiterio', secondaryKingdoms: [],
     meaning: 'Chefe do Povo do Forno (Kalunga Pequena)',
-    beverage: 'Vinho com especiarias quentes', smoke: 'Cigarrilhas',
+    beverage: 'Vinho', smoke: 'Cigarrilha',
     offerings: 'Rosas, Pimentas, Padê', herbs: ['Arruda'],
     description: 'Expiação dos espíritos revoltados. Domínio profundo sobre o fogo transformador.'
   },
@@ -742,7 +742,7 @@ export const entities: AncestralEntity[] = [
     id: 'pombogira-caveira', name: 'Pombogira Caveira', type: 'pombagira',
     primaryKingdom: 'cemiterio', secondaryKingdoms: [],
     meaning: 'Chefe do Povo das Caveiras (Kalunga Pequena)',
-    beverage: 'Vinho tinto', smoke: 'Cigarrilhas',
+    beverage: 'Vinho', smoke: 'Cigarrilha',
     offerings: 'Rosas, Pipoca, Velas pretas', herbs: ['Rosas vermelhas'],
     description: 'Trata dos ciclos de vida e morte, quebrando ilusões do materialismo com ética espiritual.'
   },
@@ -750,7 +750,7 @@ export const entities: AncestralEntity[] = [
     id: 'exu-pimenta', name: 'Exu Pimenta', type: 'exu',
     primaryKingdom: 'cemiterio', secondaryKingdoms: [],
     meaning: 'Chefe do Povo da Kalunga da Mata',
-    beverage: 'Cachaça com pimentas', smoke: 'Charuto',
+    beverage: 'Cachaça', smoke: 'Charuto',
     offerings: 'Padê com muitas pimentas', herbs: ['Pimenta'],
     description: 'Controlam os mortos antigos ou clandestinos em matas. Cegas e agressivas, desorientam inimigos.'
   },
@@ -766,7 +766,7 @@ export const entities: AncestralEntity[] = [
     id: 'exu-male', name: 'Exu Malê', type: 'exu',
     primaryKingdom: 'cemiterio', secondaryKingdoms: [],
     meaning: 'Chefe do Povo das Mirongas (Kalunga Pequena)',
-    beverage: 'Vinho tinto', smoke: 'Charuto',
+    beverage: 'Vinho', smoke: 'Charuto',
     offerings: 'Padê, Ervas', herbs: ['Ervas curativas diversas'],
     description: 'Senhores dos segredos do desencarne. Antigos curandeiros de corpo e de conflitos energéticos.'
   },
@@ -774,7 +774,7 @@ export const entities: AncestralEntity[] = [
     id: 'rainha-mironga', name: 'Pombogira Rainha da Mironga', type: 'pombagira',
     primaryKingdom: 'cemiterio', secondaryKingdoms: [],
     meaning: 'Chefe do Povo das Mirongas (Kalunga Pequena)',
-    beverage: 'Vinho suave', smoke: 'Cigarrilhas',
+    beverage: 'Vinho', smoke: 'Cigarrilha',
     offerings: 'Flores, Pós, Perfumes', herbs: ['Artemísia'],
     description: 'Magias antigas de apaziguamento, resolução de distúrbios de forma velada e poderosa.'
   }

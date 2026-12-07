@@ -12,7 +12,7 @@ export interface TabSeoMetadata {
 
 export const TAB_SEO_MAP: Record<string, TabSeoMetadata> = {
   book: {
-    title: "Tratado Quimbanda Ypykuéra - Oráculo, Grimório & Consultas | Família Ka'auna",
+    title: "Tratado Quimbanda Ypykuera — Oráculo, Grimório & Consultas | Família Ka'auna",
     description:
       "Grimório e Tratado Sagrado de Quimbanda Ypykuéra (Família Ka'auna). Consultas de Oráculo das 7 Caídas com Tata Quimbanda Andyrá e Rosa Kibolongonyo, 7 Reinos, Pontos Riscados e Ervas.",
     keywords:
@@ -70,7 +70,7 @@ export const TAB_SEO_MAP: Record<string, TabSeoMetadata> = {
   entities: {
     title: "Catálogo de Entidades da Quimbanda — Exus, Pombagiras, Oferendas & Pontos",
     description:
-      "Acervo completo dos grandes Exus e Pombagiras dos 7 Reinos: Exu Lúcifer, Maioral, Tranca Ruas, Tiriri, Marabô, Caveira, Veludo, Maria Padilha, Mulambo, Rosa Caveira, Dama da Noite e mais.",
+      "Acervo completo dos grandes Exus e Pombagiras dos 7 Reinos: Exu Lucifér, Maioral, Tranca Ruas, Tiriri, Marabô, Caveira, Veludo, Maria Padilha, Mulambo, Rosa Caveira, Dama da Noite e mais.",
     keywords:
       "exu tranca ruas, exu tiriri, exu marabô, exu caveira, exu veludo, exu meia noite, exu do ouro, maria padilha, maria mulambo, pombagira rosa caveira, dama da noite, maria quitéria, oferendas de exu",
   },

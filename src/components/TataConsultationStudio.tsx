@@ -70,6 +70,18 @@ interface TataConsultationStudioProps {
 
 const STORAGE_KEY = 'ypykuera-tata-consultations';
 
+function conciseDossierText(text: string, maxLength = 180): string {
+  const cleanText = text.replace(/\s+/g, ' ').trim();
+  if (cleanText.length <= maxLength) return cleanText;
+
+  const firstSentenceEnd = cleanText.search(/[.!?]\s/);
+  if (firstSentenceEnd > 0 && firstSentenceEnd < maxLength) {
+    return cleanText.slice(0, firstSentenceEnd + 1);
+  }
+
+  return `${cleanText.slice(0, maxLength - 1).trimEnd()}…`;
+}
+
 // Calcula a prescrição unificada exata (100% fiel ao Reino de Origem, Cruzamento do Tridente, Moeda, Macumba da Caída e Guardião)
 function computeUnifiedPrescription(c: TataCaidaEntry): TataPrescriptionItem {
   const cast: CastResult = {
@@ -502,52 +514,57 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
   };
 
   // ============================================================================
-  // DOSSIÊ SACERDOTAL UNIFICADO (100% CONDIZENTE COM AS 7 CAÍDAS DA MESA)
+  // Resumo prático da mesa, sem repetir o tratado completo de cada caída.
   // ============================================================================
   const liveDossier = useMemo(() => {
     const posCount = caidas.filter((c) => c.maioral === 'positive').length;
     const negCount = caidas.filter((c) => c.maioral === 'negative').length;
     const all7Prescriptions = caidas.map((c) => computeUnifiedPrescription(c));
+    const caidaSummaries = all7Prescriptions.map((prescription) => {
+      const entry = caidas.find((c) => c.stepNumber === prescription.caidaNumero);
+      const originKey = normalizeKingdomKey(entry?.rulingKingdomKey || prescription.reinoKey);
+      const originCatalog = catalogKingdoms.find((kingdom) => kingdom.id === originKey);
+      const caidaData = originCatalog?.oracleCaidas7?.find(
+        (caida) => caida.caidaNumber === prescription.caidaNumero
+      );
+      const getItem = (key: string) =>
+        caidaData?.items.find((item) => item.key.toLowerCase().includes(key.toLowerCase()))?.value ||
+        '';
+      const isPositive = prescription.maioral === 'positive';
+      const issue = isPositive
+        ? getItem('Positivo') || getItem('Maioral +') || getItem('Vitória')
+        : getItem('Negativo') || getItem('Maioral −') || getItem('Maioral -') || getItem('Derrota');
+      const advice = getItem('Conselho') || getItem('Como vencer') || getItem('O que pode mudar');
+      const rawAction = prescription.atoLiturgico.split(' | Sentença de ')[0].trim();
+      const hasGuardianMessage =
+        Boolean(prescription.entityCaidaReading) &&
+        prescription.entityCaidaReading?.replace(/\s+/g, ' ').trim() !==
+          issue.replace(/\s+/g, ' ').trim();
+      const herbs = isPositive
+        ? prescription.ervasMornasFirmeza
+        : prescription.ervasQuentesCorte;
 
-    const ervasCorteSet = new Set<string>();
-    const ervasFirmezaSet = new Set<string>();
-    all7Prescriptions.forEach((p) => {
-      if (p.maioral === 'negative') {
-        p.ervasQuentesCorte.forEach((h) => ervasCorteSet.add(h));
-      } else {
-        p.ervasMornasFirmeza.forEach((h) => ervasFirmezaSet.add(h));
-      }
+      return {
+        prescription,
+        entry,
+        issue: conciseDossierText(issue || rawAction, isPositive ? 105 : 150),
+        advice: conciseDossierText(advice || rawAction, 120),
+        action: conciseDossierText(rawAction, 120),
+        guardianMessage: hasGuardianMessage
+          ? conciseDossierText(prescription.entityCaidaReading || '', 100)
+          : '',
+        herbs:
+          herbs.length > 3
+            ? `${herbs.slice(0, 3).join(', ')} + ${herbs.length - 3}`
+            : herbs.join(', '),
+        day: prescription.diaDaSemana.split('•')[0].trim(),
+      };
     });
-
-    // Síntese cruzada das 7 Caídas (quando completas) para o dossiê
-    const castsForSynth: CastResult[] = caidas.map((c) => ({
-      fallNumber: c.stepNumber,
-      openCowries: c.openCowries,
-      maioral: c.maioral,
-      coin: c.coinFace === 'cara' ? 'espiritual' : 'material',
-      polarity: c.polarity,
-      tridentDirection: c.tridentDirection,
-    }));
-    const synthesis =
-      caidas.length === 7
-        ? generateCrossedTableSynthesis(castsForSynth, {})
-        : null;
 
     return {
       posCount,
       negCount,
-      vereditoMaioral:
-        posCount > negCount
-          ? `Mesa de Sustentação, Firmeza e Abertura (${posCount} Positivas vs ${negCount} Negativas)`
-          : `Mesa sob Alerta de Demanda e Necessidade de Corte (${negCount} Negativas vs ${posCount} Positivas)`,
-      orientacaoMaioral:
-        posCount > negCount
-          ? 'Predomínio de portas abertas: alimentar o Ngunzo nas caídas positivas e executar correção pontual onde houver Maioral negativo.'
-          : 'Predomínio de portas fechadas: executar primeiramente sacudimento, banhos quentes de descarrego e macumba de corte antes de qualquer firmeza de atração.',
-      ervasCorte: Array.from(ervasCorteSet),
-      ervasFirmeza: Array.from(ervasFirmezaSet),
-      all7Prescriptions,
-      synthesis,
+      caidaSummaries,
     };
   }, [caidas]);
 
@@ -678,7 +695,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
   // ============================================================================
   // GERADORES DE TEXTO ORGANIZADOS (SEM "SALADA DE FRUTA" E SEM FALTAR NADA):
   // 1) CÓPIA PARA O CLIENTE (WhatsApp limpo, solene, legível e completo)
-  // 2) CÓPIA PARA O TATA (Prontuário técnico completo de chão, selos, cortes e notas)
+  // 2) CÓPIA PARA O TATA (resumo prático com pontos de atenção e próximos passos)
   // ============================================================================
   const buildOrganizedReports = (targetRecord?: TataConsultationRecord) => {
     const targetName = (targetRecord ? targetRecord.consultantName : consultantName) || 'Consulente';
@@ -848,8 +865,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
               polarity: entry.polarity,
               tridentDirection: entry.tridentDirection,
             },
-            entry.chosenEntity,
-            entry.customQuestion
+            entry.chosenEntity
           )
         : null;
 
@@ -937,7 +953,6 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
         `\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
         `🔥 *${headerInfo.title}*`,
         `_${headerInfo.subtitle}_`,
-        ...(entry?.customQuestion ? [`❓ *Pergunta Específica Feita nesta Caída:* "${entry.customQuestion}"`] : []),
         ``,
         `📍 *1. O Que Respondeu na Mesa e o Fundamento dos 7 Reinos:*`,
         `• *Queda dos Búzios (Reino de Origem):* *${p.reinoNome}* (${originCatalog?.cowrieSignificance || `${entry?.openCowries || 1} Búzios Abertos`})`,
@@ -1473,112 +1488,62 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
     );
 
     // ------------------------------------------------------------------------
-    // 2. MONTAGEM DA CÓPIA DO TATA (PRONTUÁRIO LIMPO, DIRETO E FÁCIL DE LER)
-    // ------------------------------------------------------------------------
-    const caidasDeCorte = targetPrescriptions
-      .filter((p) => p.maioral === 'negative')
-      .map((p) => `${p.caidaNumero}ª (${p.caidaTitulo.split(':')[1]?.trim() || p.caidaTitulo} — ${p.chosenEntityName || p.reinoNome})`);
-    const caidasDeFirmeza = targetPrescriptions
-      .filter((p) => p.maioral === 'positive')
-      .map((p) => `${p.caidaNumero}ª (${p.caidaTitulo.split(':')[1]?.trim() || p.caidaTitulo} — ${p.chosenEntityName || p.reinoNome})`);
-
     const tataLines: string[] = [
-      `🔒 *PRONTUÁRIO DO TATA — FICHA DE MESA & RECEITUÁRIO DE CHÃO* 🔒`,
-      `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
-      `📋 *1. FICHA DO CLIENTE & RESUMO RÁPIDO DO JOGO*`,
-      `• *Cliente:* ${targetName} ${targetBirth ? `| *Nasc:* ${targetBirth}` : ''} ${targetPhone ? `| *Tel:* ${targetPhone}` : ''}`,
-      `• *Data:* ${targetDate} | *Objetivo da Consulta:* ${targetReason}`,
-      ...(targetNotes ? [`• 🔒 *Anotações Gerais do Tata:* ${targetNotes}`] : []),
-      `• *Casal de Raiz da Coroa (7ª Caída):* 🎩 Exu: *${exuRaiz}* | 🌹 Pombagira: *${pombagiraRaiz}*`,
-      `• *Placar da Mesa:* ${posCount} Positivas [+] × ${negCount} Negativas [−]`,
-      `• ⚠️ *Caídas que Exigem CORTE / EBÓ [−] (${caidasDeCorte.length}):* ${caidasDeCorte.length > 0 ? caidasDeCorte.join(' | ') : 'Nenhuma'}`,
-      `• ✅ *Caídas em FIRMEZA [+] (${caidasDeFirmeza.length}):* ${caidasDeFirmeza.length > 0 ? caidasDeFirmeza.join(' | ') : 'Nenhuma'}`,
-      `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
-      ``,
-      `🔱 *2. LEITURA DIRETA E RECEITA DE CHÃO DAS 7 CAÍDAS (1ª A 7ª)*`,
+      `RESUMO PRÁTICO DO TATA — ${targetName}`,
+      `Data: ${targetDate} · Motivo: ${targetReason}`,
+      ...(targetBirth ? [`Nascimento: ${targetBirth}`] : []),
+      ...(targetPhone ? [`Contato: ${targetPhone}`] : []),
+      ...(targetNotes ? [`Nota do Tata: ${targetNotes}`] : []),
+      `Raiz: Exu ${exuRaiz} · Pombagira ${pombagiraRaiz}`,
+      `Mesa: ${negCount} pontos de atenção · ${posCount} pontos de sustentação`,
+      '',
+      'PONTOS DE ATENÇÃO',
     ];
 
-    targetPrescriptions.forEach((p) => {
+    const attentionItems = targetPrescriptions.filter((p) => p.maioral === 'negative');
+    if (attentionItems.length === 0) tataLines.push('Nenhuma caída saiu em alerta.');
+    attentionItems.forEach((p) => {
       const entry = targetCaidas.find((c) => c.stepNumber === p.caidaNumero);
       const originKey = normalizeKingdomKey(entry?.rulingKingdomKey || p.reinoKey);
-      const originCatalog = catalogKingdoms.find((k) => k.id === originKey);
-      const kingdomCaida = originCatalog?.oracleCaidas7?.find((c) => c.caidaNumber === p.caidaNumero);
-
-      const isPos = p.maioral === 'positive';
-      const isCara = p.coinFace === 'cara';
-      const guardiaoNome = p.chosenEntityName || entry?.chosenEntity || 'Legião do Reino';
-      const ervasDaCaida = (isPos ? p.ervasMornasFirmeza : p.ervasQuentesCorte).join(', ');
-
-      const targetKey = normalizeKingdomKey(entry?.directionKingdomKey || p.directionKingdomKey || p.reinoKey);
-      const targetCatalog = catalogKingdoms.find((k) => k.id === targetKey);
-      const comb = getKingdomCombinationByKeys(originKey, targetKey);
-
-      const getItemVal = (keyMatch: string) =>
-        kingdomCaida?.items?.find((it) => it.key.toLowerCase().includes(keyMatch.toLowerCase()))?.value || '';
-
-      const nucleoVal = getItemVal('Núcleo');
-      const arquetipoVal = getItemVal('Arquétipo');
-      const posVal = getItemVal('Positivo') || getItemVal('Maioral +') || getItemVal('Vitória');
-      const negVal = getItemVal('Negativo') || getItemVal('Maioral −') || getItemVal('Derrota');
-      const caraVal = getItemVal('Cara');
-      const coroaVal = getItemVal('Coroa');
-      const conselhoVal = getItemVal('Conselho') || getItemVal('Como vencer') || getItemVal('O que pode mudar');
-      const previsaoVal = getItemVal('Previsão') || getItemVal('Tendência') || getItemVal('O que pode mudar');
-      const inimigoVal = getItemVal('Inimigo');
-      const pactoRaizVal = getItemVal('Pacto de Raiz');
-
-      const leituraDireta = isPos
-        ? posVal || p.diagnosticoResumo
-        : negVal || p.diagnosticoResumo;
-      const causaDireta = isCara ? caraVal : coroaVal;
-      const reflexoDireto = isCara ? coroaVal : caraVal;
+      const originCatalog = catalogKingdoms.find((kingdom) => kingdom.id === originKey);
+      const caidaData = originCatalog?.oracleCaidas7?.find((caida) => caida.caidaNumber === p.caidaNumero);
+      const getItem = (key: string) =>
+        caidaData?.items.find((item) => item.key.toLowerCase().includes(key.toLowerCase()))?.value || '';
+      const issue = getItem('Negativo') || getItem('Maioral −') || getItem('Maioral -') || getItem('Derrota');
+      const advice = getItem('Conselho') || getItem('Como vencer') || getItem('O que pode mudar');
+      const entityMessage =
+        p.entityCaidaReading?.replace(/\s+/g, ' ').trim() !== issue.replace(/\s+/g, ' ').trim()
+          ? p.entityCaidaReading
+          : '';
+      const herbs = p.ervasQuentesCorte;
+      const herbSummary = herbs.length > 3 ? `${herbs.slice(0, 3).join(', ')} + ${herbs.length - 3}` : herbs.join(', ');
 
       tataLines.push(
-        `\n--------------------------------------------------`,
-        `🔥 *${p.caidaNumero}ª CAÍDA — ${p.caidaTitulo.split(':')[1]?.trim().toUpperCase() || p.caidaTitulo.toUpperCase()}* ${isPos ? '✅ [POSITIVO +]' : '⚠️ [NEGATIVO − / CORTE]'}`,
-        ...(entry?.customQuestion ? [`• *Pergunta:* "${entry.customQuestion}"`] : []),
-        `• *Queda na Mesa:* ${entry?.openCowries || 1} Búzio(s) (${p.reinoNome}) ➔ Tridente em ${p.directionKingdomName || p.reinoNome} | Moeda: *${isCara ? 'CARA (Espiritual)' : 'COROA (Material)'}*`,
-        ...(originCatalog?.keyPhrase ? [`• *Frase-Chave do ${originCatalog.name}:* _"${originCatalog.keyPhrase}"_`] : []),
-        ...(nucleoVal ? [`• *Núcleo / Personalidade:* ${nucleoVal}`] : []),
-        ...(arquetipoVal ? [`• *Arquétipo de Conduta:* ${arquetipoVal}`] : []),
-        `• *Situação Real (${isPos ? 'Caminho Aberto [+]' : 'Em Alerta [−]'}):* ${leituraDireta}`,
-        `• *${isPos ? 'Ponto de Sombra a vigiar' : 'Potencial a resgatar'}:* ${isPos ? negVal : posVal}`,
-        `• *Raiz da Causa (${isCara ? 'CARA — Espiritual' : 'COROA — Material'}):* ${causaDireta}`,
-        ...(reflexoDireto ? [`• *Reflexo ${isCara ? 'na prática (Coroa)' : 'no campo espiritual (Cara)'}:* ${reflexoDireto}`] : []),
-        ...(inimigoVal ? [`• *Perfil do Inimigo / Oposição:* ${inimigoVal}`] : []),
-        ...(pactoRaizVal ? [`• *Pacto de Raiz & Linhagem:* ${pactoRaizVal}`] : []),
-        ...(comb ? [`• *Cruzamento (${comb.title} — ${comb.formula}):* ${comb.summary} (${isPos ? comb.positive : comb.tension})`] : []),
-        ...(originKey !== targetKey && targetCatalog ? [`• *Para onde caminha no ${targetCatalog.name}:* ${(() => { const tc = targetCatalog.oracleCaidas7?.find((c) => c.caidaNumber === p.caidaNumero); const gv = (km: string) => tc?.items?.find((it) => it.key.toLowerCase().includes(km.toLowerCase()))?.value || ''; return isPos ? (gv('Positivo') || gv('Maioral +') || gv('Vitória')) : (gv('Negativo') || gv('Maioral −') || gv('Derrota')); })()}`] : []),
-        ...(previsaoVal ? [`• *Previsão / Tendência:* ${previsaoVal}`] : []),
-        ...(conselhoVal ? [`• *Conselho do ${p.reinoNome}:* ${conselhoVal}`] : []),
-        ...(originCatalog?.whenFavorable?.length ? [`• *O que fortalece:* ${originCatalog.whenFavorable.slice(0, 4).join(' • ')}.`] : []),
-        ...(originCatalog?.whenTension?.length ? [`• *Armadilhas a cortar:* ${originCatalog.whenTension.slice(0, 4).join(' • ')}.`] : []),
-        `• *Guardião na Frente:* *${guardiaoNome}*`,
-        `• *TRABALHO DE CHÃO DO TATA:*`,
-        `  ◦ *Operação:* ${isPos ? 'Firmeza / Alimentação de Ngunzo (+)' : 'Ebó / Macumba de Corte e Desmanche (−)'}`,
-        `  ◦ *Local de Arriada:* ${p.localDeEntrega}`,
-        `  ◦ *Padê e Elementos no Alguidar:* ${p.oferendaPade}`,
-        `  ◦ *Ato Ritual da Caída:* ${p.atoLiturgico}`,
-        `  ◦ *Ervas:* ${ervasDaCaida}`,
-        `  ◦ *Dia, Lua & Corte Animal:* ${p.diaDaSemana.split('•')[0].trim()} • ${p.faseDaLua} • ${p.tipoDeSacrificioAnimal}`,
-        ...(entry?.sacerdotalNotes ? [`  ◦ 🔒 *Nota do Tata:* ${entry.sacerdotalNotes}`] : [])
+        '',
+        `${p.caidaNumero}ª · ${p.caidaTitulo.split(':')[1]?.trim() || p.caidaTitulo}`,
+        `O jogo aponta: ${conciseDossierText(issue || p.atoLiturgico)}`,
+        `Orientação: ${conciseDossierText(advice || p.atoLiturgico)}`,
+        `Guardião: ${p.chosenEntityName || entry?.chosenEntity || 'Guardião do Reino'}${entityMessage ? ` — ${conciseDossierText(entityMessage, 130)}` : ''}`,
+        `Prática: ${conciseDossierText(p.atoLiturgico.split(' | Sentença de ')[0])} · ${p.diaDaSemana.split('•')[0].trim()} · ${p.faseDaLua}${herbSummary ? ` · Ervas: ${herbSummary}` : ''}`,
+        ...(entry?.sacerdotalNotes ? [`Nota do Tata: ${entry.sacerdotalNotes}`] : [])
       );
     });
 
-    tataLines.push(
-      `\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
-      `🌿 *3. LISTA RÁPIDA DE MATERIAIS & ORDEM DOS TRABALHOS NO TERREIRO*`,
-      `• *Ervas de Descarrego / Corte da Consulta:* ${ervasCorteList.length > 0 ? ervasCorteList.join(', ') : 'Nenhuma caída negativa'}`,
-      `• *Ervas de Abertura / Firmeza da Consulta:* ${ervasFirmezaList.length > 0 ? ervasFirmezaList.join(', ') : 'Nenhuma caída positiva'}`
-    );
-
-    if (synthesis && synthesis.priorityOrder.length > 0) {
-      tataLines.push(``, `⚡ *Ordem de Execução Recomendada no Terreiro:*`);
-      synthesis.priorityOrder.forEach((step) => {
-        tataLines.push(`${step.step}. *${step.title}:* ${step.instruction}`);
+    const positiveItems = targetPrescriptions.filter((p) => p.maioral === 'positive');
+    if (positiveItems.length > 0) {
+      tataLines.push('', 'O QUE VALE SUSTENTAR');
+      positiveItems.forEach((p) => {
+        const entry = targetCaidas.find((c) => c.stepNumber === p.caidaNumero);
+        const originKey = normalizeKingdomKey(entry?.rulingKingdomKey || p.reinoKey);
+        const caidaData = catalogKingdoms
+          .find((kingdom) => kingdom.id === originKey)
+          ?.oracleCaidas7?.find((caida) => caida.caidaNumber === p.caidaNumero);
+        const issue = caidaData?.items.find((item) => item.key.toLowerCase().includes('positivo'))?.value || '';
+        tataLines.push(
+          `• ${p.caidaNumero}ª · ${p.caidaTitulo.split(':')[1]?.trim() || p.caidaTitulo}: ${conciseDossierText(issue || p.atoLiturgico, 105)}`
+        );
       });
     }
-
     return {
       clientText: clientLines.join('\n'),
       tataText: tataLines.join('\n'),
@@ -1674,53 +1639,40 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
 
   // Gerar Parecer Sacerdotal de Apoio (Leitura clara e organizada 1ª a 7ª Caída sem bagunça)
   const buildLocalStructuredSupport = () => {
-    const synthesis = generateCrossedTableSynthesis(allCastsForSynthesis, {
-      exuAncestral: rootExuName,
-      pombagiraAncestral: rootPombagiraName,
-    });
-
     const lines: string[] = [
-      `🔱 PARECER SACERDOTAL RESUMIDO DA CONSULTA — ${consultantName.trim() || 'Consulente'}`,
-      `Motivo da Consulta: ${consultationReason.trim() || 'Consulta Geral das 7 Portas'}`,
-      `Guardiões Ancestrais de Raiz (7ª Caída): 🎩 ${rootExuName} & 🌹 ${rootPombagiraName}`,
-      `Balanço da Mesa: ${liveDossier.posCount} Caída(s) Aberta(s) [+] × ${liveDossier.negCount} em Alerta/Corte [−]`,
-      ``,
-      `1. LEITURA DIRETA DAS 7 CAÍDAS DO JOGO:`,
+      `RESUMO PRÁTICO DA CONSULTA — ${consultantName.trim() || 'Consulente'}`,
+      `Motivo: ${consultationReason.trim() || 'Consulta geral'}`,
+      `Mesa: ${liveDossier.negCount} pontos pedem atenção; ${liveDossier.posCount} têm sustentação.`,
+      `Raiz: Exu ${rootExuName} e Pombagira ${rootPombagiraName}.`,
+      ...(generalNotes.trim() ? [`Nota do Tata: ${generalNotes.trim()}`] : []),
+      '',
+      'PONTOS DE ATENÇÃO',
     ];
 
-    liveDossier.all7Prescriptions.forEach((p) => {
-      const entry = caidas.find((c) => c.stepNumber === p.caidaNumero);
-      const originKey = normalizeKingdomKey(entry?.rulingKingdomKey || p.reinoKey);
-      const originCatalog = catalogKingdoms.find((k) => k.id === originKey);
-      const kingdomCaida = originCatalog?.oracleCaidas7?.find((c) => c.caidaNumber === p.caidaNumero);
-      const isPos = p.maioral === 'positive';
-      const isCara = p.coinFace === 'cara';
-
-      const getItemVal = (keyMatch: string) =>
-        kingdomCaida?.items?.find((it) => it.key.toLowerCase().includes(keyMatch.toLowerCase()))?.value || '';
-
-      const leitura = isPos
-        ? getItemVal('Positivo') || getItemVal('Maioral +') || getItemVal('Vitória') || p.diagnosticoResumo
-        : getItemVal('Negativo') || getItemVal('Maioral −') || getItemVal('Derrota') || p.diagnosticoResumo;
-      const causa = isCara ? getItemVal('Cara') : getItemVal('Coroa');
-      const conselho = getItemVal('Conselho') || getItemVal('Como vencer') || getItemVal('O que pode mudar');
-
+    const attentionItems = liveDossier.caidaSummaries.filter(
+      ({ prescription }) => prescription.maioral === 'negative'
+    );
+    if (attentionItems.length === 0) lines.push('Nenhuma caída saiu em alerta.');
+    attentionItems.forEach(({ prescription, issue, advice, action, guardianMessage, herbs, day }) => {
       lines.push(
-        ``,
-        `• ${p.caidaNumero}ª CAÍDA (${p.caidaTitulo.split(':')[1]?.trim() || p.caidaTitulo}) — ${p.reinoNome} ➔ ${p.directionKingdomName} [${isPos ? 'CAMINHO ABERTO +' : 'BLOQUEIO / CORTE −'} | Moeda: ${isCara ? 'Cara/Espiritual' : 'Coroa/Material'} | Guardião: ${p.chosenEntityName || 'Legião'}]:`,
-        `  ◦ O que o Oráculo vê: ${leitura}`,
-        ...(causa ? [`  ◦ Causa (${isCara ? 'Espiritual' : 'Material'}): ${causa}`] : []),
-        ...(conselho ? [`  ◦ Conselho da Caída: ${conselho}`] : []),
-        ...(entry?.sacerdotalNotes ? [`  ◦ Nota do Tata: ${entry.sacerdotalNotes}`] : [])
+        '',
+        `${prescription.caidaNumero}ª ${prescription.caidaTitulo.split(':')[1]?.trim() || prescription.caidaTitulo}: ${issue}`,
+        `Orientação: ${advice}`,
+        `Guardião: ${prescription.chosenEntityName || 'Guardião do Reino'}${guardianMessage ? ` — ${guardianMessage}` : ''}`,
+        `Prática: ${action} · ${day} · ${prescription.faseDaLua}${herbs ? ` · Ervas: ${herbs}` : ''}`
       );
     });
 
-    if (synthesis) {
-      lines.push(
-        ``,
-        `2. ORDEM DE PRIORIDADE NO TERREIRO:`,
-        ...synthesis.priorityOrder.map((s) => `${s.step}. ${s.title}: ${s.instruction}`)
-      );
+    const positiveItems = liveDossier.caidaSummaries.filter(
+      ({ prescription }) => prescription.maioral === 'positive'
+    );
+    if (positiveItems.length > 0) {
+      lines.push('', 'O QUE VALE SUSTENTAR');
+      positiveItems.forEach(({ prescription, issue }) => {
+        lines.push(
+          `• ${prescription.caidaNumero}ª ${prescription.caidaTitulo.split(':')[1]?.trim() || prescription.caidaTitulo}: ${conciseDossierText(issue, 105)}`
+        );
+      });
     }
 
     return lines.join('\n');
@@ -1741,6 +1693,19 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
             consultationReason.trim() || 'Consulta Geral de Orientação, Corte de Demanda e Abertura de Caminhos',
           caidas: caidas.map((c) => {
             const p = computeUnifiedPrescription(c);
+            const originKey = normalizeKingdomKey(c.rulingKingdomKey);
+            const caidaData = catalogKingdoms
+              .find((kingdom) => kingdom.id === originKey)
+              ?.oracleCaidas7?.find((caida) => caida.caidaNumber === c.stepNumber);
+            const getItem = (key: string) =>
+              caidaData?.items.find((item) => item.key.toLowerCase().includes(key.toLowerCase()))?.value ||
+              '';
+            const isPositive = c.maioral === 'positive';
+            const entityName = c.chosenEntity || p.chosenEntityName || '';
+            const entityVoice =
+              ancestralEntities.find((entity) => entity.name.toLowerCase() === entityName.toLowerCase())
+                ?.oracleVoice || '';
+
             return {
               stepNumber: c.stepNumber,
               title: c.title,
@@ -1752,16 +1717,22 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
               maioral: c.maioral,
               coinFace: c.coinFace,
               polarity: c.polarity,
-              chosenEntity: c.chosenEntity || p.chosenEntityName,
+              chosenEntity: entityName,
+              guardianMessage: entityVoice,
+              reading: {
+                verdict: isPositive
+                  ? getItem('Positivo') || getItem('Maioral +') || getItem('Vitória')
+                  : getItem('Negativo') || getItem('Maioral −') || getItem('Maioral -') || getItem('Derrota'),
+                coinContext: getItem(c.coinFace === 'cara' ? 'Cara' : 'Coroa'),
+                advice: getItem('Conselho') || getItem('Como vencer') || getItem('O que pode mudar'),
+                trend: getItem('Previsão') || getItem('Tendência'),
+              },
               sacerdotalNotes: c.sacerdotalNotes,
               prescription: {
-                deliveryLocation: p.localDeEntrega,
-                padeBase: p.oferendaPade,
-                crossingTouch: p.complementoDoCruzamento,
+                action: p.atoLiturgico.split(' | Sentença de ')[0].trim(),
                 herbs: c.maioral === 'positive' ? p.ervasMornasFirmeza : p.ervasQuentesCorte,
-                dayOfWeek: p.diaDaSemana,
+                dayOfWeek: p.diaDaSemana.split('•')[0].trim(),
                 lunarPhase: p.faseDaLua,
-                animalSacrifice: p.tipoDeSacrificioAnimal,
               },
             };
           }),
@@ -2644,8 +2615,6 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
             chosenEntityName={activeCaida.chosenEntity}
             customAncestralExu={activeCaida.customAncestralExu}
             customAncestralPombagira={activeCaida.customAncestralPombagira}
-            customQuestion={activeCaida.customQuestion}
-            onCustomQuestionChange={(q) => updateActiveCaida({ customQuestion: q })}
             onSelectGuardian={(entityName, entity) =>
               handleSelectGuardianForStep(activeCaida.stepNumber, entityName, entity)
             }
@@ -2658,17 +2627,17 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
 
         {/* ================================================================== */}
 
-        {/* COLUNA DIREITA (5 COLS): DOSSIÊ SACERDOTAL 100% FIEL ÀS 7 CAÍDAS   */}
+        {/* RESUMO PRÁTICO DA MESA */}
         {/* ================================================================== */}
         <div className="bg-gradient-to-b from-zinc-950 via-black to-zinc-950 p-5 sm:p-6 rounded-3xl border-2 border-amber-500/60 shadow-2xl space-y-4">
           <div className="border-b border-zinc-800 pb-3 flex items-center justify-between">
             <div>
               <span className="text-[10px] font-mono uppercase tracking-widest text-amber-400 font-bold block">
-                Sincronizado com cada Caída da Mesa
+                Diagnóstico, orientação e próximos passos
               </span>
               <h3 className="text-lg sm:text-xl font-serif font-bold text-white flex items-center gap-2">
                 <FileText className="w-5 h-5 text-amber-400" />
-                <span>Dossiê Sacerdotal da Consulta</span>
+                <span>Resumo Prático da Mesa</span>
               </h3>
             </div>
             <span className="text-xs font-mono bg-amber-500/20 text-amber-300 px-2.5 py-1 rounded-full border border-amber-500/40">
@@ -2676,171 +2645,70 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
             </span>
           </div>
 
-          {/* SENTENÇA GERAL DO MAIORAL */}
-          <div className="p-3 rounded-2xl bg-black border border-zinc-800 space-y-1.5">
-            <div className="w-full h-2 bg-zinc-900 rounded-full overflow-hidden flex">
-              <div
-                className="bg-emerald-500 h-full transition-all duration-300"
-                style={{ width: `${(liveDossier.posCount / 7) * 100}%` }}
-              />
-              <div
-                className="bg-red-500 h-full transition-all duration-300"
-                style={{ width: `${(liveDossier.negCount / 7) * 100}%` }}
-              />
-            </div>
-            <p className="text-[11px] text-amber-300 font-serif italic leading-snug">
-              {liveDossier.vereditoMaioral}
+          <div className="space-y-3">
+            <p className="text-xs text-stone-300">
+              {liveDossier.negCount} pontos pedem atenção · {liveDossier.posCount} pontos têm sustentação.
             </p>
-          </div>
 
-          {/* SÍNTESE DA MESA — PONTOS NEGATIVOS → RECEITAS DE CORTE / PONTOS POSITIVOS → RECEITAS DE FIRMEZA */}
-          <div className="p-3 rounded-2xl bg-black border border-amber-800/40 space-y-2">
-            <div className="text-[10px] font-mono uppercase tracking-widest text-amber-400 font-bold">
-              Síntese da Mesa — O que cortar e o que firmar
-            </div>
-            {liveDossier.synthesis && (
-              <p className="text-[11px] text-stone-200 font-serif leading-snug">
-                {liveDossier.synthesis.overallVerdictSummary}
+            {liveDossier.caidaSummaries.some(({ prescription }) => prescription.maioral === 'negative') ? (
+              <section className="space-y-2">
+                <h4 className="text-[10px] font-mono uppercase tracking-widest text-red-300 font-bold">
+                  O que pede atenção e como agir
+                </h4>
+                {liveDossier.caidaSummaries
+                  .filter(({ prescription }) => prescription.maioral === 'negative')
+                  .map(({ prescription, issue, advice, action, guardianMessage, herbs, day }) => (
+                    <article
+                      key={prescription.caidaNumero}
+                      className="rounded-xl border border-red-900/50 bg-red-950/15 p-3 space-y-1.5"
+                    >
+                      <h5 className="text-xs font-bold text-red-200">
+                        {prescription.caidaNumero}ª · {prescription.caidaTitulo.split(':')[1]?.trim() || prescription.caidaTitulo}
+                      </h5>
+                      <p className="text-[11px] leading-relaxed text-stone-200">
+                        <strong className="text-red-300">O jogo aponta:</strong> {issue}
+                      </p>
+                      <p className="text-[11px] leading-relaxed text-stone-200">
+                        <strong className="text-emerald-300">Orientação:</strong> {advice}
+                      </p>
+                      <p className="text-[11px] leading-relaxed text-stone-200">
+                        <strong className="text-amber-300">Guardião:</strong> {prescription.chosenEntityName || 'Guardião do Reino'}
+                        {guardianMessage ? ` — ${guardianMessage}` : ''}
+                      </p>
+                      <p className="text-[11px] leading-relaxed text-stone-300">
+                        <strong className="text-purple-300">Prática:</strong> {action} · {day} · {prescription.faseDaLua}
+                        {herbs ? ` · Ervas: ${herbs}` : ''}
+                      </p>
+                    </article>
+                  ))}
+              </section>
+            ) : (
+              <p className="rounded-xl border border-emerald-900/50 bg-emerald-950/15 p-3 text-xs text-emerald-200">
+                Nenhuma caída saiu em alerta. O foco é sustentar os caminhos abertos.
               </p>
             )}
-            {liveDossier.synthesis && liveDossier.synthesis.priorityOrder.length > 0 && (
-              <div className="space-y-1 pt-1 border-t border-zinc-800/60">
-                <div className="text-[10px] font-mono uppercase text-amber-300 font-bold">Ordem de Execução (prioridade):</div>
-                {liveDossier.synthesis.priorityOrder.map((step) => (
-                  <div key={step.step} className="text-[11px] text-stone-300 leading-snug">
-                    <strong className="text-amber-400">{step.step}º</strong> {step.title} — {step.instruction}
-                  </div>
-                ))}
-              </div>
-            )}
-            <div className="grid grid-cols-1 gap-2 pt-1 border-t border-zinc-800/60">
-              {liveDossier.all7Prescriptions
-                .filter((p) => p.maioral === 'negative')
-                .map((p) => (
-                  <div key={`neg-${p.caidaNumero}`} className="text-[11px] text-red-200 leading-snug bg-red-950/20 border border-red-900/40 rounded-lg p-2">
-                    <strong className="text-red-300">{p.caidaNumero}ª Caída (−) — {p.caidaTitulo.split(':')[1]?.trim() || p.caidaTitulo}:</strong>{' '}
-                    corte em {p.localDeEntrega} • ervas: {p.ervasQuentesCorte.join(', ')} • {p.atoLiturgico}
-                  </div>
-                ))}
-              {liveDossier.all7Prescriptions
-                .filter((p) => p.maioral === 'positive')
-                .map((p) => (
-                  <div key={`pos-${p.caidaNumero}`} className="text-[11px] text-emerald-200 leading-snug bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-2">
-                    <strong className="text-emerald-300">{p.caidaNumero}ª Caída (+) — {p.caidaTitulo.split(':')[1]?.trim() || p.caidaTitulo}:</strong>{' '}
-                    firmar em {p.localDeEntrega} • ervas: {p.ervasMornasFirmeza.join(', ')} • {p.atoLiturgico}
-                  </div>
-                ))}
-            </div>
-          </div>
 
-          {/* LISTA DAS 7 CAÍDAS NO DOSSIÊ (CADA CAÍDA MOSTRA EXATAMENTE SEU CRUZAMENTO, GUARDIÃO, LOCAL, PADÊ, ERVAS E CORTE) */}
-          <div className="space-y-2.5 max-h-[540px] overflow-y-auto pr-1 text-xs">
-            {liveDossier.all7Prescriptions.map((p) => {
-              const entry = caidas.find((c) => c.stepNumber === p.caidaNumero);
-              const isSelected = activeStep === p.caidaNumero;
-              const isPos = p.maioral === 'positive';
-              const ervas = isPos ? p.ervasMornasFirmeza : p.ervasQuentesCorte;
-
-              return (
-                <div
-                  key={p.caidaNumero}
-                  onClick={() => setActiveStep(p.caidaNumero)}
-                  className={`p-3.5 rounded-2xl border transition-all cursor-pointer space-y-1.5 ${
-                    isSelected
-                      ? 'bg-amber-950/40 border-amber-400 ring-1 ring-amber-400/50 shadow-lg'
-                      : 'bg-zinc-900/70 hover:bg-zinc-900 border-zinc-800'
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-2 border-b border-zinc-800/80 pb-1.5">
-                    <span className="font-serif font-bold text-amber-300 text-xs flex items-center gap-1.5">
-                      {isSelected && (
-                        <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-                      )}
-                      {p.caidaNumero}ª Caída: {p.caidaTitulo.split(':')[1]?.trim() || p.caidaTitulo}
-                    </span>
-                    <span
-                      className={`text-[10px] font-mono px-2 py-0.5 rounded font-bold shrink-0 ${
-                        isPos ? 'bg-emerald-950 text-emerald-300' : 'bg-red-950 text-red-300'
-                      }`}
+            {liveDossier.caidaSummaries.some(({ prescription }) => prescription.maioral === 'positive') && (
+              <section className="space-y-2">
+                <h4 className="text-[10px] font-mono uppercase tracking-widest text-emerald-300 font-bold">
+                  O que vale sustentar
+                </h4>
+                {liveDossier.caidaSummaries
+                  .filter(({ prescription }) => prescription.maioral === 'positive')
+                  .map(({ prescription, issue }) => (
+                    <article
+                      key={prescription.caidaNumero}
+                      className="rounded-lg border border-emerald-900/40 bg-emerald-950/10 p-2.5 text-[11px] leading-relaxed text-stone-200"
                     >
-                      {isPos ? '[+] Firmeza' : '[−] Corte'}
-                    </span>
-                  </div>
-
-                  <div className="text-[11px] text-stone-200 space-y-1 leading-relaxed">
-                    {entry?.customQuestion && (
-                      <div className="bg-amber-950/40 border border-amber-700/40 rounded-lg px-2 py-1 text-amber-200 font-serif italic">
-                        ❓ Pergunta da Caída: "{entry.customQuestion}"
-                      </div>
-                    )}
-                    <div>
-                      <strong className="text-amber-400">Cruzamento:</strong> {p.reinoNome} (
-                      {entry?.openCowries || 1} Búzios) ➔ {p.directionKingdomName} •{' '}
-                      <span className="text-purple-300">
-                        Moeda {p.coinFace === 'cara' ? 'Cara (Espiritual)' : 'Coroa (Material)'}
-                      </span>
-                    </div>
-                    <div>
-                      <strong className="text-amber-400">Guardião:</strong>{' '}
-                      <span className="text-white font-semibold">
-                        {p.chosenEntityName || entry?.chosenEntity || 'Legião do Reino'}
-                      </span>
-                      {p.entityCaidaReading && (
-                        <span className="text-amber-200/90 italic block mt-0.5">
-                          "{p.entityCaidaReading}"
-                        </span>
-                      )}
-                    </div>
-                    <div>
-                      <strong className="text-amber-400">Local:</strong> {p.localDeEntrega}
-                    </div>
-                    <div>
-                      <strong className="text-amber-400">Oferenda / Padê:</strong> {p.oferendaPade}
-                    </div>
-                    {p.complementoDoCruzamento && (
-                      <div>
-                        <strong className="text-purple-300">Toque do Cruzamento:</strong>{' '}
-                        {p.complementoDoCruzamento}
-                      </div>
-                    )}
-                    <div>
-                      <strong className="text-emerald-400">Ervas:</strong> {ervas.join(', ')}
-                    </div>
-                    <div>
-                      <strong className="text-amber-400">Dia, Lua & Corte:</strong> {p.diaDaSemana} •{' '}
-                      {p.faseDaLua} • <span className="text-red-300">{p.tipoDeSacrificioAnimal}</span>
-                    </div>
-                    {entry?.sacerdotalNotes && (
-                      <div className="text-amber-200 italic pt-1 border-t border-zinc-800/60">
-                        🔒 Nota do Tata: {entry.sacerdotalNotes}
-                      </div>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-
-            {/* RESUMO GERAL DE ERVAS DA MESA */}
-            <div className="p-3 rounded-xl bg-black border border-zinc-800 space-y-1">
-              <div className="flex items-center gap-1.5 text-amber-400 font-bold font-mono text-[10px] uppercase">
-                <Leaf className="w-3.5 h-3.5 text-emerald-400" />
-                <span>Resumo Geral de Ervas das 7 Caídas</span>
-              </div>
-              {liveDossier.ervasCorte.length > 0 && (
-                <div className="text-[11px] text-stone-300">
-                  <strong className="text-red-400">Corte / Descarrego:</strong>{' '}
-                  {liveDossier.ervasCorte.join(', ')}
-                </div>
-              )}
-              {liveDossier.ervasFirmeza.length > 0 && (
-                <div className="text-[11px] text-stone-300">
-                  <strong className="text-emerald-400">Firmeza / Atração:</strong>{' '}
-                  {liveDossier.ervasFirmeza.join(', ')}
-                </div>
-              )}
-            </div>
+                      <strong className="text-emerald-200">
+                        {prescription.caidaNumero}ª · {prescription.caidaTitulo.split(':')[1]?.trim() || prescription.caidaTitulo}:
+                      </strong>{' '}
+                      {issue}
+                    </article>
+                  ))}
+              </section>
+            )}
           </div>
-
           {/* BOTÕES DO DOSSIÊ: SALVAR, 1 CÓPIA CLIENTE, 1 CÓPIA TATA, REVISAR E APOIO */}
           <div className="pt-2 border-t border-zinc-800 space-y-2">
             <button
@@ -2886,11 +2754,11 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
                   type="button"
                   onClick={() => handleCopyWhatsAppReport(true)}
                   className="py-2.5 px-2.5 bg-zinc-900 hover:bg-zinc-800 border border-amber-500/50 text-amber-300 font-bold text-[11px] rounded-xl flex flex-col items-center justify-center gap-0.5 transition-all cursor-pointer shadow-md"
-                  title="Prontuário técnico completo de chão, selos, cortes e notas secretas exclusivo para o Tata"
+                  title="Resumo prático da consulta para o Tata"
                 >
                   <span className="flex items-center gap-1.5">
                     <Copy className="w-3.5 h-3.5 text-amber-400" />
-                    <span>2. Copiar p/ Mim (Tata)</span>
+                    <span>2. Copiar resumo p/ Tata</span>
                   </span>
                   <span className="text-[9px] font-normal text-stone-400">
                     Ficha de Chão + Selos + Notas

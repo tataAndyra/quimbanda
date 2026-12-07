@@ -557,7 +557,7 @@ Que se abram as Sete Portas desta Estrela:
 • Na 3ª Porta (Matas / Ka'auna): Que Exu Rei e Rainha das Matas tragam a força da folha, da raiz, da cura e do veneno;
 • Na 4ª Porta (Kalunga Pequena): Que Exu Rei e Rainha do Cemitério revelem o que precisa morrer e ser enterrado;
 • Na 5ª Porta (Almas / Lomba): Que Exu Rei e Rainha das Almas tragam a voz dos antigos e o registro do sangue;
-• Na 6ª Porta (Lira): Que Exu Lúcifer e Maria Padilha da Lira governem o ouro, o desejo, a palavra e a praça;
+• Na 6ª Porta (Lira): Que Exu Lucifér e Maria Padilha da Lira governem o ouro, o desejo, a palavra e a praça;
 • Na 7ª Porta (Kalunga Grande / Praia): Que os Reis da Praia movam a maré do destino!
 
 Que os 7 Búzios apontem a Origem sem mentira;

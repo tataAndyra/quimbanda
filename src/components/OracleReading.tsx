@@ -10,6 +10,7 @@ import { QuimbandaBoardGame } from './QuimbandaBoardGame';
 import { OracleHistoryModal } from './OracleHistoryModal';
 import { OracleStudyGuide } from './OracleStudyGuide';
 import { TataConsultationStudio } from './TataConsultationStudio';
+import { KingdomCaidaBlockGrid } from './KingdomCaidaBlockGrid';
 import { PastReading, AncestralEntity } from '../types';
 
 export interface OracleReadingProps {
@@ -475,7 +476,7 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
       if (isPositive) {
         thematicGuidance = `${ancestralBase} Com Maioral Aberto (+), a linhagem ancestral e os Guardiões de Raiz (${exuRegente?.name || 'Exu'} e ${pombagiraRegente?.name || 'Pombagira'}) estão em plena aliança com a coroa do consulente na instância ${isSpiritual ? 'Sacerdotal e Mediúnica (Moeda Cara)' : 'Patrimonial e Familiar (Moeda Coroa)'}.`;
         actionRecommendation = `Assuma sua herança espiritual sem medo: sua intuição, sua força de comando e sua resistência vêm de quem caminhou antes de você. ${exuRegente?.ancestralRootRole ? `Papel de ${exuRegente.name} na sua coroa: ${exuRegente.ancestralRootRole}` : ''}`;
-        spiritualCounsel = `Firmeza de honra à Raiz Ancestral no ${rulingKingdom.name} (${exuRegente?.offerings || 'Vela, padê, bebida e fumo ritual'}). ${pombagiraRegente?.oracleVoice ? `Sentença de ${pombagiraRegente.name}: "${pombagiraRegente.oracleVoice}"` : ''}`;
+        spiritualCounsel = `Firmeza de honra à Raiz Ancestral no ${rulingKingdom.name} (${exuRegente?.offerings || 'Vela, padê, bebida e fumo'}). ${pombagiraRegente?.oracleVoice ? `Sentença de ${pombagiraRegente.name}: "${pombagiraRegente.oracleVoice}"` : ''}`;
       } else {
         thematicGuidance = `${ancestralBase} Com Maioral Fechado (−), a 7ª Caída aponta cobrança de fundamento, afastamento da própria raiz ou repetição da dívida de sangue ou cobrança dos antepassados não resolvidos (${isSpiritual ? 'chamado aos ancestrais ignorado ou quizila de raiz (Moeda Cara)' : 'padrão hereditário de perdas, conflitos ou escassez (Moeda Coroa)'}).`;
         actionRecommendation = `Interrompa imediatamente a repetição das dores dos seus antepassados. Reconcilie-se com sua história e dê lugar de honra à sua proteção espiritual. ${pombagiraRegente?.ancestralRootRole ? `Atuação de ${pombagiraRegente.name} na sua linhagem: ${pombagiraRegente.ancestralRootRole}` : ''}`;
@@ -552,49 +553,11 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
               </div>
               
               {kingdomCaida && kingdomCaida.items ? (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-1">
-                  {kingdomCaida.items.map((item, i) => {
-                    let colorClass = "text-stone-300 border-zinc-800";
-                    let isCurrentActive = false;
-
-                    if (item.key.includes("Positivo") || item.key.includes("Maioral +") || item.key.includes("Vitória")) {
-                      colorClass = isPositive ? "text-emerald-300 border-emerald-500/60 bg-emerald-950/40" : "text-stone-400 border-zinc-800 opacity-60";
-                      if (isPositive) isCurrentActive = true;
-                    } else if (item.key.includes("Negativo") || item.key.includes("Maioral −") || item.key.includes("Maioral -") || item.key.includes("Derrota")) {
-                      colorClass = !isPositive ? "text-red-300 border-red-500/60 bg-red-950/40" : "text-stone-400 border-zinc-800 opacity-60";
-                      if (!isPositive) isCurrentActive = true;
-                    } else if (item.key.includes("Cara")) {
-                      colorClass = isSpiritual ? "text-purple-300 border-purple-500/60 bg-purple-950/40" : "text-stone-400 border-zinc-800 opacity-60";
-                      if (isSpiritual) isCurrentActive = true;
-                    } else if (item.key.includes("Coroa")) {
-                      colorClass = !isSpiritual ? "text-amber-300 border-amber-500/60 bg-amber-950/40" : "text-stone-400 border-zinc-800 opacity-60";
-                      if (!isSpiritual) isCurrentActive = true;
-                    } else if (item.key.includes("Conselho") || item.key.includes("Como vencer")) {
-                      colorClass = "text-sky-300 border-sky-800/60 bg-sky-950/30";
-                    } else if (item.key.includes("Núcleo")) {
-                      colorClass = "text-stone-100 border-zinc-700 bg-zinc-900/60 md:col-span-2";
-                    }
-
-                    return (
-                      <div 
-                        key={i} 
-                        className={`text-xs md:text-sm font-sans p-2.5 rounded-xl border flex flex-col justify-between gap-1 transition-all ${colorClass} ${
-                          isCurrentActive ? 'ring-1 ring-amber-500/50 shadow-sm' : ''
-                        }`}
-                      >
-                        <div className="flex items-center justify-between">
-                          <span className="uppercase text-[10px] md:text-[11px] tracking-wider font-bold">{item.key}</span>
-                          {isCurrentActive && (
-                            <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-amber-500 text-slate-950 font-bold uppercase">
-                              Ativo no Lançamento
-                            </span>
-                          )}
-                        </div>
-                        <span className="leading-relaxed">{item.value}</span>
-                      </div>
-                    );
-                  })}
-                </div>
+                <KingdomCaidaBlockGrid
+                  items={kingdomCaida.items}
+                  isPositive={isPositive}
+                  isSpiritual={isSpiritual}
+                />
               ) : (
                 <p className="text-sm md:text-base text-stone-200 leading-relaxed font-sans">
                   Nenhum registro específico encontrado para esta caída.

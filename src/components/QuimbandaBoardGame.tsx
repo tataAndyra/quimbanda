@@ -710,16 +710,16 @@ export const QuimbandaBoardGame: React.FC<QuimbandaBoardGameProps> = ({
 
             {/* Forged Iron Texture and Metallic Gradients */}
             <linearGradient id="forgedIronGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#52525b" />
-              <stop offset="25%" stopColor="#27272a" />
-              <stop offset="70%" stopColor="#18181b" />
-              <stop offset="100%" stopColor="#09090b" />
+              <stop offset="0%" stopColor="#f8fafc" />
+              <stop offset="25%" stopColor="#cbd5e1" />
+              <stop offset="70%" stopColor="#94a3b8" />
+              <stop offset="100%" stopColor="#64748b" />
             </linearGradient>
 
             <linearGradient id="forgedIronEdge" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#94a3b8" />
-              <stop offset="50%" stopColor="#e2e8f0" />
-              <stop offset="100%" stopColor="#475569" />
+              <stop offset="0%" stopColor="#cbd5e1" />
+              <stop offset="50%" stopColor="#ffffff" />
+              <stop offset="100%" stopColor="#94a3b8" />
             </linearGradient>
 
             {/* Natural Bone / Ivory Porcelain Cowrie Gradient */}
@@ -1108,7 +1108,7 @@ export const QuimbandaBoardGame: React.FC<QuimbandaBoardGameProps> = ({
                     id="trident-small-piece"
                     initial={false}
                     animate={{
-                      scale: isDraggingTrident ? 1.35 : 1.25,
+                      scale: isDraggingTrident ? 1.08 : 0.88,
                       opacity: 1,
                       x: posX,
                       y: posY,
@@ -1125,40 +1125,37 @@ export const QuimbandaBoardGame: React.FC<QuimbandaBoardGameProps> = ({
                   >
                     {/* Invisible hit area for easy grabbing/clicking */}
                     <circle cx="0" cy="-6" r="30" fill="transparent" />
-                    {/* Fiery Forge Glow & Heavy Cast Shadow */}
-                    <circle cx="0" cy="0" r="28" fill="#dc2626" opacity="0.32" filter="blur(9px)" pointerEvents="none" />
+                    {/* Subtle cool highlight keeps the silver piece distinct from the board. */}
+                    <circle cx="0" cy="0" r="24" fill="#cbd5e1" opacity="0.16" filter="blur(7px)" pointerEvents="none" />
 
                     {/* Dimensional Drop Shadow of Forged Heavy Metal */}
-                    <g opacity="0.95" transform="translate(3.5, 4.5)" filter="url(#shadowBlur)">
-                      <circle cx="0" cy="22" r="5" fill="#000" />
-                      <rect x="-2.5" y="-12" width="5" height="34" rx="2" fill="#000" />
-                      <rect x="-17" y="2" width="34" height="4.5" rx="2" fill="#000" />
-                      <path d="M -16,-8 C -16,1 0,4 0,4 C 0,4 16,1 16,-8" stroke="#000" strokeWidth="4.5" fill="none" />
-                      <path d="M -16,-8 L -16,-20 L -21.5,-17 L -16,-32 L -10.5,-17 L -16,-20" fill="#000" />
-                      <path d="M 0,-12 L 0,-24 L -8,-22 L 0,-39 L 8,-22 L 0,-24" fill="#000" />
-                      <path d="M 16,-8 L 16,-20 L 10.5,-17 L 16,-32 L 21.5,-17 L 16,-20" fill="#000" />
+                    <g opacity="0.38" transform="translate(1.5, 2)" filter="url(#shadowBlur)">
+                      <circle cx="0" cy="22" r="5" fill="#0f172a" />
+                      <rect x="-2.5" y="-12" width="5" height="34" rx="2" fill="#0f172a" />
+                      <rect x="-17" y="2" width="34" height="4.5" rx="2" fill="#0f172a" />
+                      <path d="M -16,-8 C -16,1 0,4 0,4 C 0,4 16,1 16,-8" stroke="#0f172a" strokeWidth="4.5" fill="none" />
+                      <path d="M -16,-8 L -16,-20 L -21.5,-17 L -16,-32 L -10.5,-17 L -16,-20" fill="#0f172a" />
+                      <path d="M 0,-12 L 0,-24 L -8,-22 L 0,-39 L 8,-22 L 0,-24" fill="#0f172a" />
+                      <path d="M 16,-8 L 16,-20 L 10.5,-17 L 16,-32 L 21.5,-17 L 16,-20" fill="#0f172a" />
                     </g>
 
                     {/* Authentic Hand-Forged Wrought Iron Trident Body */}
                     <g id="forged-quimbanda-trident">
-                      {/* Smoldering Red Furnace Core Glow */}
-                      <line x1="0" y1="20" x2="0" y2="-30" stroke="#ef4444" strokeWidth="1.6" opacity="0.5" />
-
                       {/* Base Forged Iron Ring (Argola de Ferro Maciço) */}
-                      <circle cx="0" cy="22" r="5" fill="url(#forgedIronGrad)" stroke="#09090b" strokeWidth="1" />
+                      <circle cx="0" cy="22" r="5" fill="url(#forgedIronGrad)" stroke="#475569" strokeWidth="1" />
                       <circle cx="0" cy="22" r="2.2" fill="#000000" />
                       <circle cx="0" cy="22" r="5" fill="none" stroke="url(#forgedIronEdge)" strokeWidth="0.8" opacity="0.7" />
 
                       {/* Main Shaft (Haste de Ferro Batido) */}
-                      <path d="M -2.2,20 L -2,-12 L 2,-12 L 2.2,20 Z" fill="url(#forgedIronGrad)" stroke="#09090b" strokeWidth="0.8" />
+                      <path d="M -2.2,20 L -2,-12 L 2,-12 L 2.2,20 Z" fill="url(#forgedIronGrad)" stroke="#475569" strokeWidth="0.8" />
                       <line x1="-0.6" y1="19" x2="-0.6" y2="-12" stroke="url(#forgedIronEdge)" strokeWidth="1.1" opacity="0.85" />
-                      <line x1="0.7" y1="19" x2="0.7" y2="-12" stroke="#09090b" strokeWidth="0.8" opacity="0.9" />
+                      <line x1="0.7" y1="19" x2="0.7" y2="-12" stroke="#475569" strokeWidth="0.8" opacity="0.8" />
 
                       {/* Crossbar (Travessa Forjada com Batentes e Pontas de Flecha) */}
-                      <path d="M -16,1.8 L 16,1.8 L 16,6.2 L -16,6.2 Z" fill="url(#forgedIronGrad)" stroke="#09090b" strokeWidth="0.8" />
+                      <path d="M -16,1.8 L 16,1.8 L 16,6.2 L -16,6.2 Z" fill="url(#forgedIronGrad)" stroke="#475569" strokeWidth="0.8" />
                       <line x1="-15" y1="2.5" x2="15" y2="2.5" stroke="url(#forgedIronEdge)" strokeWidth="0.9" opacity="0.85" />
-                      <polygon points="-16,4 -23,-0.5 -21,4 -23,8.5" fill="url(#forgedIronGrad)" stroke="#09090b" strokeWidth="0.8" />
-                      <polygon points="16,4 23,-0.5 21,4 23,8.5" fill="url(#forgedIronGrad)" stroke="#09090b" strokeWidth="0.8" />
+                      <polygon points="-16,4 -23,-0.5 -21,4 -23,8.5" fill="url(#forgedIronGrad)" stroke="#475569" strokeWidth="0.8" />
+                      <polygon points="16,4 23,-0.5 21,4 23,8.5" fill="url(#forgedIronGrad)" stroke="#475569" strokeWidth="0.8" />
 
                       {/* Curved Base Horns (Garras Forjadas em Curva Viva) */}
                       <path
@@ -1180,20 +1177,20 @@ export const QuimbandaBoardGame: React.FC<QuimbandaBoardGameProps> = ({
                       {/* Left Horn & Barbed Spearhead */}
                       <line x1="-16" y1="-8" x2="-16" y2="-19" stroke="url(#forgedIronGrad)" strokeWidth="3.2" strokeLinecap="round" />
                       <line x1="-16.8" y1="-8" x2="-16.8" y2="-19" stroke="url(#forgedIronEdge)" strokeWidth="0.9" opacity="0.8" />
-                      <path d="M -16,-32 L -21.5,-19 L -17,-21 L -16,-17 L -15,-21 L -10.5,-19 Z" fill="url(#forgedIronGrad)" stroke="#09090b" strokeWidth="0.9" />
+                      <path d="M -16,-32 L -21.5,-19 L -17,-21 L -16,-17 L -15,-21 L -10.5,-19 Z" fill="url(#forgedIronGrad)" stroke="#475569" strokeWidth="0.9" />
                       <line x1="-16" y1="-31" x2="-16" y2="-19" stroke="url(#forgedIronEdge)" strokeWidth="1" opacity="0.9" />
 
                       {/* Center Lance Blade (Lança Central Maior com Espinha de Forja) */}
                       <line x1="0" y1="-12" x2="0" y2="-24" stroke="url(#forgedIronGrad)" strokeWidth="4" strokeLinecap="round" />
                       <line x1="-0.8" y1="-12" x2="-0.8" y2="-24" stroke="url(#forgedIronEdge)" strokeWidth="1.2" opacity="0.85" />
-                      <path d="M 0,-39 L -8,-23 L -2.5,-25 L 0,-21 L 2.5,-25 L 8,-23 Z" fill="url(#forgedIronGrad)" stroke="#09090b" strokeWidth="1" />
+                      <path d="M 0,-39 L -8,-23 L -2.5,-25 L 0,-21 L 2.5,-25 L 8,-23 Z" fill="url(#forgedIronGrad)" stroke="#475569" strokeWidth="1" />
                       <line x1="0" y1="-38" x2="0" y2="-23" stroke="#e2e8f0" strokeWidth="1.2" opacity="0.95" />
-                      <line x1="0.8" y1="-37" x2="0.8" y2="-23" stroke="#09090b" strokeWidth="0.8" opacity="0.9" />
+                      <line x1="0.8" y1="-37" x2="0.8" y2="-23" stroke="#475569" strokeWidth="0.8" opacity="0.8" />
 
                       {/* Right Horn & Barbed Spearhead */}
                       <line x1="16" y1="-8" x2="16" y2="-19" stroke="url(#forgedIronGrad)" strokeWidth="3.2" strokeLinecap="round" />
                       <line x1="15.2" y1="-8" x2="15.2" y2="-19" stroke="url(#forgedIronEdge)" strokeWidth="0.9" opacity="0.8" />
-                      <path d="M 16,-32 L 10.5,-19 L 15,-21 L 16,-17 L 17,-21 L 21.5,-19 Z" fill="url(#forgedIronGrad)" stroke="#09090b" strokeWidth="0.9" />
+                      <path d="M 16,-32 L 10.5,-19 L 15,-21 L 16,-17 L 17,-21 L 21.5,-19 Z" fill="url(#forgedIronGrad)" stroke="#475569" strokeWidth="0.9" />
                       <line x1="16" y1="-31" x2="16" y2="-19" stroke="url(#forgedIronEdge)" strokeWidth="1" opacity="0.9" />
                     </g>
                   </motion.g>

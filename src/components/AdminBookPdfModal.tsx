@@ -386,7 +386,7 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
       const txt = (s: string | string[] | undefined | null) => normalizeForPdf(s);
 
       let curY = topY;
-      let currentRunningHeader = "GRIMÓRIO SAGRADO QUIMBANDA YPYKUÉRA • FAMÍLIA KA'AUNA";
+      let currentRunningHeader = "GRIMORIO SAGRADO QUIMBANDA YPYKUERA • FAMILIA KA'AUNA";
       const tocEntries: TocEntry[] = [];
       const TOC_PAGE = 2; // Single full-height clickable Table of Contents on Page 2 (zero blank pages!)
 
@@ -431,7 +431,7 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
           doc.setFontSize(7.0);
           doc.setTextColor(...palette.textMuted);
           doc.text(
-            txt("Quimbanda Ypykuéra • Família Ka'auna • Tata Quimbanda Andyrá"),
+            txt("Quimbanda Ypykuera • Familia Ka'auna • Tata Quimbanda Andyra"),
             marginX,
             284.2
           );
@@ -1294,7 +1294,8 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
           });
         }
 
-        if (king.oracleCaidas7?.length) {
+        // The kingdom tome stays focused on kingdom foundations; the Tata oracle owns caida readings.
+        if (false && king.oracleCaidas7?.length) {
           writeHeading(
             `Tratado das 7 Caídas dentro de ${king.name}`,
             'Respostas exatas quando este Reino governa cada etapa do jogo',

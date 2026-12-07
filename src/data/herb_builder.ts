@@ -17,7 +17,6 @@ interface HerbInput {
   familiaBotanica?: string;
   origem?: string;
   regioes?: string[];
-  reinos?: string[];
   altura?: string;
   tipoDePlanta?: string;
   cicloDeVida?: string;
@@ -163,64 +162,64 @@ export function deriveQuimbandaLineage(
   for (const reino of reinos) {
     if (reino === "Reino das Encruzilhadas") {
       if (energia === "Planta Quente" || planeta === "Marte" || /corte|demanda|defesa|porteira|espada|espinho/.test(lower)) {
-        falanges.push("Povo/Legião das Encruzilhadas das Ruas/Estradas", "Povo/Legião das Encruzilhadas dos Trilhos");
+        falanges.push("Povo das Encruzilhadas da Rua", "Povo das Encruzilhadas dos Trilhos");
         entidades.push("Exu Tranca Ruas das Encruzilhadas", "Exu Tiriri", "Exu Marabô");
       } else if (/ouro|dinheiro|comércio|abertura|caminho/.test(lower)) {
-        falanges.push("Povo/Legião das Encruzilhadas da Lira", "Povo/Legião das Encruzilhadas das Ruas/Estradas");
-        entidades.push("Exu Rei das Sete Encruzilhadas", "Maria Padilha das Encruzilhadas", "Exu Veludo da Lira");
+        falanges.push("Povo das Encruzilhadas da Lira", "Povo das Encruzilhadas da Rua");
+        entidades.push("Exu Rei das Sete Encruzilhadas", "Maria Padilha das Encruzilhadas", "Exu Veludo");
       } else {
-        falanges.push("Povo/Legião das Encruzilhadas das Matas", "Povo/Legião das Encruzilhadas da Lomba");
-        entidades.push("Exu Sete Encruzilhadas", "Pombagira Sete Encruzilhadas", "Exu Meia Noite");
+        falanges.push("Povo das Encruzilhadas das Matas", "Povo das Encruzilhadas da Lomba");
+        entidades.push("Exu Sete Encruzilhadas", "Pombagira Sete Encruzilhadas", "Exu Meia-Noite");
       }
     } else if (reino === "Reino dos Cruzeiros") {
       if (energia === "Planta Quente" || /guarda|tranca|corte|feitiç/.test(lower)) {
-        falanges.push("Povo/Legião dos Cruzeiros da Estrada/Rua", "Povo/Legião dos Cruzeiros da Kalunga Pequena");
+        falanges.push("Povo dos Cruzeiros da Estrada", "Povo dos Cruzeiros da Kalunga Pequena");
         entidades.push("Exu Rei dos Cruzeiros", "Exu Tranca Tudo", "Exu dos Sete Cruzeiros");
       } else {
-        falanges.push("Povo/Legião dos Cruzeiros das Almas", "Povo/Legião dos Cruzeiros das Matas");
+        falanges.push("Povo dos Cruzeiros das Almas", "Povo dos Cruzeiros das Matas");
         entidades.push("Pombagira Rainha dos Cruzeiros", "Maria Mulambo do Cruzeiro", "Exu Figueira");
       }
     } else if (reino === "Reino da Kalunga Pequena (Cemitério)") {
       if (/osso|caveira|casca|raiz|veneno|tóxic|corte/.test(lower) || energia === "Planta Quente") {
-        falanges.push("Povo/Legião das Caveiras", "Povo/Legião da Porteira da Kalunga Pequena");
-        entidades.push("Exu Tatá Caveira", "Rosa Caveira", "Exu Caveira", "Exu Sete Porteiras");
+        falanges.push("Povo das Caveiras", "Povo da Porteira da Kalunga Pequena");
+        entidades.push("Exu Tatá Caveira", "Rosa Caveira", "Exu Quebra Ossos", "Exu Sete Porteiras");
       } else {
-        falanges.push("Povo/Legião das Tumbas", "Povo/Legião das Mirongas", "Povo/Legião da Kalunga da Mata");
-        entidades.push("Exu Pimenta", "Pombagira Rainha do Cemitério", "Exu Malê", "Exu Sete Catacumbas");
+        falanges.push("Povo das Tumbas", "Povo das Mirongas", "Povo da Kalunga da Mata");
+        entidades.push("Exu Rei da Kalunga", "Pombagira Rainha do Cemitério", "Exu Mironga", "Exu Sete Catacumbas");
       }
     } else if (reino === "Reino das Almas") {
       if (/cura|bálsamo|pulmão|fígado|estômago|chá|calm|banho/.test(lower)) {
-        falanges.push("Povo/Legião das Almas da Mata", "Povo/Legião da Lomba");
+        falanges.push("Povo das Almas da Mata", "Povo da Lomba");
         entidades.push("Exu Curador", "Exu Rei das Almas", "Pombagira Rainha das Almas");
       } else {
-        falanges.push("Povo/Legião da Lomba", "Povo/Legião das Almas do Oriente");
+        falanges.push("Povo da Lomba", "Povo das Almas do Oriente");
         entidades.push("Exu Tranca Ruas das Almas", "Maria Padilha das Almas", "Pombagira Maria Quitéria", "Exu Sete Lombas");
       }
     } else if (reino === "Reino da Lira") {
       if (/amor|paixão|rosa|perfum|doce|atraç|feitiç|seduç/.test(lower) || planeta === "Vênus") {
-        falanges.push("Povo/Legião do Cabaré", "Povo/Legião do Oriente");
-        entidades.push("Maria Padilha Rainha da Lira", "Pombagira Sete Saias", "Pombagira Cigana", "Exu Veludo da Lira");
+        falanges.push("Povo do Cabaré", "Povo do Oriente");
+        entidades.push("Maria Padilha Rainha da Lira", "Pombagira Sete Saias", "Pombagira Cigana", "Exu Veludo");
       } else {
-        falanges.push("Povo/Legião do Ouro", "Povo/Legião do Comércio", "Povo/Legião dos Malandros");
-        entidades.push("Exu Lúcifer / Rei da Lira", "Exu Chama Dinheiro", "Pombagira Chama Dinheiro", "Zé Pelintra");
+        falanges.push("Povo do Ouro", "Povo do Comércio", "Povo dos Malandros");
+        entidades.push("Exu Lucifér / Rei da Lira", "Exu Chama Dinheiro", "Pombagira Chama Dinheiro", "Zé Pelintra");
       }
     } else if (reino === "Reino da Praia (Kalunga Grande)") {
       if (/vento|tempestade|ar|fumaç|defuma/.test(lower) || elementos.includes("Ar")) {
-        falanges.push("Povo/Legião dos Ventos", "Povo/Legião das Cachoeiras");
+        falanges.push("Povo dos Ventos", "Povo das Cachoeiras");
         entidades.push("Exu Ventania", "Pombagira Rosa dos Ventos", "Pombagira das Sete Cachoeiras");
       } else if (/lodo|mangue|pântano|raiz|descarrego/.test(lower)) {
-        falanges.push("Povo/Legião do Lodo", "Povo/Legião das Pedras");
+        falanges.push("Povo do Lodo", "Povo das Pedras");
         entidades.push("Exu do Lodo", "Pombagira do Lodo", "Exu Pedra Lisa");
       } else {
-        falanges.push("Povo/Legião do Mar", "Povo/Legião dos Rios");
+        falanges.push("Povo do Mar", "Povo dos Rios");
         entidades.push("Exu Rei das Praias", "Pombagira Rainha das Praias", "Exu Maré", "Pombagira Menina da Praia");
       }
     } else if (reino === "Reino das Matas") {
       if (energia === "Planta Quente" || /espinho|cipó|veneno|caça|guerra|defesa|corte/.test(lower)) {
-        falanges.push("Povo/Legião das Árvores", "Povo/Legião das Serras");
+        falanges.push("Povo das Árvores", "Povo das Serras");
         entidades.push("Exu Pantera Negra", "Pombagira Rainha das Matas", "Exu Marabá", "Exu Serra Negra");
       } else {
-        falanges.push("Povo/Legião das Árvores", "Povo/Legião das Campinas");
+        falanges.push("Povo das Árvores", "Povo das Campinas");
         entidades.push("Exu Curador", "Exu das Matas", "Pombagira das Matas", "Exu Campina");
       }
     }
@@ -287,50 +286,51 @@ export function buildHerb(input: HerbInput): Herb {
   };
 
   const defaultMagiaPositiva: HerbMagiaPositiva = {
-    aberturaCaminhos: `${input.nomePopular}: desobstrui trancamentos nos ${input.reinos?.length > 0 ? input.reinos.map(r=>r.replace(/Reino da? /,"")).join(" e ") : "7 Reinos"} e fortalece a marcha ${input.classificacaoEnergia.toLowerCase()} do praticante.`,
-    protecao: `Firma uma barreira vegetal ativa contra inveja, mau-olhado e projeções mentais hostis, alinhada à ${input.classificacaoEnergia.toLowerCase()} do ${input.nomePopular}.`,
-    prosperidade: `Atrai fluxo de sustento e estabilidade material, favorecendo o movimento comercial e a sorte ${input.classificacaoEnergia.toLowerCase()} em ${input.reinos?.length > 0 ? input.reinos.map(r=>r.replace(/Reino da? /,"")).join(" e ") : "todos os reinos"}.`,
-    amor: `Favorece o magnetismo pessoal, o respeito mútuo e o alinhamento afetivo sem submissão, sob a influência de ${input.planetaRegente || "Vênus"}.`,
-    justica: `Sustenta a firmeza de palavra, a postura justa e a defesa contra calúnias e emboscadas, regido por ${input.classificacaoEnergia === "Planta Quente" ? "Marte" : "justiça equilibrada"}.`,
-    cura: `Auxilia na recomposição vital do corpo energético após desgastes físicos e espirituais, com ação ${input.classificacaoEnergia.toLowerCase() === "planta quente" ? "revigorante" : "calmante"}.`,
-    mediunidade: `Prepara e estabiliza o aparelho mediúnico para o acoplamento seguro da corrente em terra, fortalecido pela ${input.classificacaoEnergia.toLowerCase()}.`,
-    ancestralidade: `Conecta o praticante à memória dos antigos mestres erveiros, pajés e guardiões da terra, especialmente os da linhagem ${input.reinos?.length > 0 ? input.reinos.map(r=>r.replace(/Reino da? /,"")).join(" e ") : "ancestrais"}.`,
-    sonhos: `Protege o repouso noturno contra assédios astrais e favorece avisos lúcidos em sonho, usando a força ${input.classificacaoEnergia.toLowerCase()} de ${input.nomePopular}.`,
-    transformacao: `Atua na virada de ciclos de estagnação, despertando atitude e poder de decisão ${input.classificacaoEnergia.toLowerCase() === "planta quente" ? "com fogo e determinação" : "com serenidade e foco"}.`,
-    purificacao: `Limpa miasmas, larvas astrais e resíduos densos acumulados no campo vital, promovendo renovação ${input.classificacaoEnergia.toLowerCase() === "planta quente" ? "quente e intensa" : "fria e duradera"}.`,
+    aberturaCaminhos: `Desobstrui trancamentos cotidianos e fortalece a marcha material e espiritual do praticante.`,
+    protecao: `Firma uma barreira vegetal ativa contra inveja, mau-olhado e projeções mentais hostis.`,
+    prosperidade: `Atrai fluxo de sustento, movimento comercial e estabilidade material.`,
+    amor: `Favorece o magnetismo pessoal, o respeito mútuo e o alinhamento afetivo sem submissão.`,
+    justica: `Sustenta a firmeza de palavra, a postura justa e a defesa contra calúnias e emboscadas.`,
+    cura: `Auxilia na recomposição vital do corpo energético após desgastes físicos e espirituais.`,
+    mediunidade: `Prepara e estabiliza o aparelho mediúnico para o acoplamento seguro da corrente em terra.`,
+    ancestralidade: `Conecta o praticante à memória dos antigos mestres erveiros, pajés e guardiões da terra.`,
+    sonhos: `Protege o repouso noturno contra assédios astrais e favorece avisos lúcidos em sonho.`,
+    transformacao: `Atua na virada de ciclos de estagnação, despertando atitude e poder de decisão.`,
+    purificacao: `Limpa miasmas, larvas astrais e resíduos densos acumulados no campo vital.`,
     ...input.magiaPositiva,
   };
 
   const defaultMagiaNegativa: HerbMagiaNegativa = {
-    banimento: `Expulsão direta de kiumbas, espíritos errantes e parasitas astrais alojados no ambiente ou na aura, usando a força ${input.classificacaoEnergia.toLowerCase()} de ${input.nomePopular}.`,
-    banhos: input.classificacaoEnergia === "Planta Quente"
-      ? `Banho ritual tomado estritamente do pescoço para baixo para corte de cargas densas e descarrego, com ${input.nomePopular}.`
-      : `Banho ritual preparado por maceração ou infusão morna para limpeza e recomposição energética, com ${input.nomePopular}.`,
-    defumacoes: `Queima das folhas ou partes secas em brasa viva para purificar o terreiro, o lar ou o comércio, usando ${input.nomePopular} e sua ${input.classificacaoEnergia.toLowerCase()} força.`,
-    amuletos: `Elemento vegetal consagrado em patuás, guias ou firmezas de tronqueira para guarda contínua, consagrado a ${input.nomePopular}.`,
-    pos: `Folhas secas piladas e reduzidas a pó fino (kuîgûara) para sopro ritual de abertura ou banimento${input.nomePopular ? " consagrado a " + input.nomePopular : ""}.`,
-    oleos: `Maceração oleosa empregada na unção de velas, ferros e ferramentas rituais, com essência de ${input.nomePopular}.`,
-    incensos: `Composição aromática natural para defumação de chamada e limpeza de atmosfera espiritual, usando ${input.nomePopular}.`,
-    garrafadas: `Uso restrito à tradição fitoterápica popular sob conhecimento rigoroso de dosagem e toxicidade${input.nomePopular ? " com " + input.nomePopular : ""}.`,
-    chas: `Emprego tradicional conforme a segurança fitoterápica da espécie, priorizando sempre o uso ritual externo${input.nomePopular ? " de " + input.nomePopular : ""}.`,
+    banimento: `Expulsão direta de kiumbas, espíritos errantes e parasitas astrais alojados no ambiente ou na aura.`,
+    banhos:
+      energia === "Planta Quente"
+        ? `Banho ritual tomado estritamente do pescoço para baixo para corte de cargas densas e descarrego.`
+        : `Banho ritual preparado por maceração ou infusão morna para limpeza e recomposição energética.`,
+    defumacoes: `Queima das folhas ou partes secas em brasa viva para purificar o terreiro, o lar ou o comércio.`,
+    amuletos: `Elemento vegetal consagrado em patuás, guias ou firmezas de tronqueira para guarda contínua.`,
+    pos: `Folhas secas piladas e reduzidas a pó fino (kuîgûara) para sopro ritual de abertura ou banimento.`,
+    oleos: `Maceração oleosa empregada na unção de velas, ferros e ferramentas rituais.`,
+    incensos: `Composição aromática natural para defumação de chamada e limpeza de atmosfera espiritual.`,
+    garrafadas: `Uso restrito à tradição fitoterápica popular sob conhecimento rigoroso de dosagem e toxicidade.`,
+    chas: `Emprego tradicional conforme a segurança fitoterápica da espécie, priorizando sempre o uso ritual externo.`,
     ...input.magiaNegativa,
   };
 
   const defaultPrecaucoes: HerbPrecaucoes = {
-    toxicidade: `Segura no uso ritual externo tradicional (banhos e defumações). Respeitar sempre a dosagem${input.nomePopular ? " em qualquer uso interno com " + input.nomePopular : ""}.`,
-    contraindicacoes: `Evitar contato direto de infusões concentradas com mucosas sensíveis, olhos ou feridas abertas${input.nomePopular ? " para " + input.nomePopular : ""}.`,
-    riscoParaAnimais: `Manter folhas, sementes e preparados rituais${input.nomePopular ? " de " + input.nomePopular : ""} fora do alcance de cães, gatos e outros animais domésticos.`,
-    riscoParaCriancas: `Armazenar ervas secas, pós e banhos${input.nomePopular ? " de " + input.nomePopular : ""} longe do alcance direto de crianças pequenas.`,
-    riscoParaGestantes: `Gestantes devem restringir o uso a defumações suaves do ambiente${input.nomePopular ? " com " + input.nomePopular : ""}, evitando chás ou banhos quentes de descarrego.`,
+    toxicidade: `Segura no uso ritual externo tradicional (banhos e defumações). Respeitar sempre a dosagem em qualquer uso interno.`,
+    contraindicacoes: `Evitar contato direto de infusões concentradas com mucosas sensíveis, olhos ou feridas abertas.`,
+    riscoParaAnimais: `Manter folhas, sementes e preparados rituais fora do alcance de cães, gatos e outros animais domésticos.`,
+    riscoParaCriancas: `Armazenar ervas secas, pós e banhos longe do alcance direto de crianças pequenas.`,
+    riscoParaGestantes: `Gestantes devem restringir o uso a defumações suaves do ambiente, evitando chás ou banhos quentes de descarrego.`,
     ...input.precaucoes,
   };
 
   const defaultSimbolismo: HerbSimbolismo = {
-    mitos: `${input.nomePopular} — Reconhecida nas tradições rurais como planta de sentinela cuja força vegetal vigia os limites entre o que se cultiva e o que cresce selvagem.`,
-    lendas: `A tradição oral ensina que ${input.nomePopular}, ao ser plantado ou colhido com intenção ritual, age como termômetro e escudo contra demandas dirigidas ao seu proprietário.`,
-    folclore: `No saber popular brasileiro, os ramos de ${input.nomePopular} são empregados em benzimentos de corte de quebranto e abertura de sorte, especialmente quando ligados ao seu reino (${reinos.map(r=>r.replace('Reino da ','')).join(' e ')}) e à sua energia (${input.classificacaoEnergia}).`,
-    curiosidades: `${input.nomePopular} adapta-se com vigor ao solo brasileiro, concentrando seus óleos e princípios ativos conforme a fase lunar (${input.planetaRegente}) e o horário da colheita.`,
-    referenciasHistoricas: `Registrada nos cadernos de botânica médica e nos receituários tradicionais de raizeiros e pajés do Brasil, sob o domínio do Reino ${input.classificacaoEnergia === "Planta Quente" ? "Fogo" : input.classificacaoEnergia} e dos elementos ${input.elementos.join(", ")}.`,
+    mitos: `Reconhecida pelos antigos mestres raizeiros como planta de sentinela e fundamento vivo da terra.`,
+    lendas: `A tradição oral ensina que sua presença no quintal ou na porteira atua como termômetro e escudo contra demandas.`,
+    folclore: `No saber popular brasileiro, seus ramos são empregados em benzimentos de corte de quebranto e abertura de sorte.`,
+    curiosidades: `Adapta-se com vigor ao solo brasileiro, concentrando seus óleos e princípios ativos conforme a fase lunar e o horário da colheita.`,
+    referenciasHistoricas: `Registrada nos cadernos de botânica médica e nos receituários tradicionais de raizeiros e pajés do Brasil.`,
     ...input.simbolismo,
   };
 
@@ -348,7 +348,7 @@ export function buildHerb(input: HerbInput): Herb {
     cicloDeVida: input.cicloDeVida || "Perene",
     descricaoBotanica:
       input.descricaoBotanica ||
-      `${input.nomePopular} (${input.nomeCientifico}) é uma espécie vegetal de ${input.classificacaoEnergia.toLowerCase()} classificação, reconhecida pela potência de suas ${input.elementos?.length ? input.elementos.join(" e ").toLowerCase() : "folhas"} nos rituais de ${input.reinos?.length ? input.reinos.map(r=>r.replace(/Reino da? /,"")).join(" e ") : "fundamento"}.`,
+      `${nome} (${input.nomeCientifico}) é uma espécie vegetal de marcada presença na flora medicinal e ritualística brasileira, reconhecida pela potência de suas folhas, cascas ou raízes nos trabalhos de fundamento.`,
     partes: defaultPartes,
     usosEspirituais: input.usosEspirituais,
     usosMagicos:
