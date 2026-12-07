@@ -870,7 +870,7 @@ export default function App() {
             onClick={() => setActiveTab("book")}
             className={`relative cursor-pointer bg-transparent px-0 py-1 text-[12px] font-semibold uppercase tracking-[.26em] transition-colors ${activeTab === "book" ? "text-white" : "text-stone-300 hover:text-white hover:bg-red-950/40"}`}
           >
-            Grimório
+            Tratado
           </button>
           <button 
             id="nav-btn-kingdoms"
@@ -1209,9 +1209,9 @@ export default function App() {
           <>
           <div className="mb-10 space-y-3 text-center">
             <p className="text-[11px] font-semibold uppercase tracking-[.5em] text-red-400">Tratado completo</p>
-            <h2 className="font-serif text-3xl font-bold text-white md:text-4xl" style={{ textShadow: "0 3px 18px #000" }}>Grimório dos 7 Reinos</h2>
+            <h2 className="font-serif text-3xl font-bold text-white md:text-4xl" style={{ textShadow: "0 3px 18px #000" }}>Tratado Ypykuéra</h2>
             <div className="mx-auto h-px w-56 bg-gradient-to-r from-transparent via-red-600 to-transparent" />
-            <p className="mx-auto max-w-2xl text-base italic text-stone-300">O livro da casa: reinos, povos, pontos riscados e a lei de cada mata.</p>
+            <p className="mx-auto max-w-2xl text-base italic text-stone-300">Nossa cosmologia: os 7 reinos, seus povos, pontos riscados e a lei de cada mata.</p>
           </div>
           <figure className="relative mb-10 overflow-hidden rounded-2xl border border-red-500/40 shadow-2xl">
             <img src="/quimbanda_buzios_trident.jpg" alt="" className="h-[320px] w-full object-cover brightness-90 sepia-[.25]" />
