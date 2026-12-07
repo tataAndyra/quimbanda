@@ -1234,6 +1234,35 @@ export default function App() {
 
         {/* TAB 1: BOOK READER */}
         {activeTab === "book" && (
+          <>
+          <div className="mb-10 space-y-3 text-center">
+            <p className="text-[11px] font-semibold uppercase tracking-[.5em] text-red-400">Tratado completo</p>
+            <h2 className="font-serif text-3xl font-bold text-white md:text-4xl" style={{ textShadow: "0 3px 18px #000" }}>Grimório dos 7 Reinos</h2>
+            <div className="mx-auto h-px w-56 bg-gradient-to-r from-transparent via-red-600 to-transparent" />
+            <p className="mx-auto max-w-2xl text-base italic text-stone-300">O livro da casa: reinos, povos, pontos riscados e a lei de cada mata.</p>
+          </div>
+          <figure className="relative mb-10 overflow-hidden rounded-2xl border border-red-500/40 shadow-2xl">
+            <img src="/quimbanda_buzios_trident.jpg" alt="" className="h-[320px] w-full object-cover brightness-90 sepia-[.25]" />
+            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/70 to-transparent px-6 pb-5 pt-16 text-center font-serif text-sm uppercase tracking-[.3em] text-white" style={{ textShadow: "0 2px 12px #000" }}>
+              Tridente, búzios e pontos riscados
+            </figcaption>
+          </figure>
+          <div className="mx-auto mb-12 grid max-w-3xl gap-1">
+            {[
+              { n: "Tomo I", t: "Encruzilhadas" },
+              { n: "Tomo II", t: "Cruzeiros" },
+              { n: "Tomo III", t: "Matas" },
+              { n: "Tomo IV", t: "Kalunga Pequena" },
+              { n: "Tomo V", t: "Almas" },
+              { n: "Tomo VI", t: "Lira" },
+              { n: "Tomo VII", t: "Praia · Kalunga Grande" },
+            ].map((t) => (
+              <button key={t.n} onClick={() => document.getElementById("tab-book-reader")?.scrollIntoView({ behavior: "smooth" })} className="flex items-baseline justify-between gap-4 border-b border-dotted border-red-500/30 px-2 py-2.5 text-left text-base text-stone-100 transition hover:text-white">
+                <span><strong className="font-serif text-red-300">{t.n}</strong> — {t.t}</span>
+                <span className="text-sm italic text-stone-400">ler no tratado ↓</span>
+              </button>
+            ))}
+          </div>
           <div id="tab-book-reader" className="grid grid-cols-1 lg:grid-cols-4 gap-8">
             
             {/* Sidebar with Chapter Targets */}
@@ -1560,6 +1589,7 @@ export default function App() {
             </div>
 
           </div>
+          </>
         )}
 
         {/* TAB 2: KINGDOMS EXPLORER */}
@@ -3690,7 +3720,14 @@ export default function App() {
         )}
 
         {activeTab === "symbology" && (
-          !planPermissions.canAccessSymbology ? (
+          <>
+          <div className="mb-8 space-y-3 text-center">
+            <p className="text-[11px] font-semibold uppercase tracking-[.5em] text-red-400">Pontos riscados</p>
+            <h2 className="font-serif text-3xl font-bold text-white md:text-4xl" style={{ textShadow: "0 3px 18px #000" }}>Simbologia Sagrada</h2>
+            <div className="mx-auto h-px w-56 bg-gradient-to-r from-transparent via-red-600 to-transparent" />
+            <p className="mx-auto max-w-2xl text-base italic text-stone-300">Os sinais que a casa risca na pemba e guarda na raiz.</p>
+          </div>
+          {!planPermissions.canAccessSymbology ? (
             <div className="bg-zinc-950 border border-red-900/50 rounded-3xl p-10 md:p-16 text-center space-y-6 flex flex-col items-center justify-center shadow-2xl">
               <div className="w-16 h-16 rounded-full bg-red-950/60 border border-red-700/50 flex items-center justify-center">
                 <Lock className="w-8 h-8 text-red-400" />
@@ -3721,7 +3758,8 @@ export default function App() {
               onSelectKingdom={(kingId) => showKingdomDataDetails(kingId)}
               onAdminCopy={handleAdminCopy}
             />
-          )
+          )}
+          </>
         )}
 
         {activeTab === "lunar" && (
@@ -3743,7 +3781,7 @@ export default function App() {
         )}
 
         {activeTab === "oracle" && (
-          <div id="tab-oracle-reading" className="space-y-8 bg-black p-2 md:p-4 rounded-3xl border border-zinc-900/80 shadow-2xl">
+          <div id="tab-oracle-reading" className="space-y-8 rounded-2xl border border-red-500/45 p-4 shadow-[0_30px_80px_rgba(0,0,0,.85)] md:p-8" style={{ background: "linear-gradient(165deg, rgba(28,6,4,.94), rgba(10,2,1,.96))" }}>
             <div className="space-y-3 px-4 pt-4 text-center">
               <p className="text-[11px] font-semibold uppercase tracking-[.5em] text-red-400">Jogo sagrado</p>
               <h2 className="font-serif text-3xl font-bold text-white md:text-4xl" style={{ textShadow: "0 3px 18px #000" }}>Oráculo das 7 Caídas</h2>
@@ -4149,6 +4187,37 @@ export default function App() {
               <h2 className="font-serif text-3xl font-bold text-white md:text-4xl" style={{ textShadow: "0 3px 18px #000" }}>Consultas</h2>
               <div className="mx-auto h-px w-56 bg-gradient-to-r from-transparent via-red-600 to-transparent" />
               <p className="mx-auto max-w-2xl text-base italic text-stone-300">Quem conduz o jogo e quem escuta a tua chegada.</p>
+            </div>
+            <div className="mb-10 rounded-xl border border-red-900/50 bg-black/70 p-6 text-left shadow-xl">
+              <h3 className="mb-4 font-serif text-sm font-bold uppercase tracking-[.24em] text-red-400">Como funciona a consulta</h3>
+              {[
+                ["1 — Agende pelo WhatsApp", "com o Tata ou a Rosa"],
+                ["2 — Jogo das 7 Caídas", "diagnóstico completo"],
+                ["3 — Prontuário", "o que foi revelado, por escrito"],
+                ["4 — Trabalho prescrito", "banhos, firmezas e acompanhamento"],
+              ].map((r) => (
+                <div key={r[0]} className="flex items-baseline justify-between gap-4 border-b border-dotted border-red-500/30 px-2 py-2.5 text-base text-stone-100">
+                  <span>{r[0]}</span>
+                  <span className="text-right text-sm italic text-stone-400">{r[1]}</span>
+                </div>
+              ))}
+            </div>
+            <div className="mb-10 grid gap-4 text-center sm:grid-cols-2 xl:grid-cols-4">
+              {[
+                { pl: "Semanal", pr: "R$ 47", pe: "Estudo Base — 7 dias de acesso aos fundamentos.", hot: false },
+                { pl: "Mensal", pr: "R$ 147", pe: "Intermediário — 30 dias · lua, astros e chefes de legião.", hot: false },
+                { pl: "Trimestral", pr: "R$ 333", pe: "Tudo Menos Oráculo — 90 dias · acervo completo de estudo.", hot: false },
+                { pl: "Anual VIP 777", pr: "R$ 777", pe: "Acesso Total + Oráculo — 365 dias · tudo liberado, inclusive o jogo.", hot: true },
+              ].map((p) => (
+                <div key={p.pl} className={`rounded-xl border p-6 ${p.hot ? "border-red-400 bg-gradient-to-b from-red-950/80 to-black shadow-[0_0_34px_rgba(255,60,0,.3)]" : "border-red-900/50 bg-black/70"}`}>
+                  <p className="font-serif text-[11px] uppercase tracking-[.24em] text-red-400">{p.pl}</p>
+                  <p className="mt-3 font-serif text-3xl font-black text-white">{p.pr}</p>
+                  <p className="mt-2 min-h-[48px] text-sm italic leading-relaxed text-stone-300">{p.pe}</p>
+                  <button onClick={() => setIsSubscriptionModalOpen(true)} className="mt-4 border border-red-500/70 px-6 py-2.5 font-serif text-[11px] font-bold uppercase tracking-[.24em] text-red-200 transition hover:bg-red-950/80 hover:text-white">
+                    Assinar
+                  </button>
+                </div>
+              ))}
             </div>
             <PriesthoodAttendanceSection
               isAdmin={isAdmin}
