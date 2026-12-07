@@ -87,18 +87,28 @@ function SecHeader({ eyebrow, title, sub }: { eyebrow: string; title: string; su
   );
 }
 
+const ALFABETO_ERVAS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+const semAcento = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "");
+
 function ErvasView() {
   const [q, setQ] = useState("");
   const [energia, setEnergia] = useState("all");
+  const [letra, setLetra] = useState("all");
   const [sel, setSel] = useState<(typeof herbsData)[number] | null>(null);
+  const detalheRef = useRef<HTMLDivElement>(null);
+  const letrasDisponiveis = useMemo(
+    () => new Set(herbsData.map((h) => semAcento(h.nomePopular.trim().charAt(0)).toUpperCase())),
+    []
+  );
   const filtradas = useMemo(() => {
     const query = q.toLowerCase().trim();
     return herbsData.filter((h) => {
       if (energia !== "all" && h.classificacaoEnergia !== energia) return false;
+      if (letra !== "all" && semAcento(h.nomePopular.trim().charAt(0)).toUpperCase() !== letra) return false;
       if (!query) return true;
       return h.nomePopular.toLowerCase().includes(query) || (h.usosEspirituais || "").toLowerCase().includes(query);
     });
-  }, [q, energia]);
+  }, [q, energia, letra]);
 
   return (
     <div className="space-y-6">
@@ -115,10 +125,56 @@ function ErvasView() {
           ))}
         </div>
       </div>
-      <p className="text-sm italic text-stone-400">{filtradas.length} ervas no catálogo</p>
+      <div className="rounded-2xl border border-red-900/50 bg-black/70 p-3 shadow-xl">
+        <p className="mb-2 text-center font-mono text-[10px] font-bold uppercase tracking-[.3em] text-stone-500">Índice por letra</p>
+        <div className="flex flex-wrap items-center justify-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setLetra("all")}
+            className={`h-9 shrink-0 rounded-lg border px-4 font-serif text-sm font-bold transition ${
+              letra === "all"
+                ? "border-red-400 bg-gradient-to-b from-red-700 to-red-900 text-white shadow-[0_0_14px_rgba(255,70,8,.35)]"
+                : "border-red-900/60 bg-black/60 text-stone-300 hover:border-red-400 hover:text-white"
+            }`}
+          >
+            Todas
+          </button>
+          {ALFABETO_ERVAS.map((L) => {
+            const tem = letrasDisponiveis.has(L);
+            const ativo = letra === L;
+            return (
+              <button
+                key={L}
+                type="button"
+                disabled={!tem}
+                onClick={() => setLetra(L)}
+                className={`flex h-9 w-9 items-center justify-center rounded-lg border font-serif text-sm font-bold transition ${
+                  ativo
+                    ? "border-red-400 bg-gradient-to-b from-red-700 to-red-900 text-white shadow-[0_0_14px_rgba(255,70,8,.35)]"
+                    : tem
+                      ? "border-red-900/60 bg-black/60 text-stone-300 hover:border-red-400 hover:text-white"
+                      : "cursor-not-allowed border-red-950/40 bg-black/40 text-stone-600 opacity-40"
+                }`}
+              >
+                {L}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+      <p className="text-sm italic text-stone-400">
+        {filtradas.length} ervas no catálogo{letra !== "all" ? ` — letra ${letra}` : ""}
+      </p>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {filtradas.map((h) => (
-          <button key={h.id} onClick={() => setSel(h)} className="rounded-xl border border-red-900/50 bg-black/70 p-5 text-left shadow-xl transition hover:-translate-y-1 hover:border-red-400">
+          <button
+            key={h.id}
+            onClick={() => {
+              setSel(h);
+              requestAnimationFrame(() => detalheRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+            }}
+            className="rounded-xl border border-red-900/50 bg-black/70 p-5 text-left shadow-xl transition hover:-translate-y-1 hover:border-red-400"
+          >
             <h4 className="font-serif text-lg font-bold text-white">{h.nomePopular}</h4>
             <p className="mt-1 text-[11px] font-bold uppercase tracking-[.2em] text-red-400">{h.classificacaoEnergia}</p>
             <p className="mt-2 text-sm italic leading-relaxed text-stone-300 line-clamp-3">{h.usosEspirituais}</p>
@@ -128,7 +184,7 @@ function ErvasView() {
       </div>
       {filtradas.length === 0 && <p className="text-center text-base italic text-stone-400">Nenhuma erva encontrada para esse filtro.</p>}
       {sel && (
-        <div className="rounded-xl border border-red-500/45 bg-black/80 p-6 shadow-2xl md:p-8">
+        <div ref={detalheRef} className="scroll-mt-28 rounded-xl border border-red-500/45 bg-black/80 p-6 shadow-2xl md:p-8">
           <p className="text-[11px] font-semibold uppercase tracking-[.45em] text-red-400">Erva selecionada</p>
           <h3 className="mt-3 font-serif text-2xl font-bold text-white">{sel.nomePopular}</h3>
           <p className="mt-1 text-sm italic text-stone-400">{sel.nomeCientifico} · {sel.classificacaoEnergia} · {(sel.associacoes?.reinos || []).join(" · ")}</p>
