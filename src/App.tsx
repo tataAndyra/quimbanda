@@ -5,6 +5,8 @@ import { AntiCopyProtection } from "./components/AntiCopyProtection";
 import { SubscriptionModal, SubscriptionState } from "./components/SubscriptionModal";
 import { LunarMagicSection } from "./components/LunarMagicSection";
 import { Moon3D } from "./components/Moon3D";
+import { EmbersCanvas } from "./components/EmbersCanvas";
+import { JogoView } from "./components/JogoView";
 import { motion, AnimatePresence } from "motion/react";
 import {
   BookOpen, Compass, Moon, Volume2, Award,
@@ -610,7 +612,7 @@ export default function App() {
   }, []);
 
   // Navigation State (supports deep-linking via ?secao= for SEO sitemap URLs)
-  const [activeTab, setActiveTab] = useState<"inicio" | "book" | "kingdoms" | "symbology" | "oracle" | "geomancy" | "lunar" | "tupi" | "herbs" | "entities" | "priesthood" | "tata">(() => {
+  const [activeTab, setActiveTab] = useState<"inicio" | "jogo" | "book" | "kingdoms" | "symbology" | "oracle" | "geomancy" | "lunar" | "tupi" | "herbs" | "entities" | "priesthood" | "tata">(() => {
     if (typeof window !== "undefined") {
       const secao = new URLSearchParams(window.location.search).get("secao") || "";
       if (secao.includes("consulta") || secao.includes("tata") || secao.includes("rosa")) return "priesthood";
@@ -819,6 +821,7 @@ export default function App() {
     kingdoms: "/reino_cemiterio.jpg",
     symbology: "/flaming_heptagram.jpg",
     oracle: "/quimbanda_oracle_altar.jpg",
+    jogo: "/quimbanda_buzios_trident.jpg",
     geomancy: "/reino_matas.jpg",
     lunar: "/reino_aguas.jpg",
     tupi: "/reino_encruzilhada.jpg",
@@ -902,6 +905,14 @@ export default function App() {
             Lua, Astros & Matriarcado
           </button>
 
+          <button
+            id="nav-btn-jogo"
+            onClick={() => setActiveTab("jogo")}
+            className={`px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer transition-all duration-200 flex items-center gap-2 ${activeTab === "jogo" ? "bg-red-950/80 text-white border border-red-500/50 shadow-md" : "text-stone-300 hover:text-white hover:bg-red-950/40"}`}
+          >
+            <FlamingSevenStar size={16} showBorder={false} />
+            Jogo
+          </button>
           <button 
             id="nav-btn-oracle"
             onClick={() => setActiveTab("oracle")}
@@ -1137,8 +1148,17 @@ export default function App() {
             <section className="relative overflow-hidden rounded-2xl border border-red-900/60 shadow-2xl">
               <img src="/reino_cemiterio.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" style={{ filter: "brightness(.52) sepia(.55) hue-rotate(-18deg) saturate(1.35) contrast(1.25)" }} />
               <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,.94) 0%, rgba(0,0,0,.82) 46%, rgba(0,0,0,.35) 72%, transparent 92%), linear-gradient(180deg, rgba(2,0,0,.7), rgba(10,1,0,.35) 45%, #030202)" }} />
+              <div className="pointer-events-none absolute left-1/2 top-[44%] h-[600px] w-[min(1040px,96vw)] -translate-x-1/2 -translate-y-1/2 rounded-full" style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,.94) 0%, rgba(0,0,0,.86) 44%, rgba(0,0,0,.55) 66%, transparent 78%)", filter: "blur(3px)", zIndex: 2 }} />
+              <EmbersCanvas className="pointer-events-none absolute inset-0 z-[3] h-full w-full" />
+              <svg className="mv-roots pointer-events-none absolute left-0 top-0 z-[4] h-[230px] w-full" viewBox="0 0 1440 230" preserveAspectRatio="xMidYMin slice" fill="none" stroke="#120202" strokeWidth="5" aria-hidden="true">
+                <path d="M-5,6 C240,52 460,0 700,34 C940,66 1180,10 1445,48" />
+                <path d="M150,2 C178,74 132,118 182,196 M520,10 C548,80 506,124 552,202 M980,6 C954,76 1004,120 962,198 M1300,12 C1274,82 1320,122 1280,196" strokeWidth="3.4" />
+                <path d="M182,196 C210,168 234,176 254,152 M552,202 C578,174 602,182 622,158 M962,198 C936,170 912,178 892,154 M1280,196 C1254,168 1230,176 1210,152" strokeWidth="2.2" />
+              </svg>
+              <div className="absolute left-6 top-1/2 z-[6] -translate-y-1/2 rotate-180 font-serif text-[12px] tracking-[.9em] text-white/40 [writing-mode:vertical-rl]">RAIZ · TERRA · ENCruzilhada</div>
+              <div className="absolute right-6 top-1/2 z-[6] -translate-y-1/2 font-serif text-[12px] tracking-[.9em] text-white/40 [writing-mode:vertical-rl]">7 REINOS · 7 CAÍDAS · 1 COROA</div>
               <div className="relative flex flex-col items-center px-6 py-16 text-center">
-                <FlamingSevenStar size={150} />
+                <FlamingSevenStar size={216} showBorder={false} />
                 <p className="mt-8 text-[12px] font-semibold uppercase tracking-[.5em] text-red-400">Família Ka'auna · Quimbanda Ypykuéra</p>
                 <h2 className="mt-4 font-serif text-5xl font-black leading-none text-white md:text-7xl" style={{ textShadow: "0 3px 0 #000, 0 6px 26px #000" }}>
                   TRATADO QUIMBANDA
@@ -1149,8 +1169,8 @@ export default function App() {
                   <strong className="text-red-300">conhece a tua raiz, conhece os teus guardiões.</strong>
                 </p>
                 <div className="mt-9 flex flex-wrap justify-center gap-4">
-                  <button onClick={() => setActiveTab("oracle")} className="bg-gradient-to-b from-red-700 to-red-900 px-8 py-3.5 font-serif text-sm font-bold tracking-[.22em] text-white uppercase shadow-lg shadow-red-900/50 transition hover:brightness-125">
-                    Entrar no Oráculo
+                  <button onClick={() => setActiveTab("book")} className="bg-gradient-to-b from-red-700 to-red-900 px-8 py-3.5 font-serif text-sm font-bold tracking-[.22em] text-white uppercase shadow-lg shadow-red-900/50 transition hover:brightness-125">
+                    Tratado
                   </button>
                   <button onClick={() => setActiveTab("kingdoms")} className="border border-white/60 bg-black/50 px-8 py-3.5 font-serif text-sm font-bold tracking-[.22em] text-white uppercase transition hover:border-red-400 hover:text-red-200">
                     Ver os 7 Reinos
@@ -2774,12 +2794,12 @@ export default function App() {
         {activeTab === "herbs" && (
           <div id="tab-herbs-encyclopedia" className="space-y-8">
             {/* Header intro */}
-            <div className="bg-zinc-900/60 p-6 md:p-8 rounded-2xl border border-zinc-800 space-y-4">
-              <span className="text-[10px] font-mono tracking-widest text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded">Fitologia Sagrada</span>
-              <h2 className="text-3xl font-serif text-stone-100 mt-2">Enciclopédia das Ervas Sagradas Brasileiras</h2>
-              <p className="text-xs text-stone-400 max-w-2xl leading-relaxed">
-                Obra de referência profunda sobre a flora nativa, cipós, arbustos e árvores ritualísticas adaptadas na tradição Ypykuera da Quimbanda Ka'auna.
-                Cada registro cataloga energias primordiais, associações astronômicas/astrológicas, alinhamentos fundamentados com os 7 Reinos, uso litúrgico prático de banhos ou defumações e precauções clínicas severas.
+            <div className="space-y-3 pb-2 text-center">
+              <p className="text-[11px] font-semibold uppercase tracking-[.5em] text-red-400">Guia de Ka'a · Fitologia Sagrada</p>
+              <h2 className="font-serif text-3xl font-bold text-white md:text-4xl" style={{ textShadow: "0 3px 18px #000" }}>Ervas Sagradas</h2>
+              <div className="mx-auto h-px w-56 bg-gradient-to-r from-transparent via-red-600 to-transparent" />
+              <p className="mx-auto max-w-3xl text-base italic leading-relaxed text-stone-200">
+                Obra de referência profunda sobre a flora nativa, cipós, arbustos e árvores ritualísticas adaptadas na tradição Ypykuera da Quimbanda Ka'auna — energias, associações com os 7 Reinos, uso de banhos e defumações e precauções severas.
               </p>
             </div>
 
@@ -3274,24 +3294,17 @@ export default function App() {
         {activeTab === "tupi" && (
           <div id="tab-tupi-dictionary" className="space-y-8">
             {/* Header intro */}
-            <div className="bg-zinc-900/60 p-6 md:p-8 rounded-2xl border border-zinc-800 space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-4">
-                <div>
-                  <span className="text-[10px] font-mono tracking-widest text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded">
-                    Linguística & Vocabulário Sacro
-                  </span>
-                  <h2 className="text-3xl font-serif text-stone-100 mt-2 flex items-center gap-3">
-                    <Volume2 className="w-7 h-7 text-amber-500" />
-                    Línguas Ancestrais & Dicionário da Macumba
-                  </h2>
-                </div>
-                <div className="flex items-center gap-2 bg-zinc-950 border border-zinc-800 px-3 py-1.5 rounded-lg text-xs text-stone-300 font-mono">
-                  <span className="text-amber-500 font-bold">{dictionaryData.length}</span>
-                  <span>Vocábulos Catalogados</span>
-                </div>
-              </div>
-              <p className="text-xs text-stone-400 max-w-3xl leading-relaxed">
-                Estudo filológico e litúrgico dos termos sagrados do Tupi Antigo, línguas Bantu (Kimbundu, Kikongo, Umbundu), Yorùbá e do Vocabulário Ritual do Terreiro no Brasil. Consulte etimologias, guias de pronúncia fonética, significados culturais e espirituais das palavras do culto.
+            <div className="space-y-3 pb-2 text-center">
+              <p className="text-[11px] font-semibold uppercase tracking-[.5em] text-red-400">Língua da casa · Linguística &amp; Vocabulário Sacro</p>
+              <h2 className="font-serif text-3xl font-bold text-white md:text-4xl" style={{ textShadow: "0 3px 18px #000" }}>Dicionário Ritual</h2>
+              <div className="mx-auto h-px w-56 bg-gradient-to-r from-transparent via-red-600 to-transparent" />
+              <p className="mx-auto max-w-3xl text-base italic leading-relaxed text-stone-200">
+                Estudo filológico e litúrgico dos termos sagrados do Tupi Antigo, línguas Bantu (Kimbundu, Kikongo, Umbundu), Yorùbá e do Vocabulário Ritual do Terreiro no Brasil.
+              </p>
+              <p>
+                <span className="inline-flex items-center gap-2 rounded-full border border-red-500/50 bg-red-950/60 px-4 py-1.5 text-xs text-stone-200">
+                  <strong className="text-red-200">{dictionaryData.length}</strong> Vocábulos Catalogados
+                </span>
               </p>
             </div>
 
@@ -3725,8 +3738,18 @@ export default function App() {
           </>
         )}
 
+        {activeTab === "jogo" && (
+          <JogoView />
+        )}
+
         {activeTab === "oracle" && (
           <div id="tab-oracle-reading" className="space-y-8 bg-black p-2 md:p-4 rounded-3xl border border-zinc-900/80 shadow-2xl">
+            <div className="space-y-3 px-4 pt-4 text-center">
+              <p className="text-[11px] font-semibold uppercase tracking-[.5em] text-red-400">Jogo sagrado</p>
+              <h2 className="font-serif text-3xl font-bold text-white md:text-4xl" style={{ textShadow: "0 3px 18px #000" }}>Oráculo das 7 Caídas</h2>
+              <div className="mx-auto h-px w-56 bg-gradient-to-r from-transparent via-red-600 to-transparent" />
+              <p className="mx-auto max-w-2xl text-base italic text-stone-300">Sete portas na terra: do primeiro sinal à revelação da coroa.</p>
+            </div>
             {!planPermissions.canAccessOracle ? (
               <div className="bg-gradient-to-b from-red-950/40 via-zinc-950 to-black border-2 border-amber-500/50 rounded-3xl p-8 md:p-14 text-center space-y-6 flex flex-col items-center justify-center shadow-2xl">
                 <div className="w-20 h-20 rounded-full bg-amber-500/15 border-2 border-amber-500/60 flex items-center justify-center shadow-[0_0_30px_rgba(245,158,11,0.3)]">
@@ -3789,20 +3812,19 @@ export default function App() {
         {activeTab === "entities" && (
           <div id="tab-entities" className="space-y-8">
             <div className="bg-black p-6 md:p-8 rounded-2xl border border-zinc-900 shadow-2xl">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-zinc-800/80">
-                <div>
-                  <h2 className="text-3xl md:text-4xl font-serif text-stone-100 mb-2 flex items-center gap-3">
-                    <FlamingSevenStar size={28} showBorder={false} />
-                    Hierarquia e Catálogo das Entidades Ancestrais
-                  </h2>
-                  <p className="text-stone-400 text-sm md:text-base">
-                    Catálogo detalhado de Exus e Pombagiras divididos rigorosamente pelos 7 Reinos, Falanges e Povos da Quimbanda.
-                  </p>
-                </div>
-                <div className="flex items-center gap-2 bg-amber-500/10 text-amber-400 px-4 py-2 rounded-xl border border-amber-500/20 text-xs font-mono shrink-0">
-                  <FlamingSevenStar size={16} showBorder={false} />
-                  <span>CATÁLOGO DE ENTIDADES ANCESTRAIS</span>
-                </div>
+              <div className="mb-6 space-y-3 border-b border-red-900/50 pb-6 text-center">
+                <p className="text-[11px] font-semibold uppercase tracking-[.5em] text-red-400">Catálogo da casa</p>
+                <h2 className="font-serif text-3xl font-bold text-white md:text-4xl" style={{ textShadow: "0 3px 18px #000" }}>Exus e Pombagiras</h2>
+                <div className="mx-auto h-px w-56 bg-gradient-to-r from-transparent via-red-600 to-transparent" />
+                <p className="mx-auto max-w-2xl text-base italic text-stone-300">
+                  Catálogo detalhado de Exus e Pombagiras divididos rigorosamente pelos 7 Reinos, Falanges e Povos da Quimbanda.
+                </p>
+                <p>
+                  <span className="inline-flex items-center gap-2 rounded-full border border-red-500/50 bg-red-950/60 px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider text-red-200">
+                    <FlamingSevenStar size={16} showBorder={false} />
+                    Catálogo de Entidades Ancestrais
+                  </span>
+                </p>
               </div>
 
               {/* Search & Filters Controls */}
@@ -4121,14 +4143,28 @@ export default function App() {
         )}
 
         {activeTab === "priesthood" && (
-          <PriesthoodAttendanceSection
-            isAdmin={isAdmin}
-            onOpenTataStudio={() => setActiveTab("tata")}
-          />
+          <>
+            <div className="mb-8 space-y-3 text-center">
+              <p className="text-[11px] font-semibold uppercase tracking-[.5em] text-red-400">Atendimento sacerdotal</p>
+              <h2 className="font-serif text-3xl font-bold text-white md:text-4xl" style={{ textShadow: "0 3px 18px #000" }}>Consultas</h2>
+              <div className="mx-auto h-px w-56 bg-gradient-to-r from-transparent via-red-600 to-transparent" />
+              <p className="mx-auto max-w-2xl text-base italic text-stone-300">Quem conduz o jogo e quem escuta a tua chegada.</p>
+            </div>
+            <PriesthoodAttendanceSection
+              isAdmin={isAdmin}
+              onOpenTataStudio={() => setActiveTab("tata")}
+            />
+          </>
         )}
 
         {activeTab === "tata" && (
           <div id="tab-tata" className="space-y-6 animate-in fade-in">
+            <div className="space-y-3 px-4 pt-4 text-center">
+              <p className="text-[11px] font-semibold uppercase tracking-[.5em] text-red-400">Gabinete sacerdotal</p>
+              <h2 className="font-serif text-3xl font-bold text-white md:text-4xl" style={{ textShadow: "0 3px 18px #000" }}>Área do Tata</h2>
+              <div className="mx-auto h-px w-56 bg-gradient-to-r from-transparent via-red-600 to-transparent" />
+              <p className="mx-auto max-w-2xl text-base italic text-stone-300">Consultas, prontuário e o livro completo da casa.</p>
+            </div>
             {!planPermissions.canAccessTataStudio ? (
               <div className="bg-zinc-950 border-2 border-amber-500/40 rounded-3xl p-10 md:p-16 text-center space-y-6 flex flex-col items-center justify-center shadow-2xl">
                 <div className="w-16 h-16 rounded-full bg-amber-500/15 border border-amber-500/50 flex items-center justify-center">
