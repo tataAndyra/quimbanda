@@ -819,7 +819,7 @@ export default function App() {
     inicio: "/reino_cemiterio.jpg",
     book: "/reino_cemiterio.jpg",
     kingdoms: "/reino_cemiterio.jpg",
-    symbology: "/flaming_heptagram.jpg",
+    symbology: "/flaming_seven_star.jpg",
     oracle: "/quimbanda_oracle_altar.jpg",
     jogo: "/quimbanda_buzios_trident.jpg",
     geomancy: "/reino_matas.jpg",

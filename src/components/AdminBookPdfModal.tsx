@@ -277,7 +277,7 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
     try {
       // 1. Collect all unique images (exclusively 7-pointed star, 7 Kingdoms, and the 22 Sacred Symbols)
       const allPaths = new Set<string>([
-        '/flaming_heptagram.jpg',
+        '/flaming_seven_star.jpg',
         '/flaming_seven_star.jpg',
         '/maioral_v8.jpg',
         '/ancestry_bantu_indigenous_v2.jpg',
@@ -963,7 +963,7 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
       };
 
       // =========================================================================
-      // PAGE 1: GRAND COVER PAGE (USES UNIQUE IMAGES: /flaming_heptagram.jpg & /logotipo1.jpeg)
+      // PAGE 1: GRAND COVER PAGE (USES UNIQUE IMAGES: /flaming_seven_star.jpg & /logotipo1.jpeg)
       // =========================================================================
       drawPageChrome('cover');
       curY = 24;
@@ -1011,8 +1011,8 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
       });
 
       curY += 5;
-      const coverArtPath = imageCache['/flaming_heptagram.jpg']
-        ? '/flaming_heptagram.jpg'
+      const coverArtPath = imageCache['/flaming_seven_star.jpg']
+        ? '/flaming_seven_star.jpg'
         : '/flaming_seven_star.jpg';
       if (imageCache[coverArtPath]) {
         usedImages.add(coverArtPath);
@@ -2354,7 +2354,7 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2.5">
                   {[
-                    { src: '/flaming_heptagram.jpg', label: 'Capa: Heptagrama' },
+                    { src: '/flaming_seven_star.jpg', label: 'Capa: Estrela Flamejante' },
                     { src: '/maioral_v8.jpg', label: 'Visão: O Maioral' },
                     { src: '/ancestry_bantu_indigenous_v2.jpg', label: 'Cap. 1: Raízes' },
                     { src: '/caravelas_genocidio_v1.jpg', label: 'Cap. 2: Travessia' },

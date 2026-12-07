@@ -30,7 +30,7 @@ export const FlamingSevenStar: React.FC<FlamingSevenStarProps> = ({
           if (imgSrc !== "/flaming_seven_star.jpg") {
             setImgSrc("/flaming_seven_star.jpg");
           } else {
-            setImgSrc("/flaming_heptagram.jpg");
+            setImgSrc("/icon.svg");
           }
         }}
         alt="Estrela Sagrada de 7 Pontas em Chamas - Quimbanda"
