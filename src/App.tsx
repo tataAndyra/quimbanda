@@ -609,7 +609,7 @@ export default function App() {
   }, []);
 
   // Navigation State (supports deep-linking via ?secao= for SEO sitemap URLs)
-  const [activeTab, setActiveTab] = useState<"book" | "kingdoms" | "symbology" | "oracle" | "geomancy" | "lunar" | "tupi" | "herbs" | "entities" | "priesthood" | "tata">(() => {
+  const [activeTab, setActiveTab] = useState<"inicio" | "book" | "kingdoms" | "symbology" | "oracle" | "geomancy" | "lunar" | "tupi" | "herbs" | "entities" | "priesthood" | "tata">(() => {
     if (typeof window !== "undefined") {
       const secao = new URLSearchParams(window.location.search).get("secao") || "";
       if (secao.includes("consulta") || secao.includes("tata") || secao.includes("rosa")) return "priesthood";
@@ -621,7 +621,7 @@ export default function App() {
       if (secao.includes("simbologia") || secao.includes("ponto")) return "symbology";
       if (secao.includes("tupi") || secao.includes("lingua")) return "tupi";
     }
-    return "book";
+    return "inicio";
   });
 
   useEffect(() => {
@@ -812,8 +812,34 @@ export default function App() {
 
 
 
+  const TAB_BG: Record<string, string> = {
+    inicio: "/reino_cemiterio.jpg",
+    book: "/reino_cemiterio.jpg",
+    kingdoms: "/reino_cemiterio.jpg",
+    symbology: "/flaming_heptagram.jpg",
+    oracle: "/quimbanda_oracle_altar.jpg",
+    geomancy: "/reino_matas.jpg",
+    lunar: "/reino_aguas.jpg",
+    tupi: "/reino_encruzilhada.jpg",
+    herbs: "/reino_matas.jpg",
+    entities: "/reino_almas.jpg",
+    priesthood: "/reino_lira.jpg",
+    tata: "/quimbanda_oracle_altar.jpg",
+  };
+
   return (
-    <div id="quimbanda-app-root" className="min-h-screen bg-black text-stone-100 flex flex-col font-sans selection:bg-amber-500/20 selection:text-amber-300">
+    <div id="quimbanda-app-root" className="min-h-screen bg-transparent text-stone-100 flex flex-col font-sans selection:bg-red-600/30 selection:text-white">
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 -z-10"
+        style={{
+          backgroundImage: `url(${TAB_BG[activeTab] || TAB_BG.inicio})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          filter: "brightness(.38) contrast(1.25) sepia(.55) hue-rotate(-18deg) saturate(1.35)",
+          transition: "opacity .45s ease",
+        }}
+      />
       
       {/* Immersive Header Backdrop Accent */}
       <div className="absolute top-0 left-0 right-0 h-[280px] bg-gradient-to-b from-amber-950/20 via-black to-transparent pointer-events-none" />
@@ -821,9 +847,8 @@ export default function App() {
       {/* Main Structural Layout Header */}
       <header id="quimbanda-header" className="relative z-10 border-b border-zinc-900 bg-black/95 backdrop-blur-md px-6 py-4 flex flex-col sm:flex-row justify-between items-center gap-6">
         <div className="flex items-center gap-5">
-          <FlamingSevenStar size={110} />
           <div className="flex flex-col justify-center">
-            <h1 className="text-2xl md:text-3xl font-semibold tracking-wide text-amber-500 font-serif drop-shadow-sm">Quimbanda Ypykuera</h1>
+            <h1 className="text-2xl md:text-3xl font-semibold tracking-wide text-white font-serif" style={{ textShadow: "0 2px 0 #000, 0 4px 18px rgba(0,0,0,.9)" }}>Quimbanda Ypykuera</h1>
             <p className="text-sm md:text-base text-stone-300/80 font-serif italic tracking-wide mt-1.5 font-light">
               Família Ka'auna <span className="mx-1.5 text-amber-700/60">—</span> Tradição & Oráculo
             </p>
@@ -832,10 +857,18 @@ export default function App() {
 
         {/* Global Nav Targets */}
         <nav id="quimbanda-nav" className="flex flex-wrap justify-center gap-2 bg-black p-2 rounded-2xl border border-zinc-900 shadow-xl">
+          <button
+            id="nav-btn-inicio"
+            onClick={() => setActiveTab("inicio")}
+            className={`px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer transition-all duration-200 flex items-center gap-2 ${activeTab === "inicio" ? "bg-red-950/80 text-white border border-red-500/50 shadow-md" : "text-stone-300 hover:text-white hover:bg-red-950/40"}`}
+          >
+            <FlamingSevenStar size={16} showBorder={false} />
+            Início
+          </button>
           <button 
             id="nav-btn-book"
             onClick={() => setActiveTab("book")}
-            className={`px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer transition-all duration-200 flex items-center gap-2 ${activeTab === "book" ? "bg-amber-950/80 text-amber-300 border border-amber-500/40 shadow-md" : "text-stone-300 hover:text-stone-100 hover:bg-zinc-900/60"}`}
+            className={`px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer transition-all duration-200 flex items-center gap-2 ${activeTab === "book" ? "bg-red-950/80 text-white border border-red-500/50 shadow-md" : "text-stone-300 hover:text-white hover:bg-red-950/40"}`}
           >
             <BookOpen className="w-4 h-4" />
             Tratado
@@ -843,7 +876,7 @@ export default function App() {
           <button 
             id="nav-btn-kingdoms"
             onClick={() => setActiveTab("kingdoms")}
-            className={`px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer transition-all duration-200 flex items-center gap-2 ${activeTab === "kingdoms" ? "bg-amber-950/80 text-amber-300 border border-amber-500/40 shadow-md" : "text-stone-300 hover:text-stone-100 hover:bg-zinc-900/60"}`}
+            className={`px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer transition-all duration-200 flex items-center gap-2 ${activeTab === "kingdoms" ? "bg-red-950/80 text-white border border-red-500/50 shadow-md" : "text-stone-300 hover:text-white hover:bg-red-950/40"}`}
           >
             <Compass className="w-4 h-4" />
             7 Reinos
@@ -852,7 +885,7 @@ export default function App() {
           <button 
             id="nav-btn-symbology"
             onClick={() => setActiveTab("symbology")}
-            className={`px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer transition-all duration-200 flex items-center gap-2 ${activeTab === "symbology" ? "bg-amber-950/80 text-amber-300 border border-amber-500/40 shadow-md" : "text-stone-300 hover:text-stone-100 hover:bg-zinc-900/60"}`}
+            className={`px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer transition-all duration-200 flex items-center gap-2 ${activeTab === "symbology" ? "bg-red-950/80 text-white border border-red-500/50 shadow-md" : "text-stone-300 hover:text-white hover:bg-red-950/40"}`}
           >
             <Award className="w-4 h-4" />
             Simbologia & Arte Ancestral
@@ -861,7 +894,7 @@ export default function App() {
           <button 
             id="nav-btn-lunar"
             onClick={() => setActiveTab("lunar")}
-            className={`px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer transition-all duration-200 flex items-center gap-2 ${activeTab === "lunar" ? "bg-amber-950/80 text-amber-300 border border-amber-500/40 shadow-md" : "text-stone-300 hover:text-stone-100 hover:bg-zinc-900/60"}`}
+            className={`px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer transition-all duration-200 flex items-center gap-2 ${activeTab === "lunar" ? "bg-red-950/80 text-white border border-red-500/50 shadow-md" : "text-stone-300 hover:text-white hover:bg-red-950/40"}`}
           >
             <Moon className="w-4 h-4" />
             Lua, Astros & Matriarcado
@@ -870,7 +903,7 @@ export default function App() {
           <button 
             id="nav-btn-oracle"
             onClick={() => setActiveTab("oracle")}
-            className={`px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer transition-all duration-200 flex items-center gap-2 ${activeTab === "oracle" ? "bg-amber-950/80 text-amber-300 border border-amber-500/40 shadow-md" : "text-stone-300 hover:text-stone-100 hover:bg-zinc-900/60"}`}
+            className={`px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer transition-all duration-200 flex items-center gap-2 ${activeTab === "oracle" ? "bg-red-950/80 text-white border border-red-500/50 shadow-md" : "text-stone-300 hover:text-white hover:bg-red-950/40"}`}
           >
             <FlamingSevenStar size={16} showBorder={false} />
             Oráculo
@@ -879,7 +912,7 @@ export default function App() {
           <button 
             id="nav-btn-herbs"
             onClick={() => setActiveTab("herbs")}
-            className={`px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer transition-all duration-200 flex items-center gap-2 ${activeTab === "herbs" ? "bg-amber-950/80 text-amber-300 border border-amber-500/40 shadow-md" : "text-stone-300 hover:text-stone-100 hover:bg-zinc-900/60"}`}
+            className={`px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer transition-all duration-200 flex items-center gap-2 ${activeTab === "herbs" ? "bg-red-950/80 text-white border border-red-500/50 shadow-md" : "text-stone-300 hover:text-white hover:bg-red-950/40"}`}
           >
             <Leaf className="w-4 h-4" />
             Guia de Ervas
@@ -887,7 +920,7 @@ export default function App() {
           <button 
             id="nav-btn-tupi"
             onClick={() => setActiveTab("tupi")}
-            className={`px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer transition-all duration-200 flex items-center gap-2 ${activeTab === "tupi" ? "bg-amber-950/80 text-amber-300 border border-amber-500/40 shadow-md" : "text-stone-300 hover:text-stone-100 hover:bg-zinc-900/60"}`}
+            className={`px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer transition-all duration-200 flex items-center gap-2 ${activeTab === "tupi" ? "bg-red-950/80 text-white border border-red-500/50 shadow-md" : "text-stone-300 hover:text-white hover:bg-red-950/40"}`}
           >
             <Volume2 className="w-4 h-4" />
             Línguas Ancestrais & Dicionário
@@ -895,7 +928,7 @@ export default function App() {
           <button 
             id="nav-btn-entities"
             onClick={() => setActiveTab("entities")}
-            className={`px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer transition-all duration-200 flex items-center gap-2 ${activeTab === "entities" ? "bg-amber-950/80 text-amber-300 border border-amber-500/40 shadow-md" : "text-stone-300 hover:text-stone-100 hover:bg-zinc-900/60"}`}
+            className={`px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer transition-all duration-200 flex items-center gap-2 ${activeTab === "entities" ? "bg-red-950/80 text-white border border-red-500/50 shadow-md" : "text-stone-300 hover:text-white hover:bg-red-950/40"}`}
           >
             <Users className="w-4 h-4" />
             Entidades Ancestrais
@@ -906,14 +939,14 @@ export default function App() {
             onClick={() => setActiveTab("priesthood")}
             className={`px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer transition-all duration-200 flex items-center gap-2 ${
               activeTab === "priesthood"
-                ? "bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-600 text-black font-bold shadow-lg ring-2 ring-yellow-400/50"
-                : "text-amber-300 hover:text-yellow-200 bg-amber-950/60 border border-amber-500/50 hover:bg-amber-900/60 shadow-md"
+                ? "bg-gradient-to-r from-red-700 via-red-600 to-red-800 text-white font-bold shadow-lg ring-2 ring-red-500/50"
+                : "text-red-200 hover:text-white bg-red-950/60 border border-red-500/60 hover:bg-red-900/60 shadow-md"
             }`}
             title="Agendar Consulta com Tata Quimbanda Andyrá & Rosa Kibolongonyo"
           >
             <FlamingSevenStar size={16} showBorder={false} className="animate-pulse" />
             <span>Tata Andyrá & Rosa • Consultas</span>
-            <span className="text-[10px] bg-amber-500 text-black px-1.5 py-0.5 rounded uppercase font-bold tracking-wider">
+            <span className="text-[10px] bg-red-600 text-white px-1.5 py-0.5 rounded uppercase font-bold tracking-wider">
               ORÁCULO
             </span>
           </button>
@@ -931,7 +964,7 @@ export default function App() {
             >
               <FlamingSevenStar size={16} showBorder={false} className="animate-pulse" />
               <span>Atendimento do Tata & Oráculo Interativo</span>
-              <span className="text-[10px] bg-amber-500 text-black px-1.5 py-0.5 rounded uppercase font-bold tracking-wider">
+              <span className="text-[10px] bg-red-600 text-white px-1.5 py-0.5 rounded uppercase font-bold tracking-wider">
                 ADMIN
               </span>
             </button>
@@ -940,11 +973,11 @@ export default function App() {
           <button 
             id="nav-btn-subscription"
             onClick={() => setIsSubscriptionModalOpen(true)}
-            className="px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer transition-all duration-200 flex items-center gap-2 bg-gradient-to-r from-amber-500/20 via-amber-400/10 to-amber-600/20 text-amber-300 border border-amber-500/50 hover:border-amber-400 shadow-md hover:brightness-110"
+            className="px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer transition-all duration-200 flex items-center gap-2 bg-red-950/50 text-red-100 border border-red-500/60 hover:border-red-400 shadow-md shadow-md hover:brightness-110"
           >
             <QrCode className="w-4 h-4 text-amber-400" />
             <span>Planos & Pix</span>
-            <span className="text-[10px] bg-amber-500 text-black px-1.5 py-0.5 rounded-md uppercase font-bold tracking-wider">
+            <span className="text-[10px] bg-red-600 text-white px-1.5 py-0.5 rounded-md uppercase font-bold tracking-wider">
               {isSubscribed ? "VIP" : "ASSINAR"}
             </span>
           </button>
@@ -1096,6 +1129,87 @@ export default function App() {
       {/* Main Content Area */}
       <main id="quimbanda-main-view" className="flex-1 w-full max-w-7xl mx-auto px-4 py-8 z-10">
         
+        {/* NOVA PÁGINA INICIAL — migração visual Fase 1 (casca + home) */}
+        {activeTab === "inicio" && (
+          <div id="tab-inicio" className="space-y-14">
+            <section className="relative overflow-hidden rounded-2xl border border-red-900/60 shadow-2xl">
+              <img src="/reino_cemiterio.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" style={{ filter: "brightness(.52) sepia(.55) hue-rotate(-18deg) saturate(1.35) contrast(1.25)" }} />
+              <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,.94) 0%, rgba(0,0,0,.82) 46%, rgba(0,0,0,.35) 72%, transparent 92%), linear-gradient(180deg, rgba(2,0,0,.7), rgba(10,1,0,.35) 45%, #030202)" }} />
+              <div className="relative flex flex-col items-center px-6 py-16 text-center">
+                <FlamingSevenStar size={150} />
+                <p className="mt-8 text-[12px] font-semibold uppercase tracking-[.5em] text-red-400">Família Ka'auna · Quimbanda Ypykuéra</p>
+                <h2 className="mt-4 font-serif text-5xl font-black leading-none text-white md:text-7xl" style={{ textShadow: "0 3px 0 #000, 0 6px 26px #000" }}>
+                  TRATADO QUIMBANDA
+                  <span className="mt-2 block text-4xl tracking-[.14em] md:text-6xl" style={{ color: "transparent", WebkitTextStroke: "1.6px #fff" }}>YPYKUÉRA</span>
+                </h2>
+                <p className="mt-6 max-w-2xl text-xl italic leading-relaxed text-stone-200" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
+                  Na boca da mata escura, onde a terra cruza e o búzio responde:{" "}
+                  <strong className="text-red-300">conhece a tua raiz, conhece os teus guardiões.</strong>
+                </p>
+                <div className="mt-9 flex flex-wrap justify-center gap-4">
+                  <button onClick={() => setActiveTab("oracle")} className="bg-gradient-to-b from-red-700 to-red-900 px-8 py-3.5 font-serif text-sm font-bold tracking-[.22em] text-white uppercase shadow-lg shadow-red-900/50 transition hover:brightness-125">
+                    Entrar no Oráculo
+                  </button>
+                  <button onClick={() => setActiveTab("kingdoms")} className="border border-white/60 bg-black/50 px-8 py-3.5 font-serif text-sm font-bold tracking-[.22em] text-white uppercase transition hover:border-red-400 hover:text-red-200">
+                    Ver os 7 Reinos
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <section>
+              <p className="text-center text-[11px] font-semibold uppercase tracking-[.5em] text-red-400">Território sagrado</p>
+              <h3 className="mt-3 text-center font-serif text-3xl font-bold text-white md:text-4xl" style={{ textShadow: "0 3px 18px #000" }}>Os 7 Reinos</h3>
+              <div className="mx-auto my-5 h-px w-56 bg-gradient-to-r from-transparent via-red-600 to-transparent" />
+              <p className="mx-auto mb-10 max-w-xl text-center text-base italic text-stone-300">Sete matas, sete leis — toca num reino para abrir o território dele.</p>
+              <div className="grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-7">
+                {[
+                  { img: "/reino_encruzilhada.jpg", n: "I", t: "Encruzilhadas", d: "onde o caminho se abre" },
+                  { img: "/reino_cruzeiro.jpg", n: "II", t: "Cruzeiros", d: "firmeza de tronqueira" },
+                  { img: "/reino_matas.jpg", n: "III", t: "Matas", d: "folha, caça e segredo" },
+                  { img: "/reino_cemiterio.jpg", n: "IV", t: "Kalunga Pequena", d: "o cemitério guarda" },
+                  { img: "/reino_almas.jpg", n: "V", t: "Almas", d: "raiz ancestral" },
+                  { img: "/reino_lira.jpg", n: "VI", t: "Lira", d: "ouro e palavra" },
+                  { img: "/reino_aguas.jpg", n: "VII", t: "Praia", d: "kalunga grande" },
+                ].map((r) => (
+                  <button key={r.n} onClick={() => setActiveTab("kingdoms")} className="group relative h-44 overflow-hidden rounded-lg border border-red-900/50 text-left shadow-xl">
+                    <img src={r.img} alt="" className="absolute inset-0 h-full w-full object-cover brightness-[.65] sepia-[.3] transition duration-500 group-hover:scale-110 group-hover:brightness-90" />
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/70 to-transparent px-3 pb-3 pt-10 text-center">
+                      <span className="font-serif text-[11px] tracking-[.3em] text-red-400">{r.n}</span>
+                      <span className="block font-serif text-sm font-bold uppercase tracking-wide text-white">{r.t}</span>
+                      <span className="block text-xs italic text-stone-300">{r.d}</span>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </section>
+
+            <section>
+              <p className="text-center text-[11px] font-semibold uppercase tracking-[.5em] text-red-400">Atendimento sacerdotal</p>
+              <h3 className="mt-3 text-center font-serif text-3xl font-bold text-white md:text-4xl" style={{ textShadow: "0 3px 18px #000" }}>Consultas</h3>
+              <div className="mx-auto my-5 h-px w-56 bg-gradient-to-r from-transparent via-red-600 to-transparent" />
+              <p className="mx-auto mb-10 max-w-xl text-center text-base italic text-stone-300">Quem conduz o jogo e quem escuta a tua chegada.</p>
+              <div className="grid gap-6 md:grid-cols-2">
+                {[
+                  { img: "/tata_andyra.jpg", name: "Tata Quimbanda Andyrá", desc: "Sacerdote e dirigente da casa. Jogo completo das sete caídas, quebra de demanda e trabalhos nos sete reinos." },
+                  { img: "/rosa_kibolongonyo.jpeg", name: "Rosa Kibolongonyo", desc: "Oraculista da casa. Leitura das caídas, revelação de Exu e Pombagira de coroa e cuidado de quem chega." },
+                ].map((p) => (
+                  <div key={p.name} className="overflow-hidden rounded-xl border border-red-900/50 bg-black/70 shadow-2xl">
+                    <img src={p.img} alt={p.name} className="h-72 w-full object-cover object-top brightness-90 sepia-[.25]" />
+                    <div className="px-7 pb-8 pt-2 text-center">
+                      <h4 className="font-serif text-xl font-bold tracking-wide text-white">{p.name}</h4>
+                      <p className="mt-3 text-base italic leading-relaxed text-stone-300">{p.desc}</p>
+                      <button onClick={() => setActiveTab("priesthood")} className="mt-6 border border-red-500/70 px-7 py-3 font-serif text-[11px] font-bold uppercase tracking-[.28em] text-red-200 transition hover:bg-red-950/80 hover:text-white">
+                        Agendar consulta
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          </div>
+        )}
+
         {/* TAB 1: BOOK READER */}
         {activeTab === "book" && (
           <div id="tab-book-reader" className="grid grid-cols-1 lg:grid-cols-4 gap-8">
@@ -4004,10 +4118,10 @@ export default function App() {
           <span>● ORIGINÁRIO</span>
           <span 
             onClick={() => setIsAdminModalOpen(true)} 
-            className="cursor-pointer select-none hover:text-amber-500 transition-colors"
+            className="cursor-pointer select-none text-sm tracking-[.35em] text-stone-300 hover:text-white transition-colors"
             title="Acesso"
           >
-            ● KA'AUNA
+            KA'AUNA
           </span>
           <span>● 2026</span>
         </div>
