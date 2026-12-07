@@ -146,7 +146,7 @@ export const PriesthoodAttendanceSection: React.FC<PriesthoodAttendanceSectionPr
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
-        return { ...DEFAULT_CONTENT, ...JSON.parse(saved) };
+        return { ...DEFAULT_CONTENT, ...JSON.parse(saved), tataCustomPhotoUrl: "", rosaCustomPhotoUrl: "" };
       }
     } catch (e) {}
     return DEFAULT_CONTENT;
@@ -165,7 +165,7 @@ export const PriesthoodAttendanceSection: React.FC<PriesthoodAttendanceSectionPr
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
-          setContent((prev) => ({ ...DEFAULT_CONTENT, ...prev, ...JSON.parse(saved) }));
+          setContent((prev) => ({ ...DEFAULT_CONTENT, ...prev, ...JSON.parse(saved), tataCustomPhotoUrl: "", rosaCustomPhotoUrl: "" }));
         }
       } catch (e) {}
     };
@@ -181,13 +181,9 @@ export const PriesthoodAttendanceSection: React.FC<PriesthoodAttendanceSectionPr
     return `${baseUrl}${clean}`;
   };
 
-  const rosaImageSrc = content.rosaCustomPhotoUrl
-    ? resolveAsset(content.rosaCustomPhotoUrl)
-    : (rosaKibolongonyoBundled || resolveAsset("/rosa_kibolongonyo.jpeg"));
-
-  const tataImageSrc = content.tataCustomPhotoUrl
-    ? resolveAsset(content.tataCustomPhotoUrl)
-    : (tataAndyraBundled || resolveAsset("/tata.jpeg"));
+  // Fotos oficiais do site (arquivos do projeto): valem pra todo mundo, sem foto local antiga por cima
+  const rosaImageSrc = rosaKibolongonyoBundled || resolveAsset("/rosa_kibolongonyo.jpeg");
+  const tataImageSrc = tataAndyraBundled || resolveAsset("/tata.jpeg");
 
   const handleSave = () => {
     setContent(draft);
@@ -569,22 +565,6 @@ export const PriesthoodAttendanceSection: React.FC<PriesthoodAttendanceSectionPr
                 className="relative z-10 w-full h-full object-contain object-center select-none hover:scale-[1.01] transition-transform duration-700"
               />
 
-              {isAdmin && (
-                <div className="absolute top-3 right-3 z-20">
-                  <label
-                    className="px-3 py-1.5 rounded-xl text-[10px] font-mono uppercase font-bold bg-black/85 hover:bg-black border border-amber-500/60 text-amber-300 flex items-center gap-1.5 cursor-pointer backdrop-blur-md shadow-lg"
-                    title="Subir ou trocar foto de Tata Andyrá"
-                  >
-                    <Upload className="w-3.5 h-3.5 text-amber-400" /> Trocar Foto
-                    <input
-                      type="file"
-                      accept="image/*"
-                      onChange={(e) => handlePhotoUpload("tata", e)}
-                      className="hidden"
-                    />
-                  </label>
-                </div>
-              )}
             </div>
 
             {/* Name & Lineage Plaque Below Portrait (Never covers the photo) */}
@@ -663,22 +643,6 @@ export const PriesthoodAttendanceSection: React.FC<PriesthoodAttendanceSectionPr
                 className="relative z-10 w-full h-full object-cover object-center select-none hover:scale-[1.01] transition-transform duration-700"
               />
 
-              {isAdmin && (
-                <div className="absolute top-3 right-3 z-20">
-                  <label
-                    className="px-3 py-1.5 rounded-xl text-[10px] font-mono uppercase font-bold bg-black/85 hover:bg-black border border-purple-400/60 text-purple-200 flex items-center gap-1.5 cursor-pointer backdrop-blur-md shadow-lg"
-                    title="Trocar foto de Rosa Kibolongonyo"
-                  >
-                    <Upload className="w-3.5 h-3.5 text-purple-400" /> Trocar Foto
-                    <input
-                      type="file"
-                      accept="image/*"
-                      onChange={(e) => handlePhotoUpload("rosa", e)}
-                      className="hidden"
-                    />
-                  </label>
-                </div>
-              )}
             </div>
 
             {/* Name & Lineage Plaque Below Portrait (Never covers the photo) */}
