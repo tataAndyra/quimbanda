@@ -14,6 +14,8 @@ import { AntiCopyProtection } from "./components/AntiCopyProtection";
 import { PWAInstallButton, OfflineIndicator } from "./components/PWAInstallButton";
 import { FlamingSevenStar } from "./components/FlamingSevenStar";
 import { SevenStarFire } from "./components/SevenStarFire";
+import tataPerfilImg from "./assets/tata.jpeg";
+import rosaPerfilImg from "./assets/rosa_kibolongonyo.jpeg";
 import { kingdoms as kingdomsData, kingdomsTreatiseIntro, kingdomCombinations21, kingdomsEditorialRules } from "./data/kingdoms";
 import { historyChapters } from "./data/history";
 import { herbsData } from "./data/herbs";
@@ -1048,8 +1050,8 @@ export default function App() {
               <SecHeader eyebrow="Atendimento sacerdotal" title="Consultas" sub="Quem conduz o jogo e quem escuta a tua chegada." />
               <div className="grid gap-6 md:grid-cols-2">
                 {[
-                  { img: "/tata_andyra.jpg", name: "Tata Quimbanda Andyrá", desc: "Sacerdote e dirigente da casa. Jogo completo das sete caídas, quebra de demanda e trabalhos nos sete reinos." },
-                  { img: "/rosa_kibolongonyo.jpeg", name: "Rosa Kibolongonyo", desc: "Oraculista da casa. Leitura das caídas, revelação de Exu e Pombagira de coroa e cuidado de quem chega." },
+                  { img: tataPerfilImg, name: "Tata Quimbanda Andyrá", desc: "Sacerdote e dirigente da casa. Jogo completo das sete caídas, quebra de demanda e trabalhos nos sete reinos." },
+                  { img: rosaPerfilImg, name: "Rosa Kibolongonyo", desc: "Oraculista da casa. Leitura das caídas, revelação de Exu e Pombagira de coroa e cuidado de quem chega." },
                 ].map((p) => (
                   <div key={p.name} className="overflow-hidden rounded-xl border border-red-900/50 bg-black/70 shadow-2xl">
                     <img src={p.img} alt={p.name} className="h-72 w-full object-cover object-[center_30%] brightness-90 sepia-[.25]" />

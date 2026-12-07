@@ -147,8 +147,8 @@ export const PriesthoodAttendanceSection: React.FC<PriesthoodAttendanceSectionPr
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (typeof parsed.tataCustomPhotoUrl === "string" && parsed.tataCustomPhotoUrl.startsWith("data:")) parsed.tataCustomPhotoUrl = "";
-        if (typeof parsed.rosaCustomPhotoUrl === "string" && parsed.rosaCustomPhotoUrl.startsWith("data:")) parsed.rosaCustomPhotoUrl = "";
+        if (typeof parsed.tataCustomPhotoUrl === "string" && !(parsed.tataCustomPhotoUrl.startsWith("https://") && parsed.tataCustomPhotoUrl.includes(".public.blob.vercel-storage.com/perfil/"))) parsed.tataCustomPhotoUrl = "";
+        if (typeof parsed.rosaCustomPhotoUrl === "string" && !(parsed.rosaCustomPhotoUrl.startsWith("https://") && parsed.rosaCustomPhotoUrl.includes(".public.blob.vercel-storage.com/perfil/"))) parsed.rosaCustomPhotoUrl = "";
         return { ...DEFAULT_CONTENT, ...parsed };
       }
     } catch (e) {}
@@ -169,8 +169,8 @@ export const PriesthoodAttendanceSection: React.FC<PriesthoodAttendanceSectionPr
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
           const parsed = JSON.parse(saved);
-          if (typeof parsed.tataCustomPhotoUrl === "string" && parsed.tataCustomPhotoUrl.startsWith("data:")) parsed.tataCustomPhotoUrl = "";
-          if (typeof parsed.rosaCustomPhotoUrl === "string" && parsed.rosaCustomPhotoUrl.startsWith("data:")) parsed.rosaCustomPhotoUrl = "";
+          if (typeof parsed.tataCustomPhotoUrl === "string" && !(parsed.tataCustomPhotoUrl.startsWith("https://") && parsed.tataCustomPhotoUrl.includes(".public.blob.vercel-storage.com/perfil/"))) parsed.tataCustomPhotoUrl = "";
+          if (typeof parsed.rosaCustomPhotoUrl === "string" && !(parsed.rosaCustomPhotoUrl.startsWith("https://") && parsed.rosaCustomPhotoUrl.includes(".public.blob.vercel-storage.com/perfil/"))) parsed.rosaCustomPhotoUrl = "";
           setContent((prev) => ({ ...DEFAULT_CONTENT, ...prev, ...parsed }));
         }
       } catch (e) {}
