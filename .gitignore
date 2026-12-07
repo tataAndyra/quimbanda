@@ -11,3 +11,4 @@ coverage/
 *.zip
 .env*
 !.env.example
+novo-projeto/
