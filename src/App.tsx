@@ -6,7 +6,7 @@ import { SubscriptionModal, SubscriptionState } from "./components/SubscriptionM
 import { LunarMagicSection } from "./components/LunarMagicSection";
 import { Moon3D } from "./components/Moon3D";
 import { EmbersCanvas } from "./components/EmbersCanvas";
-import { JogoView } from "./components/JogoView";
+
 import { motion, AnimatePresence } from "motion/react";
 import {
   BookOpen, Compass, Moon, Volume2, Award,
@@ -3744,13 +3744,6 @@ export default function App() {
 
         {activeTab === "oracle" && (
           <div id="tab-oracle-reading" className="space-y-8 rounded-2xl border border-red-500/45 p-4 shadow-[0_30px_80px_rgba(0,0,0,.85)] md:p-8" style={{ background: "linear-gradient(165deg, rgba(28,6,4,.94), rgba(10,2,1,.96))" }}>
-            <div className="space-y-3 px-4 pt-4 text-center">
-              <p className="text-[11px] font-semibold uppercase tracking-[.5em] text-red-400">Jogo sagrado</p>
-              <h2 className="font-serif text-3xl font-bold text-white md:text-4xl" style={{ textShadow: "0 3px 18px #000" }}>Oráculo das 7 Caídas</h2>
-              <div className="mx-auto h-px w-56 bg-gradient-to-r from-transparent via-red-600 to-transparent" />
-              <p className="mx-auto max-w-2xl text-base italic text-stone-300">Sete portas na terra: do primeiro sinal à revelação da coroa.</p>
-            </div>
-            <JogoView />
             {!planPermissions.canAccessOracle ? (
               <div className="bg-gradient-to-b from-red-950/40 via-zinc-950 to-black border-2 border-amber-500/50 rounded-3xl p-8 md:p-14 text-center space-y-6 flex flex-col items-center justify-center shadow-2xl">
                 <div className="w-20 h-20 rounded-full bg-amber-500/15 border-2 border-amber-500/60 flex items-center justify-center shadow-[0_0_30px_rgba(245,158,11,0.3)]">
