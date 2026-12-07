@@ -21,9 +21,7 @@ import {
   generateUniversalToken,
   PlanType,
   PLAN_CONFIGS,
-  verifyMasterPassword,
-  computeSubscriptionSignature,
-  generateMasterSessionToken,
+  loginMaster,
   IssuedLicenseRecord,
   getIssuedLicenses,
   saveIssuedLicense,
@@ -74,22 +72,39 @@ export const AdminAccessModal: React.FC<AdminAccessModalProps> = ({
     }
   }, [isOpen]);
 
-  const activateMasterOnDevice = (autoClose: boolean = false) => {
-    const futureDate = new Date();
-    futureDate.setDate(futureDate.getDate() + 3650);
-    const expiresAt = futureDate.toISOString();
-    const userEmail = "tata@quimbandaypykuera.com";
-    const subscriberId = "MASTER-SACERDOTAL-777";
-    const activationKey = generateMasterSessionToken();
-
-    const signature = computeSubscriptionSignature({
-      status: "active",
-      plan: "master",
-      userEmail,
-      subscriberId,
-      expiresAt,
-      activationKey,
-    });
+  const activateMasterOnDevice = (
+    autoClose: boolean = false,
+    sess?: { token: string; expiresAt: string; subscriberId: string; userEmail: string } | null
+  ) => {
+    let token = sess?.token || "";
+    let expiresAt = sess?.expiresAt || "";
+    let subscriberId = sess?.subscriberId || "";
+    let userEmail = sess?.userEmail || "";
+    if (!token) {
+      try {
+        const raw = localStorage.getItem("quimbanda_subscription");
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (typeof p?.activationKey === "string" && p.activationKey.startsWith("SRV1.")) {
+            token = p.activationKey;
+            expiresAt = p.expiresAt || expiresAt;
+            subscriberId = p.subscriberId || subscriberId;
+            userEmail = p.userEmail || userEmail;
+          }
+        }
+      } catch {}
+    }
+    if (!token) {
+      setIsAdminLoggedIn(false);
+      return;
+    }
+    if (!expiresAt) {
+      const futureDate = new Date();
+      futureDate.setDate(futureDate.getDate() + 3650);
+      expiresAt = futureDate.toISOString();
+    }
+    if (!subscriberId) subscriberId = "MASTER-SACERDOTAL-777";
+    if (!userEmail) userEmail = "tata@quimbandaypykuera.com";
 
     onUpdateSubscription({
       status: "active",
@@ -98,8 +113,8 @@ export const AdminAccessModal: React.FC<AdminAccessModalProps> = ({
       expiresAt,
       userEmail,
       subscriberId,
-      signature,
-      activationKey,
+      signature: token,
+      activationKey: token,
     });
 
     setStatusMessage("Acesso Mestre Sacerdotal ativado! Tudo liberado (Cópia de textos, Banco de Registros e Grimório Completo).");
@@ -119,29 +134,57 @@ export const AdminAccessModal: React.FC<AdminAccessModalProps> = ({
     onClose();
   };
 
-  const handleLogin = () => {
-    if (verifyMasterPassword(password)) {
+  const handleLogin = async () => {
+    const sess = await loginMaster(password);
+    if (sess && sess.valid && sess.token) {
       setIsAdminLoggedIn(true);
       setError('');
       setPassword('');
       setIssuedLicenses(getIssuedLicenses());
-      activateMasterOnDevice(false);
+      activateMasterOnDevice(false, {
+        token: sess.token,
+        expiresAt: sess.expiresAt || "",
+        subscriberId: sess.subscriberId || "MASTER-SACERDOTAL-777",
+        userEmail: sess.userEmail || "tata@quimbandaypykuera.com",
+      });
     } else {
       setError('Palavra-passe mestra incorreta. Acesso negado.');
     }
+  };
+
+  const handleLogout = () => {
+    try {
+      localStorage.removeItem("quimbanda_subscription");
+    } catch {}
+    onUpdateSubscription({
+      status: "inactive",
+      plan: "free",
+      planName: "Acesso Gratuito (Limitado)",
+      expiresAt: new Date().toISOString(),
+      userEmail: "",
+      subscriberId: "GRATIS",
+    });
+    setIsAdminLoggedIn(false);
+    setPassword("");
+    setError("");
+    handleCloseModal();
   };
 
   const handleUnlockSelf = () => {
     activateMasterOnDevice(true);
   };
 
-  const handleGenerateKey = () => {
+  const handleGenerateKey = async () => {
     if (!clientEmail.trim()) {
       setStatusMessage("Por favor, digite o e-mail do comprador antes de gerar a chave.");
       return;
     }
     setStatusMessage('');
-    const key = generateClientKey(clientEmail, selectedPlan);
+    const key = await generateClientKey(clientEmail, selectedPlan);
+    if (!key) {
+      setStatusMessage("Sessão admin expirada ou servidor indisponível. Entre de novo no Painel e tente gerar a chave.");
+      return;
+    }
     setGeneratedKey(key);
     setCopiedKey(false);
     setCopiedMsg(false);
@@ -156,9 +199,13 @@ export const AdminAccessModal: React.FC<AdminAccessModalProps> = ({
     setIssuedLicenses(getIssuedLicenses());
   };
 
-  const handleGenerateToken = () => {
+  const handleGenerateToken = async () => {
     setStatusMessage('');
-    const token = generateUniversalToken(selectedPlan);
+    const token = await generateUniversalToken(selectedPlan);
+    if (!token) {
+      setStatusMessage("Sessão admin expirada ou servidor indisponível. Entre de novo no Painel e tente gerar o token.");
+      return;
+    }
     setGeneratedKey(token);
     setCopiedKey(false);
     setCopiedMsg(false);
@@ -329,13 +376,21 @@ export const AdminAccessModal: React.FC<AdminAccessModalProps> = ({
                       </p>
                     </div>
                   </div>
-                  <button
-                    onClick={handleUnlockSelf}
-                    className="px-3 py-1.5 bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 rounded-lg text-xs font-bold text-amber-300 transition-all flex items-center gap-1.5"
-                  >
-                    <FlamingSevenStar size={14} showBorder={false} />
-                    Liberar Meu Aparelho
-                  </button>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      onClick={handleUnlockSelf}
+                      className="px-3 py-1.5 bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 rounded-lg text-xs font-bold text-amber-300 transition-all flex items-center gap-1.5"
+                    >
+                      <FlamingSevenStar size={14} showBorder={false} />
+                      Liberar Meu Aparelho
+                    </button>
+                    <button
+                      onClick={handleLogout}
+                      className="px-3 py-1.5 bg-black/80 hover:bg-red-950/60 border border-red-500/50 rounded-lg text-xs font-bold text-red-200 transition-all"
+                    >
+                      Sair da conta (Logout)
+                    </button>
+                  </div>
                 </div>
 
                 {statusMessage && (

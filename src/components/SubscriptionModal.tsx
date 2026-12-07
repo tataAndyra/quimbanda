@@ -18,10 +18,7 @@ import {
 import { FlamingSevenStar } from './FlamingSevenStar';
 import {
   validateActivation,
-  verifyMasterPassword,
-  computeSubscriptionSignature,
   verifySubscriptionSignature,
-  generateMasterSessionToken,
 } from "../utils/licenseManager";
 
 export interface SubscriptionState {
@@ -172,90 +169,65 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
     }, 1200);
   };
 
-  const handleValidateActivation = () => {
+  const handleValidateActivation = async () => {
     setActivationError("");
     setActivationSuccess("");
     const rawCode = activationCode.trim();
-    const isMasterPwd = verifyMasterPassword(rawCode);
-    const cleanEmail = isMasterPwd
-      ? (activationEmail.trim().toLowerCase() || "tata@quimbandaypykuera.com")
-      : activationEmail.trim().toLowerCase();
-    const cleanCode = isMasterPwd ? rawCode : rawCode.toUpperCase();
-
-    // 1. Email validation (Obrigatório exceto quando usando a senha mestra xandore_master)
-    if (!isMasterPwd) {
-      if (!cleanEmail) {
-        setActivationError("Por favor, digite seu E-mail de compra/cadastro (obrigatório).");
-        return;
-      }
-
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(cleanEmail)) {
-        setActivationError("Por favor, digite um e-mail válido (ex: seuemail@gmail.com).");
-        return;
-      }
-    }
-
-    // 2. Code validation (Obrigatório)
-    if (!cleanCode) {
+    if (!rawCode) {
       setActivationError("Por favor, digite sua Chave de Ativação oficial.");
       return;
     }
-
+    const cleanEmail = activationEmail.trim().toLowerCase();
     setIsValidating(true);
+    // Validação no servidor: senha mestra e chaves nunca ficam no navegador
+    const result = await validateActivation(cleanEmail, rawCode);
+    setIsValidating(false);
 
+    if (!result.valid || !result.plan) {
+      setActivationError(result.error || "Chave ou e-mail inválido. O acesso foi negado.");
+      return;
+    }
+
+    const expiresAt =
+      result.expiresAt ||
+      (() => {
+        const d = new Date();
+        d.setDate(d.getDate() + (result.days || 30));
+        return d.toISOString();
+      })();
+
+    const updatedSub: SubscriptionState = {
+      status: "active",
+      plan: result.plan,
+      planName: result.planName || "Plano Ativo",
+      expiresAt,
+      userEmail: result.userEmail || cleanEmail,
+      subscriberId: result.subscriberId || rawCode.trim().toUpperCase(),
+      signature: result.token || "",
+      activationKey: result.token || rawCode.trim().toUpperCase(),
+    };
+
+    onUpdateSubscription(updatedSub);
+    setActivationSuccess(`Acesso validado e liberado com sucesso para ${updatedSub.userEmail}!`);
     setTimeout(() => {
-      setIsValidating(false);
+      onClose();
+    }, 1500);
+  };
 
-      // Validação Criptográfica Rigorosa
-      const result = validateActivation(cleanEmail, cleanCode);
-
-      if (!result.valid || !result.plan) {
-        setActivationError(result.error || "Chave ou e-mail inválido. O acesso foi negado.");
-        return;
-      }
-
-      const now = new Date();
-      const days = result.days || 30;
-      const futureDate = new Date();
-      futureDate.setDate(now.getDate() + days);
-      const expiresAt = futureDate.toISOString();
-      const subscriberId = isMasterPwd
-        ? "MASTER-SACERDOTAL-777"
-        : cleanCode.startsWith("TOK-")
-        ? cleanCode
-        : "QMB-" + Math.floor(1000 + Math.random() * 9000);
-
-      const sessionActivationKey = isMasterPwd
-        ? generateMasterSessionToken()
-        : cleanCode.trim().toUpperCase();
-
-      const signature = computeSubscriptionSignature({
-        status: "active",
-        plan: result.plan,
-        userEmail: cleanEmail,
-        subscriberId,
-        expiresAt,
-        activationKey: sessionActivationKey,
-      });
-
-      const updatedSub: SubscriptionState = {
-        status: "active",
-        plan: result.plan,
-        planName: result.planName || "Plano Ativo",
-        expiresAt,
-        userEmail: cleanEmail,
-        subscriberId,
-        signature,
-        activationKey: sessionActivationKey,
-      };
-
-      onUpdateSubscription(updatedSub);
-      setActivationSuccess(`Acesso validado e liberado com sucesso para ${cleanEmail}!`);
-      setTimeout(() => {
-        onClose();
-      }, 1500);
-    }, 600);
+  const handleLogout = () => {
+    try {
+      localStorage.removeItem("quimbanda_subscription");
+    } catch {}
+    onUpdateSubscription({
+      status: "inactive",
+      plan: "free",
+      planName: "Acesso Gratuito (Limitado)",
+      expiresAt: new Date().toISOString(),
+      userEmail: "",
+      subscriberId: "GRATIS",
+    });
+    setActivationError("");
+    setActivationSuccess("");
   };
 
   const daysLeft = () => {
@@ -297,9 +269,18 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
 
           {/* Current Status Pill if Active */}
           {isSubscriptionActive && (
-            <div className="mt-4 inline-flex items-center gap-3 px-4 py-2 bg-emerald-950/80 border border-emerald-500/50 rounded-xl text-emerald-300 text-xs font-medium">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-              <span>Assinatura Ativa: <strong>{subscription.planName}</strong> ({daysLeft()} dias restantes)</span>
+            <div className="mt-4 flex flex-col items-center gap-2">
+              <div className="inline-flex items-center gap-3 px-4 py-2 bg-emerald-950/80 border border-emerald-500/50 rounded-xl text-emerald-300 text-xs font-medium">
+                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                <span>Assinatura Ativa: <strong>{subscription.planName}</strong> ({daysLeft()} dias restantes)</span>
+              </div>
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="text-[11px] font-bold uppercase tracking-wider text-red-300 underline-offset-4 hover:underline"
+              >
+                Sair deste aparelho (logout)
+              </button>
             </div>
           )}
         </div>
