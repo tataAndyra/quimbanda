@@ -1,0 +1,6 @@
+node_modules
+dist
+copilot-worktrees
+quimbanda
+.git
+.vercel

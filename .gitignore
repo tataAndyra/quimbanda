@@ -1,4 +1,7 @@
 node_modules/
+copilot-worktrees/
+quimbanda/
+.vercel/
 build/
 dist/
 dev-dist/

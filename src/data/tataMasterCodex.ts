@@ -374,14 +374,11 @@ export function generateCompleteCaidaExamination(
   const lunarMatch = lunarPhasesCatalog.find((l) => l.id === lunarId) || lunarPhasesCatalog[0];
 
   // Build surgical texts
-  const vereditoBase = isPos
-    ? isCara
-      ? 'Maioral (+) Aberto: o caminho se manifesta naturalmente. As energias estão alinhadas para o avanço.'
-      : 'Maioral (+) Aberto com restrições espirituais: o caminho abre, mas exige limpeza antes de seguir adiante.'
-    : isCara
-      ? 'Maioral (−) Fechado: demanda identificado no plano espiritual. Exige corte e ebó antes de novo passo.'
-      : 'Maioral (−) Fechado na matéria: trava na rotina, no trabalho ou na conduta. Exige mudança de atitude antes de avançar.'
-  ;
+  const vereditoDireto = customQuestion?.trim()
+    ? `RESPOSTA DIRETA À PERGUNTA ("${customQuestion.trim()}"): ${
+        isPos ? 'SIM — CAMINHO ABERTO E CONFIRMADO PELO MAIORAL (+)' : 'NÃO / ALERTA DE BLOQUEIO — MAIORAL FECHADO (−) EXIGE CORTE ANTES DE AVANÇAR'
+      }. ${vereditoBase}`
+    : vereditoBase;
 
   const anatomiaDaCausa = `${caidaNucleo ? `${caidaNucleo} • ` : ''}Na raiz do ${originKingdom.name} (${originKingdom.principle}: "${originKingdom.essentialQuestion}"), o Maioral respondeu ${
     isPos ? 'ABERTO (+)' : 'FECHADO (−)'
@@ -402,17 +399,17 @@ export function generateCompleteCaidaExamination(
     stepNum === 1
       ? comb?.personalityImpact || originCatalog?.fundamento || 'Este é o ponto de partida: as encruzilhadas abrem mútiplas rotas. O consulente precisa decidir para onde seguir, com clareza e discernimento.'
       : stepNum === 2
-      ? `${isPos ? originKingdom.lovePositive : originKingdom.loveNegative} ${comb?.love || ''} ${isPos ? 'Tendência: novidades afetivas ou reconfiguração de vínculos nos próximos dias.' : 'Tendência: reassessment of relationships and emotional patterns.’}`
+      ? `${isPos ? originKingdom.lovePositive : originKingdom.loveNegative} ${comb?.love || ''} ${isPos ? 'Tendência: novidades afetivas ou reconfiguração de vínculos nos próximos dias.' : 'Tendência: reassessment of relationships and emotional patterns.'}`
       : stepNum === 3
-      ? `${isPos ? originKingdom.workPositive : originKingdom.workNegative} ${comb?.financial || ''} ${isPos ? 'Tendência: oportunidades de ganho ou reestruturação profissional.’ : 'Tendência: revisão de metas e recursos.’}`
+      ? `${isPos ? originKingdom.workPositive : originKingdom.workNegative} ${comb?.financial || ''} ${isPos ? 'Tendência: oportunidades de ganho ou reestruturação profissional.' : 'Tendência: revisão de metas e recursos.'}`
       : stepNum === 4
-      ? `${isPos ? originKingdom.spiritual : 'Descarrego e proteção'}${comb?.spiritual || ''} ${isPos ? 'Tendência: recuperação da vitalidade e reestruturação de hábitos.’ : 'Tendência: necessidade de limpeza e descanso.’}`
+      ? `${isPos ? originKingdom.spiritual : 'Descarrego e proteção'}${comb?.spiritual || ''} ${isPos ? 'Tendência: recuperação da vitalidade e reestruturação de hábitos.' : 'Tendência: necessidade de limpeza e descanso.'}`
       : stepNum === 5
-      ? `${isPos ? originKingdom.spiritual : 'Equilíbrio ancestral'}${comb?.spiritual || ''} ${isPos ? 'Tendência: quebra de padrões e honra aos ancestros.’ : 'Tendência: necessidade de resolver pendências familiares.’}`
+      ? `${isPos ? originKingdom.spiritual : 'Equilíbrio ancestral'}${comb?.spiritual || ''} ${isPos ? 'Tendência: quebra de padrões e honra aos ancestros.' : 'Tendência: necessidade de resolver pendências familiares.'}`
       : stepNum === 6
-      ? `${comb?.spiritual || 'Direcionamento'}${isPos ? 'Tendência: confirmação de caminho e novas portas se abrindo.’ : 'Tendência: reavaliação de rumos e conclusão de ciclos.’}`
+      ? `${comb?.spiritual || 'Direcionamento'}${isPos ? 'Tendência: confirmação de caminho e novas portas se abrindo.' : 'Tendência: reavaliação de rumos e conclusão de ciclos.'}`
       : stepNum === 7
-      ? `${comb?.ancestralImpact || originKingdom.spiritual} ${activeEntity.ancestralRootRole || ''} ${isPos ? 'Tendência: consolidação da linhagem e fortalecimento da coroa.’ : 'Tendência: libertação de pesos familiares e nova raiz.’}`
+      ? `${comb?.ancestralImpact || originKingdom.spiritual} ${activeEntity.ancestralRootRole || ''} ${isPos ? 'Tendência: consolidação da linhagem e fortalecimento da coroa.' : 'Tendência: libertação de pesos familiares e nova raiz.'}`
       : '';
 
   const exameDoSetorOuPergunta = customQuestion?.trim()

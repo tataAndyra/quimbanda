@@ -17,6 +17,7 @@ interface HerbInput {
   familiaBotanica?: string;
   origem?: string;
   regioes?: string[];
+  reinos?: string[];
   altura?: string;
   tipoDePlanta?: string;
   cicloDeVida?: string;
