@@ -338,8 +338,8 @@ function EntidadesView({ selInicialId, soPrincipais = false, onVerPlanos }: { se
           <span className="w-1.5 shrink-0 self-stretch rounded-full" style={{ background: cor.cor }} />
           <EntidadeMedalhao ent={ent} size={46} />
           <span className="min-w-0 flex-1">
-            <span className="block truncate font-serif text-base font-bold leading-tight text-white md:text-lg" style={{ textShadow: "0 2px 8px #000" }}>{ent.name}</span>
-            <span className="mt-0.5 block truncate text-sm italic leading-snug text-stone-300">{ent.meaning}</span>
+            <span className="block truncate font-serif text-[15px] font-bold leading-tight text-white sm:text-base md:text-lg" style={{ textShadow: "0 2px 8px #000" }}>{ent.name}</span>
+            <span className="mt-0.5 hidden truncate text-sm italic leading-snug text-stone-300 min-[420px]:block">{ent.meaning}</span>
           </span>
           <span className={`shrink-0 rounded-full border px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-widest ${ent.type === "exu" ? "border-red-500/70 bg-red-950/85 text-red-200" : "border-purple-400/70 bg-purple-950/85 text-purple-100"}`}>
             {ent.type === "exu" ? "Compadre" : "Comadre"}
@@ -353,7 +353,7 @@ function EntidadesView({ selInicialId, soPrincipais = false, onVerPlanos }: { se
     <div className="space-y-6">
       <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar guardião pelo nome ou fundamento..." className="w-full rounded-full border border-red-500/50 bg-[#120504] px-5 py-3.5 text-base text-stone-100 outline-none focus:border-red-400" />
 
-      <div className="flex flex-wrap items-center justify-center gap-2">
+      <div className="flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 md:flex-wrap md:justify-center md:overflow-visible">
         {ENT_FILTRO_REINOS.filter((f) => f.id !== "all").map((f) => {
           const ativo = reinoFiltro === f.id;
           return (
@@ -362,7 +362,7 @@ function EntidadesView({ selInicialId, soPrincipais = false, onVerPlanos }: { se
               type="button"
               onClick={() => setReinoFiltro(ativo ? "all" : f.id)}
               title={ativo ? "Ver o catálogo inteiro" : `Ver ${ENT_REINO_LABEL[f.id]}`}
-              className="cursor-pointer rounded-full border px-4 py-2 font-serif text-[13px] font-bold uppercase tracking-[.14em] transition-all"
+              className="shrink-0 cursor-pointer whitespace-nowrap rounded-full border px-3 py-1.5 font-serif text-[11px] font-bold uppercase tracking-[.14em] transition-all sm:px-4 sm:py-2 sm:text-[13px]"
               style={
                 ativo
                   ? { background: "linear-gradient(180deg,#8f0f04,#4d0502)", color: "#fff", borderColor: "#ff6a2a" }
@@ -432,10 +432,10 @@ function EntidadesView({ selInicialId, soPrincipais = false, onVerPlanos }: { se
         )}
       </div>
 
-      <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
+      <div className="grid items-start gap-4 sm:gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
       {sel ? (
-        <div ref={detalheRef} className="order-1 scroll-mt-28 overflow-hidden rounded-2xl border border-red-500/45 bg-black/85 shadow-2xl md:order-2 md:sticky md:top-24 md:max-h-[calc(100vh-8rem)] md:overflow-y-auto">
-          <div className="relative h-60 overflow-hidden md:h-64">
+        <div ref={detalheRef} className="order-1 sticky top-[124px] max-h-[56vh] scroll-mt-28 overflow-y-auto rounded-2xl border border-red-500/45 bg-black/85 shadow-2xl md:order-2 md:top-24 md:max-h-[calc(100vh-8rem)]">
+          <div className="relative h-52 overflow-hidden sm:h-60 md:h-64">
             <img
               src={imgEntidade(sel)}
               alt={sel.name}
@@ -465,12 +465,12 @@ function EntidadesView({ selInicialId, soPrincipais = false, onVerPlanos }: { se
                   Símbolo · {simboloDaEntidade(sel).name}
                 </span>
               </div>
-              <h3 className="font-serif text-2xl font-bold leading-tight text-white md:text-3xl" style={{ textShadow: "0 3px 16px #000" }}>{sel.name}</h3>
+              <h3 className="font-serif text-[22px] font-bold leading-tight text-white sm:text-2xl md:text-3xl" style={{ textShadow: "0 3px 16px #000" }}>{sel.name}</h3>
               <p className="mt-1.5 text-base italic text-amber-100 md:text-lg" style={{ textShadow: "0 2px 10px #000" }}>{sel.meaning}</p>
             </div>
           </div>
 
-          <div className="space-y-5 p-6 md:p-8">
+          <div className="space-y-5 p-4 sm:p-6 md:p-8">
             <p className="whitespace-pre-line text-base leading-relaxed text-stone-100 md:text-lg">{sel.description}</p>
 
             {(sel.personalityArchetype || sel.ancestralRootRole || sel.oracleVoice) && (
@@ -548,7 +548,7 @@ function EntidadesView({ selInicialId, soPrincipais = false, onVerPlanos }: { se
               <section key={rid} className="space-y-2">
                 <div className="flex items-center gap-3">
                   <span className="h-2 w-2 shrink-0 rotate-45" style={{ background: cor.cor }} />
-                  <h4 className="font-serif text-lg font-bold uppercase tracking-[.16em] text-stone-100 md:text-xl">{ENT_REINO_LABEL[rid]}</h4>
+                  <h4 className="min-w-0 font-serif text-base font-bold uppercase leading-tight tracking-[.16em] text-stone-100 sm:text-lg md:text-xl">{ENT_REINO_LABEL[rid]}</h4>
                   <span className="shrink-0 font-mono text-[10px] font-bold uppercase tracking-widest text-stone-500">{doReino.length} guardiões</span>
                   <span className="h-px flex-1" style={{ background: `linear-gradient(90deg, ${cor.cor}99, transparent)` }} />
                 </div>
