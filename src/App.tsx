@@ -986,7 +986,7 @@ export default function App() {
                   { img: "/rosa_kibolongonyo.jpeg", name: "Rosa Kibolongonyo", desc: "Oraculista da casa. Leitura das caídas, revelação de Exu e Pombagira de coroa e cuidado de quem chega." },
                 ].map((p) => (
                   <div key={p.name} className="overflow-hidden rounded-xl border border-red-900/50 bg-black/70 shadow-2xl">
-                    <img src={p.img} alt={p.name} className="h-72 w-full object-cover object-top brightness-90 sepia-[.25]" />
+                    <img src={p.img} alt={p.name} className="h-72 w-full object-cover object-[center_30%] brightness-90 sepia-[.25]" />
                     <div className="px-7 pb-8 pt-2 text-center">
                       <h4 className="font-serif text-xl font-bold tracking-wide text-white">{p.name}</h4>
                       <p className="mt-3 text-base italic leading-relaxed text-stone-300">{p.desc}</p>
