@@ -850,149 +850,119 @@ export default function App() {
       <div className="absolute top-0 left-0 right-0 h-[280px] bg-gradient-to-b from-amber-950/20 via-black to-transparent pointer-events-none" />
 
       {/* Main Structural Layout Header */}
-      <header id="quimbanda-header" className="relative z-10 border-b border-zinc-900 bg-black/95 backdrop-blur-md px-6 py-4 flex flex-col sm:flex-row justify-between items-center gap-6">
-        <div className="flex items-center gap-5">
-          <div className="flex flex-col justify-center">
-            <h1 className="text-2xl md:text-3xl font-semibold tracking-wide text-white font-serif" style={{ textShadow: "0 2px 0 #000, 0 4px 18px rgba(0,0,0,.9)" }}>Quimbanda Ypykuera</h1>
-            <p className="text-sm md:text-base text-stone-300/80 font-serif italic tracking-wide mt-1.5 font-light">
-              Família Ka'auna <span className="mx-1.5 text-amber-700/60">—</span> Tradição & Oráculo
-            </p>
-          </div>
+      <header id="quimbanda-header" className="relative z-20 flex flex-wrap items-center justify-between gap-4 px-6 py-5 md:px-11" style={{ background: "linear-gradient(180deg, rgba(0,0,0,.94), rgba(0,0,0,.6))", borderBottom: "1px solid rgba(255,106,42,.18)" }}>
+        <div className="flex flex-col justify-center">
+          <h1 className="font-serif text-lg font-bold tracking-[.32em] text-white" style={{ textShadow: "0 2px 12px #000" }}>YPYKUERA</h1>
+          <p className="mt-1 text-sm italic text-stone-300">Quimbanda · Família Ka'auna</p>
         </div>
 
         {/* Global Nav Targets */}
-        <nav id="quimbanda-nav" className="flex flex-wrap justify-center gap-2 bg-black p-2 rounded-2xl border border-zinc-900 shadow-xl">
+        <nav id="quimbanda-nav" className="flex flex-wrap items-center justify-center gap-x-7 gap-y-2">
           <button
             id="nav-btn-inicio"
             onClick={() => setActiveTab("inicio")}
-            className={`px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer transition-all duration-200 flex items-center gap-2 ${activeTab === "inicio" ? "bg-red-950/80 text-white border border-red-500/50 shadow-md" : "text-stone-300 hover:text-white hover:bg-red-950/40"}`}
+            className={`relative cursor-pointer bg-transparent px-0 py-1 text-[12px] font-semibold uppercase tracking-[.26em] transition-colors ${activeTab === "inicio" ? "text-white" : "text-stone-300 hover:text-white hover:bg-red-950/40"}`}
           >
-            <FlamingSevenStar size={16} showBorder={false} />
             Início
           </button>
           <button 
             id="nav-btn-book"
             onClick={() => setActiveTab("book")}
-            className={`px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer transition-all duration-200 flex items-center gap-2 ${activeTab === "book" ? "bg-red-950/80 text-white border border-red-500/50 shadow-md" : "text-stone-300 hover:text-white hover:bg-red-950/40"}`}
+            className={`relative cursor-pointer bg-transparent px-0 py-1 text-[12px] font-semibold uppercase tracking-[.26em] transition-colors ${activeTab === "book" ? "text-white" : "text-stone-300 hover:text-white hover:bg-red-950/40"}`}
           >
-            <BookOpen className="w-4 h-4" />
-            Tratado
+            Grimório
           </button>
           <button 
             id="nav-btn-kingdoms"
             onClick={() => setActiveTab("kingdoms")}
-            className={`px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer transition-all duration-200 flex items-center gap-2 ${activeTab === "kingdoms" ? "bg-red-950/80 text-white border border-red-500/50 shadow-md" : "text-stone-300 hover:text-white hover:bg-red-950/40"}`}
+            className={`relative cursor-pointer bg-transparent px-0 py-1 text-[12px] font-semibold uppercase tracking-[.26em] transition-colors ${activeTab === "kingdoms" ? "text-white" : "text-stone-300 hover:text-white hover:bg-red-950/40"}`}
           >
-            <Compass className="w-4 h-4" />
             7 Reinos
           </button>
 
           <button 
             id="nav-btn-symbology"
             onClick={() => setActiveTab("symbology")}
-            className={`px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer transition-all duration-200 flex items-center gap-2 ${activeTab === "symbology" ? "bg-red-950/80 text-white border border-red-500/50 shadow-md" : "text-stone-300 hover:text-white hover:bg-red-950/40"}`}
+            className={`relative cursor-pointer bg-transparent px-0 py-1 text-[12px] font-semibold uppercase tracking-[.26em] transition-colors ${activeTab === "symbology" ? "text-white" : "text-stone-300 hover:text-white hover:bg-red-950/40"}`}
           >
-            <Award className="w-4 h-4" />
-            Simbologia & Arte Ancestral
+            Simbologia
           </button>
 
           <button 
             id="nav-btn-lunar"
             onClick={() => setActiveTab("lunar")}
-            className={`px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer transition-all duration-200 flex items-center gap-2 ${activeTab === "lunar" ? "bg-red-950/80 text-white border border-red-500/50 shadow-md" : "text-stone-300 hover:text-white hover:bg-red-950/40"}`}
+            className={`relative cursor-pointer bg-transparent px-0 py-1 text-[12px] font-semibold uppercase tracking-[.26em] transition-colors ${activeTab === "lunar" ? "text-white" : "text-stone-300 hover:text-white hover:bg-red-950/40"}`}
           >
-            <Moon className="w-4 h-4" />
-            Lua, Astros & Matriarcado
+            Lua
           </button>
 
           <button
             id="nav-btn-jogo"
             onClick={() => setActiveTab("jogo")}
-            className={`px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer transition-all duration-200 flex items-center gap-2 ${activeTab === "jogo" ? "bg-red-950/80 text-white border border-red-500/50 shadow-md" : "text-stone-300 hover:text-white hover:bg-red-950/40"}`}
+            className={`relative cursor-pointer bg-transparent px-0 py-1 text-[12px] font-semibold uppercase tracking-[.26em] transition-colors ${activeTab === "jogo" ? "text-white" : "text-stone-300 hover:text-white hover:bg-red-950/40"}`}
           >
-            <FlamingSevenStar size={16} showBorder={false} />
             Jogo
           </button>
           <button 
             id="nav-btn-oracle"
             onClick={() => setActiveTab("oracle")}
-            className={`px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer transition-all duration-200 flex items-center gap-2 ${activeTab === "oracle" ? "bg-red-950/80 text-white border border-red-500/50 shadow-md" : "text-stone-300 hover:text-white hover:bg-red-950/40"}`}
+            className={`relative cursor-pointer bg-transparent px-0 py-1 text-[12px] font-semibold uppercase tracking-[.26em] transition-colors ${activeTab === "oracle" ? "text-white" : "text-stone-300 hover:text-white hover:bg-red-950/40"}`}
           >
-            <FlamingSevenStar size={16} showBorder={false} />
             Oráculo
           </button>
           
           <button 
             id="nav-btn-herbs"
             onClick={() => setActiveTab("herbs")}
-            className={`px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer transition-all duration-200 flex items-center gap-2 ${activeTab === "herbs" ? "bg-red-950/80 text-white border border-red-500/50 shadow-md" : "text-stone-300 hover:text-white hover:bg-red-950/40"}`}
+            className={`relative cursor-pointer bg-transparent px-0 py-1 text-[12px] font-semibold uppercase tracking-[.26em] transition-colors ${activeTab === "herbs" ? "text-white" : "text-stone-300 hover:text-white hover:bg-red-950/40"}`}
           >
-            <Leaf className="w-4 h-4" />
-            Guia de Ervas
+            Ervas
           </button>
           <button 
             id="nav-btn-tupi"
             onClick={() => setActiveTab("tupi")}
-            className={`px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer transition-all duration-200 flex items-center gap-2 ${activeTab === "tupi" ? "bg-red-950/80 text-white border border-red-500/50 shadow-md" : "text-stone-300 hover:text-white hover:bg-red-950/40"}`}
+            className={`relative cursor-pointer bg-transparent px-0 py-1 text-[12px] font-semibold uppercase tracking-[.26em] transition-colors ${activeTab === "tupi" ? "text-white" : "text-stone-300 hover:text-white hover:bg-red-950/40"}`}
           >
-            <Volume2 className="w-4 h-4" />
-            Línguas Ancestrais & Dicionário
+            Dicionário
           </button>
           <button 
             id="nav-btn-entities"
             onClick={() => setActiveTab("entities")}
-            className={`px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer transition-all duration-200 flex items-center gap-2 ${activeTab === "entities" ? "bg-red-950/80 text-white border border-red-500/50 shadow-md" : "text-stone-300 hover:text-white hover:bg-red-950/40"}`}
+            className={`relative cursor-pointer bg-transparent px-0 py-1 text-[12px] font-semibold uppercase tracking-[.26em] transition-colors ${activeTab === "entities" ? "text-white" : "text-stone-300 hover:text-white hover:bg-red-950/40"}`}
           >
-            <Users className="w-4 h-4" />
-            Entidades Ancestrais
+            Entidades
           </button>
 
           <button 
             id="nav-btn-priesthood"
             onClick={() => setActiveTab("priesthood")}
-            className={`px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer transition-all duration-200 flex items-center gap-2 ${
-              activeTab === "priesthood"
-                ? "bg-gradient-to-r from-red-700 via-red-600 to-red-800 text-white font-bold shadow-lg ring-2 ring-red-500/50"
-                : "text-red-200 hover:text-white bg-red-950/60 border border-red-500/60 hover:bg-red-900/60 shadow-md"
+            className={`relative cursor-pointer bg-transparent px-0 py-1 text-[12px] font-semibold uppercase tracking-[.26em] transition-colors ${
+              activeTab === "priesthood" ? "text-white" : "text-red-200 hover:text-red-300"
             }`}
             title="Agendar Consulta com Tata Quimbanda Andyrá & Rosa Kibolongonyo"
           >
-            <FlamingSevenStar size={16} showBorder={false} className="animate-pulse" />
-            <span>Tata Andyrá & Rosa • Consultas</span>
-            <span className="text-[10px] bg-red-600 text-white px-1.5 py-0.5 rounded uppercase font-bold tracking-wider">
-              ORÁCULO
-            </span>
+            Consultas
           </button>
 
           {isAdmin && (
             <button 
               id="nav-btn-tata"
               onClick={() => setActiveTab("tata")}
-              className={`px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer transition-all duration-200 flex items-center gap-2 ${
-                activeTab === "tata"
-                  ? "bg-gradient-to-r from-red-600 via-amber-500 to-red-600 text-black font-bold shadow-lg ring-2 ring-amber-400/50"
-                  : "text-amber-200 hover:text-white bg-red-950/80 border border-red-500/60 hover:bg-red-900/70 shadow-md"
+              className={`relative cursor-pointer bg-transparent px-0 py-1 text-[12px] font-semibold uppercase tracking-[.26em] transition-colors ${
+                activeTab === "tata" ? "text-white" : "text-red-200 hover:text-red-300"
               }`}
               title="Gabinete Exclusivo do Tata: Oráculo Interativo Completo, Consultas com I.A., Anotação Caída por Caída, Ervas, Oferendas e Prontuário"
             >
-              <FlamingSevenStar size={16} showBorder={false} className="animate-pulse" />
-              <span>Atendimento do Tata & Oráculo Interativo</span>
-              <span className="text-[10px] bg-red-600 text-white px-1.5 py-0.5 rounded uppercase font-bold tracking-wider">
-                ADMIN
-              </span>
+              Área do Tata
             </button>
           )}
 
           <button 
             id="nav-btn-subscription"
             onClick={() => setIsSubscriptionModalOpen(true)}
-            className="px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer transition-all duration-200 flex items-center gap-2 bg-red-950/50 text-red-100 border border-red-500/60 hover:border-red-400 shadow-md shadow-md hover:brightness-110"
+            className="relative cursor-pointer bg-transparent px-0 py-1 text-[12px] font-semibold uppercase tracking-[.26em] text-stone-300 transition-colors hover:text-red-300"
           >
-            <QrCode className="w-4 h-4 text-amber-400" />
-            <span>Planos & Pix</span>
-            <span className="text-[10px] bg-red-600 text-white px-1.5 py-0.5 rounded-md uppercase font-bold tracking-wider">
-              {isSubscribed ? "VIP" : "ASSINAR"}
-            </span>
+            Planos
           </button>
         </nav>
       </header>
@@ -1717,8 +1687,7 @@ export default function App() {
                 {/* The 7 Synthesis Questions */}
                 <div className="relative z-10 max-w-5xl mx-auto space-y-3 pt-4 border-t border-zinc-800">
                   <h3 className="text-xs font-mono uppercase tracking-widest text-stone-300 font-bold flex items-center gap-2">
-                    <FlamingSevenStar size={16} showBorder={false} />
-                    As 7 Perguntas Essenciais dos Reinos
+                            As 7 Perguntas Essenciais dos Reinos
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
                     {kingdomsTreatiseIntro.synthesis7Questions.map((sq, idx) => (
@@ -1766,8 +1735,7 @@ export default function App() {
               <div className="bg-zinc-900/60 border border-zinc-800/80 rounded-3xl p-6 md:p-8 shadow-2xl backdrop-blur-md space-y-4">
                 <div className="text-center space-y-1">
                   <h3 className="text-xs font-mono uppercase tracking-widest text-amber-500 font-bold flex items-center justify-center gap-2">
-                    <FlamingSevenStar size={16} showBorder={false} />
-                    Selecione um Reino para Exibir o Fundamento Integral
+                            Selecione um Reino para Exibir o Fundamento Integral
                   </h3>
                   <p className="text-xs text-stone-400 font-mono">
                     Navegue pelos 7 reinos para desvendar sua teologia, mistérios, povos e atuações no amor, finanças e espírito
@@ -2000,8 +1968,7 @@ export default function App() {
                         {/* Pergunta Essencial Callout */}
                         <div className="bg-gradient-to-r from-amber-950/40 via-black/80 to-amber-950/40 border border-amber-500/40 rounded-2xl p-6 shadow-xl space-y-2">
                           <span className="text-xs font-mono uppercase tracking-widest text-amber-400 font-bold flex items-center gap-2">
-                            <FlamingSevenStar size={16} showBorder={false} />
-                            A Pergunta Essencial do Reino
+                                            A Pergunta Essencial do Reino
                           </span>
                           <p className="text-base sm:text-lg md:text-xl font-serif font-bold text-amber-100 italic">
                             "{king.essentialQuestion}"
@@ -2075,8 +2042,7 @@ export default function App() {
                         {/* SECTION 3: Atuação nos 3 Campos Humanos (Amor, Dinheiro, Espírito) */}
                         <div className="border-t border-zinc-800/80 pt-8 space-y-4">
                           <h4 className="text-sm font-mono uppercase tracking-widest text-amber-400 flex items-center gap-2 font-bold">
-                            <FlamingSevenStar size={16} showBorder={false} />
-                            Atuação nos Três Grandes Campos Humanos
+                                            Atuação nos Três Grandes Campos Humanos
                           </h4>
 
                           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -2228,8 +2194,7 @@ export default function App() {
                         <div className="pt-8 border-t border-zinc-800/80 space-y-4">
                           <div className="flex items-center justify-between">
                             <h4 className="text-sm font-mono uppercase tracking-widest text-amber-400 flex items-center gap-2 font-bold">
-                              <FlamingSevenStar size={16} showBorder={false} />
-                              A Interpenetração dos Reinos (Codificação de 63 Povos)
+                                                A Interpenetração dos Reinos (Codificação de 63 Povos)
                             </h4>
                             <span className="text-xs font-mono text-stone-400 bg-zinc-900 px-3 py-1 rounded-full border border-zinc-800">
                               9 Povos
@@ -2446,8 +2411,7 @@ export default function App() {
                             <div className="pt-8 border-t border-zinc-800/80 space-y-4">
                               <div className="flex items-center justify-between">
                                 <h4 className="text-sm font-mono uppercase tracking-widest text-amber-400 font-bold flex items-center gap-2">
-                                  <FlamingSevenStar size={16} showBorder={false} />
-                                  Catalogação das Entidades e Chefes de Legião ({kingdomEntities.length})
+                                                        Catalogação das Entidades e Chefes de Legião ({kingdomEntities.length})
                                 </h4>
                                 <button 
                                   onClick={() => {
@@ -3839,8 +3803,7 @@ export default function App() {
                     onClick={() => setIsSubscriptionModalOpen(true)}
                     className="px-8 py-4 bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-600 hover:brightness-110 text-black font-black rounded-2xl text-xs md:text-sm uppercase tracking-wider shadow-xl shadow-amber-500/20 transition-all flex items-center gap-2 cursor-pointer"
                   >
-                    <FlamingSevenStar size={16} showBorder={false} />
-                    Desbloquear Tudo no Plano Anual VIP (R$ 777,00)
+                            Desbloquear Tudo no Plano Anual VIP (R$ 777,00)
                   </button>
                 </div>
               </div>
@@ -3868,8 +3831,7 @@ export default function App() {
                 </p>
                 <p>
                   <span className="inline-flex items-center gap-2 rounded-full border border-red-500/50 bg-red-950/60 px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider text-red-200">
-                    <FlamingSevenStar size={16} showBorder={false} />
-                    Catálogo de Entidades Ancestrais
+                            Catálogo de Entidades Ancestrais
                   </span>
                 </p>
               </div>
