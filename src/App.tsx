@@ -896,13 +896,6 @@ export default function App() {
             Lua
           </button>
 
-          <button
-            id="nav-btn-jogo"
-            onClick={() => setActiveTab("jogo")}
-            className={`relative cursor-pointer bg-transparent px-0 py-1 text-[12px] font-semibold uppercase tracking-[.26em] transition-colors ${activeTab === "jogo" ? "text-white" : "text-stone-300 hover:text-white hover:bg-red-950/40"}`}
-          >
-            Jogo
-          </button>
           <button 
             id="nav-btn-oracle"
             onClick={() => setActiveTab("oracle")}
@@ -3749,10 +3742,6 @@ export default function App() {
           </>
         )}
 
-        {activeTab === "jogo" && (
-          <JogoView />
-        )}
-
         {activeTab === "oracle" && (
           <div id="tab-oracle-reading" className="space-y-8 rounded-2xl border border-red-500/45 p-4 shadow-[0_30px_80px_rgba(0,0,0,.85)] md:p-8" style={{ background: "linear-gradient(165deg, rgba(28,6,4,.94), rgba(10,2,1,.96))" }}>
             <div className="space-y-3 px-4 pt-4 text-center">
@@ -3761,6 +3750,7 @@ export default function App() {
               <div className="mx-auto h-px w-56 bg-gradient-to-r from-transparent via-red-600 to-transparent" />
               <p className="mx-auto max-w-2xl text-base italic text-stone-300">Sete portas na terra: do primeiro sinal à revelação da coroa.</p>
             </div>
+            <JogoView />
             {!planPermissions.canAccessOracle ? (
               <div className="bg-gradient-to-b from-red-950/40 via-zinc-950 to-black border-2 border-amber-500/50 rounded-3xl p-8 md:p-14 text-center space-y-6 flex flex-col items-center justify-center shadow-2xl">
                 <div className="w-20 h-20 rounded-full bg-amber-500/15 border-2 border-amber-500/60 flex items-center justify-center shadow-[0_0_30px_rgba(245,158,11,0.3)]">
