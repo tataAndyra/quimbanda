@@ -38,7 +38,7 @@ export const AntiCopyProtection: React.FC<AntiCopyProtectionProps> = ({
       if (e.clipboardData) {
         e.clipboardData.setData(
           "text/plain",
-          "⚠️ Conteúdo protegido por Direitos Autorais e Tradição Quimbanda Ypykuera. Cópias não são permitidas."
+          "⚠️ Conteúdo protegido por Direitos Autorais e Tradição Quimbanda Ypykuéra. Cópias não são permitidas."
         );
       }
       showWarning("Cópia de texto bloqueada! Todo o conteúdo é protegido.");
@@ -141,7 +141,7 @@ export const AntiCopyProtection: React.FC<AntiCopyProtectionProps> = ({
             key={index}
             className="text-xs font-mono tracking-widest text-amber-300 transform -rotate-12 uppercase whitespace-nowrap"
           >
-            Quimbanda Ypykuera • {userEmail} • ID: {subscriberId}
+            Quimbanda Ypykuéra • {userEmail} • ID: {subscriberId}
           </div>
         ))}
       </div>

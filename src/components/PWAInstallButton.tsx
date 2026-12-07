@@ -28,7 +28,7 @@ export const PWAInstallButton: React.FC = () => {
         id="footer-btn-install-pwa"
         onClick={handleInstallClick}
         className="mt-3 mx-auto px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer transition-all duration-200 inline-flex items-center gap-2 bg-zinc-950 hover:bg-zinc-900 text-amber-300 border border-amber-500/40 hover:border-amber-400 shadow-md"
-        title="Instalar Aplicativo Oficial Quimbanda Ypykuera no Celular (Android/iPhone) ou Programa para Windows/PC"
+        title="Instalar Aplicativo Oficial Quimbanda Ypykuéra no Celular (Android/iPhone) ou Programa para Windows/PC"
       >
         <Smartphone className="w-3.5 h-3.5 text-amber-400" />
         <Monitor className="w-3.5 h-3.5 text-amber-400" />
@@ -50,7 +50,7 @@ export const PWAInstallButton: React.FC = () => {
               <div className="flex items-center gap-3.5">
                 <img
                   src="/pwa-192x192.png"
-                  alt="Quimbanda Ypykuera App"
+                  alt="Quimbanda Ypykuéra App"
                   className="w-14 h-14 rounded-2xl border border-amber-500/50 shadow-lg"
                 />
                 <div>
@@ -58,7 +58,7 @@ export const PWAInstallButton: React.FC = () => {
                     APLICATIVO OFICIAL (WINDOWS · ANDROID · IPHONE)
                   </span>
                   <h3 className="text-xl font-serif font-bold text-stone-100">
-                    Instalar Quimbanda Ypykuera
+                    Instalar Quimbanda Ypykuéra
                   </h3>
                 </div>
               </div>
@@ -112,7 +112,7 @@ export const PWAInstallButton: React.FC = () => {
                     1. Abra o link público do site em uma aba normal do <strong>Chrome</strong> ou <strong>Microsoft Edge</strong>.
                   </p>
                   <p className="leading-relaxed">
-                    2. No canto direito da barra de endereço (ou no menu <strong>⋮</strong>), clique em <strong>"Instalar Quimbanda Ypykuera"</strong>.
+                    2. No canto direito da barra de endereço (ou no menu <strong>⋮</strong>), clique em <strong>"Instalar Quimbanda Ypykuéra"</strong>.
                   </p>
                   <p className="leading-relaxed">
                     3. No Windows, ele cria um atalho na sua <strong>Área de Trabalho</strong> e na Barra de Tarefas e abre como um programa de computador dedicado!

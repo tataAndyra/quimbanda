@@ -600,7 +600,7 @@ export const herbsPart2: Herb[] = [
  reinos: ["Reino das Matas", "Reino das Almas"],
  falanges: ["Falange dos Pretos Velhos Sábios", "Falange dos Caboclos Médicos"],
  entidades: ["Preto Velho Bonifácio", "Vovó Maria Conga", "Caboclinha da Areia"],
- explicacao: "O Poejo se destaca por sua sua forte capacidade de reconexão brônquica deitada moral sob Marte-Ar. Expele carga poluídos de mentes doentias do campo sutil.",
+ explicacao: "O Poejo se destaca por sua sua forte capacidade de reconexão brônquica sob Marte-Ar. Expele a carga poluída de mentes doentias do campo sutil.",
  },
  magiaPositiva: {
  aberturaCaminhos: "Alivia o peso mental e abre caminhos para trabalho e sustento.",

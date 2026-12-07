@@ -280,7 +280,7 @@ export const herbsPart7: Herb[] = [
  reinos: ["Reino das Encruzilhadas", "Reino das Encruzilhadas"],
  falanges: ["Falange dos Exus de Tronqueira", "Falange dos Exus Guerreiros"],
  entidades: ["Exu Porteira", "Exu Quebra Demandas", "Caboclo Tupinambá"],
- explicacao: "O Caraguatá se destaca por sua sua armada de folhas em punhais armed de ganchos sob Marte-Fogo. Age quebrando as demandas rudes com cortes mecânicos no invisível.",
+ explicacao: "O Caraguatá se destaca por sua sua armada de folhas em punhais de ganchos sob Marte-Fogo. Age quebrando as demandas rudes com cortes mecânicos no invisível.",
  },
  magiaPositiva: {
  aberturaCaminhos: "Abre de forma forçada caminhos comerciais de lucros de lojas rurais de terras.",
@@ -520,7 +520,7 @@ export const herbsPart7: Herb[] = [
  reinos: ["Reino das Matas", "Reino da Praia (Kalunga Grande)"],
  falanges: ["Falange das Ondinas", "Falange dos Cosmes e Damiãos"],
  entidades: ["Preto Velho Bonifácio", "Caboclinha da Areia", "Vovó Maria Conga"],
- explicacao: "A Juçara se destaca por sua sua imensa capacidade de doçura e cura do sangue sob a Lua-Água. Traz o axé de mansa fartura e vidas perenes .",
+ explicacao: "A Juçara se destaca por sua sua imensa capacidade de doçura e cura do sangue sob a Lua-Água. Traz o axé de mansa fartura e vidas perenes.",
  },
  magiaPositiva: {
  aberturaCaminhos: "Fortalece a clareza de pensamento, a firmeza da palavra e a abertura de caminhos profissionais e materiais.",

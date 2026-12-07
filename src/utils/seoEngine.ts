@@ -12,7 +12,7 @@ export interface TabSeoMetadata {
 
 export const TAB_SEO_MAP: Record<string, TabSeoMetadata> = {
   book: {
-    title: "Tratado Quimbanda Ypykuera — Oráculo, Grimório & Consultas | Família Ka'auna",
+    title: "Tratado Quimbanda Ypykuéra - Oráculo, Grimório & Consultas | Família Ka'auna",
     description:
       "Grimório e Tratado Sagrado de Quimbanda Ypykuéra (Família Ka'auna). Consultas de Oráculo das 7 Caídas com Tata Quimbanda Andyrá e Rosa Kibolongonyo, 7 Reinos, Pontos Riscados e Ervas.",
     keywords:

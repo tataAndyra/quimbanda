@@ -103,7 +103,7 @@ export function exportConsultationPdf(
 
       doc.setFont('helvetica', 'normal');
       doc.setTextColor(...colors.textMuted);
-      doc.text("Quimbanda Ypykuera (Familia Ka'auna)", pageW - marginX, 14.5, {
+      doc.text("Quimbanda Ypykuéra (Família Ka'auna)", pageW - marginX, 14.5, {
         align: 'right',
       });
 
@@ -139,7 +139,7 @@ export function exportConsultationPdf(
   doc.setFontSize(8.5);
   doc.setTextColor(...colors.goldLight);
   doc.text(
-    "QUIMBANDA YPYKUERA  •  FAMILIA KA'AUNA  •  GABINETE SACERDOTAL TATA ANDYRA",
+    "QUIMBANDA YPYKUÉRA  •  FAMÍLIA KA'AUNA  •  GABINETE SACERDOTAL TATA ANDYRÁ",
     pageW / 2,
     19.5,
     { align: 'center' }
@@ -724,7 +724,7 @@ export function exportConsultationPdf(
     doc.setFontSize(7.5);
     doc.setTextColor(...colors.crimson);
     doc.text(
-      "Tata Quimbanda Andyra  •  Quimbanda Ypykuera (Familia Ka'auna)  •  Ngunzo! Laroye Exu! Mojuba Pombagira!",
+      "Tata Quimbanda Andyrá  •  Quimbanda Ypykuéra (Família Ka'auna)  •  Ngunzo! Laroyê Exu! Mojubá Pombagira!",
       marginX,
       285.5
     );

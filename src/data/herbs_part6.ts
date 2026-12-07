@@ -200,7 +200,7 @@ export const herbsPart6: Herb[] = [
  reinos: ["Reino das Encruzilhadas", "Reino do Cemitério (Kalunga Pequena)"],
  falanges: ["Falange dos Exus de Tronqueira", "Falange dos Exus Guerreiros"],
  entidades: ["Exu Porteira", "Exu Quebra Demandas", "Caboclo Tupinambá"],
- explicacao: "O Pau-Ferro se destaca por sua sua dureza métrica de ferro rígido sob Saturno-Fogo. Age travando as portas sutis contra invasões de cobradores do invisível.",
+ explicacao: "O Pau-Ferro se destaca por sua sua dureza metálica de ferro rígido sob Saturno-Fogo. Age travando as portas sutis contra invasões de cobradores do invisível.",
  },
  magiaPositiva: {
  aberturaCaminhos: "Abre de forma forçada caminhos comerciais de lucros honestos de lojas rurais.",
@@ -440,7 +440,7 @@ export const herbsPart6: Herb[] = [
  reinos: ["Reino das Matas", "Reino da Praia (Kalunga Grande)"],
  falanges: ["Falange das Ondinas", "Falange dos Caboclos Médicos"],
  entidades: ["Caboclo Sete Flechas", "Caboclinha da Areia", "Vovó Maria Conga"],
- explicacao: "O Jambu se destaca por sua sua formidável capacidade de estimulação bucal laringite sob Mercúrio-Água. Seu sabor anestésico treme e purifica corações.",
+ explicacao: "O Jambu se destaca por sua sua formidável capacidade de estimulação bucal e da laringe sob Mercúrio-Água. Seu sabor anestésico treme e purifica corações.",
  },
  magiaPositiva: {
  aberturaCaminhos: "Abre de forma equilibrada caminhos de empregos tirando as invejas no invisível.",

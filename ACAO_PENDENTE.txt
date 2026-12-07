@@ -1,0 +1,1 @@
+PARA CONTINUAR: me diga exatamente UM comando ou ação concreta que eu devo executar agora (ex: "roda o servidor tsx", "abre o navegador", "gera PDF", "muda o texto da 3ª queda", etc). Sem enrolação, só a ação direta que você quer eu faça.

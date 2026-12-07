@@ -593,7 +593,7 @@ export default function App() {
 
   // URL parameter cleanup (No automatic URL bypass without email + key authentication)
   useEffect(() => {
-    document.title = "Tratado Quimbanda Ypykuera — Oráculo & Grimório da Família Ka'auna";
+    document.title = "Tratado Quimbanda Ypykuéra - Oráculo & Grimório da Família Ka'auna";
     try {
       const params = new URLSearchParams(window.location.search);
       const hasParams = Array.from(params.keys()).length > 0;
@@ -700,7 +700,6 @@ export default function App() {
   // Oracle state
     const [oracleQuestion, setOracleQuestion] = useState<string>("");
         const [oracleDist, setOracleDist] = useState<Record<string, { total: number; open: number }>>({});
-  const [hoveredsetHoveredKingdomData] = useState<string | null>(null);
   const [pastReadings, setPastReadings] = useState<PastReading[]>([]);
   
   // Tupi simulator state
@@ -823,7 +822,7 @@ export default function App() {
         <div className="flex items-center gap-5">
           <FlamingSevenStar size={110} />
           <div className="flex flex-col justify-center">
-            <h1 className="text-2xl md:text-3xl font-semibold tracking-wide text-amber-500 font-serif drop-shadow-sm">Quimbanda Ypykuera</h1>
+            <h1 className="text-2xl md:text-3xl font-semibold tracking-wide text-amber-500 font-serif drop-shadow-sm">Quimbanda Ypykuéra</h1>
             <p className="text-sm md:text-base text-stone-300/80 font-serif italic tracking-wide mt-1.5 font-light">
               Família Ka'auna <span className="mx-1.5 text-amber-700/60">—</span> Tradição & Oráculo
             </p>
@@ -2217,7 +2216,7 @@ export default function App() {
 
                         {/* SECTION 9: Entidades Catalogadas do Reino */}
                         {(() => {
-                          const kingdomKey = king.id === 'cruzeiro' ? 'cruzeiros' : king.id;
+                          const kingdomKey = king.id === 'cruzeiro' ? 'cruzeiro' : king.id;
                           const kingdomEntities = ancestralEntities.filter(
                             ent => ent.primaryKingdom === kingdomKey || ent.primaryKingdom === king.id
                           );
@@ -2366,7 +2365,7 @@ export default function App() {
                   </button>
                 </div>
               ) : (
-              <div id="section-21-combinations" className="bg-black border border-amber-500/30 rounded-3xl p-6 sm:p-8 md:p-12 shadow-2xl space-y-8">
+              <div id="section-21-combinations-list" className="bg-black border border-amber-500/30 rounded-3xl p-6 sm:p-8 md:p-12 shadow-2xl space-y-8">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-zinc-800 pb-6">
                   <div>
                     <span className="text-[10px] font-mono tracking-widest text-amber-400 font-bold bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/20 uppercase inline-block mb-2">
@@ -3827,6 +3826,7 @@ export default function App() {
                         lira: "Reino da Lira",
                         almas: "Reino das Almas",
                         cruzeiros: "Reino dos Cruzeiros",
+                        cruzeiro: "Reino dos Cruzeiros",
                         encruzilhada: "Reino das Encruzilhadas",
                         matas: "Reino das Matas",
                         praia: "Kalunga Grande (Praia)",
