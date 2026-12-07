@@ -159,7 +159,7 @@ export function SevenStarFire({ size = 262 }: { size?: number }) {
         style={{
           width: size,
           height: size,
-          filter: "drop-shadow(0 0 16px rgba(255,90,0,.35)) drop-shadow(0 0 44px rgba(193,18,7,.22))",
+          filter: "drop-shadow(0 0 10px rgba(255,90,0,.18)) drop-shadow(0 0 30px rgba(193,18,7,.12))",
         }}
       />
     </div>
