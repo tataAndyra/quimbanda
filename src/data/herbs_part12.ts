@@ -288,7 +288,7 @@ export const herbsPart12: Herb[] = [
     classificacaoEnergia: "Planta Morna",
     elementos: ["Fogo", "Terra"],
     planetaRegente: "Sol",
-    usosEspirituais: "Grandioso e firmeza expansor áurico do buscador, dissolvendo pragas de deprimentes pensamentos frios e imantando o duplo de ondas de ouro puro solar.",
+    usosEspirituais: "Grandioso e firmeza expansor áurico do buscador, dissolvendo pragas de deprimentes pensamentos frios e imantando o corpo com ondas de ouro puro solar.",
     usosMagicos: "O pó de seu marcante rizoma seco serve para purificar portas comerciais e traçar símbolos rituais de atração nos terreiros rústicos.",
     usosMedicinaisTridicionais: "Anti-inflamatório reconhecido internacionalmente pela ciência moderna, antioxidante corporal excelente e protetor hepático nobre.",
     usosAfroBrasileiros: "Pertence por excelência à ralação de Orixás dourados como Oxum e caboclas benzedeiras de farturas reais, trazendo axé límpido e mansas conformidades.",

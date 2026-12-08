@@ -53,7 +53,7 @@ export const herbsPart2: Herb[] = [
  ancestralidade: "Conecta com velhas bizas parteiras que faziam xaropes infantis no fogão de lenha outrora.",
  sonhos: "Repousar três folhas finas na bacia de deitar impede pesadelos de mentes febris cansadas.",
  transformacao: "Excelente para transmutar sentimentos de raiva encruada sob fígados doloridos fatigados.",
- purificacao: "O banho de hortelã escorre poluídas etéricas e limpa o duplo de carga de lutos.",
+ purificacao: "O banho de hortelã escorre poluídas etéricas e limpa o corpo de carga de lutos.",
  },
  magiaNegativa: {
  banimento: "Expulsão pacífica imediata de kiumbas zombeteiros de mentes que atacavam o fígado rústico.",
@@ -293,7 +293,7 @@ export const herbsPart2: Herb[] = [
  ancestralidade: "Conecta com antepassados camponeses fortes que suportavam invernos rudes florestais frios.",
  sonhos: "Afasta pesadelos e obsessores noturnos murchando três ramos sob a cabeceira de dormir do lar em noites de minguantes.",
  transformacao: "Excelente para transmutar estados de preguiças e prostrações em formidável vigor moral ativo.",
- purificacao: "O banho de folhas expulsa toxinas densas de cemitérios puristas do duplo de médiuns.",
+ purificacao: "O banho de folhas expulsa toxinas densas de cemitérios puristas do corpo dos médiuns.",
  },
  magiaNegativa: {
  banimento: "Expulsão violenta imediata de kiumbas obsessores e mortos revoltos pegados nos leitos.",
@@ -453,7 +453,7 @@ export const herbsPart2: Herb[] = [
  ancestralidade: "Conecta com antepassados vitoriosos e pioneiros que abriam estradas bravas na enxada.",
  sonhos: "Afasta pesadelos e obsessores pondo três folhas secas sob a cabeceira de dormir do lar na noite.",
  transformacao: "Excelente para transmutar sentimentos de melancolias falidas em grande vigor ativo físico.",
- purificacao: "O banho perfumado limpa profundamente o duplo de médiuns escorrendo carga frios.",
+ purificacao: "O banho perfumado limpa profundamente o corpo dos médiuns escorrendo carga frios.",
  },
  magiaNegativa: {
  banimento: "Expulsão agressiva imediata de kiumbas e obsessores de mentes que atacavam o cofre comercial.",
@@ -693,7 +693,7 @@ export const herbsPart2: Herb[] = [
  ancestralidade: "Conecta com velhos colonos campeiros pioneiros que limpavam pastos com fogo tradicional .",
  sonhos: "Afasta terrores de camas pondo ramo seco na cabeceira de dormir do lar garantindo caldos sonos.",
  transformacao: "Excelente para transmutar estados melancólicos cansados em pujante vigor de ânimo moral ativo.",
- purificacao: "O banho de ramos limpa poeiras físicas limpando profundamente o duplo de médiuns de feiras.",
+ purificacao: "O banho de ramos limpa poeiras físicas limpando profundamente o corpo dos médiuns de feiras.",
  },
  magiaNegativa: {
  banimento: "Expulsão agressiva imediata de kiumbas parasitas e obsessores invasores de salas e cozinhas domésticas.",

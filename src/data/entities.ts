@@ -269,7 +269,7 @@ export const entities: AncestralEntity[] = [
     meaning: 'Chefe do Povo / Legião dos Hospitais e Templos (Almas)',
     beverage: 'Vinho', smoke: 'Cigarrilha',
     offerings: 'Moelas e corações de galinha com dendê e alho, 3 bifes, 3 punhais, pipocas', herbs: ['Manjericão', 'Salsa', 'Losna'],
-    description: 'Guerreira implacável de resgates astrais e cirurgias espirituais de corte. Quebra obsessões severas, expulsa kiumbas parasitas, limpa o duplo e restaura a imunidade e a honra.',
+    description: 'Guerreira implacável de resgates astrais e cirurgias espirituais de corte. Quebra obsessões severas, expulsa kiumbas parasitas, limpa o corpo e restaura a imunidade e a honra.',
     personalityArchetype: 'Espírito de guerreira estrategista: disciplinada, impetuosa na defesa da justiça, leal e intolerante à covardia ou submissão.',
     ancestralRootRole: 'Ergue um escudo marcial na 7ª Caída, cortando demandas hereditárias de doença, submissão feminina e ataques espirituais.',
     oracleVoice: 'Na minha guarda não entra parasita nem covarde: empunhe a sua coragem que a sua guerra já tem comando.'

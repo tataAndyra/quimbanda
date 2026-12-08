@@ -684,7 +684,7 @@ export const herbsPart1: Herb[] = [
  ancestralidade: "Conecta com mercadores de frotas marítimas medievais que navegavam em buscas de especiarias.",
  sonhos: "Afasta pesadelos e obsessores pondo duas lascas secas sob o colchão de deitar garantindo sono calmo na noite.",
  transformacao: "Excelente para transmutar estados melancólicos falidos em forte vigor moral ativo físico.",
- purificacao: "O banho perfumado escorre carga frios das pernas limpando profundamente o duplo de médiuns.",
+ purificacao: "O banho perfumado escorre carga frios das pernas limpando profundamente o corpo dos médiuns.",
  },
  magiaNegativa: {
  banimento: "Expulsão graciosa e firme de kiumbas viciados em tormentos de bebidas e mentes perdidas de bares.",

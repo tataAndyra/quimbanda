@@ -53,7 +53,7 @@ export const herbsPart3: Herb[] = [
  ancestralidade: "Conecta com antigos camponeses de feiras que lidavam com temperos fortes de terra.",
  sonhos: "Afasta terrores noturnos de perdas pondo três sementes esféricas sob a cabeceira.",
  transformacao: "Excelente para transmutar estados de preguiças e dores morais em vigor ativo de vidas.",
- purificacao: "O banho de folhas escorre os fluidos frios de kiumbas limpando o duplo de médiuns.",
+ purificacao: "O banho de folhas escorre os fluidos frios de kiumbas limpando o corpo dos médiuns.",
  },
  magiaNegativa: {
  banimento: "Expulsão agressiva imediata de kiumbas fixados nas costas de médiuns sugadores de fígados.",
@@ -213,7 +213,7 @@ export const herbsPart3: Herb[] = [
  ancestralidade: "Conecta com antepassados pioneiros livres de terras que lavou fogueiras sob sóis frios.",
  sonhos: "Repousar três sementes na cabeceira de deitar afasta pesadelos e obsessores garantindo sono calmo e iluminado.",
  transformacao: "Excelente para transmutar sentimentos de abandonos em formidável orgulho e vigor.",
- purificacao: "O banho de pétalas douradas limpa o duplo de poeiras psíquicas imantando a coroa.",
+ purificacao: "O banho de pétalas douradas limpa o corpo de poeiras psíquicas imantando a coroa.",
  },
  magiaNegativa: {
  banimento: "Expulsão agressiva imediata de kiumbas parasitas frios que sugavam o calor vital de quartos.",
@@ -293,7 +293,7 @@ export const herbsPart3: Herb[] = [
  ancestralidade: "Conecta com antepassados da roça rural rústicos que sabiam rezar ervas de curas.",
  sonhos: "Afasta pesadelos e obsessores pondo ramo novo seco na bacia de cabeceira de deitar do lar na noite.",
  transformacao: "Excelente para transmutar estados melancólicos cansados em pujante vigor respiratório.",
- purificacao: "O banho de folhas murchas desobstrui o garganta (fala) limpando o duplo de médiuns de feiras.",
+ purificacao: "O banho de folhas murchas desobstrui o garganta (fala) limpando o corpo dos médiuns de feiras.",
  },
  magiaNegativa: {
  banimento: "Expulsão graciosa imediata de kiumbas parasitas frios que sugavam peitos de.",
@@ -347,7 +347,7 @@ export const herbsPart3: Herb[] = [
  seiva: false,
  detalhePartes: "O cerne duro cinza-claro da casca interna (pau-d'arco) concentra lapachol cicatrizante imenso.",
  },
- usosEspirituais: "Grandioso fechamento de corpo sutil, repressão extraordinária de tumorações energéticas do duplo e anulação total de demandas cruzadas criminosas. Atua como um escudo de ferro impenetrável.",
+ usosEspirituais: "Grandioso fechamento de corpo sutil, repressão extraordinária de tumorações energéticas do corpo e anulação total de demandas cruzadas criminosas. Atua como um escudo de ferro impenetrável.",
  usosMagicos: "Cascas secas em tronqueiras fecham as portas contra invasões de mortos revoltos de cemitério, zombeteiros. Banhos rituais de cascas restauram os ossos sutis e pontos de força esburacados de médiuns.",
  usosMedicinaisTridicionais: "Potentíssimo antibiótico antifúngico consagrado, cicatrizante gástrico exímio em úlceras crônicas, tumores gerais, reumatismos articulares de pernas doloridas.",
  usosIndigenas: "Milenarmente cultuada por pajés guaranis que usavam a casca dura para confeccionar arcos fortes e chás curadores de tumores de aldeias.",

@@ -1097,7 +1097,7 @@ const baseHerbs: Herb[] = [
  ancestralidade: "Conecta com antepassados que operavam a doçura curativa em benzimentos de colos.",
  sonhos: "Seringar sachê perfumado garante noites de repouso restaurador e sonhos pacíficos de firmeza.",
  transformacao: "Excelente para transmutar sentimentos de rejeição afetiva em domínio afetivo-próprio robusto sutil.",
- purificacao: "O banho perfumado embeleza e purifica profundamente o campo magnético do duplo.",
+ purificacao: "O banho perfumado embeleza e purifica profundamente o campo magnético do corpo.",
  },
  magiaNegativa: {
  banimento: "Expulsão graciosa de kiumbas viciados in tormentos sexuais e melancolias de abandono.",
@@ -1571,7 +1571,7 @@ const baseHerbs: Herb[] = [
  ancestralidade: "Conecta com antepassados da mata e ribeirões que manufaturavam colônias e cheiros sagrados.",
  sonhos: "Afasta perturbações noturnas pondo um pedaço de raiz cheirosa na fronha de deitar na noite.",
  transformacao: "Excelente para romper sentimentos de rejeição amorosa restaurando a dignidade.",
- purificacao: "O banho perfumado embeleza e purifica globalmente o campo magnético etérico do duplo.",
+ purificacao: "O banho perfumado embeleza e purifica globalmente o campo magnético etérico do corpo.",
  },
  magiaNegativa: {
  banimento: "Expulsão mansa de Almas perdidas e kiumbas focados em vampirismo sexual melancólico humilhador.",

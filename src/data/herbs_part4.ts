@@ -133,7 +133,7 @@ export const herbsPart4: Herb[] = [
  ancestralidade: "Conecta com antepassadas parteiras bondosas que curtiam xaropes em panelas rústicas.",
  sonhos: "Afasta pesadelos e obsessores pondo três sementes na cabeceira de deitar garantindo sono calmo e reparador na noite.",
  transformacao: "Excelente para transmutar sentimentos de perdas doloridas em tranquila conformidade conformável.",
- purificacao: "O banho de cascas mansa limpa o duplo de poeiras psíquicas desobstruindo o garganta (fala).",
+ purificacao: "O banho de cascas mansa limpa o corpo de poeiras psíquicas desobstruindo o garganta (fala).",
  },
  magiaNegativa: {
  banimento: "Expulsão pacífica mansa de Almas perdidas e melancólicas que geravam choros domésticos.",
@@ -188,7 +188,7 @@ export const herbsPart4: Herb[] = [
  detalhePartes: "As grandes folhas verdes moles de formato de corações contêm ricos dotes de piperina e anetol.",
  },
  usosEspirituais: "Grandioso dreno de feitiçarias frias do plexo sob baço-fígado de médiuns, destravamento de rins paralisados energeticamente por medos de perdas e ativação.",
- usosMagicos: "Folhas grandes frescas untadas em azeite doce sobre ventres eliminam dores espirituais. Fazer banhos mornos restaura as forças renais cansadas do duplo do médium.",
+ usosMagicos: "Folhas grandes frescas untadas em azeite doce sobre ventres eliminam dores espirituais. Fazer banhos mornos restaura as forças renais cansadas do corpo do médium.",
  usosMedicinaisTridicionais: "Potentíssimo protetor hepático gástrico consagrado, diurético excelente de rins doloridos, cicatrizante dérmico excepcional de queimaduras frias de peles.",
  usosIndigenas: "Milenarmente cultuada por índios Tupis (Caapeba - 'folha larga ou') em compressas de baços inchados febris.",
  usosAfroBrasileiros: "De elevado fundamento na Umbanda de caridade dedicada a Xangô de leis e Obaluaiê. Erva de cura de fígados fustigados, amacis e banhos mornos sadios.",
@@ -213,7 +213,7 @@ export const herbsPart4: Herb[] = [
  ancestralidade: "Conecta com antepassadas parteiras bondosas que rezavam terços sob chãos secos.",
  sonhos: "Afasta pesadelos e obsessores pondo folha grande sob o colchão de deitar garantindo sonos tranquilos na noite.",
  transformacao: "Excelente para transmutar estados melancólicos cansados em pujante vigor biliar.",
- purificacao: "O banho de folhas murchas desobstrui o garganta (fala) limpando o duplo de médiuns de feiras.",
+ purificacao: "O banho de folhas murchas desobstrui o garganta (fala) limpando o corpo dos médiuns de feiras.",
  },
  magiaNegativa: {
  banimento: "Expulsão graciosa imediata de kiumbas parasitas e obsessores de mentes que atacavam baços.",
@@ -293,7 +293,7 @@ export const herbsPart4: Herb[] = [
  ancestralidade: "Conecta com velhos colonos de roças que suportavam de chãos secos rochosos.",
  sonhos: "Afasta terrores noturnos de cabeceiras pondo folhas ásperas sobre a fronha do leito na noite.",
  transformacao: "Excelente para transmutar estados de dores e abatimentos em formidável vigor moral ativo.",
- purificacao: "O banho de folhas murchas desobstrui o garganta (fala) limpando o duplo de médiuns de feiras.",
+ purificacao: "O banho de folhas murchas desobstrui o garganta (fala) limpando o corpo dos médiuns de feiras.",
  },
  magiaNegativa: {
  banimento: "Expulsão agressiva imediata de kiumbas parasitas frios que sugavam pernas e juntas.",
@@ -373,7 +373,7 @@ export const herbsPart4: Herb[] = [
  ancestralidade: "Conecta com velhos colonos campeiros pioneiros que abriam estradas bravas na enxada.",
  sonhos: "Afasta pesadelos e obsessores pondo três frutas verdes na cabeceira de deitar garantindo sono calmo na noite.",
  transformacao: "Excelente para transmutar estados de preguiças e prostrações em formidável vigor moral.",
- purificacao: "O banho de cascas expulsa carga de cemitérios e fluidos de lutos do duplo de médiuns.",
+ purificacao: "O banho de cascas expulsa carga de cemitérios e fluidos de lutos do corpo dos médiuns.",
  },
  magiaNegativa: {
  banimento: "Expulsão violenta imediata de kiumbas parasitas e obsessores de mentes que atacavam o cofre.",
@@ -533,7 +533,7 @@ export const herbsPart4: Herb[] = [
  ancestralidade: "Conecta com velhas médicas da Amazônia que sabiam rezar ervas de curas.",
  sonhos: "Afasta terrores noturnos de cabeceiras pondo caroço de uxi sob a fronha do leito na noite.",
  transformacao: "Excelente para transmutar estados de dores e abatimentos uterinos em vigor moral de vidas.",
- purificacao: "O banho de cascas expulsa carga de estômagos e fluidos de lutos do duplo de médiuns.",
+ purificacao: "O banho de cascas expulsa carga de estômagos e fluidos de lutos do corpo dos médiuns.",
  },
  magiaNegativa: {
  banimento: "Expulsão de kiumbas parasitas melancólicos perdidos que geravam dores uterinas domésticas.",
@@ -613,7 +613,7 @@ export const herbsPart4: Herb[] = [
  ancestralidade: "Conecta com velhos colonos campeiros pioneiros que abriam pastos na enxada sob climas secos.",
  sonhos: "Afasta terrores de cabeceiras pondo ramo novo seco na bacia de cabeceira de deitar do lar na noite.",
  transformacao: "Excelente para transmutar estados de preguiças e prostrações em formidável vigor moral.",
- purificacao: "O banho de caules expulsa carga de estômagos e fluidos de lutos do duplo de médiuns.",
+ purificacao: "O banho de caules expulsa carga de estômagos e fluidos de lutos do corpo dos médiuns.",
  },
  magiaNegativa: {
  banimento: "Expulsão agressiva imediata de kiumbas parasitas e obsessores de mentes que atacavam o cofre.",

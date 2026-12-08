@@ -268,7 +268,7 @@ export const herbsPart9: Herb[] = [
     elementos: ["Fogo", "Terra"],
     planetaRegente: "Marte",
     usosEspirituais: "Grandioso quebrador de demandas cruzadas pesadas, invejas cruas de concorrentes e maldades direcionadas.",
-    usosMagicos: "Banho de descarrego das folhas roxas fatiadas na minguante à noite purifica o duplo de médiuns caídos.",
+    usosMagicos: "Banho de descarrego das folhas roxas fatiadas na minguante à noite purifica o corpo dos médiuns caídos.",
     usosMedicinaisTridicionais: "Purgativo violento proibido de uso farmacológico interno seguro, seiva cáustica.",
     usosAfroBrasileiros: "Erva clássica de sacudimento sob o fundamento de Exu de Tronqueira e Ogum de lei, quebrando magias.",
     associacoes: {
