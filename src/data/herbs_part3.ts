@@ -348,7 +348,7 @@ export const herbsPart3: Herb[] = [
  detalhePartes: "O cerne duro cinza-claro da casca interna (pau-d'arco) concentra lapachol cicatrizante imenso.",
  },
  usosEspirituais: "Grandioso fechamento de corpo sutil, repressão extraordinária de tumorações energéticas do duplo e anulação total de demandas cruzadas criminosas. Atua como um escudo de ferro impenetrável.",
- usosMagicos: "Cascas secas em tronqueiras fecham as portas contra invasões e demônios de cemitérios zombeteiros. Banhos rituais de cascas restauram os ossos sutis e pontos de força esburacados de médiuns.",
+ usosMagicos: "Cascas secas em tronqueiras fecham as portas contra invasões de mortos revoltos de cemitério, zombeteiros. Banhos rituais de cascas restauram os ossos sutis e pontos de força esburacados de médiuns.",
  usosMedicinaisTridicionais: "Potentíssimo antibiótico antifúngico consagrado, cicatrizante gástrico exímio em úlceras crônicas, tumores gerais, reumatismos articulares de pernas doloridas.",
  usosIndigenas: "Milenarmente cultuada por pajés guaranis que usavam a casca dura para confeccionar arcos fortes e chás curadores de tumores de aldeias.",
  usosAfroBrasileiros: "De supremo fundamento em terreiros de nação consagrado a Xangô de leis e Ogum de caminhos. Representa a justiça justa, firmeza absoluta do tronco e couraça protetora contra males.",

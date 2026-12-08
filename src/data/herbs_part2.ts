@@ -136,7 +136,7 @@ export const herbsPart2: Herb[] = [
  purificacao: "O banho de sementes morno limpa carga nervosos escorrendo toda rigidez muscular de costas.",
  },
  magiaNegativa: {
- banimento: "Expulsão mansa de espíritos sofredores melancólicos nos cantos frios de salas domésticas.",
+ banimento: "Expulsão mansa de Almas perdidas e melancólicas nos cantos frios de salas domésticas.",
  banhos: "Totalmente liberado banho morno da cabeça inteira (coroa) para acerto de mentes tensas.",
  defumacoes: "Defumação das sementes secas com mirra chamando carinho e harmonia profunda de salas.",
  amuletos: "Saco branco de algodão com sementes levado no sutiã ou bolso frontal tranquilizando mentes.",
@@ -296,7 +296,7 @@ export const herbsPart2: Herb[] = [
  purificacao: "O banho de folhas expulsa toxinas densas de cemitérios puristas do duplo de médiuns.",
  },
  magiaNegativa: {
- banimento: "Expulsão violenta imediata de kiumbas obsessores e cobradores extracorpóreos de leitos.",
+ banimento: "Expulsão violenta imediata de kiumbas obsessores e mortos revoltos pegados nos leitos.",
  banhos: "Estritamente proibido corporais na cabeça quente. Tomar do pescoço para baixo em minguantes.",
  defumacoes: "Defumação ácida de cascas rústicas de pinho de carvão com folhas de losna para expurgos do lar.",
  amuletos: "Ramo seco guardado no bolso interno esquerdo blindando de calúnias sociais no emprego.",
@@ -376,7 +376,7 @@ export const herbsPart2: Herb[] = [
  purificacao: "Totalmente permitida lavagem de cabeça inteira (coroa) para deitar carga pesados ruins.",
  },
  magiaNegativa: {
- banimento: "Expulsão de kiumbas melancólicos errantes que geravam choros noturnos domésticos.",
+ banimento: "Expulsão de kiumbas melancólicos perdidos que geravam choros noturnos domésticos.",
  banhos: "Lavar as folhas em infusão morna fria permitida deitando o banho de preferência de manhã.",
  defumacoes: "Defumação das folhas secas com mirra pura atraindo corrente espiritual de falange astral pacíficos.",
  amuletos: "Folha madura desidratada guardada dentro do bolso interno blindando de males e fofocas.",
@@ -536,7 +536,7 @@ export const herbsPart2: Herb[] = [
  purificacao: "Totalmente recomendada lavagem de cabeça inteira (coroa) para limpar carga e tristezas.",
  },
  magiaNegativa: {
- banimento: "Expulsão pacífica mansa de espíritos errantes melancólicos que geravam choros noturnos domésticos.",
+ banimento: "Expulsão pacífica mansa de Almas perdidas e melancólicas que geravam choros noturnos domésticos.",
  banhos: "Lavar as folhas em infusão morna fria permitida deitando o banho da cabeça aos pés em repouso.",
  defumacoes: "Defumação das folhas secas com sândalo branco atraindo corrente espiritual de deuses pacíficos de firmeza.",
  amuletos: "Folhas secas em saquinho branco levado na carteira garantindo calmaria de ênfases físicas.",
@@ -776,7 +776,7 @@ export const herbsPart2: Herb[] = [
  purificacao: "Totalmente recomendada lavagem de cabeça inteira (coroa) para limpar carga e dores de lutos antigos.",
  },
  magiaNegativa: {
- banimento: "Expulsão pacífica imediata de kiumbas melancólicos errantes que geravam dores laringites domésticas.",
+ banimento: "Expulsão pacífica imediata de kiumbas melancólicos perdidos que geravam dores laringites domésticas.",
  banhos: "Permitido banho da cabeça inteira (coroa) em águas mornas filtradas limpas preparadas frescas.",
  defumacoes: "Defumação suave de flores secas com mirra pura atraindo corrente espiritual celestas de curas do lar.",
  amuletos: "Flores secas em saquinho de pano lilás levado no pescoço para proteção dócil de falas limpas.",

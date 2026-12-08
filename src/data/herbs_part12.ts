@@ -562,7 +562,7 @@ export const herbsPart12: Herb[] = [
     elementos: ["Terra", "Ar"],
     planetaRegente: "Saturno",
     usosEspirituais: "Concede grande firmeza íntima e blindagem do pavilhão etérico contra medos de abandono existencial ou desvios de trajetórias de vida na terra.",
-    usosMagicos: "Os frutos verdes secos em brasa geram fumaça telúrica rústica de proteção que barra a aproximação de obsessores errantes de estradas escuras.",
+    usosMagicos: "Os frutos verdes secos em brasa geram fumaça telúrica rústica de proteção que barra a aproximação de obsessores perdidos de estradas escuras.",
     usosMedicinaisTridicionais: "O polvilho extraído de seus frutos verdes é amplamente utilizado por diabéticos rurais para auxiliar no controle da glicemia orgânica.",
     usosAfroBrasileiros: "Planta do mato selvagem, de íntima sintonização com Caboclos de Couro e Exus das Matas pela sua energia indomada, rústica e vigilante.",
     associacoes: {

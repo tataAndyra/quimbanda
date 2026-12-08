@@ -136,7 +136,7 @@ export const herbsPart6: Herb[] = [
  purificacao: "O banho de cascas expulsa carga de estômagos e fluidos de lutos do duplo de médiuns.",
  },
  magiaNegativa: {
- banimento: "Expulsão pacífica mansa de espíritos errantes melancólicos que geravam choros domésticos.",
+ banimento: "Expulsão pacífica mansa de Almas perdidas e melancólicas que geravam choros domésticos.",
  banhos: "Permitido banho da cabeça aos pés em águas mornas preparadas com cascas doces resinadas d'ouro.",
  defumacoes: "Defumação da resina balsâmica em carvão chamando carinho e harmonia de salas do lar.",
  amuletos: "Lasca de casca de cabreúva guardada no bolso esquerdo garantindo proteções de vias e.",
@@ -200,7 +200,7 @@ export const herbsPart6: Herb[] = [
  reinos: ["Reino das Encruzilhadas", "Reino do Cemitério (Kalunga Pequena)"],
  falanges: ["Falange dos Exus de Tronqueira", "Falange dos Exus Guerreiros"],
  entidades: ["Exu Porteira", "Exu Quebra Demandas", "Caboclo Tupinambá"],
- explicacao: "O Pau-Ferro se destaca por sua sua dureza metálica de ferro rígido sob Saturno-Fogo. Age travando as portas sutis contra invasões de cobradores do invisível.",
+ explicacao: "O Pau-Ferro se destaca por sua sua dureza metálica de ferro rígido sob Saturno-Fogo. Age travando as portas sutis contra invasões de mortos revoltos e obsessores.",
  },
  magiaPositiva: {
  aberturaCaminhos: "Abre de forma forçada caminhos comerciais de lucros honestos de lojas rurais.",
@@ -668,7 +668,7 @@ export const herbsPart6: Herb[] = [
  detalhePartes: "As folhas lanceoladas enrugadas ásperas e brotos (olhos de araçá) contêm altos teores de taninos.",
  },
  usosEspirituais: "Grandioso reconstrutor de fígados e estômagos cansados de fiascos no invisível, destravamento de rins fustigados por medos de perdas e ativação de curas.",
- usosMagicos: "Frutos verdes esféricos em sacos vermelhos em tronqueiras fecham as portas contra invasões de cobradores do invisível. Banhos rituais desobstruem fígados espirituais.",
+ usosMagicos: "Frutos verdes esféricos em sacos vermelhos em tronqueiras fecham as portas contra invasões de mortos revoltos e obsessores. Banhos rituais desobstruem fígados espirituais.",
  usosMedicinaisTridicionais: "Potentíssimo adstringente contra diarreias severas infantis e adultas (olho de araçá), tônico bucal cicatrizante exímio, diurético urinário excelente.",
  usosIndigenas: "Milenarmente cultuada por pajés Tupi-Guaranis (Araçá - 'planta que faz salivar ou suar') que usavam os brotos contra diarreias graves em aldeias tradicionais.",
  usosAfroBrasileiros: "De elevado fundamento na Umbanda de caridade dedicada a Oxóssi, Nanã e Pretos Velhos. Erva morna de banhos, lavagens de contas de contas de contas de velhos sagrados.",

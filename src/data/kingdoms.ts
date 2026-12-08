@@ -956,7 +956,7 @@ export const kingdoms: KingdomData[] = [
     domains: {
       love: "Almas costuma colocar o passado dentro da leitura: ex-relacionamentos, lembranças, saudade, culpa e experiências familiares herdadas condicionando as atitudes do presente. Pergunta-se: estou amando pelo presente ou repetindo mágoas antigas?",
       financial: "Heranças, dívidas do passado sendo cobradas, negócios familiares, intuição orientando decisões práticas ou necessidade de quebrar crenças de escassez herdadas.",
-      spiritual: "Culto aos ancestrais venerados, desobsessão, encaminhamento de espíritos sofredores e firmeza da linha de frente de curadores e rezadeiras."
+      spiritual: "Culto aos ancestrais venerados, desobsessão, encaminhamento de Almas perdidas e firmeza da linha de frente de curadores e rezadeiras."
     },
     cowrieNumber: 5,
     cowrieSignificance: "5 Búzios Abertos — A continuidade dos mortos, a memória e a herança. Responde o Senhor das Almas revelando o que do passado continua presente e as alianças espirituais ativas.",
@@ -1005,7 +1005,7 @@ export const kingdoms: KingdomData[] = [
         items: [
           { key: "Positivo", value: "Amparo direto das falanges de cura espiritual (Povo dos Hospitais e das Almas), diagnóstico certeiro de problema antigo e fortalecimento da paz mental." },
           { key: "Negativo", value: "Sofrimento psicossomático, angústia no peito, insônia noturna, choro sem causa aparente, absorção de dores alheias (mediunidade esponja) ou influência de espírito obsessor." },
-          { key: "Cara", value: "Mediunidade cobrando educação e doutrina: espíritos sofredores ou parentes falecidos encostados no campo áurico buscando luz ou socorro." },
+          { key: "Cara", value: "Mediunidade cobrando educação e doutrina: Almas perdidas ou parentes falecidos apegados ao campo, pedindo socorro e caminho de volta." },
           { key: "Coroa", value: "Atenção a doenças hereditárias/genéticas da família, sistema nervoso, depressão pós-luto e desgaste emocional prolongado." },
           { key: "Conselho", value: "Separe o que é dor sua do que é carga espiritual alheia; faça defumação de benjoim/mirra e banhos de alívio na força das Almas." },
         ]
@@ -1283,7 +1283,7 @@ export const kingdoms: KingdomData[] = [
       { name: "Povo/Legião do Oriente", rulers: "Exu Pagão e Pombagira do Oriente", description: "Falange dos ciganos de esquerda. Trabalham com encantos comerciais, visão do futuro, trapaças, lucros e atração de riquezas voláteis." },
       { name: "Povo/Legião do Ouro", rulers: "Exu Chama Dinheiro e Pombagira Chama Dinheiro", description: "Especialistas na atração e circulação de dinheiro. Trabalham para alavancar comércios e trazer luxo, joias e influência financeira." },
       { name: "Povo/Legião das Praças", rulers: "Exu Veludo e Pombagira Sete Saias", description: "Atuam nos centros de reunião urbana. Especialistas em criar boatos, espalhar fascínio, atrair público e manipular a fama." },
-      { name: "Povo/Legião do Comércio", rulers: "Exu Cigano / Exu Chama Dinheiro e Pombagira Cigana das Sete Saias", description: "Protetores e cobradores dos comerciantes. Quebram a concorrência, abrem vendas e firmam o fluxo de clientes e mercadorias." },
+      { name: "Povo/Legião do Comércio", rulers: "Exu Cigano / Exu Chama Dinheiro e Pombagira Cigana das Sete Saias", description: "Protetores dos comerciantes, que fazem cada devedor honrar o seu acordo. Quebram a concorrência, abrem vendas e firmam o fluxo de clientes e mercadorias." },
     ],
     peoples63: [
       "Infernos", "Cabarés", "Lira", "Ciganos",

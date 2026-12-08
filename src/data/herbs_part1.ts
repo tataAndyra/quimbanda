@@ -57,7 +57,7 @@ export const herbsPart1: Herb[] = [
  magiaNegativa: {
  banimento: "Expulsão violenta imediata de kiumbas zombeteiros e espíritos sugadores de fluidos do leito.",
  banhos: "Não jogar na cabeça. Tomar do pescoço para baixo em minguantes às terças ou sextas.",
- defumacoes: "Queima foliar com palha de alho para asfixiar e expulsar entidades errantes do lar.",
+ defumacoes: "Queima foliar com palha de alho para asfixiar e expulsar Almas perdidas do lar.",
  amuletos: "Ramo de arruda benta envolto em pano vermelho de algodão usado junto ao peito.",
  pos: "Pó das folhas secas moídas soprado nas soleiras para dispersar curiosos invasores ruins.",
  oleos: "Óleo essencial para untar velas negras de banimento de demandas rudes direcionadas.",
@@ -73,7 +73,7 @@ export const herbsPart1: Herb[] = [
  riscoParaGestantes: "Uso interno extremamente proibido sob severo risco de hemorragias e morte uterina.",
  },
  simbolismo: {
- mitos: "Na antiga Roma, acreditava-se que a arruda protegia contra o olhar hipnótico das basílicas e demônios.",
+ mitos: "Na antiga Roma, acreditava-se que a arruda protegia contra maus-olhados e espíritos obsessores.",
  lendas: "Diz a lenda popular que a arruda murcha quando alguém invejoso de energia ácida olha para ela.",
  folclore: "O saber popular afirma que plantar arruda na entrada protege permanentemente os moradores.",
  curiosidades: "Os pintores da Renascença, como Michelangelo, comiam folhas de arruda para aguçar a visão artística.",
@@ -134,7 +134,7 @@ export const herbsPart1: Herb[] = [
  purificacao: "O banho de manjericão é um dos poucos permitidos na cabeça (coroa) para limpar carga mentais.",
  },
  magiaNegativa: {
- banimento: "Expulsão pacífica de espíritos errantes sofredores que se alimentam de lamentos domésticos.",
+ banimento: "Expulsão pacífica de Almas perdidas que se alimentam de lamentos domésticos.",
  banhos: "Totalmente liberado lavar a cabeça inteira com manjericão em banhos mornos de repouso.",
  defumacoes: "Defumação das folhas secas com sândalo para limpar e consagrar templos ou residências novas.",
  amuletos: "Folha guardada na carteira atrai sorte financeira e impede gastos desordenados estressantes.",
@@ -232,7 +232,7 @@ export const herbsPart1: Herb[] = [
  },
  simbolismo: {
  mitos: "Na tradição antiga celta, acreditava-se que as fadas se banhavam em lagos cheios de lavandas selvagens.",
- lendas: "Diz a lenda que borrifar lavanda nas portas impede a entrada de espíritos malignos ou intrusivos rústicos.",
+ lendas: "Diz a lenda que borrifar lavanda nas portas impede a entrada de mortos revoltos e obsessores intrusos.",
  folclore: "O costume tradicional diz que colocar lavanda sob as roupas garante fidelidade conjugal definitiva.",
  curiosidades: "Seu nome deriva do latim 'lavare', referenciando o hábito romano de perfumar as águas de banhos públicos.",
  referenciasHistoricas: "Documentada na farmacopeia medieval de Santa Hildegarda von Bingen como calmante das perturbações oculares.",
@@ -452,7 +452,7 @@ export const herbsPart1: Herb[] = [
  magiaNegativa: {
  banimento: "Expulsão graciosa e sublime de kiumbas melancólicos e obsessores que geravam choros noturnos domésticos.",
  banhos: "Permitido banho da cabeça aos pés em águas mornas filtradas preparadas com pétalas macias.",
- defumacoes: "Defumação das pétalas secas com mirra pura para acalmar espíritos errantes sofredores em salas do lar.",
+ defumacoes: "Defumação das pétalas secas com mirra pura para acalmar Almas perdidas em salas do lar.",
  amuletos: "Pétalas secas em saquinho de pano branco de algodão carregadas no bolso para calmaria de ênfases físicas.",
  pos: "Pó das pétalas queimadas com sândalo soprado ao nascer do sol chamando ventos astral de paz.",
  oleos: "Óleo sutil de rosas para massagear o peito e campo vital acalmando palpitações nervosas de pânico.",

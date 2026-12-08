@@ -394,7 +394,7 @@ export const herbsPart8: Herb[] = [
     classificacaoEnergia: "Planta Fria",
     elementos: ["Lua", "Terra"],
     planetaRegente: "Saturno",
-    usosEspirituais: "Planta única com a capacidade de esfriar ódios brutais instantaneamente e camuflar a presença do médium de cobradores.",
+    usosEspirituais: "Planta única com a capacidade de esfriar ódios brutais instantaneamente e camuflar a presença do médium contra mortos revoltos e obsessores.",
     usosMagicos: "Uso sob camas ou em sapatos para camuflar vibrações áuricas contra ataques de invejas de concorrências ruins.",
     usosMedicinaisTridicionais: "Anestésico local brando de dentes sob rezas e compressas anti-inflamatórias rústicas.",
     usosAfroBrasileiros: "Excelente companheira de rituais sob a guarda de Pretos Velhos e Exus de camuflagens de estradas.",

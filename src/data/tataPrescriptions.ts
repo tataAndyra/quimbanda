@@ -285,7 +285,7 @@ export const TATA_KINGDOM_DETAILS: Record<
     ],
     diaSemana: 'Segunda-feira (Lua / Îasy — Dia Consagrado ao Reino das Almas e aos Bakulu) e Sábado (Saturno — Memória Ancestral)',
     luaPositiva: 'Lua Crescente (Jasy Kakuaa) ou Lua Cheia (Jasy Guasu): conexão com os antepassados (Bakulu), intuição, cura emocional e sabedoria',
-    luaNegativa: 'Lua Minguante (Jasy Kañy): desligamento de cobrança ancestral, encaminhamento de espíritos sofredores e quebra de maldição familiar',
+    luaNegativa: 'Lua Minguante (Jasy Kañy): desligamento de cobrança ancestral, encaminhamento de Almas perdidas e quebra de maldição familiar',
     sacrificioExu: 'Menga de confirmação (Exu das Almas): 1 Galo carijó ou galo preto consagrado na Lomba.',
     sacrificioPombagira: 'Menga de confirmação (Pombagira das Almas): 1 Franga carijó ou preta.',
     sacrificioCortePesado: 'Menga de corte na Lomba (−): 1 Pombo escuro ou galo carijó para romper pacto de sofrimento hereditário e cobrança de morto.',

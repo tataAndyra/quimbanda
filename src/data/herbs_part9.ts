@@ -165,7 +165,7 @@ export const herbsPart9: Herb[] = [
     usosEspirituais: "Grandioso dreno de ansiedades e angústias secas provocadas pela falta de recursos materiais na seca sertaneja.",
     usosMagicos: "As cascas cozidas em banhos rústicos à noite aliviam o peso das colunas tensas de operários calejados.",
     usosMedicinaisTridicionais: "Potente calmante natural, antitussígeno excelente contra tosses brônquicas crônicas e indutor do sono.",
-    usosAfroBrasileiros: "Doce fundamento sob o comando dos Caboclos da Jurema e mestres do Catimbó, acalmando espíritos errantes.",
+    usosAfroBrasileiros: "Doce fundamento sob o comando dos Caboclos da Jurema e mestres do Catimbó, acalmando Almas perdidas.",
     associacoes: {
       reinos: ["Reino das Matas"],
     }

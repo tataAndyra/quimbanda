@@ -465,7 +465,7 @@ Na verdadeira Quimbanda Ypykuéra da Família Ka'auna:
       },
       {
         title: "4. O Último Tabu: O Que Acontece com o Quimbandeiro e com o Aliado de Exu Após a Morte?",
-        content: `O último e mais covarde tabu espalhado pelos inimigos da nossa fé é a lenda de que "quem faz aliança com Exu e Pombagira em vida se tornará escravo deles no umbral após a morte". Essa mentira revela apenas a mente escravocrata de quem a inventou.
+        content: `O último e mais covarde tabu espalhado pelos inimigos da nossa fé é a lenda de que "quem faz aliança com Exu e Pombagira em vida se tornará escravo deles para sempre depois da morte". Essa mentira revela apenas a mente escravocrata de quem a inventou.
 
 Na Quimbanda Ypykuéra da Família Ka'auna, a relação com Exu e Pombagira não é um contrato de servidão com demônios, mas um PACTO DE SANGUE, RESPEITO E FAMÍLIA COM OS NOSSOS PRÓPRIOS ANCESTRAIS. 
 

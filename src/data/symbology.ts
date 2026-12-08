@@ -479,7 +479,7 @@ export const symbologyTreatiseSections: SymbologyTreatiseSection[] = [
         term: "Selo de Batente & Porteira",
         origin: "Guarda de Território",
         definition:
-          "Marcação gráfica oculta ou visível nas portas, janelas e cantos do imóvel para impedir a entrada de inveja, cobradores e miasmas."
+          "Marcação gráfica oculta ou visível nas portas, janelas e cantos do imóvel para impedir a entrada de inveja, mortos revoltos e miasmas."
       }
     ]
   }

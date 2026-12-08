@@ -136,7 +136,7 @@ export const herbsPart4: Herb[] = [
  purificacao: "O banho de cascas mansa limpa o duplo de poeiras psíquicas desobstruindo o garganta (fala).",
  },
  magiaNegativa: {
- banimento: "Expulsão pacífica mansa de espíritos errantes melancólicos que geravam choros domésticos.",
+ banimento: "Expulsão pacífica mansa de Almas perdidas e melancólicas que geravam choros domésticos.",
  banhos: "Permitido banho da cabeça aos pés em águas mornas preparadas com cascas doces resinadas d'ouro.",
  defumacoes: "Defumação das cascas secas com mirra chamando carinho e harmonia de salas do lar tradicional.",
  amuletos: "Semente alada seca guardada na carteira garantindo moedas fartas no mês calmo.",
@@ -536,7 +536,7 @@ export const herbsPart4: Herb[] = [
  purificacao: "O banho de cascas expulsa carga de estômagos e fluidos de lutos do duplo de médiuns.",
  },
  magiaNegativa: {
- banimento: "Expulsão de kiumbas parasitas melancólicos errantes que geravam dores uterinas domésticas.",
+ banimento: "Expulsão de kiumbas parasitas melancólicos perdidos que geravam dores uterinas domésticas.",
  banhos: "Não usar na cabeça quente. Tomar do pescoço para baixo em segundas de minguantes de tarde frias.",
  defumacoes: "Defumação de cascas secas com louro para expurgo de calúnias e fiascos residenciais.",
  amuletos: "Lasca de uxi guardada no bolso esquerdo blindando o corpo físico no emprego comercial.",

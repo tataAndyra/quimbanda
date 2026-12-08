@@ -645,7 +645,7 @@ export const herbsPart10: Herb[] = [
     classificacaoEnergia: "Planta Quente",
     elementos: ["Fogo", "Terra"],
     planetaRegente: "Saturno",
-    usosEspirituais: "O guardião absoluto dos sete portões do sutil, de imenso poder de repelir cobradores no invisível.",
+    usosEspirituais: "O guardião absoluto dos sete portões do sutil, de imenso poder de repelir mortos revoltos e obsessores no invisível.",
     usosMagicos: "Sete folhas secas em saquinhos brancos de algodão (patuás) na carteira de deitar garantem moedas salvas.",
     usosMedicinaisTridicionais: "Compressas das folhas cozidas contra inflamações graves cutâneas locais tradicionais.",
     usosAfroBrasileiros: "Indispensável sob comando de Exu Porteira das Sete Chaves nos muros protetores rurais, repelindo fiascos.",

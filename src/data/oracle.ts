@@ -660,7 +660,7 @@ const KINGDOM_MACUMBA_BASE: Record<
     crossingTouchPositive:
       'Elevar o copo de água limpa e o vinho saudando a memória dos antepassados (Bakulu / Ypykuéra) antes de firmar no chão da Lomba, pedindo direção, intuição e bênção de sangue.',
     crossingTouchNegative:
-      'Separar na mesa o que é luz e água de encaminhamento para as almas errantes do que é firmeza de guarda para o Exu e a Pombagira das Almas, desatando o vivo da dor do morto.',
+      'Separar na mesa o que é luz e água de encaminhamento para as Almas perdidas do que é firmeza de guarda para o Exu e a Pombagira das Almas, desatando o vivo da dor do morto.',
     defaultHerbsPositive: ['Alfazema', 'Alecrim', 'Rosa Branca', 'Manjericão-Roxo'],
     defaultHerbsNegative: ['Arruda', 'Losna', 'Guiné', 'Pinhão-Roxo']
   },

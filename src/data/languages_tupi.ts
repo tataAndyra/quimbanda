@@ -710,7 +710,7 @@ export const tupiWords: DictionaryEntry[] = [
     originLanguage: "Tupi Antigo",
     literalMeaning: "Aquele que reza muito, canoro de canto místico feto.",
     culturalMeaning: "Ave de plumagem simples cujo pio melodioso sela o início de colheitas florestais de sementes.",
-    spiritualMeaning: "A curimba suave, o sopro divino de oração cantada que afasta demônios íntimos de solidão.",
+    spiritualMeaning: "A curimba suave, o sopro divino de oração cantada que afasta obsessores íntimos e a solidão.",
     historicalContext: "Adotado de linhagem nativa por cronistas de dicionarização desde o séc. XVII.",
     examplesOfUse: ["Sabîá porang oñe'ẽ kûarasy tupa to moandîerã. (O doce sabiá canta trazendo a luz do dia sobre nós.)"],
     wordEvolution: "Intacto na ornitologia nacional, eternizado em poemas pátrios românticos.",

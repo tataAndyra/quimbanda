@@ -301,7 +301,7 @@ export function buildHerb(input: HerbInput): Herb {
   };
 
   const defaultMagiaNegativa: HerbMagiaNegativa = {
-    banimento: `Expulsão direta de kiumbas, espíritos errantes e parasitas astrais alojados no ambiente ou na aura.`,
+    banimento: `Expulsão direta de kiumbas, Almas perdidas e parasitas astrais alojados no ambiente ou na aura.`,
     banhos:
       energia === "Planta Quente"
         ? `Banho ritual tomado estritamente do pescoço para baixo para corte de cargas densas e descarrego.`

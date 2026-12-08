@@ -202,7 +202,7 @@ const baseHerbs: Herb[] = [
  seiva: false,
  detalhePartes: "O caule lignificado (cipó) é a principal parte macerada para banhos de defesa e curtida em cachaça antiga. As folhas são ricas em óleos ácidos aromáticos e voláteis.",
  },
- usosEspirituais: "Planta de imenso poder de banimento de kiumbas e espíritos cobradores de alta periculosidade. O Cipó-mil-homens tem a propriedade vibratória de ligar a terra ao plano invisível, atuando como um condutor magnético de descargas terrestres que puxa as correntes paradas pós-ataques para dentro das profundezas frias do solo.",
+ usosEspirituais: "Planta de imenso poder de banimento de kiumbas, mortos revoltos e obsessores de alta periculosidade. O Cipó-mil-homens tem a propriedade vibratória de ligar a terra ao plano invisível, atuando como um condutor magnético de descargas terrestres que puxa as correntes paradas pós-ataques para dentro das profundezas frias do solo.",
  usosMagicos: "Indispensável na confecção de pós de proteção usados para espalhar ao redor de terreiros durante rituais pesados. Seu banho de descarrego das pernas elimina larvas de inveja crônica acumuladas por andar em locais nocivos como hospitais ou prisões.",
  usosMedicinaisTridicionais: "Uso popular atribuído à planta, sem fonte específica no acervo; não usar como orientação de tratamento.",
  usosIndigenas: "Utilizado há séculos por tribos tupi-guaranis para estancar febres florestais prolongadas, febre amarela nativa e dores articulares crônicas degenerativas provocadas pela humidade excessiva das matas fechadas.",
@@ -389,7 +389,7 @@ const baseHerbs: Herb[] = [
  purificacao: "O banho de espada limpa com maestria resíduos grosseiros e carga de cemitério adquiridos por descuido.",
  },
  magiaNegativa: {
- banimento: "Expulsão agressiva e imediata de kiumbas, zombeteiros e obsessores cobradores de alta periculosidade de quintais.",
+ banimento: "Expulsão agressiva e imediata de kiumbas, zombeteiros, mortos revoltos e obsessores de alta periculosidade de quintais.",
  banhos: "Não recomendável para cabeça (coroa). O banho deve ser tomado do pescoço para baixo com restrições rígidas.",
  defumacoes: "Não utilizada comumente em defumações por seu alto teor de seiva úmida, mas as fibras secas queimam bem.",
  amuletos: "Fragmento pontiagudo da folha seca mantido no porta-luvas do carro para guarnecer viagens perigosas.",
@@ -452,7 +452,7 @@ const baseHerbs: Herb[] = [
  reinos: ["Reino das Matas", "Reino das Almas"],
  falanges: ["Falange dos Exus Curadores", "Falange dos Exus das Almas"],
  entidades: ["Exu Curador", "Exu Manco", "Pomba Gira Das Dores", "Exu das Matas"],
- explicacao: "O Guiné possui seu monumental legado anestésico físico que dispersa inflamações crônicas e seu aroma sulfuroso fétido que neutraliza de imediato parasitas ocultos de baixa vibração. Suas propriedades anestésicas (Saturno) e purificação pelo elemento Fogo atuam como remédio alquímico definitivo que amansa obsessores e afasta espíritos errantes sem rumo.",
+ explicacao: "O Guiné possui seu monumental legado anestésico físico que dispersa inflamações crônicas e seu aroma sulfuroso fétido que neutraliza de imediato parasitas ocultos de baixa vibração. Suas propriedades anestésicas (Saturno) e purificação pelo elemento Fogo atuam como remédio alquímico definitivo que amansa obsessores e afasta Almas perdidas sem rumo.",
  },
  magiaPositiva: {
  aberturaCaminhos: "Desbloqueia trâmites profissionais estancados estancados por invejas diretas de rivais comerciais.",
@@ -468,7 +468,7 @@ const baseHerbs: Herb[] = [
  purificacao: "O banho de guiné é o maior recurso ritual para limpar carga e poeiras pesadas pós-atendimento mediúnico.",
  },
  magiaNegativa: {
- banimento: "Expulsão drástica de obsessores, cobradores extracorpóreos de cobradores e kiumbas indesejados domésticos.",
+ banimento: "Expulsão drástica de obsessores, mortos revoltos e kiumbas indesejados domésticos.",
  banhos: "Não recomendável para cabeça e coroa por ser de temperamento quente violento. Jogar do pescoço para baixo.",
  defumacoes: "Defumação das folhas maduras desidratadas com breu preto e cinzas purificadas de brasa.",
  amuletos: "Três folhas tenras prensadas guardadas no bolso próximo ao coração para barrar fofocas no trabalho.",
@@ -547,7 +547,7 @@ const baseHerbs: Herb[] = [
  purificacao: "O banho de folhas purifica de forma integral a alma expulsando resíduos densos de cemitério.",
  },
  magiaNegativa: {
- banimento: "Expulsão definitiva de obsessores perigosos e cobradores extracorpóreos de terreiros e lares.",
+ banimento: "Expulsão definitiva de obsessores perigosos e mortos revoltos de terreiros e lares.",
  banhos: "Banho de Jurema-Preta pode ser jogado suavemente da cabeça e coroa (exceção rara para conexão cósmica sutil).",
  defumacoes: "Defumação das cascas desidratadas secas com breu branco para reordenar correntes mentais do lar.",
  amuletos: "Pedaço de casca de raiz envolto em pano vermelho usado na carteira para guarnecer viagens perigosas.",
@@ -705,7 +705,7 @@ const baseHerbs: Herb[] = [
  purificacao: "O banho de barbatimão limpa carga densos de hospitais e de contatos de lutos.",
  },
  magiaNegativa: {
- banimento: "Expulsão agressiva e imediata de kiumbas cobradores de muros residenciais.",
+ banimento: "Expulsão agressiva e imediata de kiumbas revoltos nos muros residenciais.",
  banhos: "Não usar na cabeça quente. Tomar do pescoço para baixo em terças-feiras de minguante.",
  defumacoes: "Defumação das cascas desidratadas raladas com enxofre em brasa de tronqueira.",
  amuletos: "Pedaço de casca guardado no porta-luvas do carro para guarnecer estradas perigosas.",
@@ -1021,7 +1021,7 @@ const baseHerbs: Herb[] = [
  purificacao: "O mais sagrado incenso natural para purificar o ar doméstico e acalmar corrente espiritual de brigas.",
  },
  magiaNegativa: {
- banimento: "Expulsão pacífica e sublime de espíritos errantes e sofredores que perturbam a paz residencial.",
+ banimento: "Expulsão pacífica e sublime de Almas perdidas que perturbam a paz residencial.",
  banhos: "Permitido lavar a coroa (cabeça) com a água em infusão fria de suas folhas cheirosas.",
  defumacoes: "A queima direta da resina em carvão vegetal em brasa é o expoente das defumações limpas.",
  amuletos: "Pedra de resina guardada num pingente de vidro no peito para sintonização espiritual elevada.",
@@ -1470,7 +1470,7 @@ const baseHerbs: Herb[] = [
  usosMagicos: "As cascas secas em infusão morna de banhos acalmam médiuns excessivamente tensos descontrolados emocionalmente antes de transe ritual. Suas flores enfeitam canastras consagradas ricas.",
  usosMedicinaisTridicionais: "Uso popular atribuído à planta, sem fonte específica no acervo; não usar como orientação de tratamento.",
  usosIndigenas: "Os pajés tradicionais bebiam pequenas infusões da casca antes de profundos ritos oraculares soturnos para fixar visões, e usavam as sementes vermelhas para confeccionar colares rituais protetores e artesanatos.",
- usosAfroBrasileiros: "De elevado fundamento de Oxalá e Iemanjá nos amaci rituais calmantes de cabeças médiuns. Age aplacando desequilíbrios psíquicos severos provocados por kiumbas cobradores obsessivos.",
+ usosAfroBrasileiros: "De elevado fundamento de Oxalá e Iemanjá nos amaci rituais calmantes de cabeças médiuns. Age aplacando desequilíbrios psíquicos severos provocados por kiumbas obsessores revoltos.",
  usosPopulares: "Chá simples da casca fervida ralada tomado pelas noites frias de insônias rebeldes no interior para relaxar músculos do braço cansados.",
  classificacaoEnergia: "Planta Fria",
  elementos: ["Água", "Lua"],
@@ -1574,7 +1574,7 @@ const baseHerbs: Herb[] = [
  purificacao: "O banho perfumado embeleza e purifica globalmente o campo magnético etérico do duplo.",
  },
  magiaNegativa: {
- banimento: "Expulsão mansa de espíritos errantes e kiumbas focados em vampirismo sexual melancólico humilhador.",
+ banimento: "Expulsão mansa de Almas perdidas e kiumbas focados em vampirismo sexual melancólico humilhador.",
  banhos: "Permitido banho da coroa (cabeça) até as solas dos pés pós-limpezas pesadas de terreiros.",
  defumacoes: "Defumação das raspas dos rizomas secos com alfazema para pacificar fofocas domésticas ruins do lar.",
  amuletos: "Rizoma inteiro perfumado guardado na bolsa protetora para boa fortuna anual comercial.",
@@ -1653,7 +1653,7 @@ const baseHerbs: Herb[] = [
  purificacao: "O banho de cascas expulsa toxinas espirituais densas e carga de lutos e cemitérios do médium.",
  },
  magiaNegativa: {
- banimento: "Expulsão agressiva e drástica de kiumbas, cobradores e obsessores de trunfos das costas de.",
+ banimento: "Expulsão agressiva e drástica de kiumbas, mortos revoltos e obsessores de trunfos das costas de.",
  banhos: "Estritamente proibido de modo absoluto sobre cabeça quente. Tomar do pescoço para baixo em minguante.",
  defumacoes: "Defumação ácida de cascas e favas trituradas com carvão de pinho e enxofre em brasa forte protetora.",
  amuletos: "A fava de sucupira usada no chaveiro blindando contra roubos diários.",
@@ -1707,7 +1707,7 @@ const baseHerbs: Herb[] = [
  usosMagicos: "As sementes vermelhas maceradas em óleos vegetais servem para ungir amuletos rituais metálicos de Ogum e Exu de Tronqueiras, e pintar a testa em cruz protegendo caminhos oculares do tarólogo.",
  usosMedicinaisTridicionais: "Uso popular atribuído à planta, sem fonte específica no acervo; não usar como orientação de tratamento.",
  usosIndigenas: "Utilizada milenarmente por todas as tribos das Américas em pinturas corporais estéticas rituais sagradas protetoras contra forças sombrias do mato cerrado, sol forte de bacia e picadas de insetos.",
- usosAfroBrasileiros: "De grande fundamento sagrado nos amaci rituais e banhos de descarrego de Ogum e Xangô nos terreiros de nação. Representa o fogo purificador vermelho vivo que esmaga sombras densas errantes.",
+ usosAfroBrasileiros: "De grande fundamento sagrado nos amaci rituais e banhos de descarrego de Ogum e Xangô nos terreiros de nação. Representa o fogo purificador vermelho vivo que esmaga sombras densas de Almas perdidas.",
  usosPopulares: "Moer as sementes fritas raladas finas com farinha de mandioca produzindo o famoso colorau de mesa culinário de excelente sabor tempero doméstico diário.",
  classificacaoEnergia: "Planta Quente",
  elementos: ["Fogo", "Terra"],

@@ -56,7 +56,7 @@ export const herbsPart7: Herb[] = [
  purificacao: "O banho de cascas expulsa carga de estômagos e fluidos de lutos do duplo de médiuns.",
  },
  magiaNegativa: {
- banimento: "Expulsão de kiumbas parasitas melancólicos errantes que geravam dores laringites domésticas.",
+ banimento: "Expulsão de kiumbas parasitas melancólicos perdidos que geravam dores laringites domésticas.",
  banhos: "Não usar na cabeça quente. Tomar do pescoço para baixo em segundas de minguantes de tarde frias.",
  defumacoes: "Defumação de cascas secas com louro para expurgo de calúnias e fiascos residenciais.",
  amuletos: "Semente alada seca guardada na carteira garantindo moedas fartas no mês calmo.",
@@ -136,7 +136,7 @@ export const herbsPart7: Herb[] = [
  purificacao: "O banho de cascas expulsa carga de estômagos e fluidos de lutos do duplo de médiuns.",
  },
  magiaNegativa: {
- banimento: "Expulsão de kiumbas parasitas melancólicos errantes que geravam dores laringites domésticas.",
+ banimento: "Expulsão de kiumbas parasitas melancólicos perdidos que geravam dores laringites domésticas.",
  banhos: "Não usar na cabeça quente. Tomar do pescoço para baixo em segundas de minguantes de tarde frias.",
  defumacoes: "Defumação de cascas secas com louro para expurgo de calúnias e fiascos residenciais.",
  amuletos: "Semente alada seca guardada na carteira garantindo moedas fartas no mês calmo.",
@@ -188,7 +188,7 @@ export const herbsPart7: Herb[] = [
  detalhePartes: "As grandes folhas ásperas palmadas e caules ocos contêm altos teores de cecropina de presses.",
  },
  usosEspirituais: "Grandioso desobstruidor de veias sutis e drenor de presses arteriais magnéticas infetadas, anulação de feitiçaria fria kiumbanda e irradiação que acalma o coração cansado do médium.",
- usosMagicos: "Pedas de caules ocos (flautas rituais) servem em tronqueiras para soprar ventos que espantam demônios de cemitérios. Banhos rituais limpam o duplo de poeiras psíquicas.",
+ usosMagicos: "Pedas de caules ocos (flautas rituais) servem em tronqueiras para soprar ventos que espantam mortos revoltos de cemitérios. Banhos rituais limpam o duplo de poeiras psíquicas.",
  usosMedicinaisTridicionais: "Potentíssimo regulador de presses arteriais cardiotônico consagrado, diurético excelente de pedras de rins doloridos, expectorante branquial em tosses.",
  usosIndigenas: "Milenarmente cultuada por pajés guaranis (Cecropia - 'caules ocos de deuses') que usavam as decocções contra asmas e tosses de orvalho em aldeias rústicas.",
  usosAfroBrasileiros: "De elevado fundamento na Umbanda de caridade dedicada a Obaluaiê, Pretos Velhos e Nanã. Erva fria de descarregos de soleiras, amacis e banhos mornos .",
@@ -376,7 +376,7 @@ export const herbsPart7: Herb[] = [
  purificacao: "O banho de raízes expulsa carga de cemitérios e fluidos de lutos do duplo de médiuns.",
  },
  magiaNegativa: {
- banimento: "Expulsão pacífica mansa de espíritos errantes melancólicos que geravam choros domésticos.",
+ banimento: "Expulsão pacífica mansa de Almas perdidas e melancólicas que geravam choros domésticos.",
  banhos: "Permitido banho da cabeça aos pés em águas mornas preparadas com raízes pretas cozidas.",
  defumacoes: "Defumação do pó ceroso em carvão chamando carinho e harmonia de salas do lar tradicional.",
  amuletos: "Lasca de caroço na carteira ou bolsa garantindo moedas fartas no mês calmo.",
@@ -456,7 +456,7 @@ export const herbsPart7: Herb[] = [
  purificacao: "O banho de cascas expulsa carga de estômagos e fluidos de lutos do duplo de médiuns.",
  },
  magiaNegativa: {
- banimento: "Expulsão de kiumbas parasitas melancólicos errantes que geravam dores laringites domésticas.",
+ banimento: "Expulsão de kiumbas parasitas melancólicos perdidos que geravam dores laringites domésticas.",
  banhos: "Não usar na cabeça quente. Tomar do pescoço para baixo em segundas de minguantes de tarde frias.",
  defumacoes: "Defumação de cascas secas com louro para expurgo de calúnias e fiascos residenciais.",
  amuletos: "Amêndoa madura seca guardada na carteira garantindo moedas fartas no mês calmo.",
@@ -536,7 +536,7 @@ export const herbsPart7: Herb[] = [
  purificacao: "O banho de cascas expulsa carga de estômagos e fluidos de lutos do duplo de médiuns.",
  },
  magiaNegativa: {
- banimento: "Expulsão de kiumbas parasitas melancólicos errantes que geravam dores laringites domésticas.",
+ banimento: "Expulsão de kiumbas parasitas melancólicos perdidos que geravam dores laringites domésticas.",
  banhos: "Não usar na cabeça quente. Tomar do pescoço para baixo em segundas de minguantes de tarde frias.",
  defumacoes: "Defumação de cascas secas com louro para expurgo de calúnias e fiascos residenciais.",
  amuletos: "Semente alada seca guardada na carteira garantindo moedas fartas no mês calmo.",
