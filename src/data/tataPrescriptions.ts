@@ -3,7 +3,7 @@
 // Alimentado 100% pelos módulos autênticos: kingdoms.ts, entities.ts, herbs.ts, lunar_astro.ts e oracle.ts
 // ============================================================================
 
-import { kingdoms, kingdomCombinations21 } from './kingdoms';
+import { kingdoms, kingdomCombinations28 } from './kingdoms';
 import { entities } from './entities';
 import { herbsData } from './herbs';
 import { lunarPhasesCatalog, sevenPlanetaryDays } from './lunar_astro';
@@ -89,7 +89,7 @@ export const TATA_KINGDOM_DETAILS: Record<
       'Alguidar de barro cru sem verniz',
       'Padê de farinha de mandioca crua com cachaça de alambique, dendê quente e 7 pimentas-da-costa socadas',
       '7 Bolas de farinha com água e carvão vegetal moído (passadas nos pulsos, nuca e tornozelos)',
-      '3 a 7 Ovos caipiras crus para absorver miasma e trancamento de rua',
+      '3 a 7 Ovos caipiras crus para absorver carga de demanda e trancamento de rua',
       'Bife bovino cru com pimenta-do-reino preta para reter a demanda na encruzilhada',
       'Pólvora (tuia) para ponto de fogo e vela preta e vermelha'
     ],
@@ -112,12 +112,12 @@ export const TATA_KINGDOM_DETAILS: Record<
     defumacaoPositiva:
       'Tabaco Sagrado (Petum), Canela, Cravo-da-Índia, Louro e Anis-Estrelado para chamada de movimento e abertura de caminhos.',
     defumacaoNegativa:
-      'Tabaco Sagrado (Petum), Arruda seca, Casca de Alho, Pimenta-da-Costa e Enxofre (uso externo) para quebrar demandas e larvas astrais.'
+      'Tabaco Sagrado (Petum), Arruda seca, Casca de Alho, Pimenta-da-Costa e Enxofre (uso externo) para quebrar demanda e sujeira de demanda.'
   },
 
   cruzeiro: {
     kingdomIdInCatalog: 'cruzeiros',
-    primaryDayName: 'Sábado',
+    primaryDayName: 'Terça-feira',
     secondaryDayName: 'Segunda-feira',
     positiveLunarId: 'crescente',
     negativeLunarId: 'minguante',
@@ -140,7 +140,7 @@ export const TATA_KINGDOM_DETAILS: Record<
       'Fita preta e roxa com 7 nós cortados a punhal sobre o alguidar',
       'Fumo de corda picado e vela preta e roxa'
     ],
-    diaSemana: 'Sábado (Saturno / Itá-Kûara — Lei e Travessia) e Segunda-feira (Lua / Îasy — Almas e Cruzeiros)',
+    diaSemana: 'Terça-feira (Marte / Tatá-Guarini — Lei, Travessia e Comando do Cruzeiro) e Segunda-feira (Lua / Îasy — Almas e Cruzeiros)',
     luaPositiva: 'Lua Crescente (Jasy Kakuaa) ou Lua Cheia (Jasy Guasu): confirmação de travessia, autoridade e proteção de fronteira',
     luaNegativa: 'Lua Minguante (Jasy Kañy): corte de perseguições, demandas judiciais, bloqueios de estrada e laços opressores',
     sacrificioExu: 'Menga de confirmação (Exu): 1 Galo preto ou carijó consagrado aos pés do Cruzeiro.',
@@ -190,7 +190,7 @@ export const TATA_KINGDOM_DETAILS: Record<
     ],
     diaSemana: 'Quinta-feira (Júpiter / Tupã-Rendy — Poder da Floresta Ka\'a, Expansão e Cura) e Terça-feira (Marte — Caça e Combate)',
     luaPositiva: 'Lua Crescente (Jasy Kakuaa) ou Lua Cheia (Jasy Guasu): subida da seiva vegetal, vigor físico, cura e aliança com Ka\'auna',
-    luaNegativa: 'Lua Minguante (Jasy Kañy) ou Lua Nova (Jasy Pyahu): corte de feitiço vegetal, veneno astral, vampirismo e emboscadas',
+    luaNegativa: 'Lua Minguante (Jasy Kañy) ou Lua Nova (Jasy Pyahu): corte de feitiço vegetal, veneno espiritual, vampirismo e emboscadas',
     sacrificioExu: 'Menga de confirmação (Exu das Matas): 1 Galo caipira vermelho ou carijó de terreiro.',
     sacrificioPombagira: 'Menga de confirmação (Pombagira das Matas): 1 Franga vermelha ou carijó de bico escuro.',
     sacrificioCortePesado: 'Menga de corte na Mata (−): 1 Galo caipira imolado na raiz/oco de árvore para estancar doença espiritual e feitiço oculto.',
@@ -201,7 +201,7 @@ export const TATA_KINGDOM_DETAILS: Record<
     ervasQuentes: ['Aroeira', 'Urtiga', 'Pinhão-Roxo', 'Espada-de-São-Jorge', 'Arruda', 'Jurema-Preta'],
     ervasMornas: ['Alecrim', 'Guiné', 'Samambaia', 'Gengibre', 'Abre-Caminho'],
     banhoPositivo:
-      'Banho de folhas frescas de Samambaia, Alecrim e Guiné maceradas em água para expansão de aura, vigor e proteção na mata.',
+      'Banho de folhas frescas de Samambaia, Alecrim e Guiné maceradas em água para abertura do corpo e da coroa, vigor e proteção na mata.',
     banhoNegativo:
       'Sacudimento de bate-folha com galhos de Aroeira, Espada-de-São-Jorge e Pinhão-Roxo, seguido de banho do pescoço para baixo.',
     defumacaoPositiva:
@@ -231,13 +231,13 @@ export const TATA_KINGDOM_DETAILS: Record<
     elementosNegativo: [
       'Sacudimento com pipoca estourada no dendê e 9 bolas de farinha de mandioca com carvão vegetal moído',
       'Padê de dendê quente, cachaça forte, pimenta-da-costa e cinzas',
-      'Bife de fígado ou bofe bovino cru para troca vital (retenção de doença espiritual ou obsessor)',
-      '7 ou 9 Ovos caipiras quebrados no alguidar para estourar o miasma',
+      'Bife de fígado ou bofe bovino cru para troca vital (retenção de doença espiritual ou espírito encostado)',
+      '7 ou 9 Ovos caipiras quebrados no alguidar para estourar a carga de demanda',
       'Vela de sebo ou cera preta'
     ],
     diaSemana: 'Sábado (Saturno / Itá-Kûara — Kalunga Pequena e Encerramento de Ciclos) e Segunda-feira (Lua / Îasy — Almas e Mortos)',
     luaPositiva: 'Lua Cheia (Jasy Guasu — apenas para firmeza de guarda de iniciados) ou Lua Minguante (fechamento de corpo e proteção)',
-    luaNegativa: 'Lua Minguante (Jasy Kañy — Luvemba) ou Lua Nova (Jasy Pyahu — Kala): sepultamento de demandas, vícios, doenças e obsessores',
+    luaNegativa: 'Lua Minguante (Jasy Kañy — Luvemba) ou Lua Nova (Jasy Pyahu — Kala): sepultamento de demanda, vício, doença e espírito encostado',
     sacrificioExu: 'Menga de confirmação (Exu de Kalunga): 1 Galo preto de bico e pés escuros.',
     sacrificioPombagira: 'Menga de confirmação (Pombagira de Kalunga): 1 Franga preta fechada sem penas claras.',
     sacrificioCortePesado: 'Menga de corte e troca vital na Kalunga (−): 1 Galo preto (ou cabrito preto em obrigação maior) para sepultar demanda de morte.',
@@ -250,11 +250,11 @@ export const TATA_KINGDOM_DETAILS: Record<
     banhoPositivo:
       'Banho de Manjericão-Roxo, Alecrim e Alfazema do pescoço para baixo para fechamento de corpo e pacificação após ritos de Kalunga.',
     banhoNegativo:
-      'Banho forte de descarrego do pescoço para baixo com Aroeira, Losna, Arruda e Pinhão-Roxo para arrancar cargas pesadas e espíritos obsessores.',
+      'Banho forte de descarrego do pescoço para baixo com Aroeira, Losna, Arruda e Pinhão-Roxo para arrancar carga pesada e espírito encostado.',
     defumacaoPositiva:
       'Resina de Mirra pura, Cipreste, Terra de Cemitério consagrada, Café torrado e Petum para blindagem da tronqueira.',
     defumacaoNegativa:
-      'Mirra, Losna seca, Palha de Cebola Roxa, Pó de Café, Breu e Petum para desintegrar larvas astrais e miasmas de morte.'
+      'Mirra, Losna seca, Palha de Cebola Roxa, Pó de Café, Breu e Petum para desintegrar sujeira de demanda e carga de morte.'
   },
 
   almas: {
@@ -298,7 +298,7 @@ export const TATA_KINGDOM_DETAILS: Record<
     banhoPositivo:
       'Banho de Rosa Branca, Alfazema e Alecrim em infusão/maceração morna para paz de espírito, clareza mediúnica e proteção dos antigos.',
     banhoNegativo:
-      'Banho de descarrego do pescoço para baixo com Arruda, Losna e Guiné para limpar melancolia, choro sem causa e influência de espírito obsessor.',
+      'Banho de descarrego do pescoço para baixo com Arruda, Losna e Guiné para limpar melancolia, choro sem causa e peso de espírito encostado.',
     defumacaoPositiva:
       'Mirra, Benjoim, Alfazema, Sândalo e fumaça suave de Petum para elevação ancestral e harmonia da coroa.',
     defumacaoNegativa:
@@ -307,8 +307,8 @@ export const TATA_KINGDOM_DETAILS: Record<
 
   lira: {
     kingdomIdInCatalog: 'lira',
-    primaryDayName: 'Sexta-feira',
-    secondaryDayName: 'Domingo',
+    primaryDayName: 'Domingo',
+    secondaryDayName: 'Sexta-feira',
     positiveLunarId: 'cheia',
     negativeLunarId: 'minguante',
     localPositivo:
@@ -331,7 +331,7 @@ export const TATA_KINGDOM_DETAILS: Record<
       '7 Moedas lavadas na cachaça com sal grosso para limpar quizila financeira',
       'Charuto ou cigarrilha e vela preta e vermelha'
     ],
-    diaSemana: 'Sexta-feira (Vênus / Syguaraiy — Sedução, Encanto, Amor e Fortuna) e Domingo (Sol / Kuarahy — Ouro, Brilho e Soberania)',
+    diaSemana: 'Domingo (Sol / Kuarahy — Ouro, Brilho e Comando da Lira) e Sexta-feira (Vênus / Syguaraiy — Sedução, Encanto, Amor e Fortuna)',
     luaPositiva: 'Lua Cheia (Jasy Guasu — Luvemba/Tukula): magnetismo pessoal, sedução, paixão, fama, clientes e brilho do ouro',
     luaNegativa: 'Lua Minguante (Jasy Kañy): corte de amarrações forçadas, ilusão passional, rivais, traição de sócios e inveja sobre o brilho',
     sacrificioExu: 'Menga de confirmação (Exu da Lira): 1 Galo vermelho ou carijó de plumagem brilhante.',
@@ -376,11 +376,11 @@ export const TATA_KINGDOM_DETAILS: Record<
       'Pipoca estourada na areia sem sal, farinha de mandioca crua e 3 ovos caipiras',
       'Padê de cachaça e azeite de dendê entregue na maré vazante',
       'Ramos de Arruda, Guiné e Alfazema para sacudimento na beira d\'água',
-      'Lavar nuca e pulsos na água salgada para descarregar larvas astrais no mar',
+      'Lavar nuca e pulsos na água salgada para descarregar sujeira de demanda no mar',
       'Vela preta ou azul-marinho firmada na areia'
     ],
     diaSemana: 'Sexta-feira (Vênus / Syguaraiy — Kalunga Grande, Encanto e Águas) e Segunda-feira (Lua / Îasy — Regência das Marés e Emoções)',
-    luaPositiva: 'Lua Cheia (Jasy Guasu) na maré cheia: fluxo de riqueza, renovação emocional, magnetismo e abertura de horizontes',
+    luaPositiva: 'Lua Cheia (Jasy Guasu) na maré cheia: fluxo de riqueza, lavagem do peso antigo, magnetismo e mercado novo',
     luaNegativa: 'Lua Minguante (Jasy Kañy) na maré vazante: limpeza profunda no sal para arrastar feitiços, mágoas, tormentas emocionais e atrasos',
     sacrificioExu: 'Menga de confirmação (Exu da Praia): 1 Ave escura ou marreco/pato consagrado aos guardiões da Kalunga Grande.',
     sacrificioPombagira: 'Menga de confirmação (Pombagira da Praia): 1 Franga preta ou carijó consagrada na areia.',
@@ -398,7 +398,7 @@ export const TATA_KINGDOM_DETAILS: Record<
     defumacaoPositiva:
       'Alfazema, Alecrim, Benjoim, Sândalo e Petum para purificar o ambiente e atrair o movimento da maré cheia.',
     defumacaoNegativa:
-      'Arruda seca, Casca de Alho, Mirra, Breu e Petum para dissolver miasmas pesados e estagnação emocional.'
+      'Arruda seca, Casca de Alho, Mirra, Breu e Petum para dissolver carga pesada e estagnação emocional.'
   }
 };
 
@@ -448,7 +448,7 @@ export function getTataPrescriptionForCaida(
 
   // 1. Lookup authentic Kingdom & Combination from src/data/kingdoms.ts
   const originCatalogKingdom = kingdoms.find((k) => k.id === foundKey);
-  const catalogCombination = kingdomCombinations21.find(
+  const catalogCombination = kingdomCombinations28.find(
     (c) => (c.k1 === foundKey && c.k2 === foundDirKey) || (c.k1 === foundDirKey && c.k2 === foundKey)
   );
 
@@ -463,7 +463,7 @@ export function getTataPrescriptionForCaida(
   const local =
     foundDirKey === foundKey
       ? `${baseLocal} (Matriz Pura concentrada no ${reinoNome})`
-      : `${baseLocal} ➔ Direcionando a frente da entrega para a vibração do ${dirName}`;
+      : `${baseLocal} ➔ Com a frente da entrega virada para ${dirName}`;
 
   // 4. Elementos (Elementos do Reino + Oferendas, Bebida e Fumo exatos da Entidade em entities.ts)
   const baseElementos = isPos ? data.elementosPositivo : data.elementosNegativo;
@@ -506,7 +506,7 @@ export function getTataPrescriptionForCaida(
       ? `${basePade} | Elementos de ${fullEntity.name}: ${fullEntity.offerings} • Bebida: ${fullEntity.beverage} • Fumo: ${fullEntity.smoke}.`
       : basePade;
 
-  // 7. Complemento do Cruzamento (usando kingdomCombinations21.spiritual + positive/tension)
+  // 7. Complemento do Cruzamento (usando kingdomCombinations28.spiritual + positive/tension)
   const combFocusText = catalogCombination
     ? `${catalogCombination.title} (${catalogCombination.formula}): ${isPos ? catalogCombination.positive : catalogCombination.tension} • Fundamento Espiritual: ${catalogCombination.spiritual}`
     : '';
@@ -606,7 +606,7 @@ export function getTataPrescriptionForCaida(
   const baseAto =
     extra?.macumbaFundamento?.atoLiturgicoDaCaida ||
     (isPos
-      ? `Operação de Firmeza de Ngunzo e Confirmação no ${reinoNome} (${extra?.coinFace === 'cara' ? 'Moeda Cara / Campo Espiritual' : 'Moeda Coroa / Campo Material'}): bater paó, saudar com marafo/bebida da legião e firmar o ponto.`
+      ? `Firmeza e confirmação de Ngunzo no ${reinoNome} (${extra?.coinFace === 'cara' ? 'Moeda Cara / Campo Espiritual' : 'Moeda Coroa / Campo Material'}): bater paó, saudar com marafo/bebida da legião e firmar o ponto.`
       : `Operação de Ebó de Corte e Quebra de Demanda no ${reinoNome} (${extra?.coinFace === 'cara' ? 'Moeda Cara / Campo Espiritual' : 'Moeda Coroa / Campo Material'}): passar os elementos do pescoço para baixo, virar o ponto e retirar-se sem olhar para trás.`);
 
   const ato = fullEntity?.oracleVoice

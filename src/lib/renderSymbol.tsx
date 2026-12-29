@@ -40,7 +40,7 @@ export const renderKingdomDataSymbol = (id: string, strokeWidth = 1.5) => {
           {/* Base of the cross */}
           <path d="M 12 36 L 28 36 L 25 32 L 15 32 Z" fill="currentColor" fillOpacity="0.15" />
           <circle cx="20" cy="14" r="2.5" fill="currentColor" />
-          {/* Aura rays */}
+          {/* Raios da estrela */}
           <path d="M 15 9 L 12 6 M 25 9 L 28 6 M 15 19 L 12 22 M 25 19 L 28 22" strokeWidth={strokeWidth - 0.5} />
         </g>
       );

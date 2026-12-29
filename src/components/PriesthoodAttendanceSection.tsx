@@ -14,6 +14,7 @@ import {
   Crown,
 } from "lucide-react";
 import { FlamingSevenStar } from './FlamingSevenStar';
+import { tokenSessaoAtual } from "../utils/licenseManager";
 
 interface PriesthoodAttendanceSectionProps {
   isAdmin?: boolean;
@@ -100,25 +101,25 @@ function resizeImageToDataUrl(
 }
 
 const DEFAULT_CONTENT: PriesthoodCustomContent = {
-  headerBadge: "CÚPULA SACERDOTAL • FAMÍLIA KA'AUNA • QUIMBANDA YPYKUÉRA",
+  headerBadge: "FAMÍLIA KA'AUNA • QUIMBANDA YPYKUÉRA",
   headerTitle: "Tata Quimbanda Andyrá & Rosa Kibolongonyo",
   headerSubtitle:
-    "Sacerdócio Tradicional, Oráculo Sagrado das 7 Caídas, Diagnóstico Espiritual e Trabalhos nos 7 Reinos",
+    "Oráculo das 7 Caídas, leitura espiritual e trabalhos nos 7 Reinos",
   manifestoQuote:
     "“Na Quimbanda Ypykuéra da Família Ka'auna, nenhum passo é dado no escuro: antes de qualquer ritual, o Oráculo fala, a Raiz Ancestral revela a verdade e os Soberanos dos 7 Reinos determinam o caminho.”",
   manifestoBody:
-    "Nosso atendimento une a sabedoria herdada das raízes originárias da terra (Pajelança e Tronco Tupi), a força ancestral do tronco Kongo/Bantu e Kimbundu, e a ciência litúrgica tradicional dos 7 Reinos da Quimbanda Brasileira. Cada consulente é atendido com seriedade absoluta, sigilo sacerdotal e diagnóstico cirúrgico através da Mesa do Oráculo Sagrado das 7 Caídas, recebendo sua consulta em áudio e escrita diretamente no WhatsApp.",
+    "Nosso atendimento une a sabedoria herdada das raízes originárias da terra (Pajelança e Tronco Tupi), a força ancestral do tronco Kongo/Bantu e Kimbundu, e o fundamento tradicional dos 7 Reinos da Quimbanda brasileira. Quem consulta é atendido com seriedade e sigilo, com leitura direta na Mesa do Oráculo das 7 Caídas. A consulta chega em áudio e escrita pelo WhatsApp.",
   tataName: "Tata Quimbanda Andyrá",
   tataRole: "Sacerdote Mestre • Dirigente da Família Ka'auna & Guardião do Tratado Ypykuéra",
   tataLineage: "Raiz Originária Ka'auna • Tradição Afro-Indígena, Bantu/Kikongo & Quimbanda Tradicional",
   tataBio:
-    "Sacerdote dirigente, oraculista e sistematizador do Tratado e Grimório Sagrado Quimbanda Ypykuéra da Família Ka'auna. Com herança ancestral profunda e pesquisa rigorosa nas tradições de terra, fogo e sangue do Brasil, conduz pessoalmente o Oráculo Sagrado das 7 Caídas, a revelação de Exus e Pombagiras de Coroa (7ª Caída de Raiz Ancestral), bem como a execução de firmezas, cortes de demanda, pactos de prosperidade e trabalhos de alta magia nos 7 Reinos do Maioral.",
+    "Sacerdote dirigente, oraculista e sistematizador do Tratado e Grimório Sagrado Quimbanda Ypykuéra da Família Ka'auna. Com herança ancestral profunda e pesquisa rigorosa nas tradições de terra, fogo e sangue do Brasil, conduz pessoalmente o Oráculo Sagrado das 7 Caídas, a revelação de Exus e Pombagiras de Coroa (7ª Caída de Raiz Ancestral), e a execução de firmezas, cortes de demanda, pactos de prosperidade e trabalhos nos 7 Reinos do Maioral.",
   tataSpecialties: [
-    "Jogo Completo no Oráculo Sagrado das 7 Caídas (Moeda, Tridente & 7 Búzios)",
-    "Revelação da 7ª Caída: Raiz Ancestral, Herança de Sangue e Guardiões de Coroa (Exu & Pombagira)",
-    "Diagnóstico e Quebra de Demandas, Feitiçarias, Trancamentos e Perseguições Espirituais",
-    "Trabalhos de Abertura de Caminhos, Prosperidade Material, Proteção e Domínio nos 7 Reinos",
-    "Direcionamento Iniciático, Assentamentos, Firmezas e Mentoria na Tradição Ypykuéra",
+    "Jogo completo no Oráculo das 7 Caídas (moeda, tridente e 7 búzios)",
+    "Revelação da 7ª caída: raiz ancestral e guardiões de coroa (Exu e Pombagira)",
+    "Leitura e quebra de demanda, feitiço, trancamento e perseguição",
+    "Trabalhos de abertura de caminhos, prosperidade, proteção e domínio nos 7 Reinos",
+    "Direcionamento de quem entra na tradição, assentamentos, firmezas e acompanhamento na tradição Ypykuéra",
   ],
   tataCustomPhotoUrl: "",
   tataWhatsappNumber: "5551995749630",
@@ -126,17 +127,57 @@ const DEFAULT_CONTENT: PriesthoodCustomContent = {
   rosaRole: "Sacerdotisa & Oraculista Oficial • Atendimento Oracular & Aconselhamento Litúrgico",
   rosaLineage: "Sacerdócio da Família Ka'auna • Mesa Oracular, Força Matriarcal & Ervas Sagradas",
   rosaBio:
-    "Sacerdotisa consagrada na tradição da Família Ka'auna, Rosa Kibolongonyo atua diretamente no atendimento com o Oráculo Sagrado de Quimbanda, trazendo leitura precisa, olhar cirúrgico e acolhimento firme para quem busca respostas reais. Especialista na leitura das caídas para decisões de vida, caminhos amorosos e afetivos, destrancamento financeiro, proteção familiar e prescrição de banhos de folhas sagradas (Ka'ayîera), defumações (Îenitinga) e firmezas de equilíbrio espiritual.",
+    "Sacerdotisa consagrada na tradição da Família Ka'auna, Rosa Kibolongonyo atua diretamente no atendimento com o Oráculo Sagrado de Quimbanda, com leitura direta no ponto e acolhimento firme para quem busca resposta de verdade. Especialista na leitura das caídas para decisões de vida, caminhos amorosos e afetivos, destrancamento financeiro, proteção familiar e prescrição de banhos de folhas sagradas (Ka'ayîera), defumações (Îenitinga) e firmezas.",
   rosaSpecialties: [
-    "Consultas Individuais com o Oráculo Sagrado (Leitura Completa de Caminhos e Alertas)",
-    "Orientação Espiritual para Amor, Relacionamentos, Magnetismo Pessoal e Força Feminina",
-    "Diagnóstico de Bloqueios Emocionais, Inveja, Olho Grande e Estagnação Financeira",
-    "Prescrição Litúrgica de Banhos de Ervas (Ka'ayîera), Defumações e Rituais de Limpeza",
-    "Acompanhamento Próximo do Consulente Antes, Durante e Após o Jogo Oracular",
+    "Consultas individuais no Oráculo, com leitura completa de caminhos e alertas",
+    "Orientação para amor, relacionamento, magnetismo e força da mulher",
+    "Leitura de bloqueio emocional, inveja, olho grande e dinheiro travado",
+    "Prescrição de banhos de ervas (Ka'ayîera), defumações e limpezas",
+    "Acompanhamento de quem consulta, antes, durante e depois do jogo",
   ],
   rosaCustomPhotoUrl: "",
   rosaWhatsappNumber: "5551996836128",
 };
+
+function sanitizePriesthoodContent(parsed: any): Partial<PriesthoodCustomContent> {
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+  const out: Record<string, any> = { ...parsed };
+  for (const k of ["tataSpecialties", "rosaSpecialties"]) {
+    if (!Array.isArray(out[k]) || !out[k].every((v: any) => typeof v === "string")) delete out[k];
+  }
+  for (const k of Object.keys(DEFAULT_CONTENT) as Array<keyof PriesthoodCustomContent>) {
+    if (k === "tataSpecialties" || k === "rosaSpecialties") continue;
+    if (out[k] !== undefined && typeof out[k] !== "string") delete out[k];
+  }
+  // Texto antigo salvo não ressuscita frase já corrigida no padrão.
+  const trocar = (valor: unknown, pares: Array<[string, string]>) =>
+    typeof valor === "string" ? pares.reduce((txt, [a, b]) => txt.split(a).join(b), valor) : valor;
+  out.headerBadge = trocar(out.headerBadge, [["CÚPULA SACERDOTAL • ", ""]]);
+  out.manifestoBody = trocar(out.manifestoBody, [
+    ["ciência litúrgica tradicional", "fundamento tradicional"],
+    ["seriedade absoluta, sigilo sacerdotal e diagnóstico cirúrgico através da Mesa", "seriedade e sigilo, com leitura direta na Mesa"],
+  ]);
+  out.rosaBio = trocar(out.rosaBio, [
+    ["olhar cirúrgico", "leitura direta no ponto"],
+    ["firmezas de equilíbrio espiritual", "firmezas"],
+  ]);
+  const especialidadeCorrigida: Record<string, string> = {
+    "Jogo Completo no Oráculo Sagrado das 7 Caídas (Moeda, Tridente & 7 Búzios)": DEFAULT_CONTENT.tataSpecialties[0],
+    "Revelação da 7ª Caída: Raiz Ancestral, Herança de Sangue e Guardiões de Coroa (Exu & Pombagira)": DEFAULT_CONTENT.tataSpecialties[1],
+    "Diagnóstico e Quebra de Demandas, Feitiçarias, Trancamentos e Perseguições Espirituais": DEFAULT_CONTENT.tataSpecialties[2],
+    "Trabalhos de Abertura de Caminhos, Prosperidade Material, Proteção e Domínio nos 7 Reinos": DEFAULT_CONTENT.tataSpecialties[3],
+    "Direcionamento Iniciático, Assentamentos, Firmezas e Mentoria na Tradição Ypykuéra": DEFAULT_CONTENT.tataSpecialties[4],
+    "Consultas Individuais com o Oráculo Sagrado (Leitura Completa de Caminhos e Alertas)": DEFAULT_CONTENT.rosaSpecialties[0],
+    "Orientação Espiritual para Amor, Relacionamentos, Magnetismo Pessoal e Força Feminina": DEFAULT_CONTENT.rosaSpecialties[1],
+    "Diagnóstico de Bloqueios Emocionais, Inveja, Olho Grande e Estagnação Financeira": DEFAULT_CONTENT.rosaSpecialties[2],
+    "Prescrição Litúrgica de Banhos de Ervas (Ka'ayîera), Defumações e Rituais de Limpeza": DEFAULT_CONTENT.rosaSpecialties[3],
+    "Acompanhamento Próximo do Consulente Antes, Durante e Após o Jogo Oracular": DEFAULT_CONTENT.rosaSpecialties[4],
+  };
+  for (const k of ["tataSpecialties", "rosaSpecialties"] as const) {
+    if (Array.isArray(out[k])) out[k] = out[k].map((v: string) => especialidadeCorrigida[v] || v);
+  }
+  return out as Partial<PriesthoodCustomContent>;
+}
 
 export const PriesthoodAttendanceSection: React.FC<PriesthoodAttendanceSectionProps> = ({
   isAdmin = false,
@@ -149,7 +190,7 @@ export const PriesthoodAttendanceSection: React.FC<PriesthoodAttendanceSectionPr
         const parsed = JSON.parse(saved);
         if (typeof parsed.tataCustomPhotoUrl === "string" && !(parsed.tataCustomPhotoUrl.startsWith("https://") && parsed.tataCustomPhotoUrl.includes(".public.blob.vercel-storage.com/perfil/"))) parsed.tataCustomPhotoUrl = "";
         if (typeof parsed.rosaCustomPhotoUrl === "string" && !(parsed.rosaCustomPhotoUrl.startsWith("https://") && parsed.rosaCustomPhotoUrl.includes(".public.blob.vercel-storage.com/perfil/"))) parsed.rosaCustomPhotoUrl = "";
-        return { ...DEFAULT_CONTENT, ...parsed };
+        return { ...DEFAULT_CONTENT, ...sanitizePriesthoodContent(parsed) };
       }
     } catch (e) {}
     return DEFAULT_CONTENT;
@@ -171,7 +212,7 @@ export const PriesthoodAttendanceSection: React.FC<PriesthoodAttendanceSectionPr
           const parsed = JSON.parse(saved);
           if (typeof parsed.tataCustomPhotoUrl === "string" && !(parsed.tataCustomPhotoUrl.startsWith("https://") && parsed.tataCustomPhotoUrl.includes(".public.blob.vercel-storage.com/perfil/"))) parsed.tataCustomPhotoUrl = "";
           if (typeof parsed.rosaCustomPhotoUrl === "string" && !(parsed.rosaCustomPhotoUrl.startsWith("https://") && parsed.rosaCustomPhotoUrl.includes(".public.blob.vercel-storage.com/perfil/"))) parsed.rosaCustomPhotoUrl = "";
-          setContent((prev) => ({ ...DEFAULT_CONTENT, ...prev, ...parsed }));
+          setContent((prev) => ({ ...DEFAULT_CONTENT, ...prev, ...sanitizePriesthoodContent(parsed) }));
         }
       } catch (e) {}
     };
@@ -202,7 +243,7 @@ export const PriesthoodAttendanceSection: React.FC<PriesthoodAttendanceSectionPr
       // Sincroniza imediatamente com a nuvem
       fetch("/api/sync/bulk-save", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${tokenSessaoAtual()}` },
         body: JSON.stringify({ [STORAGE_KEY]: draft })
       }).catch(console.error);
     } catch (e) {}
@@ -219,7 +260,7 @@ export const PriesthoodAttendanceSection: React.FC<PriesthoodAttendanceSectionPr
       // Apaga também na nuvem salvando o padrão
       fetch("/api/sync/bulk-save", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${tokenSessaoAtual()}` },
         body: JSON.stringify({ [STORAGE_KEY]: DEFAULT_CONTENT })
       }).catch(console.error);
     } catch (e) {}
@@ -249,7 +290,7 @@ export const PriesthoodAttendanceSection: React.FC<PriesthoodAttendanceSectionPr
       // Sincroniza a configuração atualizada na nuvem (best-effort)
       fetch("/api/sync/bulk-save", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${tokenSessaoAtual()}` },
         body: JSON.stringify({ [STORAGE_KEY]: updated }),
       }).catch(console.error);
     };
@@ -260,7 +301,7 @@ export const PriesthoodAttendanceSection: React.FC<PriesthoodAttendanceSectionPr
         // Tenta subir a imagem já comprimida para o servidor (URL estática limpa).
         return fetch("/api/upload-photo", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${tokenSessaoAtual()}` },
           body: JSON.stringify({ image: compressed, type: target }),
         })
           .then((res) => (res.ok ? res.json() : null))
@@ -330,7 +371,7 @@ export const PriesthoodAttendanceSection: React.FC<PriesthoodAttendanceSectionPr
                 className="px-4 py-2 border-2 border-amber-500/80 bg-black/90 hover:bg-stone-900 text-amber-100 font-bold rounded-xl text-xs flex items-center gap-1.5 cursor-pointer shadow-md"
               >
                 <FlamingSevenStar size={14} showBorder={false} />
-                <span>Abrir Gabinete de Jogo do Tata</span>
+                <span>Abrir Mesa de Jogo do Tata</span>
               </button>
             )}
           </div>

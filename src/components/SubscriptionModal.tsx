@@ -58,7 +58,7 @@ export const PLAN_OPTIONS = [
       "Tratado Sagrado, Simbologia & Arte Ancestral",
       "Guia de Ervas Sagradas & Dicionário de Línguas Ancestrais",
       "Os 7 Reinos (Estrutura Base)",
-      "Entidades: APENAS os 14 Soberanos Principais (Rei e Rainha de cada Reino)",
+      "Entidades: só os 14 soberanos (rei e rainha de cada Reino)",
     ],
     restrictions: [
       "Sem Oráculo das 7 Caídas",
@@ -73,19 +73,19 @@ export const PLAN_OPTIONS = [
     periodLabel: "por 30 dias",
     badge: "Intermediário",
     badgeColor: "bg-amber-500/20 text-amber-300 border-amber-500/50",
-    description: "Libera tudo do Semanal + Lua, Astros, Horas Planetárias, Matriarcado e Chefes de Legião tradicionais.",
+    description: "Tudo do Semanal, mais Lua, astros, horas planetárias, matriarcado e os chefes de legião.",
     days: 30,
     whatsappUrl:
       "https://wa.me/5551995749630?text=Ol%C3%A1%20Tata%20Andyr%C3%A1%2C%20desejo%20adquirir%20o%20*Plano%20Mensal%20(R%24%20147%2C00)*%20do%20Grim%C3%B3rio%20Quimbanda%20Ypyku%C3%A9ra%20e%20receber%20minha%20chave%20de%20acesso!",
     features: [
       "Tudo do Semanal (Tratado, Ervas, 7 Reinos, Simbologia e Línguas)",
-      "LIBERADO: Lua, Astros, Horas Planetárias, Numerologia & Matriarcado",
-      "Entidades Ampliadas: Soberanos + Principais Chefes de Legião (32 Guardiões)",
+      "Lua, astros, horas planetárias, número do dia e matriarcado",
+      "Entidades: 35 guardiões — os 14 soberanos e os principais chefes de legião",
       "30 dias de estudo contínuo",
     ],
     restrictions: [
-      "Sem Oráculo das 7 Caídas (Oráculo bloqueado)",
-      "Sem Simulador dos 28 Cruzamentos e sem Catálogo Total das 49 Falanges",
+      "Sem o Oráculo das 7 Caídas",
+      "Sem os 28 cruzamentos e sem o catálogo inteiro das entidades",
     ],
   },
   {
@@ -94,20 +94,20 @@ export const PLAN_OPTIONS = [
     price: 333,
     formattedPrice: "R$ 333,00",
     periodLabel: "por 90 dias",
-    badge: "Tudo Menos Oráculo",
+    badge: "Sem o Oráculo",
     badgeColor: "bg-gradient-to-r from-purple-500/30 to-amber-500/30 text-amber-300 border-purple-400/60 font-bold",
-    description: "TUDO LIBERADO NO ACERVO DE ESTUDO (MENOS O ORÁCULO) + JOGO BÔNUS PARA DESCOBRIR SUAS ENTIDADES!",
+    description: "90 dias com o acervo de estudo completo, sem o Oráculo. Inclui o jogo bônus para revelar suas entidades.",
     days: 90,
     whatsappUrl:
       "https://wa.me/5551995749630?text=Ol%C3%A1%20Tata%20Andyr%C3%A1%2C%20desejo%20adquirir%20o%20*Plano%20Trimestral%20VIP%20(R%24%20333%2C00)*%20do%20Grim%C3%B3rio%20Quimbanda%20Ypyku%C3%A9ra%20e%20receber%20minha%20chave%20de%20acesso!",
     features: [
-      "BÔNUS EXCLUSIVO: Jogo Sagrado para Revelação das suas Entidades (Exu e Pombagira)",
-      "100% de Todo o Acervo de Estudo: Tratado, Ervas, Línguas, Simbologia e Lua/Astros",
-      "TODAS as Entidades Ancestrais dos 7 Reinos e 49 Povos Liberadas",
-      "Simulador das 28 Matrizes de Cruzamento & Estudo das 7 Caídas nos Reinos",
+      "Bônus: jogo para revelar suas entidades (Exu e Pombagira)",
+      "Acervo de estudo completo: Tratado, Ervas, Línguas, Simbologia e Lua/astros",
+      "As 112 entidades dos 7 Reinos e dos 49 Povos",
+      "Os 28 cruzamentos dos Reinos e o estudo das 7 caídas nos Reinos",
     ],
     restrictions: [
-      "Não inclui o Oráculo Interativo das 7 Caídas (Exclusivo do Anual 777)",
+      "Não inclui o Oráculo das 7 Caídas (só no plano Anual)",
     ],
   },
   {
@@ -115,19 +115,19 @@ export const PLAN_OPTIONS = [
     name: "Plano Anual VIP 777",
     price: 777,
     formattedPrice: "R$ 777,00",
-    periodLabel: "por 365 dias • Acesso Total",
-    badge: "TUDO + ORÁCULO 777",
+    periodLabel: "por 365 dias",
+    badge: "Com o Oráculo",
     badgeColor: "bg-gradient-to-r from-amber-500/40 to-red-500/40 text-amber-200 border-amber-400 font-bold",
     highlight: true,
-    description: "LIBERAÇÃO 100% TOTAL: ORÁCULO SAGRADO DAS 7 CAÍDAS COMPLETO + TODO O ACERVO + JOGO AO VIVO COM O TATA ANDYRÁ!",
+    description: "365 dias com o acervo completo e o Oráculo das 7 Caídas completo. Inclui 1 jogo completo ao vivo com o Tata Andyrá.",
     days: 365,
     whatsappUrl:
       "https://wa.me/5551995749630?text=Ol%C3%A1%20Tata%20Andyr%C3%A1%2C%20desejo%20adquirir%20o%20*Plano%20Anual%20VIP%20777%20(R%24%20777%2C00)*%20com%20Or%C3%A1culo%20Completo%20e%20receber%20minha%20chave%20de%20acesso!",
     features: [
-      "EXCLUSIVO ANUAL 777: Oráculo Sagrado das 7 Caídas Completo & Mesa de Jogo Interativa",
-      "BÔNUS SAGRADO: 1 Jogo de Oráculo Completo ao vivo com Tata Quimbanda Andyrá",
-      "Exame Total de cada Caída: 7ª Caída (Raiz Ancestral), Personalidade, Padês, Ebós e Firmezas",
-      "100% de Todo o Grimório, 7 Reinos, 28 Cruzamentos, Todas as Entidades, Ervas e Dicionário",
+      "Oráculo das 7 Caídas completo, com a mesa de jogo",
+      "Bônus: 1 jogo de Oráculo completo ao vivo com Tata Quimbanda Andyrá",
+      "Exame de cada caída: 7ª caída (raiz ancestral), jeito de cabeça, padês, ebós e firmezas",
+      "Acervo completo: Tratado, 7 Reinos, 28 cruzamentos, 112 entidades, Ervas e Dicionário",
     ],
     restrictions: [],
   },
@@ -165,7 +165,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
       subscriberId: "GRATIS",
     };
     onUpdateSubscription(freeSub);
-    setActivationSuccess("Plano redefinido para o Modo Gratuito (Limitado). Todos os bloqueios da 7ª Caída e do Oráculo foram reativados com sucesso.");
+    setActivationSuccess("Voltou para o modo gratuito. Os bloqueios da 7ª caída e do Oráculo estão de pé de novo.");
     setTimeout(() => {
       onClose();
     }, 1200);
@@ -176,7 +176,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
     setActivationSuccess("");
     const rawCode = activationCode.trim();
     if (!rawCode) {
-      setActivationError("Por favor, digite sua Chave de Ativação oficial.");
+      setActivationError("Digite sua chave de ativação.");
       return;
     }
     const cleanEmail = activationEmail.trim().toLowerCase();
@@ -186,7 +186,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
     setIsValidating(false);
 
     if (!result.valid || !result.plan) {
-      setActivationError(result.error || "Chave ou e-mail inválido. O acesso foi negado.");
+      setActivationError(result.error || "Chave ou e-mail não confere. Acesso negado.");
       return;
     }
 
@@ -210,7 +210,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
     };
 
     onUpdateSubscription(updatedSub);
-    setActivationSuccess(`Acesso validado e liberado com sucesso para ${updatedSub.userEmail}!`);
+    setActivationSuccess(`Acesso liberado para ${updatedSub.userEmail}.`);
     setTimeout(() => {
       onClose();
     }, 1500);
@@ -259,14 +259,14 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
         <div className="p-6 md:p-8 bg-gradient-to-b from-zinc-950 via-black to-black text-center relative border-b border-red-900/50">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-semibold uppercase tracking-wider mb-3">
             <FlamingSevenStar size={14} showBorder={false} />
-            Planos de Assinatura & Acesso Seguro
+            Planos e chave de acesso
           </div>
           
           <h2 className="text-2xl md:text-3xl font-serif text-stone-100 font-bold mb-2">
-            {forceLockScreen ? "Acesso Restrito ao Conteúdo Sagrado" : "Escolha Seu Plano de Acesso"}
+            {forceLockScreen ? "Acesso restrito" : "Planos de acesso"}
           </h2>
           <p className="text-slate-400 text-xs md:text-sm max-w-2xl mx-auto leading-relaxed">
-            Libere o Oráculo das 7 Caídas, os 7 Reinos da Quimbanda, Botânica Oculta e todo o acervo sagrado. Para adquirir seu plano e receber sua Chave de Acesso, fale diretamente pelo WhatsApp: <strong className="text-amber-300">(51) 99574-9630</strong>.
+            Semanal e Mensal abrem o estudo. O Trimestral abre o acervo inteiro, sem o Oráculo. O Oráculo completo abre no Anual. Para comprar e receber sua chave, fale direto pelo WhatsApp: <strong className="text-amber-300">(51) 99574-9630</strong>.
           </p>
 
           {/* Current Status Pill if Active */}
@@ -281,7 +281,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                 onClick={handleLogout}
                 className="text-[11px] font-bold uppercase tracking-wider text-red-300 underline-offset-4 hover:underline"
               >
-                Sair deste aparelho (logout)
+                Sair deste aparelho
               </button>
             </div>
           )}
@@ -307,7 +307,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                     >
                       {plan.highlight && (
                         <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 bg-gradient-to-r from-red-800 to-red-950 border border-red-400/70 text-white text-[10px] font-bold rounded-full shadow-lg uppercase tracking-wider whitespace-nowrap">
-                          Mais Escolhido
+                          Com o Oráculo completo
                         </div>
                       )}
 
@@ -367,7 +367,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                           className="wa-btn-tata w-full py-3 px-4 rounded-xl font-bold text-xs tracking-wider transition-all flex items-center justify-center gap-2 border-2 border-amber-500/80 bg-black/90 hover:bg-stone-900 text-amber-100 shadow-lg uppercase"
                         >
                           <Zap className="w-4 h-4" />
-                          COMPRAR NO WHATSAPP ({plan.formattedPrice})
+                          Comprar no WhatsApp ({plan.formattedPrice})
                         </a>
                       </div>
                     </div>
@@ -380,7 +380,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                 <div className="flex items-center gap-3">
                   <ShieldCheck className="w-5 h-5 text-amber-400 shrink-0" />
                   <span>
-                    <strong>Deseja adquirir um plano?</strong> Pagamento e liberação de chaves direto no WhatsApp:{" "}
+                    <strong>Quer assinar?</strong> Pagamento e chave direto no WhatsApp:{" "}
                     <a
                       href="https://wa.me/5551995749630?text=Ol%C3%A1%20Tata%20Andyr%C3%A1%2C%20desejo%20adquirir%20um%20plano%20de%20acesso%20ao%20Grim%C3%B3rio%20Quimbanda%20Ypyku%C3%A9ra!"
                       target="_blank"
@@ -401,7 +401,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                     Já paguei / Ativar com Código
                   </button>
 
-                  {isSubscriptionActive && (
+                  {isSubscriptionActive && subscription.plan === "master" && (
                     <div className="flex items-center gap-2">
                       <button
                         onClick={handleResetToFree}
@@ -439,16 +439,16 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                 </div>
 
                 <div className="space-y-1">
-                  <h3 className="text-xl font-bold font-serif text-amber-300">Autenticação & Ativação Segura</h3>
+                  <h3 className="text-xl font-bold font-serif text-amber-300">Ativar seu acesso</h3>
                   <p className="text-xs text-slate-400 max-w-sm mx-auto">
-                    Digite seu e-mail de compra e sua chave/código oficial para liberar seu acesso no dispositivo.
+                    Digite o e-mail da compra e sua chave para liberar o acesso neste aparelho.
                   </p>
                 </div>
 
                 <div className="space-y-4 text-left">
                   <div>
                     <label className="text-xs text-slate-300 font-semibold block mb-1.5 flex items-center justify-between">
-                      <span>1. Seu E-mail de Compra / Cadastro:</span>
+                      <span>1. E-mail da compra:</span>
                       <span className="text-[10px] text-amber-400 font-bold uppercase tracking-wider">Obrigatório</span>
                     </label>
                     <input
@@ -463,7 +463,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
 
                   <div>
                     <label className="text-xs text-slate-300 font-semibold block mb-1.5 flex items-center justify-between">
-                      <span>2. Chave de Ativação Oficial:</span>
+                      <span>2. Chave de ativação:</span>
                       <span className="text-[10px] text-amber-400 font-bold uppercase tracking-wider">Obrigatório</span>
                     </label>
                     <input
@@ -478,7 +478,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
 
                   <div className="p-2.5 bg-black/80 border border-red-900/40 rounded-xl text-[11px] text-slate-400 flex items-start gap-2">
                     <ShieldCheck className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                    <span>Acesso pessoal e intransferível vinculado com segurança ao seu e-mail e dispositivo.</span>
+                    <span>Acesso pessoal, ligado ao seu e-mail. Não passe sua chave para outra pessoa.</span>
                   </div>
 
                   {activationError && (
@@ -503,12 +503,12 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                     {isValidating ? (
                       <>
                         <RefreshCw className="w-4 h-4 animate-spin" />
-                        Validando Autenticação...
+                        Conferindo sua chave...
                       </>
                     ) : (
                       <>
                         <Unlock className="w-4 h-4" />
-                        VALIDAR E LIBERAR ACESSO
+                        Ativar meu acesso
                       </>
                     )}
                   </button>
@@ -526,7 +526,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                   {/* Direct WhatsApp Support */}
                   <div className="pt-2 text-center border-t border-slate-800/80">
                     <p className="text-[11px] text-slate-400 mb-2">
-                      Comprou no Pix direto ou precisa de auxílio com sua chave?
+                      Pagou no Pix ou travou na chave?
                     </p>
                     <a
                       href="https://wa.me/5551995749630?text=Ol%C3%A1%2C%20gostaria%20de%20ativar%20meu%20acesso%20ao%20Grim%C3%B3rio%20Quimbanda%20Ypyku%C3%A9ra!"
@@ -534,7 +534,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-950/60 hover:bg-emerald-900/80 border border-emerald-500/40 text-emerald-300 rounded-xl text-xs font-semibold transition-all"
                     >
-                      <span>Suporte WhatsApp: (51) 99574-9630</span>
+                      <span>Falar no WhatsApp: (51) 99574-9630</span>
                     </a>
                   </div>
                 </div>

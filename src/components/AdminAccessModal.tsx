@@ -405,7 +405,7 @@ export const AdminAccessModal: React.FC<AdminAccessModalProps> = ({
                       <div>
                         <span className="text-[10px] font-mono uppercase tracking-wider text-amber-400 font-bold block flex items-center gap-1.5">
                           <FlamingSevenStar size={14} showBorder={false} />
-                          Gabinete Sacerdotal • Oráculo do Tata
+                          Família Ka'auna • Oráculo do Tata
                         </span>
                         <h4 className="text-sm font-serif font-bold text-stone-100 mt-0.5">
                           Atendimento & Anotação Manual
@@ -422,7 +422,7 @@ export const AdminAccessModal: React.FC<AdminAccessModalProps> = ({
                         }}
                         className="w-full py-2.5 bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-600 hover:brightness-110 text-black font-bold text-xs rounded-xl shadow-lg shadow-amber-500/20 cursor-pointer"
                       >
-                        Abrir Gabinete do Tata
+                        Abrir Mesa do Tata
                       </button>
                     </div>
                   )}
@@ -431,7 +431,7 @@ export const AdminAccessModal: React.FC<AdminAccessModalProps> = ({
                     <div className="p-4 bg-gradient-to-r from-amber-950/60 via-black to-red-950/50 border border-amber-500/50 rounded-2xl flex flex-col justify-between gap-3">
                       <div>
                         <span className="text-[10px] font-mono uppercase tracking-wider text-amber-400 font-bold block">
-                          Exclusivo Tata Andyrá • 7 Tomos Ilustrados
+                          Só para o Tata Andyrá • 8 Tomos ilustrados
                         </span>
                         <h4 className="text-sm font-serif font-bold text-stone-100 mt-0.5">
                           Livro & Grimório Completo em PDF

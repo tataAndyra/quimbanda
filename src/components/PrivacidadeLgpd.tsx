@@ -5,7 +5,7 @@ const secoes: Array<{ titulo: string; itens: string[] }> = [
     titulo: "1. Quem é o responsável",
     itens: [
       "Este site (oraculoquimbanda.vercel.app) é mantido pela Quimbanda Ypykuéra — Família Ka'auna, representada pelo Tata Quimbanda Andyrá.",
-      "Para qualquer assunto de privacidade, fale com a casa pelo WhatsApp (51) 99574-9630. É por esse canal que respondemos aos pedidos dos titulares.",
+      "Para qualquer assunto de privacidade, fale com a casa pelo WhatsApp (51) 99574-9630. É por esse canal que respondemos a quem pede.",
     ],
   },
   {
@@ -14,12 +14,12 @@ const secoes: Array<{ titulo: string; itens: string[] }> = [
       "Dados que você nos passa na consulta: nome, número de telefone e as mensagens e áudios que você envia pelo WhatsApp para agendar e receber a consulta (em áudio e escrita).",
       "Dados da assinatura: o código de ativação que você usa, o e-mail informado quando aplicável, o plano escolhido e a validade do acesso. Essas informações ficam guardadas no seu próprio navegador/aparelho para desbloquear o conteúdo comprado e no servidor apenas para conferir o código e a sessão.",
       "Dados técnicos de acesso: registros do provedor de hospedagem (endereço IP, navegador, aparelho e páginas visitadas), usados para o site funcionar e por segurança.",
-      "Depoimentos: áudios de feedback enviados à casa e publicados no site com a autorização de quem enviou. Se o seu áudio estiver publicado e você quiser retirá-lo, é só pedir pelo WhatsApp.",
+      "Depoimentos: áudios de depoimento enviados à casa e publicados no site com a autorização de quem enviou. Se o seu áudio estiver publicado e você quiser retirá-lo, é só pedir pelo WhatsApp.",
       "Dados sobre religião e espiritualidade: quando você pede uma consulta, trata-se de informação ligada à sua fé. Ela só é tratada a seu pedido e com o seu consentimento, apenas para realizar o atendimento.",
     ],
   },
   {
-    titulo: "3. Para que usamos (finalidades)",
+    titulo: "3. Para que usamos",
     itens: [
       "Realizar as consultas do Oráculo, o atendimento do Tata e da Rosa e o acompanhamento pedido.",
       "Ativar e manter os planos de acesso ao conteúdo do site.",

@@ -1,6 +1,6 @@
-﻿// licenseManager.ts - Gerenciador Seguro de Chaves e LicenÃ§as Quimbanda YpykuÃ©ra
+// licenseManager.ts - Gerenciador Seguro de Chaves e Licenças Quimbanda Ypykuéra
 
-// Senha mestra, salt e sessÃ£o sÃ£o validados no servidor (/api/auth) â€” nenhum segredo fica no navegador.
+// Senha mestra, salt e sessão são validados no servidor (/api/auth) — nenhum segredo fica no navegador.
 
 export type PlanType = "semanal" | "mensal" | "trimestral" | "anual" | "master";
 
@@ -31,7 +31,7 @@ export const PRINCIPAL_KINGDOM_ENTITY_IDS = new Set<string>([
   "rainha-cemiterio",
 ]);
 
-// Entidades liberadas no Plano Mensal (Os 14 Reis/Rainhas + Chefes de LegiÃ£o tradicionais de cada Reino)
+// Entidades liberadas no Plano Mensal (Os 14 Reis/Rainhas + Chefes de Legião tradicionais de cada Reino)
 export const MENSAL_EXPANDED_ENTITY_IDS = new Set<string>([
   ...Array.from(PRINCIPAL_KINGDOM_ENTITY_IDS),
   "ze-pelintra",
@@ -121,7 +121,7 @@ export function getPlanPermissions(sub: {
       canAccessLunar: true,
       canAccessKingdomCombinations: true,
       canAccessSeventhCaidaInKingdoms: true,
-      canAccessOracle: true, // ANUAL (R$ 777): TUDO LIBERADO INCLUINDO ORÃCULO COMPLETO
+      canAccessOracle: true, // ANUAL (R$ 777): TUDO LIBERADO INCLUINDO ORÁCULO COMPLETO
       canAccessTataStudio: false,
       entityAccessLevel: "total",
       isEntityUnlocked: () => true,
@@ -139,9 +139,9 @@ export function getPlanPermissions(sub: {
       canAccessSymbology: true,
       canAccessDictionary: true,
       canAccessLunar: true,
-      canAccessKingdomCombinations: true, // TRIMESTRAL: TUDO MENOS ORÃCULO
+      canAccessKingdomCombinations: true, // TRIMESTRAL: TUDO MENOS ORÁCULO
       canAccessSeventhCaidaInKingdoms: true,
-      canAccessOracle: false, // ORÃCULO BLOQUEADO NO TRIMESTRAL
+      canAccessOracle: false, // ORÁCULO BLOQUEADO NO TRIMESTRAL
       canAccessTataStudio: false,
       entityAccessLevel: "total",
       isEntityUnlocked: () => true,
@@ -158,10 +158,10 @@ export function getPlanPermissions(sub: {
       canAccessKingdomsBase: true,
       canAccessSymbology: true,
       canAccessDictionary: true,
-      canAccessLunar: true, // MENSAL libera Lua, Astros & Matriarcado + Chefes de LegiÃ£o
+      canAccessLunar: true, // MENSAL libera Lua, Astros & Matriarcado + Chefes de Legião
       canAccessKingdomCombinations: false, // 28 Matrizes restritas ao Trimestral/Anual
       canAccessSeventhCaidaInKingdoms: false,
-      canAccessOracle: false, // ORÃCULO NADA NO MENSAL
+      canAccessOracle: false, // ORÁCULO NADA NO MENSAL
       canAccessTataStudio: false,
       entityAccessLevel: "intermediario",
       isEntityUnlocked: (entityId: string) => MENSAL_EXPANDED_ENTITY_IDS.has(entityId),
@@ -181,7 +181,7 @@ export function getPlanPermissions(sub: {
       canAccessLunar: false, // Lua & Astros requer Mensal+
       canAccessKingdomCombinations: false, // 28 Cruzamentos requer Trimestral+
       canAccessSeventhCaidaInKingdoms: false,
-      canAccessOracle: false, // ORÃCULO NADA NO SEMANAL
+      canAccessOracle: false, // ORÁCULO NADA NO SEMANAL
       canAccessTataStudio: false,
       entityAccessLevel: "principais",
       isEntityUnlocked: (entityId: string) => PRINCIPAL_KINGDOM_ENTITY_IDS.has(entityId),
@@ -290,10 +290,10 @@ export function saveIssuedLicense(params: {
   const exp = new Date();
   exp.setDate(now.getDate() + config.days);
 
-  const cleanEmail = params.email.trim().toLowerCase() || "Token PrÃ©-Pago (Sem E-mail Fixo)";
+  const cleanEmail = params.email.trim().toLowerCase() || "Token Pré-Pago (Sem E-mail Fixo)";
   const cleanKey = params.key.trim().toUpperCase();
 
-  // Se a chave estava revogada anteriormente e o Tata a gerou/liberou novamente, remove da lista de revogaÃ§Ã£o
+  // Se a chave estava revogada anteriormente e o Tata a gerou/liberou novamente, remove da lista de revogação
   removeRevokedKey(cleanKey);
 
   const current = getIssuedLicenses();
@@ -374,7 +374,7 @@ async function chamarAuth(payload: Record<string, unknown>): Promise<any | null>
   }
 }
 
-function tokenSessaoAtual(): string {
+export function tokenSessaoAtual(): string {
   try {
     const raw = localStorage.getItem("quimbanda_subscription");
     if (!raw) return "";
@@ -403,8 +403,8 @@ export async function loginMaster(password: string): Promise<SessaoServidor | nu
 }
 
 /**
- * Verifica se o objeto de assinatura Ã© autÃªntico, possui assinatura criptogrÃ¡fica vÃ¡lida,
- * chave V5 correspondente ao plano exato e nÃ£o expirou.
+ * Verifica se o objeto de assinatura é autêntico, possui assinatura criptográfica válida,
+ * chave V5 correspondente ao plano exato e não expirou.
  */
 export function verifySubscriptionSignature(sub: {
   status?: string;
@@ -430,7 +430,7 @@ export function verifySubscriptionSignature(sub: {
   if (expTime - now > (planCfg.days + 2) * 24 * 60 * 60 * 1000) {
     return false;
   }
-  // SessÃ£o emitida pelo servidor (/api/auth): SRV1.<exp>.<hmac>
+  // Sessão emitida pelo servidor (/api/auth): SRV1.<exp>.<hmac>
   const parts = sub.activationKey.trim().split(".");
   if (parts.length !== 3 || parts[0] !== "SRV1") {
     return false;
@@ -443,7 +443,7 @@ export function verifySubscriptionSignature(sub: {
 }
 
 /**
- * Gera a Chave de AtivaÃ§Ã£o oficial vinculada ao e-mail do comprador e ao plano adquirido.
+ * Gera a Chave de Ativação oficial vinculada ao e-mail do comprador e ao plano adquirido.
  * Exemplo: generateClientKey("usuario@gmail.com", "mensal") -> "QMB-MEN-7A9B-4C2E"
  */
 export async function generateClientKey(email: string, plan: PlanType): Promise<string> {
@@ -452,7 +452,7 @@ export async function generateClientKey(email: string, plan: PlanType): Promise<
 }
 
 /**
- * Gera uma Chave PrÃ©-Paga Universal (emitida pelo painel Admin).
+ * Gera uma Chave Pré-Paga Universal (emitida pelo painel Admin).
  * Exemplo: generateUniversalToken("mensal") -> "TOK-MEN-849201-9F3A"
  */
 export async function generateUniversalToken(plan: PlanType): Promise<string> {

@@ -352,7 +352,7 @@ export function calculateLunarState(targetDate: Date = new Date()): CalculatedLu
 
   const tideType =
     phaseKey === "cheia" || phaseKey === "nova"
-      ? "Maré Viva / Sizígia (Puxada Gravitacional e Astral Máxima)"
+      ? "Maré Viva / Sizígia (Puxada da Lua e da Maré no Máximo)"
       : "Maré de Quadratura (Equilíbrio de Correntes e Transição)";
 
   const d = targetDate.getDate();
@@ -484,10 +484,10 @@ export const lunarPhasesCatalog: LunarPhaseInfo[] = [
   {
     id: "nova",
     name: "Lua Nova & Lua Negra (Îasy-Pyau / Pytuna)",
-    tupiName: "Îasy-Pyau / Îasy-Pytuna (A Lua no Útero da Escuridão)",
+    tupiName: "Îasy-Pyau / Îasy-Pytuna (Lua Nova, céu sem luz da Lua)",
     bantuConcept: "Luvemba / Mpimbi (Meia-Noite Cósmica, Germinação Oculta e Segredo de Ku-Mpemba)",
     illuminationRange: "0% a 12% de Iluminação",
-    archetype: "A Feiticeira Oculta, o Ventre Subterrâneo e o Sêmen do Mistério",
+    archetype: "O Segredo, a Cova e o Casulo Escuro",
     feminineFace: "A Senhora do Segredo, da Cova e do Casulo Escuro",
     pombagiraRegency: [
       "Pombagira Dama da Noite",
@@ -504,13 +504,13 @@ export const lunarPhasesCatalog: LunarPhaseInfo[] = [
       "Exu Veludo"
     ],
     elementalTide:
-      "A seiva das plantas e o sangue da Terra recolhem-se para o fundo das raízes. O céu escuro sem reflexo lunar abre os portais da invisibilidade mágica.",
+      "Na Lua Nova o céu fica sem luz da Lua. É fase de recolhimento: trabalho de ocultamento e fechamento, conforme o fundamento da casa.",
     favorableMagic: [
       "Trabalhos de ocultamento, invisibilidade espiritual e fechamento de corpo (camuflagem de Jenipapo e Pemba Preta)",
-      "Feitiços secretos de incubação (plantar uma semente de intenção que ninguém pode descobrir antes de brotar)",
+      "Trabalho guardado em segredo, sem exposição, até o fundamento mandar abrir",
       "Ritos profundos na Kalunga Pequena (Cemitério) e no Reino das Almas",
       "Recolhimento, estudo e encerramento de ciclos, conforme o fundamento da casa",
-      "Trabalhos de proteção e afastamento de conflitos, sem retaliação contra pessoas"
+      "Trabalhos de proteção, afastamento de conflito e devolução de demanda na força da casa"
     ],
     avoidMagic: [
       "Trabalhos que busquem fama imediata, exposição pública ou inauguração barulhenta de comércio"
@@ -552,7 +552,7 @@ export const lunarPhasesCatalog: LunarPhaseInfo[] = [
       "Firmezas de Ngunzo positivo (+) quando o oráculo aponta caminho aberto"
     ],
     avoidMagic: [
-      "Jamais faça trabalhos de corte de doenças, secagem de tumores/vícios ou banimento na Lua Crescente, pois o que você tentar cortar pode crescer ainda mais"
+      "Trabalho de limpeza na Lua Crescente: é fase de crescer, não de tirar peso"
     ],
     herbHarvestRule:
       "Colhem-se os BROTOS, CAULES e FOLHAS JOVENS de ervas mornas e solares para banhos de atração, prosperidade e abertura de caminhos.",
@@ -565,7 +565,7 @@ export const lunarPhasesCatalog: LunarPhaseInfo[] = [
     tupiName: "Îasy-Guasu / Îasy-Obaé (A Grande Lua de Rosto Inteiro)",
     bantuConcept: "Tukula (O Apogeu do Poder, a Coroa Iluminada e o Sangue em Ebulição)",
     illuminationRange: "88% a 100% de Iluminação",
-    archetype: "A Imperatriz Soberana, a Senhora do Sangue, do Fascínio e do Cabaré",
+    archetype: "A Senhora do Sangue, do Fascínio e do Cabaré",
     feminineFace: "A Rainha Coroada do Desejo, do Ouro e do Magnetismo Absoluto",
     pombagiraRegency: [
       "Pombagira Maria Padilha Rainha da Lira",
@@ -577,7 +577,7 @@ export const lunarPhasesCatalog: LunarPhaseInfo[] = [
     ],
     exuRegency: [
       "Exu Lucifér",
-      "Exu Rei da Lira",
+      "Exu Rei dos Cabarés",
       "Exu do Ouro",
       "Exu Marabô",
       "Exu Sete da Lira",
@@ -628,9 +628,9 @@ export const lunarPhasesCatalog: LunarPhaseInfo[] = [
       "A luz diminui a cada madrugada; as marés recuam e a energia vital retrai-se da superfície para o interior. Tudo o que é cortado na Lua Minguante seca, míngua e perde a força de brotar novamente.",
     favorableMagic: [
       "Ebós de corte, sacudimentos pesados, quebra de feitiços, pragas, olho-gordo e demandas (−)",
-      "Banhos de descarrego com ervas quentes para arrancar larvas astrais, miasmas e obsessores",
+      "Banhos de descarrego com ervas quentes para arrancar carga, sujeira de demanda e espírito encostado",
       "Encerramento de hábitos nocivos e afastamento de situações que causam conflito",
-      "Limpeza de casas e comércios, conforme o fundamento da casa, sem devolver dano a terceiros",
+      "Limpeza de casas e comércios, conforme o fundamento da casa, com devolução de demanda para quem mandou",
       "Poda de árvores sagradas e colheita de madeiras que não devem apodrecer nem dar cupim"
     ],
     avoidMagic: [
@@ -755,7 +755,7 @@ export const sevenPlanetaryDays: PlanetaryDayInfo[] = [
       "Prosperidade de grande porte, causas judiciais, autoridade sacerdotal, confirmação de coroa e alianças com pessoas de poder.",
     kingdomsAligned: ["Reino das Matas", "Reino dos Cruzeiros", "Reino da Lira"],
     rulingEntities:
-      "Exu Rei das Matas, Exu Rei das Sete Encruzilhadas, Exu Rei dos Sete Cruzeiros, Exu Veludo, Exu do Ouro, Pombagira Rainha das Matas.",
+      "Exu Pantera Negra (governa as Matas), Pombagira Rainha das Matas, Exu Rei das Matas (entidade das Matas), Exu Rei das Sete Encruzilhadas, Exu Rei dos Cruzeiros, Exu Veludo, Exu do Ouro.",
     idealWorks: [
       "Trabalhos de prosperidade sólida, expansão de empresas e abertura de cofres (Caramenguá)",
       "Pedidos de justiça, vitória em causas judiciais e prestígio",
@@ -782,7 +782,7 @@ export const sevenPlanetaryDays: PlanetaryDayInfo[] = [
     energeticEssence:
       "A grande noite de Vênus: o dia supremo das Pombagiras, do Reino da Praia (Kalunga Grande) e das noites ardentes do Reino da Lira, regendo o amor, a sedução, a beleza e o feitiço que domina corações.",
     magicalDomination:
-      "Atração, autoestima, encanto e cuidado das relações, sem coerção de outra pessoa.",
+      "Trabalho de desejo, amarração e adoçamento na força de Pombagira, encanto e comando afetivo.",
     kingdomsAligned: ["Reino da Praia (Kalunga Grande)", "Reino da Lira", "Reino das Encruzilhadas"],
     rulingEntities:
       "Pombagira da Praia, Exu Marechal da Praia, Pombagira Maria Padilha, Rainha das Sete Encruzilhadas, Rainha do Cabaré, Sete Saias, Dama da Noite, Cigana, Rosa Vermelha, Exu Sete da Lira.",
@@ -812,12 +812,12 @@ export const sevenPlanetaryDays: PlanetaryDayInfo[] = [
     energeticEssence:
       "Regido por Saturno, o senhor implacável do Tempo, da Morte (Teó), das ossadas, da memória dos antepassados e do limite definitivo.",
     magicalDomination:
-      "Trancamento absoluto, banimento de demandas mortais, cura de doenças crônicas por troca vital, proteção pelos mortos e perenidade de assentamentos.",
+      "Trancamento, banimento de demanda mortal, troca vital na Kalunga, proteção pelos mortos e perenidade de assentamentos.",
     kingdomsAligned: ["Reino da Kalunga Pequena (Cemitério)", "Reino das Almas", "Reino dos Cruzeiros"],
     rulingEntities:
-      "Exu Rei da Kalunga, Exu Caveira, Tatá Caveira, João Caveira, Exu Sete Catacumbas, Exu Omulu, Exu do Lodo, Pombagira Rosa Caveira, Maria Mulambo.",
+      "Exu Rei / Omulu, Exu Caveira, Tatá Caveira, João Caveira, Exu Sete Catacumbas, Exu do Lodo, Pombagira Rosa Caveira, Maria Mulambo.",
     idealWorks: [
-      "Trabalhos pesados de cemitério (Kalunga Pequena), cura de enfermidades graves e troca vital",
+      "Trabalhos pesados de cemitério (Kalunga Pequena), descarrego pesado e troca vital",
       "Corte definitivo de demandas mortais, feitiços enterrados e perseguições",
       "Assentamento de pedras (Otás) e blindagem de longo prazo"
     ],
@@ -845,7 +845,7 @@ export const sevenPlanetaryDays: PlanetaryDayInfo[] = [
       "Sucesso público, autoridade, vitalidade física, iluminação da mente, riqueza dourada e revelação de inimigos ocultos.",
     kingdomsAligned: ["Reino da Lira", "Reino dos Cruzeiros", "Reino da Praia"],
     rulingEntities:
-      "Exu Lucifér, Exu do Ouro, Exu Sol da Meia-Noite, Exu Rei dos Sete Cruzeiros, Pombagira Rainha do Sol e da Lira, Cigana do Ouro.",
+      "Exu Lucifér, Maria Padilha Rainha da Lira, Exu do Ouro, Exu Sol da Meia-Noite, Exu Rei dos Cruzeiros, Cigana do Ouro.",
     idealWorks: [
       "Banhos de vigor vital, brilho pessoal, sucesso e superação de depressão/esgotamento",
       "Trabalhos de revelação da verdade (derrubar máscaras de traidores)",
@@ -919,15 +919,15 @@ export const ancestralNumerology: NumerologyVibration[] = [
   },
   {
     number: 5,
-    name: "O Pentagrama, o Sangue Vivo e o Movimento",
-    subtitle: "A Mão do Feiticeiro sobre os Elementos",
+    name: "As Cinco Pontas, o Sangue Vivo e o Movimento",
+    subtitle: "A mão de cinco dedos que firma o trabalho",
     tupiConcept: "Ambó (Os Cinco Dedos da Mão que Manipula a Magia)",
     astrologicalLink: "Mercúrio (☿) · Os 4 Elementos + O Espírito (Ngunzo)",
     planetKey: "Mercúrio",
-    sacredGeometry: "A Estrela de 5 Pontas (Pentagrama)",
+    sacredGeometry: "Cinco pontas firmadas no chão, sem selo",
     quimbandaFoundation:
-      "Representa a mão de cinco dedos do Tata/Pajé e os cinco sentidos humanos acesos no transe e na feitiçaria, dominando Terra, Água, Fogo, Ar e Éter.",
-    ritualCountGuide: "5 Moedas, 5 Cravos-da-índia, 5 Pimentas ou estrela de 5 pontas riscada.",
+      "Representa a mão de cinco dedos do Tata/Pajé e os cinco sentidos acesos no transe e na feitiçaria. Cinco pontas aqui são firmeza de mão e de corpo; a casa não risca pentagrama como fundamento.",
+    ritualCountGuide: "5 Moedas, 5 Cravos-da-índia, 5 Pimentas ou cinco pontas firmadas no chão.",
     ritualApplication:
       "Mudança rápida de sorte, comércio, viagens, proteção do corpo físico e agilidade mental em negociações.",
     shadowWarning: "Impulsividade, imprudência ou instabilidade."
@@ -980,13 +980,13 @@ export const ancestralNumerology: NumerologyVibration[] = [
   {
     number: 9,
     name: "A Plenitude Ancestral, a Gestação e as Legiões",
-    subtitle: "As 9 Luas da Vida e os 9 Povos de Cada Reino",
+    subtitle: "As 9 Luas da Vida e a Plenitude das Legiões",
     tupiConcept: "Nove Luas do Ventre e do Renascimento",
     astrologicalLink: "Marte (♂) & Lua Profunda · Os Ancestrais (Ypykuéra)",
     planetKey: "Marte",
     sacredGeometry: "O Eneagrama (3 × 3 Triângulos de Força)",
     quimbandaFoundation:
-      "Nove luas leva uma criança para nascer do ventre materno; 9 Povos formam cada um dos 7 Reinos (9 × 7 = 63 Povos). É o número da realização máxima, da Kalunga, das Almas e da vitória final.",
+      "Nove luas leva uma criança para nascer do ventre materno. Na codificação tradicional são 7 Povos por Reino (7 × 7 = 49 Povos). É o número da realização máxima, da Kalunga, das Almas e da vitória final.",
     ritualCountGuide: "9 Velas para as Almas/Kalunga, 9 Bolas de farinha/ossos no ebó ou 9 Dias de firmeza.",
     ritualApplication:
       "Encerramento definitivo de ciclos, trabalhos com o Reino das Almas e Kalunga, cura profunda e chamada de legião inteira.",
@@ -1014,9 +1014,9 @@ export const quimbandaMasterNumbers: QuimbandaMasterNumber[] = [
   {
     number: 9,
     formula: "3 × 3 (Tríade de Tríades)",
-    title: "As 9 Legiões de Cada Reino e o Tempo das Almas",
+    title: "O Tempo das Almas e a Gestação",
     meaning:
-      "Cada um dos 7 Reinos subdivide-se em 9 Povos. O 9 comanda o mistério da gestação, dos mortos e da transmutação completa.",
+      "O 9 comanda o mistério da gestação, dos mortos e da transmutação completa.",
     practicalUse: "Usado em ebós de Kalunga, firmezas para o Reino das Almas e cortes definitivos."
   },
   {
@@ -1032,16 +1032,8 @@ export const quimbandaMasterNumbers: QuimbandaMasterNumber[] = [
     formula: "7 × 3 (Sete Vezes o Tridente)",
     title: "A Força Máxima de Cruzamento e Demanda",
     meaning:
-      "As 21 combinações inter-reinos e a potência triplicada do número 7. Representa uma ordem espiritual irreversível.",
+      "Os 21 cruzamentos entre Reinos, que com os 7 Reinos puros fecham 28 matrizes, e a potência triplicada do número 7.",
     practicalUse: "Grandes obrigações de 21 dias, 21 moedas, 21 pimentas ou 21 velas em trabalhos de alta patente."
-  },
-  {
-    number: 63,
-    formula: "7 Reinos × 9 Povos",
-    title: "A Totalidade dos 63 Povos da Quimbanda",
-    meaning:
-      "O exército espiritual completo da Quimbanda: todos os 63 Povos distribuídos nos 7 Reinos sob o comando do Maioral (6 + 3 = 9).",
-    practicalUse: "Invocado nas grandes rezas de abertura de mesa e coroamentos sacerdotais."
   }
 ];
 
@@ -1052,12 +1044,12 @@ export const matriarchyTreatise: MatriarchySection[] = [
     title: "A Tríade Sagrada: A Conexão Indissolúvel entre a Lua (Îasy), a Terra (Yby) e a Mulher",
     subtitle: "Por que os povos antigos reconheciam no corpo feminino o próprio relógio astronômico e telúrico do universo",
     epigraph:
-      "A Lua puxa o mar, o mar banha a Terra, e a Mulher sangra no mesmo compasso da Lua: quem não entende o ventre da mulher jamais entenderá o segredo da Terra nem o feitiço da noite.",
-    epigraphAuthor: "Sabedoria Ancestral Ka'auna",
+      "Lua, Terra e Mulher se leem juntas nesta casa: tempo, sangue e chão.",
+    epigraphAuthor: "Família Ka'auna",
     paragraphs: [
-      "Para os nossos antepassados indígenas de Pindorama e para as matrizes africanas Bantu-Kongo, o universo nunca foi governado por uma abstração masculina distante do mundo físico. Na observação direta da natureza, os antigos perceberam uma verdade biológica, astronômica e espiritual incontestável: a Lua (Îasy), a Terra (Yby) e a Mulher (Kunhã) funcionam como um único organismo vivo sincronizado.",
-      "O ciclo sinódico da Lua no céu dura cerca de 29,5 dias, atravessando quatro fases de cerca de 7 dias cada — exatamente o mesmo tempo do ciclo menstrual e ovulatório do corpo feminino. Enquanto a Lua no alto governa o movimento das marés oceânicas (Kalunga Grande), a subida e descida da seiva nas árvores da floresta (Ka'a) e a umidade do solo fértil, a mulher carrega dentro do próprio corpo a 'lua de sangue' capaz de gerar a vida humana, ligar o mundo dos espíritos ao mundo da carne e sentir no ventre as mudanças do tempo e do astral.",
-      "Essa conexão faz da Mulher a ponte natural entre o Céu Noturno e o Chão. Enquanto a energia masculina atua como a faísca elétrica, a flecha ou o raio vertical que fecunda e corta, a Terra e a Mulher detêm o poder do Cálice, da Kuia e do Casulo (Ysoko): somente o princípio feminino possui a capacidade de receber uma semente invisível, alimentá-la com o próprio sangue no escuro e entregá-la materializada, viva e concreta sobre a Terra."
+      "Para os nossos antepassados indígenas de Pindorama e para as matrizes africanas Bantu-Kongo, o universo nunca foi governado por uma abstração masculina distante do mundo físico. Na observação direta da natureza, os antigos ligaram Lua (Îasy), Terra (Yby) e Mulher (Kunhã) no mesmo fundamento de tempo, sangue e chão.",
+      "O ciclo da Lua dura cerca de 29,5 dias, em quatro fases de cerca de 7 dias. O ciclo menstrual comum fica perto disso e varia de mulher para mulher. A casa lê a proximidade como sinal de tempo e de corpo, sem afirmar que um ciclo causa o outro. A Lua move a maré da Kalunga Grande; a mulher carrega no corpo o sangue que gera vida e liga espírito e carne.",
+      "A Terra e a Mulher guardam o Cálice, a Kuia e o Casulo (Ysoko): recebem a semente no escuro, alimentam com sangue e entregam vida concreta sobre a Terra. Exu abre o caminho; Pombagira firma o que nasce."
     ],
     pillars: [
       {
@@ -1073,10 +1065,10 @@ export const matriarchyTreatise: MatriarchySection[] = [
           "Tudo o que nasce brota do ventre escuro da Terra, e tudo o que morre na Kalunga retorna ao mesmo ventre para ser transmutado. Por isso, pisar descalço na terra é tocar a Grande Mãe."
       },
       {
-        title: "A Gravidade das Águas e da Mente",
-        subtitle: "Por que a Lua Domina as Emoções",
+        title: "Lua, Maré e Corpo",
+        subtitle: "Proximidade de ciclo, sem inventar causa",
         description:
-          "Se a Lua move bilhões de toneladas de água nos oceanos, ela move com a mesma força o sangue e a água que compõem mais de 70% do corpo humano — explicando o domínio lunar sobre a paixão, a loucura, o sonho e o feitiço."
+          "A Lua move a maré do oceano. O ciclo dela, de cerca de 29,5 dias, fica perto da duração comum do ciclo menstrual. A casa usa essa proximidade para marcar tempo de trabalho, sem inventar força sobre o sangue."
       }
     ]
   },
@@ -1086,8 +1078,8 @@ export const matriarchyTreatise: MatriarchySection[] = [
     title: "O Matriarcado Ancestral: As Senhoras da Pajelança e as Rainhas Nganga antes do Patriarcado Colonial",
     subtitle: "O resgate histórico da autoridade espiritual feminina que a Inquisição e o colonialismo tentaram apagar",
     epigraph:
-      "Eles queimaram as bruxas na Europa e perseguiram as pajés e feiticeiras no Brasil porque sabiam que um povo guiado por mulheres livres jamais aceita escravidão.",
-    epigraphAuthor: "Memória de Resistência Abaúna",
+      "Mulher livre sempre foi alvo de quem queria mandar no povo.",
+    epigraphAuthor: "Família Ka'auna",
     paragraphs: [
       "Antes da invasão europeia e da imposição violenta do patriarcado judaico-cristão, as sociedades que formaram o DNA da nossa Quimbanda reverenciavam a mulher no centro do poder sagrado e político. Entre os povos Tupi-Guarani originários, as mulheres eram as guardiãs da agricultura sagrada da mandioca e do milho, as mestras ceramistas que desenhavam os labirintos espirituais nas urnas funerárias (Igaçabas), as preparadoras do Cauim ritual e as grandes profetisas e curandeiras (Posanongaras) cujo canto decidia o destino da tribo.",
       "Do outro lado do Atlântico, nos reinos Bantu de Kongo, Ndongo (Angola) e Matamba — berço direto da Kimbanda —, a estrutura social era profundamente matrilinear: a linhagem real, a herança de sangue e o poder mágico oculto (Kundu) eram transmitidos pelo ventre materno. Soberanas guerreiras e iniciadas como a Rainha Njinga Mbandi comandavam exércitos e rituais de Nganga, provando que a coroa feminina nunca foi subalterna.",
@@ -1120,19 +1112,19 @@ export const matriarchyTreatise: MatriarchySection[] = [
     title: "Por Que na Nossa Quimbanda as Pombagiras Têm Tanto Poder Sobre a Terra",
     subtitle: "O mistério do Tridente Redondo, do Sangue, do Desejo e da Materialização no Plano Terreno",
     epigraph:
-      "Exu abre a estrada com a ponta da lança, mas quem faz o ouro brilhar na mão, o coração bater no peito e a semente virar fruto na Terra é o giro da saia de Pombagira.",
-    epigraphAuthor: "Fundamento da Família Ka'auna",
+      "Exu abre a estrada. Pombagira firma o ouro, o desejo e o fruto na Terra.",
+    epigraphAuthor: "Família Ka'auna",
     paragraphs: [
-      "Muitos perguntam por que, dentro da Quimbanda autêntica, as Pombagiras possuem um poder tão avassalador, rápido e palpável sobre a Terra e sobre a vida humana. A resposta está na própria física oculta da natureza: o plano material (a Terra / Yby) possui polaridade magnética e receptivo-geradora — a mesma polaridade do Tridente Redondo (o Cálice e a Lua) de Pombagira.",
+      "Muitos perguntam por que, dentro da Quimbanda autêntica, as Pombagiras possuem um poder tão avassalador, rápido e palpável sobre a Terra e sobre a vida humana. A resposta está no fundamento da casa: a Terra (Yby) recebe, guarda e devolve fruto, e o Tridente Redondo de Pombagira trabalha nesse mesmo chão.",
       "Na vida terrena, quase tudo o que move os seres humanos — a ambição pelo ouro e pelo luxo, a fome de poder, a paixão amorosa, a atração sexual, o ciúme, a vaidade, o medo da solidão, o sangue nas veias e a própria geração da vida — pertence ao domínio direto de Pombagira. Enquanto outras forças atuam no plano abstrato, Pombagira opera diretamente no sangue quente, nos cinco sentidos, no subconsciente noturno e na terra onde o pé pisa.",
-      "É por isso que na Quimbanda Ypykuéra a Pombagira jamais é tratada como 'esposa submissa' ou 'auxiliar' de Exu: ela é Rainha Soberana de coroa própria nos 7 Reinos. Quando Maria Padilha, Rainha das Sete Encruzilhadas, Maria Mulambo, Rosa Caveira, Dama da Noite, Sete Saias ou Pombagira das Matas gira na terra sob a luz da Lua, ela une os três poderes invencíveis da criação: o magnetismo astral da Lua (Îasy), a força bruta de materialização da Terra (Yby) e o fogo livre do espírito feminino (Syguaraiy). Quem honra a Mulher, a Lua e a Terra tem as portas da Quimbanda abertas; quem desrespeita uma mulher ou subestima uma Pombagira fecha contra si mesmo o próprio chão em que caminha."
+      "É por isso que na Quimbanda Ypykuéra a Pombagira jamais é tratada como 'esposa submissa' ou 'auxiliar' de Exu: ela é Rainha Soberana de coroa própria nos 7 Reinos. Quando Maria Padilha, Rainha das Sete Encruzilhadas, Maria Mulambo, Rosa Caveira, Dama da Noite, Sete Saias ou Pombagira das Matas gira na terra sob a luz da Lua, ela une os três poderes invencíveis da criação: o magnetismo da Lua (Îasy), a força bruta de materialização da Terra (Yby) e o fogo livre do espírito feminino (Syguaraiy). Quem honra a Mulher, a Lua e a Terra tem as portas da Quimbanda abertas; quem desrespeita uma mulher ou subestima uma Pombagira fecha contra si mesmo o próprio chão em que caminha."
     ],
     pillars: [
       {
         title: "O Tridente Redondo na Terra",
         subtitle: "O Cálice que Retém e Materializa",
         description:
-          "A base curva em meia-lua do tridente de Pombagira funciona como um ímã astral: ela puxa a energia invisível da Lua e a condensa em resultado físico na Terra."
+          "A base curva em meia-lua do tridente de Pombagira funciona como um ímã da Lua: ela puxa a força invisível da Lua e a condensa em resultado físico na Terra."
       },
       {
         title: "Senhoras do Sangue e do Desejo",

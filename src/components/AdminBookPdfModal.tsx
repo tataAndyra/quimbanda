@@ -20,7 +20,7 @@ import {
   kingdoms as kingdomsData,
   kingdomsTreatiseIntro,
   kingdomsEditorialRules,
-  kingdomCombinations21,
+  kingdomCombinations28,
   readingOrderGuide,
 } from '../data/kingdoms';
 import {
@@ -430,7 +430,7 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
           doc.setFontSize(7.0);
           doc.setTextColor(...palette.textMuted);
           doc.text(
-            txt("Quimbanda Ypykuera • Familia Ka'auna • Tata Quimbanda Andyra"),
+            txt("Quimbanda Ypykuéra • Família Ka'auna • Tata Quimbanda Andyrá"),
             marginX,
             284.2
           );
@@ -1069,7 +1069,7 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
       // TOMO I: TRATADO HISTÓRICO, FILOSÓFICO E LINHAGEM ANCESTRAL
       // =========================================================================
       setProgressPercent(25);
-      setProgressText("Compilando Tomo I: Tratado Histórico e Filosófico Ka'auna...");
+      setProgressText("Montando o Tomo I: Tratado Histórico e Filosófico Ka'auna...");
       await yieldToUi();
 
       drawTomoHeaderBanner(
@@ -1107,7 +1107,7 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
       // TOMO II: LITURGIA ORACULAR, REZA DE ABERTURA E AS 7 CAÍDAS
       // =========================================================================
       setProgressPercent(38);
-      setProgressText('Compilando Tomo II: Liturgia Oracular, Reza de Abertura e 7 Caídas...');
+      setProgressText('Montando o Tomo II: Liturgia Oracular, Reza de Abertura e 7 Caídas...');
       await yieldToUi();
 
       drawTomoHeaderBanner(
@@ -1146,7 +1146,7 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
       registerToc(2, 'Arquitetura Integral das 7 Caídas Tradicionais do Jogo');
       writeHeading(
         'Arquitetura Integral das 7 Caídas do Oráculo',
-        'A Jornada Completa de Diagnóstico Psíquico, Afetivo, Material, Corporal, Bélico, Futuro e Ancestral',
+        'A Leitura Completa de Diagnóstico Psíquico, Afetivo, Material, Corporal, Bélico, Futuro e Ancestral',
         'Estrutura Oracular',
         20
       );
@@ -1187,7 +1187,7 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
       // TOMO III: OS SETE REINOS SAGRADOS DA QUIMBANDA (ILUSTRADO SEM REPETIÇÃO)
       // =========================================================================
       setProgressPercent(52);
-      setProgressText('Compilando Tomo III: Os 7 Reinos Sagrados e suas Gravuras...');
+      setProgressText('Montando o Tomo III: Os 7 Reinos Sagrados e suas Gravuras...');
       await yieldToUi();
 
       drawTomoHeaderBanner(
@@ -1321,7 +1321,7 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
       // TOMO IV: ALQUIMIA DOS CRUZAMENTOS & GRIMÓRIO DE FEITIÇARIA (PADÊ & EBÓ)
       // =========================================================================
       setProgressPercent(66);
-      setProgressText('Compilando Tomo IV: Cruzamentos Oraculares e Grimório de Feitiços...');
+      setProgressText('Montando o Tomo IV: Cruzamentos Oraculares e Grimório de Feitiços...');
       await yieldToUi();
 
       drawTomoHeaderBanner(
@@ -1396,7 +1396,7 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
 
       curY += 3;
       currentRunningHeader = 'TOMO IV • MATRIZES DE CRUZAMENTO ENTRE OS SETE REINOS';
-      registerToc(2, `Tratado das ${kingdomCombinations21.length} Matrizes de Cruzamento de Reinos`);
+      registerToc(2, `Tratado das ${kingdomCombinations28.length} Matrizes de Cruzamento de Reinos`);
       writeHeading(
         'As Matrizes de Cruzamento entre os Sete Reinos',
         'Leitura Alquímica da Interseção entre o Reino de Origem (Búzios) e o Reino Alvo (Tridente)',
@@ -1404,7 +1404,7 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
         20
       );
 
-      kingdomCombinations21.forEach((combo, idx) => {
+      kingdomCombinations28.forEach((combo, idx) => {
         writeHeading(
           `${idx + 1}. ${combo.title} [${combo.formula}]`,
           combo.summary,
@@ -1429,14 +1429,14 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
       // TOMO V: CATÁLOGO SACERDOTAL DAS ENTIDADES ANCESTRAIS
       // =========================================================================
       setProgressPercent(78);
-      setProgressText(`Compilando Tomo V: Catálogo das ${ancestralEntities.length} Entidades Ancestrais...`);
+      setProgressText(`Montando o Tomo V: Catálogo das ${ancestralEntities.length} Entidades Ancestrais...`);
       await yieldToUi();
 
       drawTomoHeaderBanner(
         'TOMO V',
         'CATÁLOGO SACERDOTAL DAS ENTIDADES ANCESTRAIS',
         `Os ${ancestralEntities.length} Exus e Pombagiras dos Sete Reinos da Quimbanda`,
-        'Registro completo dos Guardiões e Guardiãs da tradição: etimologia do nome, mistério do número 7, história, arquétipo de cabeça, atuação na raiz ancestral, voz no oráculo, bebidas, fumos, oferendas e ervas.'
+        'Registro completo dos Guardiões e Guardiãs da tradição: etimologia do nome, mistério do número 7, história, postura de cabeça, atuação na raiz ancestral, voz no oráculo, bebidas, fumos, oferendas e ervas.'
       );
 
       registerToc(2, `Fichas Completas dos ${ancestralEntities.length} Exus e Pombagiras`);
@@ -1464,7 +1464,7 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
           { label: 'Oferendas & Firmatura', value: ent.offerings },
           { label: 'Ervas de Fundamento', value: ent.herbs.join(', ') },
           ...(ent.personalityArchetype
-            ? [{ label: 'Arquétipo de Cabeça (1ª Caída)', value: ent.personalityArchetype }]
+            ? [{ label: 'Postura de Cabeça (1ª Caída)', value: ent.personalityArchetype }]
             : []),
           ...(ent.ancestralRootRole
             ? [{ label: 'Raiz Ancestral & Coroa (7ª Caída)', value: ent.ancestralRootRole }]
@@ -1481,7 +1481,7 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
       // TOMO VI: COMPÊNDIO DE ETNOBOTÂNICA E BATE-FOLHA SAGRADO (ERVAS)
       // =========================================================================
       setProgressPercent(88);
-      setProgressText(`Compilando Tomo VI: Compêndio Botânico e Mágico das ${herbsData.length} Ervas...`);
+      setProgressText(`Montando o Tomo VI: Compêndio Botânico e Mágico das ${herbsData.length} Ervas...`);
       await yieldToUi();
 
       drawTomoHeaderBanner(
@@ -1494,48 +1494,125 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
       registerToc(2, `Enciclopédia Fitoterápica e Mágica (${herbsData.length} Ervas)`);
 
       herbsData.forEach((herb, hIdx) => {
+        // Campo sem registro não entra no cabeçalho (sem título órfão nem
+        // "Outro" cru: planeta sem regência registrada sai como tal).
+        const herbBadge = [
+          herb.classificacaoEnergia,
+          herb.elementos?.length ? `Elementos: ${herb.elementos.join(', ')}` : '',
+          herb.planetaRegente && herb.planetaRegente !== 'Outro'
+            ? `Planeta: ${herb.planetaRegente}`
+            : 'sem regência registrada',
+        ]
+          .filter(Boolean)
+          .join(' • ');
         writeHeading(
           `${hIdx + 1}. ${herb.nomePopular} (${herb.nomeCientifico})`,
-          herb.outrosNomes?.length ? `Outros nomes: ${herb.outrosNomes.join(', ')}` : herb.familiaBotanica,
-          `${herb.classificacaoEnergia} • Elementos: ${herb.elementos.join(', ')} • Planeta: ${herb.planetaRegente}`,
+          herb.outrosNomes?.length
+            ? `Outros nomes: ${herb.outrosNomes.join(', ')}`
+            : herb.familiaBotanica || undefined,
+          herbBadge,
           16
         );
 
-        if (hIdx === 0 && !usedImages.has('/reino_terra.jpg')) {
-          writeProseWithUniqueImage(
-            herb.descricaoBotanica,
-            '/reino_terra.jpg',
-            "A Força Vegetal e Telúrica do Bate-Folha Ka'auna"
-          );
-        } else {
-          writeFlowParagraphs(herb.descricaoBotanica);
-        }
+        // Só campo com registro de verdade entra no PDF. Campo de ausência
+        // ("Sem uso de... registrado", "não registrada nesta ficha") fica
+        // fora, para a ficha não repetir ausência em toda erva.
+        const registro = (v?: string) =>
+          v &&
+          v.trim() &&
+          !/^Sem (uso|mito|lenda|registro|curiosidade|banho|defumação|amuleto|pó|óleo|incenso|garrafada|chá)/i.test(
+            v.trim()
+          ) &&
+          !/não registrad[oa] nesta ficha|ainda não registradas/i.test(v)
+            ? v
+            : '';
 
+        if (registro(herb.descricaoBotanica)) {
+          if (hIdx === 0 && !usedImages.has('/reino_terra.jpg')) {
+            writeProseWithUniqueImage(
+              herb.descricaoBotanica,
+              '/reino_terra.jpg',
+              "A Força Vegetal e Telúrica do Bate-Folha Ka'auna"
+            );
+          } else {
+            writeFlowParagraphs(herb.descricaoBotanica);
+          }
+        }
         writeCompactPairs([
-          { label: 'Partes Utilizadas', value: herb.partes.detalhePartes },
+          { label: 'Partes Utilizadas', value: registro(herb.partes.detalhePartes) },
+          { label: 'Família Botânica', value: herb.familiaBotanica },
+          { label: 'Origem', value: herb.origem },
+          { label: 'Regiões', value: (herb.regioes || []).join(', ') },
+          { label: 'Altura', value: herb.altura },
+          { label: 'Tipo de Planta', value: herb.tipoDePlanta },
+          { label: 'Ciclo de Vida', value: herb.cicloDeVida },
           {
             label: 'Reinos, Povos & Entidades',
-            value: `${herb.associacoes.reinos.join(', ')} • ${herb.associacoes.falanges.join(', ')} • ${herb.associacoes.entidades.join(', ')}`,
+            value: [
+              herb.associacoes.reinos.join(', '),
+              herb.associacoes.falanges.join(', '),
+              herb.associacoes.entidades.join(', '),
+            ]
+              .filter(Boolean)
+              .join(' • '),
           },
-          { label: 'Usos Espirituais', value: herb.usosEspirituais },
-          { label: 'Usos Mágicos & Feitiçaria', value: herb.usosMagicos },
-          { label: 'Herança Indígena & Pajelança', value: herb.usosIndigenas },
-          { label: 'Fundamento na Quimbanda Ypykuéra', value: herb.usosAfroBrasileiros },
-          {
-            label: 'Banhos & Defumação',
-            value: `Banhos: ${herb.magiaNegativa.banhos} | Defumação: ${herb.magiaNegativa.defumacoes}`,
-          },
-          {
-            label: 'Pós & Magia Positiva',
-            value: `Pós: ${herb.magiaNegativa.pos} | Abertura: ${herb.magiaPositiva.aberturaCaminhos}`,
-          },
+          { label: 'Usos Espirituais', value: registro(herb.usosEspirituais) },
+          { label: 'Usos Mágicos & Feitiçaria', value: registro(herb.usosMagicos) },
+          { label: 'Uso Popular', value: registro(herb.usosPopulares) },
+          { label: 'Usos Medicinais Tradicionais', value: registro(herb.usosMedicinaisTridicionais) },
+          { label: 'Herança Indígena & Pajelança', value: registro(herb.usosIndigenas) },
+          { label: 'Fundamento na Quimbanda Ypykuéra', value: registro(herb.usosAfroBrasileiros) },
+          { label: 'Referências Históricas', value: registro(herb.simbolismo?.referenciasHistoricas) },
+          { label: 'Magia Positiva · Abertura de Caminhos', value: registro(herb.magiaPositiva.aberturaCaminhos) },
+          { label: 'Magia Positiva · Proteção', value: registro(herb.magiaPositiva.protecao) },
+          { label: 'Magia Positiva · Prosperidade', value: registro(herb.magiaPositiva.prosperidade) },
+          { label: 'Magia Positiva · Amor', value: registro(herb.magiaPositiva.amor) },
+          { label: 'Magia Positiva · Justiça', value: registro(herb.magiaPositiva.justica) },
+          { label: 'Magia Positiva · Cura', value: registro(herb.magiaPositiva.cura) },
+          { label: 'Magia Positiva · Mediunidade', value: registro(herb.magiaPositiva.mediunidade) },
+          { label: 'Magia Positiva · Ancestralidade', value: registro(herb.magiaPositiva.ancestralidade) },
+          { label: 'Magia Positiva · Sonhos', value: registro(herb.magiaPositiva.sonhos) },
+          { label: 'Magia Positiva · Transformação', value: registro(herb.magiaPositiva.transformacao) },
+          { label: 'Magia Positiva · Purificação', value: registro(herb.magiaPositiva.purificacao) },
+          { label: 'Magia Negativa · Banimento', value: registro(herb.magiaNegativa.banimento) },
+          { label: 'Magia Negativa · Banhos', value: registro(herb.magiaNegativa.banhos) },
+          { label: 'Magia Negativa · Defumações', value: registro(herb.magiaNegativa.defumacoes) },
+          { label: 'Magia Negativa · Amuletos', value: registro(herb.magiaNegativa.amuletos) },
+          { label: 'Magia Negativa · Pós', value: registro(herb.magiaNegativa.pos) },
+          { label: 'Magia Negativa · Óleos', value: registro(herb.magiaNegativa.oleos) },
+          { label: 'Magia Negativa · Incensos', value: registro(herb.magiaNegativa.incensos) },
+          { label: 'Magia Negativa · Garrafadas', value: registro(herb.magiaNegativa.garrafadas) },
+          { label: 'Magia Negativa · Chás', value: registro(herb.magiaNegativa.chas) },
+          { label: 'Mitos', value: registro(herb.simbolismo?.mitos) },
+          { label: 'Lendas', value: registro(herb.simbolismo?.lendas) },
+          { label: 'Folclore', value: registro(herb.simbolismo?.folclore) },
+          { label: 'Curiosidades', value: registro(herb.simbolismo?.curiosidades) },
         ]);
 
-        writeTaggedBlock(
-          'Segurança Clínica, Toxicidade e Contraindicações',
-          `${herb.precaucoes.toxicidade} | Contraindicações: ${herb.precaucoes.contraindicacoes} | Gestantes: ${herb.precaucoes.riscoParaGestantes}`,
-          palette.crimson
-        );
+        const seguranca = [
+          registro(herb.precaucoes.toxicidade),
+          registro(herb.precaucoes.contraindicacoes)
+            ? `Contraindicações: ${herb.precaucoes.contraindicacoes}`
+            : '',
+          registro(herb.precaucoes.riscoParaAnimais)
+            ? `Animais: ${herb.precaucoes.riscoParaAnimais}`
+            : '',
+          registro(herb.precaucoes.riscoParaCriancas)
+            ? `Crianças: ${herb.precaucoes.riscoParaCriancas}`
+            : '',
+          registro(herb.precaucoes.riscoParaGestantes)
+            ? `Gestantes: ${herb.precaucoes.riscoParaGestantes}`
+            : '',
+        ]
+          .filter(Boolean)
+          .join(' | ');
+        if (seguranca) {
+          writeTaggedBlock(
+            'Segurança Clínica, Toxicidade e Contraindicações',
+            seguranca,
+            palette.crimson
+          );
+        }
         curY += 2.5;
       });
 
@@ -1543,7 +1620,7 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
       // TOMO VII: SIMBOLOGIA SAGRADA, A ARTE DOS ANCESTRAIS E OS 22 SELOS YPYKUÉRA
       // =========================================================================
       setProgressPercent(91);
-      setProgressText('Compilando Tomo VII: A Verdadeira Arte dos Ancestrais & Os 22 Selos de Energia...');
+      setProgressText('Montando o Tomo VII: A Verdadeira Arte dos Ancestrais & Os 22 Selos de Energia...');
       await yieldToUi();
 
       drawTomoHeaderBanner(
@@ -1777,7 +1854,7 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
       writeCompactPairs(
         lunarPhasesCatalog.map((lp) => ({
           label: `${lp.name} [${lp.tupiName}]`,
-          value: `Maré Astral: ${lp.elementalTide} | Pombagiras: ${lp.pombagiraRegency.join(', ')} | Exus: ${lp.exuRegency.join(', ')} | Trabalhos Favoráveis: ${lp.favorableMagic.join('; ')} | Regra de Colheita: ${lp.herbHarvestRule}`,
+          value: `Maré da Lua: ${lp.elementalTide} | Pombagiras: ${lp.pombagiraRegency.join(', ')} | Exus: ${lp.exuRegency.join(', ')} | Trabalhos Favoráveis: ${lp.favorableMagic.join('; ')} | Regra de Colheita: ${lp.herbHarvestRule}`,
         }))
       );
       curY += 3;
@@ -1812,7 +1889,7 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
 
       writeHeading(
         'Numerologia Sagrada da Quimbanda (1 a 9 e Números Mestres)',
-        'A contagem cabalística, geométrica e vibratória nos rituais e pontos riscados',
+        'A contagem dos números, da geometria e da força nos rituais e pontos riscados',
         'Matemática Oculta Ancestral',
         16
       );
@@ -1852,7 +1929,7 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
       // TOMO VIII: DICIONÁRIO ETIMOLÓGICO E FONÉTICO COMPLETO DA MACUMBA
       // =========================================================================
       setProgressPercent(95);
-      setProgressText(`Compilando Tomo VIII: Dicionário Etimológico (${dictionaryData.length} Vocábulos)...`);
+      setProgressText(`Montando o Tomo VIII: Dicionário Etimológico (${dictionaryData.length} Vocábulos)...`);
       await yieldToUi();
 
       drawTomoHeaderBanner(
@@ -1900,7 +1977,7 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
       // POPULATE PAGE 2: SINGLE-PAGE FULL-HEIGHT CLICKABLE TABLE OF CONTENTS
       // =========================================================================
       setProgressPercent(97);
-      setProgressText('Renderizando Sumário Geral Interativo na Página 2...');
+      setProgressText('Montando o sumário na página 2...');
 
       doc.setPage(TOC_PAGE);
       let tocY = 23.5;
@@ -2018,12 +2095,12 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
 
       setProgressPercent(100);
       setProgressText(
-        `Grimório finalizado (${totalPages} páginas contínuas, zero imagens repetidas e Sumário Clicável)!`
+        `Livro pronto: ${totalPages} páginas, sumário clicável.`
       );
       setCompletedFileName(fileName);
     } catch (err: any) {
       console.error('Erro ao fabricar o PDF completo:', err);
-      setProgressText(`Erro ao compilar o PDF: ${err?.message || 'Tente novamente.'}`);
+      setProgressText(`Não deu para gerar o PDF: ${err?.message || 'Tente novamente.'}`);
     } finally {
       setIsGenerating(false);
     }
@@ -2055,10 +2132,10 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
                 </div>
                 <div>
                   <span className="text-[10px] font-mono uppercase tracking-widest text-amber-400 font-bold block">
-                    Exclusivo Tata Quimbanda Andyrá • Família Ka&apos;auna
+                    Só para Tata Quimbanda Andyrá • Família Ka&apos;auna
                   </span>
                   <h3 className="text-xl md:text-2xl font-serif font-bold text-stone-100">
-                    Fábrica Editorial do Grimório & Livro Completo em PDF
+                    Gerar o livro em PDF
                   </h3>
                 </div>
               </div>
@@ -2076,10 +2153,10 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
                 <LayoutGrid className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
                 <div>
                   <strong className="text-amber-300 font-mono uppercase text-[10px] block">
-                    Fluxo Contínuo Sem Buracos
+                    Texto corrido, sem página em branco
                   </strong>
                   <p className="text-stone-300 text-[11px] leading-relaxed mt-0.5">
-                    Texto diagramado ao redor das imagens em 2 colunas e fluxo contínuo até a margem inferior (zero páginas em branco).
+                    Texto em 2 colunas ao redor das imagens, correndo até o fim da página.
                   </p>
                 </div>
               </div>
@@ -2088,10 +2165,10 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
                 <ImageIcon className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
                 <div>
                   <strong className="text-amber-300 font-mono uppercase text-[10px] block">
-                    Zero Imagens Repetidas
+                    Nenhuma imagem repetida
                   </strong>
                   <p className="text-stone-300 text-[11px] leading-relaxed mt-0.5">
-                    Trava de unicidade: cada gravura histórica, foto de altar, Reino e Brasão aparece uma única vez no lugar exato.
+                    Cada imagem entra uma vez só, no lugar dela.
                   </p>
                 </div>
               </div>
@@ -2100,10 +2177,10 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
                 <ListTree className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
                 <div>
                   <strong className="text-amber-300 font-mono uppercase text-[10px] block">
-                    Sumário Clicável na Pág. 2
+                    Sumário clicável na página 2
                   </strong>
                   <p className="text-stone-300 text-[11px] leading-relaxed mt-0.5">
-                    Índice completo em página única com links diretos e botão <em>[Ir ao Sumário]</em> no topo de todas as páginas.
+                    Índice numa página só, com link direto para cada parte e botão <em>[Ir ao Sumário]</em> no topo das páginas.
                   </p>
                 </div>
               </div>
@@ -2112,7 +2189,7 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
             {/* Theme Selection */}
             <div className="space-y-2">
               <label className="text-xs font-mono uppercase tracking-wider text-stone-300 font-bold block">
-                1. Escolha o Acabamento Editorial do Seu Livro PDF:
+                1. Escolha o visual do livro:
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <button
@@ -2129,10 +2206,10 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
                   </div>
                   <div>
                     <span className="text-xs font-serif font-bold text-amber-300 block">
-                      Obsidiana & Ouro Imperial
+                      Preto e ouro
                     </span>
                     <span className="text-[10.5px] text-stone-300 leading-snug block mt-0.5">
-                      Fundo negro sagrado, quadros chumbo, molduras em ouro e carmesim e letras marfim.
+                      Fundo preto, moldura em ouro e vermelho, letra marfim.
                     </span>
                   </div>
                 </button>
@@ -2151,10 +2228,10 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
                   </div>
                   <div>
                     <span className="text-xs font-serif font-bold text-amber-200 block">
-                      Códice Pergaminho Real
+                      Pergaminho
                     </span>
                     <span className="text-[10.5px] text-stone-300 leading-snug block mt-0.5">
-                      Fundo marfim antigo, quadros creme, molduras ouro velho e tinta sépia escura.
+                      Fundo marfim, moldura em ouro velho, tinta escura.
                     </span>
                   </div>
                 </button>
@@ -2173,10 +2250,10 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
                   </div>
                   <div>
                     <span className="text-xs font-serif font-bold text-stone-100 block">
-                      Alvorada Editorial (Gráfica)
+                      Branco para imprimir
                     </span>
                     <span className="text-[10.5px] text-stone-300 leading-snug block mt-0.5">
-                      Fundo branco puro de livro impresso com máximo contraste para encadernação.
+                      Fundo branco, contraste alto, pronto para imprimir e encadernar.
                     </span>
                   </div>
                 </button>
@@ -2188,7 +2265,7 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
               <div className="space-y-2">
                 <label className="text-xs font-mono uppercase tracking-wider text-stone-300 font-bold flex items-center gap-1.5">
                   <Type className="w-3.5 h-3.5 text-amber-400" />
-                  <span>2. Estilo da Fonte para Leitura:</span>
+                  <span>2. Fonte do texto:</span>
                 </label>
                 <div className="grid grid-cols-2 gap-2">
                   <button
@@ -2200,9 +2277,9 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
                         : 'bg-zinc-900/60 border-zinc-800 text-stone-400'
                     }`}
                   >
-                    <span className="block font-sans">Moderna Nítida</span>
+                    <span className="block font-sans">Moderna</span>
                     <span className="text-[10px] text-stone-400 block font-normal">
-                      Sem serifa • Leitura limpa
+                      Sem serifa
                     </span>
                   </button>
                   <button
@@ -2214,9 +2291,9 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
                         : 'bg-zinc-900/60 border-zinc-800 text-stone-400'
                     }`}
                   >
-                    <span className="block font-serif">Clássica de Livro</span>
+                    <span className="block font-serif">De livro</span>
                     <span className="text-[10px] text-stone-400 block font-normal">
-                      Serifada • Tradicional
+                      Com serifa
                     </span>
                   </button>
                 </div>
@@ -2224,7 +2301,7 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
 
               <div className="space-y-2">
                 <label className="text-xs font-mono uppercase tracking-wider text-stone-300 font-bold block">
-                  3. Tamanho da Letra:
+                  3. Tamanho da letra:
                 </label>
                 <div className="grid grid-cols-2 gap-2">
                   <button
@@ -2236,9 +2313,9 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
                         : 'bg-zinc-900/60 border-zinc-800 text-stone-400'
                     }`}
                   >
-                    <span className="block">Padrão Editorial</span>
+                    <span className="block">Normal</span>
                     <span className="text-[10px] text-stone-400 block font-normal">
-                      10.2pt • Diagramação densa
+                      10.2pt
                     </span>
                   </button>
                   <button
@@ -2250,9 +2327,9 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
                         : 'bg-zinc-900/60 border-zinc-800 text-stone-400'
                     }`}
                   >
-                    <span className="block">Leitura Ampliada</span>
+                    <span className="block">Maior</span>
                     <span className="text-[10px] text-stone-400 block font-normal">
-                      11.5pt • Letras maiores
+                      11.5pt
                     </span>
                   </button>
                 </div>
@@ -2282,7 +2359,7 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
                 {completedFileName && (
                   <div className="space-y-2.5 pt-1">
                     <p className="text-[11px] text-emerald-300 font-mono">
-                      ✓ Livro PDF gerado sem repetição de imagens e sem buracos em branco: <strong>{completedFileName}</strong>
+                      ✓ Livro pronto: <strong>{completedFileName}</strong>
                     </p>
                     {pdfBlobUrl && (
                       <div className="flex flex-wrap items-center gap-2.5">
@@ -2292,7 +2369,7 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
                           className="px-4 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-black font-black text-xs uppercase tracking-wider rounded-xl shadow-lg flex items-center gap-2 cursor-pointer"
                         >
                           <Download className="w-4 h-4" />
-                          <span>Baixar Arquivo PDF Agora ({completedFileName})</span>
+                          <span>Baixar o PDF ({completedFileName})</span>
                         </a>
                         <a
                           href={pdfBlobUrl}
@@ -2301,7 +2378,7 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
                           className="px-4 py-2.5 bg-zinc-900 hover:bg-zinc-800 border border-amber-500/50 text-amber-300 font-bold text-xs uppercase tracking-wider rounded-xl flex items-center gap-2 cursor-pointer"
                         >
                           <Eye className="w-4 h-4" />
-                          <span>Abrir PDF em Nova Guia</span>
+                          <span>Abrir o PDF em outra aba</span>
                         </a>
                       </div>
                     )}
@@ -2321,13 +2398,13 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
                 {isGenerating ? (
                   <>
                     <Loader2 className="w-5 h-5 animate-spin text-black" />
-                    <span>Diagramando Grimório Contínuo...</span>
+                    <span>Gerando o livro...</span>
                   </>
                 ) : (
                   <>
                     <Download className="w-5 h-5 text-black" />
                     <span>
-                      Fabricar e Baixar Grimório PDF Completo (Diagramação Contínua)
+                      Gerar o livro em PDF
                     </span>
                   </>
                 )}
@@ -2339,7 +2416,7 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
                 className="w-full sm:w-auto py-4 px-5 bg-zinc-900 hover:bg-zinc-800 border border-amber-500/40 text-amber-300 font-mono text-xs font-bold rounded-2xl flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 <Eye className="w-4 h-4 text-amber-400" />
-                <span>{showPreviewReader ? 'Ocultar Gravuras' : 'Ver Gravuras Únicas'}</span>
+                <span>{showPreviewReader ? 'Ocultar imagens' : 'Ver imagens'}</span>
               </button>
             </div>
 
@@ -2349,7 +2426,7 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-mono uppercase text-amber-400 font-bold flex items-center gap-2">
                     <ImageIcon className="w-4 h-4" />
-                    Gravuras Exclusivas (Cada Imagem Aparece Apenas 1 Vez no Livro Inteiro):
+                    Imagens do livro (cada uma entra uma vez só):
                   </span>
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2.5">
@@ -2365,10 +2442,10 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
                     { src: '/reino_encruzilhada.jpg', label: '1. Encruzilhadas' },
                     { src: '/reino_cruzeiro.jpg', label: '2. Cruzeiros' },
                     { src: '/reino_matas.jpg', label: '3. Matas' },
-                    { src: '/reino_cemiterio.jpg', label: '4. Cemitério' },
+                    { src: '/reino_cemiterio.jpg', label: '4. Kalunga Pequena' },
                     { src: '/reino_almas.jpg', label: '5. Almas' },
                     { src: '/reino_lira.jpg', label: '6. Lira' },
-                    { src: '/reino_aguas.jpg', label: '7. Praia / Kalunga' },
+                    { src: '/reino_aguas.jpg', label: '7. Praia' },
                     { src: '/quimbanda_altar_nobuzios.jpg', label: 'Tomo IV: Firmeza' },
                     { src: '/reino_trevas.jpg', label: 'Tomo V: Entidades' },
                     { src: '/reino_terra.jpg', label: 'Tomo VI: Bate-Folha' },

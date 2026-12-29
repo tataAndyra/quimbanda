@@ -48,7 +48,7 @@ export interface PastReadingStep {
   title: string;
   rulingKingdom: string;
   directionKingdom: string;
-  openCowries: number;
+  openCowries: number; // 0 (todos fechados) ou 1 a 7
   maioral: "positive" | "negative";
   practicalGuidance?: string;
   spiritualCounsel?: string;
@@ -109,7 +109,7 @@ export interface AncestralEntity {
   offerings: string; // oferendas
   herbs: string[]; // ervas
   description: string; // texto sobre a entidade
-  personalityArchetype?: string; // arquétipo de personalidade e postura na coroa do consulente (1ª e 7ª Caída)
+  personalityArchetype?: string; // postura de cabeça e personalidade na coroa do consulente (1ª e 7ª Caída)
   ancestralRootRole?: string; // atuação na raiz ancestral, linhagem e corte de padrões hereditários (7ª Caída)
   oracleVoice?: string; // mensagem e diretriz direta da entidade quando responde no oráculo
   falanges?: AncestralEntity[]; // New field
@@ -121,7 +121,7 @@ export interface TataCaidaEntry {
   theme: string;
   isMounted?: boolean;
   isCustomPrescription?: boolean;
-  openCowries: number; // 1 to 7
+  openCowries: number; // 0 (todos fechados, reino pelo tridente) ou 1 a 7
   rulingKingdomKey: string;
   rulingKingdomName: string;
   tridentDirection: number; // 1 to 7
@@ -133,6 +133,15 @@ export interface TataCaidaEntry {
   chosenEntity?: string;
   customAncestralExu?: string;
   customAncestralPombagira?: string;
+  // 7ª Caída: cruzamentos separados para confirmar Exu Ancestral e Pombagira Ancestral
+  ancestralExuRulingKingdomKey?: string;
+  ancestralExuRulingKingdomName?: string;
+  ancestralExuDirectionKey?: string;
+  ancestralExuDirectionKingdomName?: string;
+  ancestralPombagiraRulingKingdomKey?: string;
+  ancestralPombagiraRulingKingdomName?: string;
+  ancestralPombagiraDirectionKey?: string;
+  ancestralPombagiraDirectionKingdomName?: string;
   sacerdotalNotes?: string;
   prescription?: {
     operationType: string;
@@ -167,4 +176,3 @@ export interface TataConsultationRecord {
     rawText: string;
   };
 }
-

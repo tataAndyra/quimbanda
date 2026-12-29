@@ -62,8 +62,10 @@ export const OracleHistoryModal: React.FC<OracleHistoryModalProps> = ({
     if (reading.caidasSummary && reading.caidasSummary.length > 0) {
       lines.push(`\nDETALHAMENTO DAS CAÍDAS:`);
       reading.caidasSummary.forEach((s) => {
+        const cowrieLabel =
+          s.openCowries === 0 ? "todos os búzios fechados" : `${s.openCowries} búzios`;
         lines.push(
-          `${s.step}ª Caída (${s.title}): Origem ${s.rulingKingdom} (${s.openCowries} búzios) ➔ Alvo ${s.directionKingdom} | Búzio Negro: ${
+          `${s.step}ª Caída (${s.title}): Origem ${s.rulingKingdom} (${cowrieLabel}) ➔ Alvo ${s.directionKingdom} | Búzio Negro: ${
             s.maioral === "positive" ? "Maioral (+)" : "Maioral (−)"
           }`
         );
@@ -408,7 +410,7 @@ export const OracleHistoryModal: React.FC<OracleHistoryModalProps> = ({
                                 <span className="font-serif font-bold text-stone-200 text-sm">{step.title}</span>
                               </div>
                               <div className="text-[11px] text-stone-400 font-mono">
-                                Origem: <strong className="text-red-400">{step.rulingKingdom}</strong> ({step.openCowries} búzios) ➔ Alvo: <strong className="text-blue-400">{step.directionKingdom}</strong>
+                                Origem: <strong className="text-red-400">{step.rulingKingdom}</strong> ({step.openCowries === 0 ? "todos fechados" : `${step.openCowries} búzios`}) ➔ Alvo: <strong className="text-blue-400">{step.directionKingdom}</strong>
                               </div>
                             </div>
 

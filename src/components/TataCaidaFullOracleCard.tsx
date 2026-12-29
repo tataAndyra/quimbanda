@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
 import {
   ArrowRight,
   Compass,
@@ -19,6 +18,9 @@ import {
   isCoinSpiritual,
   getKingdomCombinationByKeys,
   getMacumbaFundamentoForCast,
+  isAllCowriesClosed,
+  getAllClosedCaidaMeaning,
+  getOriginKingdom,
 } from '../data/oracle';
 import { kingdoms } from '../data/kingdoms';
 import { entities as allCatalogEntities } from '../data/entities';
@@ -62,6 +64,16 @@ export interface TataCaidaFullOracleCardProps {
   onSelectGuardian?: (entityName: string, entity?: AncestralEntity) => void;
   onUpdateAncestralExu?: (name: string) => void;
   onUpdateAncestralPombagira?: (name: string) => void;
+  step7ExuEntities?: AncestralEntity[];
+  step7PombagiraEntities?: AncestralEntity[];
+  step7ExuCrossingLabel?: string;
+  step7PombagiraCrossingLabel?: string;
+  step7ExuPrimaryKingdomKey?: string;
+  step7ExuDirectionKingdomKey?: string;
+  step7PombagiraPrimaryKingdomKey?: string;
+  step7PombagiraDirectionKingdomKey?: string;
+  step7ExuSuggestedName?: string;
+  step7PombagiraSuggestedName?: string;
 }
 
 export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = ({
@@ -73,15 +85,25 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
   onSelectGuardian,
   onUpdateAncestralExu,
   onUpdateAncestralPombagira,
+  step7ExuEntities,
+  step7PombagiraEntities,
+  step7ExuCrossingLabel,
+  step7PombagiraCrossingLabel,
+  step7ExuPrimaryKingdomKey,
+  step7ExuDirectionKingdomKey,
+  step7PombagiraPrimaryKingdomKey,
+  step7PombagiraDirectionKingdomKey,
+  step7ExuSuggestedName,
+  step7PombagiraSuggestedName,
 }) => {
-  const [entityFilter, setEntityFilter] = useState<'all' | 'exu' | 'pombagira'>('all');
+  const [entityFilter, setEntityFilter] = useState<'all' | 'exu' | 'pombagira' | 'bridge'>('all');
   const [showFullCatalog, setShowFullCatalog] = useState<boolean>(false);
   const [expandedEntityId, setExpandedEntityId] = useState<string | null>(null);
   const [entitySearch, setEntitySearch] = useState<string>('');
 
   const idx = Math.max(0, Math.min(6, stepNumber - 1));
   const definition = caidasDefinitions[idx] || caidasDefinitions[0];
-  const rulingKingdom = oracleKingdoms[cast.openCowries] || oracleKingdoms[1];
+  const rulingKingdom = getOriginKingdom(cast);
   const directionKingdom = oracleKingdoms[cast.tridentDirection] || oracleKingdoms[1];
   const normalizedCast: CastResult = {
     ...cast,
@@ -95,6 +117,7 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
   const isStep7 = definition.id === 7;
   const isPositive = cast.maioral === 'positive';
   const isSpiritual = isCoinSpiritual(cast.coin);
+  const allCowriesClosed = isAllCowriesClosed(cast);
 
   const resolveAncestralEntity = (
     customName: string | undefined,
@@ -164,7 +187,7 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
     } else {
       thematicGuidance = `${rulingKingdom.loveNegative} ${crossingTreaty ? `No cruzamento (${crossingTreaty.title}): ${crossingTreaty.love}` : ''}`;
       actionRecommendation = `Corte jogos emocionais, ciúmes corrosivos, dependências ou laços já esgotados. Observe os fatos concretos e não promessas vazias.`;
-      spiritualCounsel = `Limpeza afetiva, corte de miasmas passionais e fortalecimento do amor-próprio com ${pombagiraRegente?.name || 'a Guardiã do Cruzamento'}.`;
+      spiritualCounsel = `Limpeza afetiva, corte da sujeira de demanda no amor e fortalecimento do amor-próprio com ${pombagiraRegente?.name || 'a Guardiã do Cruzamento'}.`;
     }
   } else if (definition.id === 3) {
     if (isPositive) {
@@ -182,7 +205,7 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
       actionRecommendation = `Preserve o vigor com disciplina corporal, sono reparador, contato com a natureza e afastamento de ambientes vampirizadores.`;
       spiritualCounsel = `Banho de folhas de conservação e firmeza de proteção com ${exuRegente?.herbs?.join(', ') || 'ervas sagradas do reino'}.`;
     } else {
-      thematicGuidance = `Alerta para drenagem bioenergética, somatização no ponto de tensão do ${rulingKingdom.name} ou infiltração de miasmas no campo áurico (${isSpiritual ? 'origem espiritual/obsessiva' : 'origem física/estresse material'}).`;
+      thematicGuidance = `Alerta para drenagem bioenergética, somatização no ponto de tensão do ${rulingKingdom.name} ou sujeira de demanda pegada no corpo (${isSpiritual ? 'origem espiritual' : 'origem física/estresse material'}).`;
       actionRecommendation = `Priorize o cuidado médico e físico imediato aliado ao recolhimento estratégico. Corte o contato com focos de exaustão e conflito.`;
       spiritualCounsel = `Sacudimento e banho de descarrego profundo com ${exuRegente?.herbs?.join(', ') || 'Guiné, Arruda e Aroeira'}, firmando ponto de guarda na Kalunga/Matas.`;
     }
@@ -192,7 +215,7 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
       actionRecommendation = `Mantenha o silêncio de guerra: quem mostra o jogo antes da hora entrega a vitória. Avance com frieza e precisão.`;
       spiritualCounsel = `Reforço de ponto firmado a ${exuRegente?.name || 'Exu'} e ${pombagiraRegente?.name || 'Pombagira'} em agradecimento pela blindagem ativa.`;
     } else {
-      thematicGuidance = `Demanda ativa, olho-gordo focado ou quizila espiritual detectada no eixo ${rulingKingdom.name} × ${directionKingdom.name} (${isSpiritual ? 'feitiço, projeção astral ou cobrança espiritual' : 'traição, boicote humano ou intriga material'}).`;
+      thematicGuidance = `Demanda ativa, olho-gordo focado ou quizila espiritual detectada no eixo ${rulingKingdom.name} × ${directionKingdom.name} (${isSpiritual ? 'feitiço, demanda no invisível ou cobrança espiritual' : 'traição, boicote humano ou intriga material'}).`;
       actionRecommendation = `Tranque sua intimidade a sete chaves, vigie quem frequenta sua casa ou negócios e corte imediatamente laços com traidores.`;
       spiritualCounsel = `Quebra de demanda imediata, reversão de feitiço e assentamento de defesa com ${exuRegente?.name || 'Exu Guardião'} (${exuRegente?.offerings || 'Padê de dendê e pimenta'}).`;
     }
@@ -381,30 +404,57 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
     .trim();
   const practicalMoon =
     practicalTiming.faseDaLua.match(/^[^(:]+/)?.[0].trim() || practicalTiming.faseDaLua;
-  const allEntities = showFullCatalog
-    ? allCatalogEntities
-    : entityResult.allCrossingEntities || [];
   const crossingExus = showFullCatalog
     ? allCatalogExus
-    : entityResult.crossingExus || [];
+    : (isStep7 && step7ExuEntities) || entityResult.crossingExus || [];
   const crossingPombagiras = showFullCatalog
     ? allCatalogPombagiras
-    : entityResult.crossingPombagiras || [];
+    : (isStep7 && step7PombagiraEntities) || entityResult.crossingPombagiras || [];
+  const allEntities = showFullCatalog
+    ? allCatalogEntities
+    : isStep7
+    ? [...crossingExus, ...crossingPombagiras]
+    : entityResult.allCrossingEntities || [];
+
+  // Na 7ª Caída cada lado tem o seu próprio cruzamento (1º jogo = Exu, 2º jogo = Pombagira).
+  const exuPrimaryKey = (isStep7 && step7ExuPrimaryKingdomKey) || entityResult.primaryKingdomKey;
+  const exuDirectionKey = (isStep7 && step7ExuDirectionKingdomKey) || entityResult.crossedKingdomKey;
+  const pombaPrimaryKey = (isStep7 && step7PombagiraPrimaryKingdomKey) || entityResult.primaryKingdomKey;
+  const pombaDirectionKey = (isStep7 && step7PombagiraDirectionKingdomKey) || entityResult.crossedKingdomKey;
+  const isDirectBridgeEntity = (ent: AncestralEntity) => {
+    const pKey = ent.type === 'exu' ? exuPrimaryKey : pombaPrimaryKey;
+    const cKey = ent.type === 'exu' ? exuDirectionKey : pombaDirectionKey;
+    return (
+      (ent.primaryKingdom === pKey && ent.secondaryKingdoms.includes(cKey)) ||
+      (ent.primaryKingdom === cKey && ent.secondaryKingdoms.includes(pKey))
+    );
+  };
+  const directBridgeCount = allEntities.filter(isDirectBridgeEntity).length;
+  const normalizeText = (text: string) =>
+    text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
   const displayedEntities = allEntities.filter((ent) => {
     if (entityFilter === 'exu' && ent.type !== 'exu') return false;
     if (entityFilter === 'pombagira' && ent.type !== 'pombagira') return false;
+    if (entityFilter === 'bridge' && !isDirectBridgeEntity(ent)) return false;
     if (!entitySearch) return true;
-    const q = entitySearch.toLowerCase();
-    return (
-      ent.name.toLowerCase().includes(q) ||
-      ent.meaning.toLowerCase().includes(q) ||
-      ent.description.toLowerCase().includes(q) ||
-      ent.beverage.toLowerCase().includes(q) ||
-      ent.smoke.toLowerCase().includes(q) ||
-      ent.offerings.toLowerCase().includes(q) ||
-      ent.herbs.some((h) => h.toLowerCase().includes(q))
+    const q = normalizeText(entitySearch.trim());
+    if (!q) return true;
+    const hay = normalizeText(
+      [
+        ent.name,
+        ent.meaning,
+        ent.description,
+        ent.primaryKingdom,
+        ...ent.secondaryKingdoms,
+        ent.beverage,
+        ent.smoke,
+        ent.offerings,
+        ...ent.herbs,
+      ].join(' ')
     );
+    const tokens = q.split(/\s+/).filter((t) => t.length > 2);
+    return tokens.length > 0 ? tokens.every((t) => hay.includes(t)) : hay.includes(q);
   });
 
   return (
@@ -438,7 +488,9 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
                 Leitura integrada do jogo
               </span>
               <p className="text-sm text-stone-200 mt-1">
-                {cast.openCowries} búzios abertos • {rulingKingdom.name} → {directionKingdom.name}
+                {allCowriesClosed
+                  ? `Todos os búzios fechados • reino regente do tridente: ${directionKingdom.name}`
+                  : `${cast.openCowries} búzios abertos • ${rulingKingdom.name} → ${directionKingdom.name}`}
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -476,6 +528,13 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
               />
               {coinImpactNote && (
                 <p className="text-sm text-stone-300 leading-relaxed">{coinImpactNote}</p>
+              )}
+              {allCowriesClosed && (
+                <p className="text-sm text-amber-100/90 leading-relaxed rounded-xl border border-amber-700/40 bg-amber-950/30 p-3">
+                  <strong className="text-amber-200">Todos os búzios fechados:</strong> nenhuma
+                  origem abre; a leitura nasce no reino do tridente ({directionKingdom.name}).{' '}
+                  {getAllClosedCaidaMeaning(definition.id, cast.maioral)}
+                </p>
               )}
               {definition.id === 2 && (
                 <div className="space-y-2 border-t border-zinc-800/80 pt-3">
@@ -592,17 +651,12 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
 
       </div>
 
-      {/* ENTIDADES QUE FALAM NO CRUZAMENTO */}
-      <details className="rounded-xl border border-zinc-800 bg-zinc-950/70 p-4">
-        <summary className="cursor-pointer text-sm font-semibold text-amber-300">
-          Ver Guardiões do cruzamento e edição sacerdotal
-        </summary>
-        <div className="pt-4">
-      <div className="bg-zinc-950/80 p-5 rounded-3xl border border-zinc-900 shadow-2xl space-y-4">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-zinc-900 pb-3">
+      {/* ENTIDADES QUE FALAM NO CRUZAMENTO — LISTA COMPLETA, ORGANIZADA PELO FUNDAMENTO E PESQUISÁVEL */}
+      <section className="rounded-2xl border border-amber-500/30 bg-zinc-950/80 p-4 md:p-5 space-y-4">
+        <div className="flex flex-col md:flex-row md:items-start justify-between gap-3 border-b border-zinc-800 pb-3">
           <div>
             <div className="flex items-center gap-2">
-              <FlamingSevenStar size={20} showBorder={false} className="animate-pulse" />
+              <FlamingSevenStar size={20} showBorder={false} />
               <h4 className="text-base md:text-lg font-serif font-bold text-amber-300">
                 Entidades Que Falam no Cruzamento: {rulingKingdom.name} × {directionKingdom.name}
               </h4>
@@ -611,86 +665,119 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
               Seletor de Exus e Pombagiras que respondem pela {definition.title}. Clique em
               qualquer Guardião para inspecionar e fixá-lo na ficha desta Caída.
             </p>
+            {isStep7 && (
+              <p className="text-[11px] text-stone-300 mt-2">
+                <strong className="text-amber-200">7ª Caída — 1º jogo (Exu):</strong>{' '}
+                {step7ExuCrossingLabel || rulingKingdom.name + ' × ' + directionKingdom.name}
+                {'  ·  '}
+                <strong className="text-amber-200">2º jogo (Pombagira):</strong>{' '}
+                {step7PombagiraCrossingLabel || rulingKingdom.name + ' × ' + directionKingdom.name}
+              </p>
+            )}
           </div>
-
           <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <span className="text-[11px] font-mono text-amber-300 px-2.5 py-1 rounded-lg border border-amber-700/40 bg-amber-950/30">
+              {displayedEntities.length} visíveis
+            </span>
             <button
               type="button"
               onClick={() => setShowFullCatalog(!showFullCatalog)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer whitespace-nowrap ${
+              className={'px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer whitespace-nowrap ' + (
                 showFullCatalog
-                  ? 'bg-amber-600 text-black border-amber-300 shadow-md whitespace-nowrap'
-                  : 'bg-zinc-900 hover:bg-zinc-800 text-amber-300 border-amber-500/40 whitespace-nowrap'
-              }`}
-              title={`Alternar entre os guardiões deste cruzamento ou todos os ${allCatalogEntities.length} ancestrais do acervo caso o oráculo responda diferente`}
+                  ? 'bg-amber-600 text-black border-amber-300'
+                  : 'bg-zinc-900 hover:bg-zinc-800 text-amber-300 border-amber-500/40'
+              )}
+              title="Caso o oráculo responda em outro cruzamento, consulte todo o acervo"
             >
-              {showFullCatalog ? `Exibindo Todo o Acervo (${allCatalogEntities.length})` : `Ver Todos os ${allCatalogEntities.length} Ancestrais`}
+              {showFullCatalog ? 'Só do Cruzamento' : 'Ver Todo o Acervo (' + allCatalogEntities.length + ')'}
             </button>
-
-            <div className="flex flex-wrap items-center bg-black p-1 rounded-xl border border-zinc-800">
-              <button
-                type="button"
-                onClick={() => setEntityFilter('all')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
-                  entityFilter === 'all'
-                    ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40 shadow-sm'
-                    : 'text-stone-400 hover:text-stone-200'
-                }`}
-              >
-                Todos ({allEntities.length})
-              </button>
-              <button
-                type="button"
-                onClick={() => setEntityFilter('exu')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer ${
-                  entityFilter === 'exu'
-                    ? 'bg-red-950 text-red-200 border border-red-500/60 shadow-sm'
-                    : 'text-stone-400 hover:text-red-300'
-                }`}
-              >
-                <span className="w-2 h-2 rounded-full bg-red-500 inline-block" />
-                Exus ({crossingExus.length})
-              </button>
-              <button
-                type="button"
-                onClick={() => setEntityFilter('pombagira')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer ${
-                  entityFilter === 'pombagira'
-                    ? 'bg-purple-950 text-purple-200 border border-purple-500/60 shadow-sm'
-                    : 'text-stone-400 hover:text-purple-300'
-                }`}
-              >
-                <span className="w-2 h-2 rounded-full bg-purple-500 inline-block" />
-                Pombagiras ({crossingPombagiras.length})
-              </button>
-            </div>
           </div>
         </div>
 
-        {/* EDIÇÃO DIRETA DOS ANCESTRAIS DA CAÍDA (CASO O ORÁCULO RESPONDA DIFERENTE) */}
-        {(onSelectGuardian || onUpdateAncestralExu || onUpdateAncestralPombagira) && (
-          <div className="bg-black/90 p-3.5 rounded-2xl border border-amber-500/40 space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-amber-400 font-bold flex items-center gap-1.5">
-                <Edit3 className="w-3.5 h-3.5 text-amber-400" />
-                Edição Sacerdotal dos Ancestrais Desta Caída (Caso o Oráculo Responda Diferente):
-              </span>
-              {(customAncestralExu || customAncestralPombagira) && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (onUpdateAncestralExu) onUpdateAncestralExu('');
-                    if (onUpdateAncestralPombagira) onUpdateAncestralPombagira('');
-                  }}
-                  className="text-[10px] font-mono text-stone-400 hover:text-amber-300 flex items-center gap-1 cursor-pointer"
-                >
-                  <RotateCw className="w-3 h-3" />
-                  <span>Restaurar Ancestrais Automáticos do Tabuleiro</span>
-                </button>
-              )}
-            </div>
+        {/* PESQUISA POR NOME — LOCALIZA QUALQUER GUARDIÃO DA LISTA */}
+        <div className="relative">
+          <Search className="w-4 h-4 text-stone-500 absolute left-3 top-1/2 -translate-y-1/2" />
+          <input
+            type="text"
+            value={entitySearch}
+            onChange={(e) => setEntitySearch(e.target.value)}
+            placeholder="Escreva o nome do guardião (ex: Exu Morcego, Rainha dos Cruzeiros)..."
+            className="w-full bg-black border border-zinc-800 rounded-xl pl-9 pr-9 py-2.5 text-xs text-stone-100 placeholder-stone-500 focus:outline-none focus:border-amber-500/60"
+          />
+          {entitySearch && (
+            <button
+              type="button"
+              onClick={() => setEntitySearch('')}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-stone-400 hover:text-amber-300 cursor-pointer"
+            >
+              ✕
+            </button>
+          )}
+        </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+        {/* FILTROS ORGANIZADOS PELO FUNDAMENTO DO CRUZAMENTO */}
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center bg-black p-1 rounded-xl border border-zinc-800">
+            <button
+              type="button"
+              onClick={() => setEntityFilter('all')}
+              className={'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ' + (
+                entityFilter === 'all'
+                  ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
+                  : 'text-stone-400 hover:text-stone-200'
+              )}
+            >
+              Todos ({allEntities.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => setEntityFilter('exu')}
+              className={'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap ' + (
+                entityFilter === 'exu'
+                  ? 'bg-red-950 text-red-200 border border-red-500/60'
+                  : 'text-stone-400 hover:text-red-300'
+              )}
+            >
+              <span className="w-2 h-2 rounded-full bg-red-500 inline-block" />
+              Exus ({crossingExus.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => setEntityFilter('pombagira')}
+              className={'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap ' + (
+                entityFilter === 'pombagira'
+                  ? 'bg-purple-950 text-purple-200 border border-purple-500/60'
+                  : 'text-stone-400 hover:text-purple-300'
+              )}
+            >
+              <span className="w-2 h-2 rounded-full bg-purple-500 inline-block" />
+              Pombagiras ({crossingPombagiras.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => setEntityFilter('bridge')}
+              className={'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ' + (
+                entityFilter === 'bridge'
+                  ? 'bg-emerald-950 text-emerald-200 border border-emerald-500/60'
+                  : 'text-stone-400 hover:text-emerald-300'
+              )}
+            >
+              Pontes Diretas ({directBridgeCount})
+            </button>
+          </div>
+          <span className="text-[10px] text-stone-500 font-mono">
+            Ordem: pontes diretas → reino regente → reino cruzado → cruzamentos secundários
+          </span>
+        </div>
+
+        {/* EDIÇÃO SACERDOTAL MANUAL — RECOLHIDA PARA NÃO POLUIR A LISTA */}
+        {(onSelectGuardian || onUpdateAncestralExu || onUpdateAncestralPombagira) && (
+          <details className="rounded-xl border border-amber-500/30 bg-black/60 p-3">
+            <summary className="cursor-pointer text-[11px] font-mono uppercase tracking-wider text-amber-300 font-bold flex items-center gap-1.5">
+              <Edit3 className="w-3.5 h-3.5" />
+              Edição sacerdotal manual (caso o oráculo responda diferente)
+            </summary>
+            <div className="pt-3 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
               {onSelectGuardian && (
                 <div className="space-y-1">
                   <label className="text-[10px] font-mono text-amber-300 uppercase block font-bold">
@@ -734,15 +821,15 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
               {onUpdateAncestralExu && (
                 <div className="space-y-1">
                   <label className="text-[10px] font-mono text-red-400 uppercase block font-bold">
-                    Exu Ancestral / Regente ({exuRegente?.name || 'Exu'}):
+                    Exu Ancestral / Regente ({customAncestralExu?.trim() || step7ExuSuggestedName || exuRegente?.name || 'Exu'}):
                   </label>
                   <select
-                    value={customAncestralExu || exuRegente?.name || ''}
+                    value={customAncestralExu || ''}
                     onChange={(e) => onUpdateAncestralExu(e.target.value)}
                     className="w-full bg-zinc-900 border border-red-900/60 rounded-xl px-2.5 py-1.5 text-xs text-red-200 focus:border-red-500 outline-none"
                   >
                     <option value="">
-                      Automático ({entityResult.ancestralEntities.exuAncestral?.name || 'Exu'})
+                      Automático ({step7ExuSuggestedName || entityResult.ancestralEntities.exuAncestral?.name || 'Exu'})
                     </option>
                     {allCatalogExus.map((e) => (
                       <option key={e.id} value={e.name}>
@@ -754,7 +841,7 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
                     type="text"
                     value={customAncestralExu ?? ''}
                     onChange={(e) => onUpdateAncestralExu(e.target.value)}
-                    placeholder={`Editar Exu (Padrão: ${entityResult.ancestralEntities.exuAncestral?.name || 'Exu'})`}
+                    placeholder="Ou digite o Exu que respondeu..."
                     className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-2.5 py-1 text-[11px] text-stone-200 focus:border-red-500 outline-none"
                   />
                 </div>
@@ -763,15 +850,15 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
               {onUpdateAncestralPombagira && (
                 <div className="space-y-1">
                   <label className="text-[10px] font-mono text-purple-300 uppercase block font-bold">
-                    Pombagira Ancestral / Regente ({pombagiraRegente?.name || 'Pombagira'}):
+                    Pombagira Ancestral / Regente ({customAncestralPombagira?.trim() || step7PombagiraSuggestedName || pombagiraRegente?.name || 'Pombagira'}):
                   </label>
                   <select
-                    value={customAncestralPombagira || pombagiraRegente?.name || ''}
+                    value={customAncestralPombagira || ''}
                     onChange={(e) => onUpdateAncestralPombagira(e.target.value)}
                     className="w-full bg-zinc-900 border border-purple-900/60 rounded-xl px-2.5 py-1.5 text-xs text-purple-200 focus:border-purple-500 outline-none"
                   >
                     <option value="">
-                      Automático ({entityResult.ancestralEntities.pombagiraAncestral?.name || 'Pombagira'})
+                      Automático ({step7PombagiraSuggestedName || entityResult.ancestralEntities.pombagiraAncestral?.name || 'Pombagira'})
                     </option>
                     {allCatalogPombagiras.map((e) => (
                       <option key={e.id} value={e.name}>
@@ -783,212 +870,184 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
                     type="text"
                     value={customAncestralPombagira ?? ''}
                     onChange={(e) => onUpdateAncestralPombagira(e.target.value)}
-                    placeholder={`Editar Pombagira (Padrão: ${entityResult.ancestralEntities.pombagiraAncestral?.name || 'Pombagira'})`}
+                    placeholder="Ou digite a Pombagira que respondeu..."
                     className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-2.5 py-1 text-[11px] text-stone-200 focus:border-purple-500 outline-none"
                   />
                 </div>
               )}
             </div>
-          </div>
+            {(customAncestralExu || customAncestralPombagira) && (
+              <button
+                type="button"
+                onClick={() => {
+                  if (onUpdateAncestralExu) onUpdateAncestralExu('');
+                  if (onUpdateAncestralPombagira) onUpdateAncestralPombagira('');
+                }}
+                className="mt-2 text-[10px] font-mono text-stone-400 hover:text-amber-300 flex items-center gap-1 cursor-pointer"
+              >
+                <RotateCw className="w-3 h-3" />
+                Restaurar Ancestrais Automáticos do Tabuleiro
+              </button>
+            )}
+          </details>
         )}
 
-        <div className="relative">
-          <Search className="w-4 h-4 text-stone-500 absolute left-3 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            value={entitySearch}
-            onChange={(e) => setEntitySearch(e.target.value)}
-            placeholder="Buscar guardião do cruzamento por nome, erva, fumo, bebida ou oferenda..."
-            className="w-full bg-black border border-zinc-800 rounded-xl pl-9 pr-8 py-2 text-xs text-stone-200 placeholder-stone-500 focus:outline-none focus:border-amber-500/50"
-          />
-          {entitySearch && (
-            <button
-              type="button"
-              onClick={() => setEntitySearch('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-stone-500 hover:text-stone-300 cursor-pointer"
-            >
-              ✕
-            </button>
-          )}
-        </div>
+        {/* LISTA COMPACTA E ORGANIZADA: EXUS PRIMEIRO, DEPOIS POMBAGIRAS, NA ORDEM DO FUNDAMENTO */}
+        {(() => {
+          const exus = displayedEntities.filter((ent) => ent.type === 'exu');
+          const pombagiras = displayedEntities.filter((ent) => ent.type === 'pombagira');
+          const groups: Array<{ title: string; color: string; border: string; badge: string; items: typeof exus }> = [];
+          if (entityFilter === 'all' || entityFilter === 'exu' || entityFilter === 'bridge') {
+            groups.push({
+              title: isStep7 ? 'EXUS DO CRUZAMENTO — 1º JOGO (EXU ANCESTRAL)' : 'EXUS DO CRUZAMENTO',
+              color: 'text-red-300',
+              border: 'border-red-900/60',
+              badge: 'bg-red-950 text-red-300 border-red-800/60',
+              items: exus,
+            });
+          }
+          if (entityFilter === 'all' || entityFilter === 'pombagira' || entityFilter === 'bridge') {
+            groups.push({
+              title: isStep7 ? 'POMBAGIRAS DO CRUZAMENTO — 2º JOGO (POMBAGIRA ANCESTRAL)' : 'POMBAGIRAS DO CRUZAMENTO',
+              color: 'text-purple-300',
+              border: 'border-purple-900/60',
+              badge: 'bg-purple-950 text-purple-200 border-purple-800/60',
+              items: pombagiras,
+            });
+          }
 
-        {displayedEntities.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {displayedEntities.map((ent) => {
-              const isExpanded = expandedEntityId === ent.id;
-              const isChosen = chosenEntityName === ent.name;
-              const isDirectBridge =
-                (ent.primaryKingdom === rulingKingdom.id &&
-                  ent.secondaryKingdoms.includes(directionKingdom.id)) ||
-                (ent.primaryKingdom === directionKingdom.id &&
-                  ent.secondaryKingdoms.includes(rulingKingdom.id));
+          if (displayedEntities.length === 0) {
+            return (
+              <div className="text-center py-6 text-stone-500 text-xs font-mono">
+                Nenhum guardião encontrado com o filtro "{entitySearch}".
+              </div>
+            );
+          }
 
-              return (
-                <div
-                  key={ent.id}
-                  className={`bg-black/90 rounded-2xl border transition-all duration-200 overflow-hidden ${
-                    isChosen
-                      ? 'border-amber-500 ring-1 ring-amber-500/50 shadow-xl'
-                      : ent.type === 'exu'
-                      ? 'border-red-950 hover:border-red-700/60'
-                      : 'border-purple-950 hover:border-purple-700/60'
-                  }`}
-                >
-                  <div
-                    className="p-4 cursor-pointer flex flex-col justify-between gap-2"
-                    onClick={() => setExpandedEntityId(isExpanded ? null : ent.id)}
-                  >
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="flex items-center gap-2">
-                        <span
-                          className={`w-2.5 h-2.5 rounded-full shrink-0 ${
-                            ent.type === 'exu'
-                              ? 'bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.7)]'
-                              : 'bg-purple-500 shadow-[0_0_8px_rgba(168,85,247,0.7)]'
-                          }`}
-                        />
-                        <h5 className="text-sm md:text-base font-serif font-bold text-stone-100 tracking-wide">
-                          {ent.name}
-                        </h5>
-                      </div>
-                      <span
-                        className={`text-[9px] font-mono font-bold uppercase px-2 py-0.5 rounded shrink-0 ${
-                          ent.type === 'exu'
-                            ? 'bg-red-950 text-red-300 border border-red-800/60'
-                            : 'bg-purple-950 text-purple-200 border border-purple-800/60'
-                        }`}
+          return groups.map((group) => (
+            <div key={group.title} className="space-y-2">
+              <div className={'flex flex-wrap items-center justify-between gap-2 border-b pb-1.5 ' + group.border}>
+                <h5 className={'text-[11px] font-mono uppercase tracking-wider font-bold ' + group.color}>
+                  {group.title}
+                </h5>
+                <span className={'text-[10px] px-2 py-0.5 rounded border font-mono ' + group.badge}>
+                  {group.items.length} possíveis
+                </span>
+              </div>
+              {group.items.length === 0 ? (
+                <p className="text-[11px] text-stone-500 italic">Nenhuma entidade neste filtro.</p>
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                  {group.items.map((ent) => {
+                    const isExpanded = expandedEntityId === ent.id;
+                    const isChosen = chosenEntityName === ent.name;
+                    const isConfirmedAncestral = isStep7 && ent.type === 'exu'
+                      ? (customAncestralExu?.trim() || step7ExuSuggestedName || exuRegente?.name) === ent.name
+                      : isStep7 && ent.type === 'pombagira'
+                      ? (customAncestralPombagira?.trim() || step7PombagiraSuggestedName || pombagiraRegente?.name) === ent.name
+                      : false;
+                    const isDirectBridge = isDirectBridgeEntity(ent);
+                    const highlight = isChosen || isConfirmedAncestral;
+
+                    return (
+                      <div
+                        key={ent.id}
+                        className={'rounded-xl border transition-all ' + (
+                          highlight
+                            ? 'border-amber-500 bg-amber-950/20 ring-1 ring-amber-500/40'
+                            : ent.type === 'exu'
+                            ? 'border-red-950 bg-black/70 hover:border-red-700/60'
+                            : 'border-purple-950 bg-black/70 hover:border-purple-700/60'
+                        )}
                       >
-                        {ent.type === 'exu' ? 'Exu' : 'Pombagira'}
-                      </span>
-                    </div>
-
-                    <p className="text-xs text-amber-200/80 font-serif italic line-clamp-1">
-                      {ent.meaning}
-                    </p>
-
-                    <div className="flex items-center justify-between pt-1 border-t border-zinc-900 text-[10px] font-mono">
-                      <div className="flex items-center gap-1.5 flex-wrap">
-                        {isDirectBridge && (
-                          <span className="bg-amber-500/10 text-amber-400 px-1.5 py-0.5 rounded border border-amber-500/30 font-bold">
-                            Ponte Direta
-                          </span>
-                        )}
-                        <span className="text-stone-500">{ent.primaryKingdom.toUpperCase()}</span>
-                      </div>
-                      <span className="text-amber-400 hover:text-amber-300 font-semibold flex items-center gap-0.5">
-                        {isExpanded ? 'Recolher' : 'Ver Fundamento'}
-                        {isExpanded ? (
-                          <ChevronUp className="w-3 h-3" />
-                        ) : (
-                          <ChevronDown className="w-3 h-3" />
-                        )}
-                      </span>
-                    </div>
-                  </div>
-
-                  <AnimatePresence>
-                    {isExpanded && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        className="px-4 pb-4 pt-2 border-t border-zinc-900 bg-zinc-950/70 space-y-3 text-xs"
-                      >
-                        <p className="text-stone-300 leading-relaxed font-sans">{ent.description}</p>
-
-                        {(ent.personalityArchetype || ent.ancestralRootRole || ent.oracleVoice) && (
-                          <div className="space-y-2 bg-zinc-900/70 p-3 rounded-xl border border-amber-900/30 text-[11px]">
-                            {ent.personalityArchetype && (
-                              <div>
-                                <strong className="text-amber-300 font-mono uppercase block">
-                                  Arquétipo de Personalidade:
-                                </strong>
-                                <span className="text-stone-200 leading-relaxed">
-                                  {ent.personalityArchetype}
-                                </span>
-                              </div>
-                            )}
-                            {ent.ancestralRootRole && (
-                              <div>
-                                <strong className="text-purple-300 font-mono uppercase block">
-                                  Atuação na Raiz Ancestral & Coroa:
-                                </strong>
-                                <span className="text-stone-200 leading-relaxed">
-                                  {ent.ancestralRootRole}
-                                </span>
-                              </div>
-                            )}
-                            {ent.oracleVoice && (
-                              <div className="pt-1 border-t border-zinc-800">
-                                <strong className="text-red-400 font-mono uppercase block">
-                                  Voz Oracular do Guardião:
-                                </strong>
-                                <span className="text-amber-200 font-serif italic">
-                                  "{ent.oracleVoice}"
-                                </span>
-                              </div>
-                            )}
-                          </div>
-                        )}
-
-                        <div className="space-y-1.5 bg-black p-3 rounded-xl border border-zinc-900 text-[11px]">
-                          <div>
-                            <strong className="text-amber-400 font-mono uppercase block">
-                              Padê & Firmatura:
-                            </strong>
-                            <span className="text-stone-200">{ent.offerings}</span>
-                          </div>
-                          <div>
-                            <strong className="text-amber-400 font-mono uppercase block">
-                              Bebida & Fumo Ritual:
-                            </strong>
-                            <span className="text-stone-200">
-                              {ent.beverage} • {ent.smoke}
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setExpandedEntityId(isExpanded ? null : ent.id);
+                            if (isStep7 && ent.type === 'exu' && onUpdateAncestralExu) {
+                              onUpdateAncestralExu(ent.name);
+                            } else if (isStep7 && ent.type === 'pombagira' && onUpdateAncestralPombagira) {
+                              onUpdateAncestralPombagira(ent.name);
+                            }
+                          }}
+                          className="w-full text-left p-2.5 space-y-1 cursor-pointer"
+                        >
+                          <div className="flex items-start justify-between gap-2">
+                            <div className="flex items-center gap-2 min-w-0">
+                              <span className={'w-2 h-2 rounded-full shrink-0 ' + (
+                                ent.type === 'exu' ? 'bg-red-500' : 'bg-purple-500'
+                              )} />
+                              <span className="text-xs font-semibold text-stone-100 leading-tight">{ent.name}</span>
+                            </div>
+                            <span className={'text-[9px] font-mono font-bold uppercase px-1.5 py-0.5 rounded shrink-0 ' + group.badge}>
+                              {ent.type === 'exu' ? 'Exu' : 'Pombagira'}
                             </span>
                           </div>
-                          <div>
-                            <strong className="text-amber-400 font-mono uppercase block">
-                              Ervas de Fundamento:
-                            </strong>
-                            <span className="text-stone-200">{ent.herbs.join(', ')}</span>
+                          <p className="text-[10px] text-stone-400 italic line-clamp-1">{ent.meaning}</p>
+                          <div className="flex flex-wrap items-center justify-between gap-1 pt-1 border-t border-zinc-900 text-[9px] font-mono">
+                            <div className="flex items-center gap-1 flex-wrap">
+                              {isDirectBridge && (
+                                <span className="bg-emerald-500/10 text-emerald-400 px-1.5 py-0.5 rounded border border-emerald-500/30 font-bold">
+                                  Ponte Direta
+                                </span>
+                              )}
+                              <span className="text-stone-500">{ent.primaryKingdom.toUpperCase()}</span>
+                            </div>
+                            <span className="text-amber-400 flex items-center gap-0.5">
+                              {highlight ? 'CONFIRMADO' : isExpanded ? 'Recolher' : 'Ver Fundamento'}
+                              {isExpanded ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
+                            </span>
                           </div>
-                        </div>
+                        </button>
 
-                        {onSelectGuardian && (
-                          <div className="pt-1 flex justify-end">
-                            <button
-                              type="button"
-                              onClick={() => onSelectGuardian(ent.name, ent)}
-                              className={`px-3 py-1.5 rounded-xl font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap ${
-                                isChosen
-                                  ? 'bg-amber-500 text-slate-950 shadow-md'
-                                  : 'bg-zinc-900 hover:bg-zinc-800 text-amber-300 border border-amber-500/40'
-                              }`}
-                            >
-                              <FlamingSevenStar size={14} showBorder={false} />
-                              <span>
-                                {isChosen
-                                  ? 'Guardião Fixado na Mesa do Tata'
-                                  : 'Fixar como Guardião Desta Caída'}
-                              </span>
-                            </button>
+                        {isExpanded && (
+                          <div className="px-3 pb-3 pt-2 border-t border-zinc-900 bg-zinc-950/80 space-y-2 text-[11px]">
+                            <p className="text-stone-300 leading-relaxed">{ent.description}</p>
+                            {(ent.personalityArchetype || ent.ancestralRootRole || ent.oracleVoice) && (
+                              <div className="space-y-1.5 bg-zinc-900/70 p-2.5 rounded-lg border border-amber-900/30">
+                                {ent.personalityArchetype && (
+                                  <p><strong className="text-amber-300 font-mono uppercase block">Postura de cabeça:</strong> <span className="text-stone-200">{ent.personalityArchetype}</span></p>
+                                )}
+                                {ent.ancestralRootRole && (
+                                  <p><strong className="text-purple-300 font-mono uppercase block">Atuação na Raiz:</strong> <span className="text-stone-200">{ent.ancestralRootRole}</span></p>
+                                )}
+                                {ent.oracleVoice && (
+                                  <p><strong className="text-red-400 font-mono uppercase block">Voz Oracular:</strong> <span className="text-amber-200 font-serif italic">"{ent.oracleVoice}"</span></p>
+                                )}
+                              </div>
+                            )}
+                            <div className="space-y-1 bg-black p-2.5 rounded-lg border border-zinc-900">
+                              <p><strong className="text-amber-400 font-mono uppercase block">Padê & Firmatura:</strong> <span className="text-stone-200">{ent.offerings}</span></p>
+                              <p><strong className="text-amber-400 font-mono uppercase block">Bebida & Fumo:</strong> <span className="text-stone-200">{ent.beverage} • {ent.smoke}</span></p>
+                              <p><strong className="text-amber-400 font-mono uppercase block">Ervas:</strong> <span className="text-stone-200">{ent.herbs.join(', ')}</span></p>
+                            </div>
+                            {onSelectGuardian && (
+                              <div className="pt-1 flex justify-end">
+                                <button
+                                  type="button"
+                                  onClick={() => onSelectGuardian(ent.name, ent)}
+                                  className={'px-3 py-1.5 rounded-xl font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap ' + (
+                                    isChosen
+                                      ? 'bg-amber-500 text-slate-950'
+                                      : 'bg-zinc-900 hover:bg-zinc-800 text-amber-300 border border-amber-500/40'
+                                  )}
+                                >
+                                  <FlamingSevenStar size={14} showBorder={false} />
+                                  {isChosen ? 'Guardião Fixado na Mesa do Tata' : 'Fixar como Guardião Desta Caída'}
+                                </button>
+                              </div>
+                            )}
                           </div>
                         )}
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                      </div>
+                    );
+                  })}
                 </div>
-              );
-            })}
-          </div>
-        ) : (
-          <div className="text-center py-6 text-stone-500 text-xs font-mono">
-            Nenhum guardião encontrado com o filtro "{entitySearch}".
-          </div>
-        )}
-      </div>
-        </div>
-      </details>
+              )}
+            </div>
+          ));
+        })()}
+      </section>
 
       {/* REVELAÇÃO DA RAIZ ANCESTRAL DA COROA NA 7ª CAÍDA */}
       {isStep7 && (

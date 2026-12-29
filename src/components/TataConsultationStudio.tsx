@@ -28,6 +28,7 @@ import {
 } from 'lucide-react';
 import { FlamingSevenStar } from './FlamingSevenStar';
 import { exportConsultationPdf } from '../utils/exportConsultationPdf';
+import { tokenSessaoAtual } from '../utils/licenseManager';
 import {
   oracleKingdoms,
   caidasDefinitions,
@@ -42,6 +43,9 @@ import {
   getKingdomCombinationByKeys,
   normalizeKingdomKey,
   getKingdomShortName,
+  getOriginKingdom,
+  getOriginKingdomNumber,
+  getAllClosedCaidaMeaning,
 } from '../data/oracle';
 import { kingdoms as catalogKingdoms } from '../data/kingdoms';
 import { entities as ancestralEntities } from '../data/entities';
@@ -298,7 +302,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
     return caidas.find((c) => c.stepNumber === activeStep) || caidas[0];
   }, [caidas, activeStep]);
 
-  const activeRulingKingdom = oracleKingdoms[activeCaida.openCowries] || oracleKingdoms[1];
+  const activeRulingKingdom = getOriginKingdom(activeCaida);
   const activeDirectionKingdom = oracleKingdoms[activeCaida.tridentDirection] || oracleKingdoms[1];
 
   // Atualiza qualquer parâmetro da Caída ativa e recalcula a prescrição na hora
@@ -313,7 +317,11 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
         };
 
         if (changes.openCowries !== undefined) {
-          const kObj = oracleKingdoms[changes.openCowries] || oracleKingdoms[1];
+          const effectiveDirection = changes.tridentDirection ?? updated.tridentDirection;
+          const kObj =
+            changes.openCowries === 0
+              ? oracleKingdoms[effectiveDirection] || oracleKingdoms[1]
+              : oracleKingdoms[changes.openCowries] || oracleKingdoms[1];
           updated.rulingKingdomKey = kObj.id;
           updated.rulingKingdomName = kObj.name;
         }
@@ -321,6 +329,10 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
           const kObj = oracleKingdoms[changes.tridentDirection] || oracleKingdoms[1];
           updated.directionKingdomKey = kObj.id;
           updated.directionKingdomName = kObj.name;
+          if (updated.openCowries === 0) {
+            updated.rulingKingdomKey = kObj.id;
+            updated.rulingKingdomName = kObj.name;
+          }
           if (changes.polarity === undefined) {
             updated.polarity = getGeometricPolarity(changes.tridentDirection);
           }
@@ -365,7 +377,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
     setIsBoardThrowing(true);
     setTimeout(() => {
       const cast = generateCast();
-      const kRuling = oracleKingdoms[cast.openCowries];
+      const kRuling = getOriginKingdom(cast);
       const kDirection = oracleKingdoms[cast.tridentDirection];
       const entitiesInfo = getEntitiesForCast(cast);
       const chosenGuardian =
@@ -390,12 +402,14 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
     }, 400);
   };
 
-  // Sortear todas as 7 Caídas de uma vez
+  // Sortear todas as 7 Caídas de uma vez (mesa completa, para estudo)
   const handleRollAll7Caidas = () => {
+    setIsBoardThrowing(true);
+    setTimeout(() => {
     setCaidas((prev) =>
       prev.map((c) => {
         const cast = generateCast();
-        const kRuling = oracleKingdoms[cast.openCowries];
+        const kRuling = getOriginKingdom(cast);
         const kDirection = oracleKingdoms[cast.tridentDirection];
         const entitiesInfo = getEntitiesForCast(cast);
         const chosenGuardian =
@@ -436,7 +450,9 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
         return updatedEntry;
       })
     );
-    showToast('As 7 Caídas foram sorteadas e atualizadas no Dossiê!');
+    setIsBoardThrowing(false);
+    showToast('Mesa completa sorteada: as 7 Caídas foram lançadas para estudo!');
+    }, 450);
   };
 
   // Sincronização com o Tabuleiro Interativo 2D
@@ -463,7 +479,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
   }, [caidas]);
 
   const handleBoardCastUpdate = (newCast: CastResult) => {
-    const kRuling = oracleKingdoms[newCast.openCowries] || oracleKingdoms[1];
+    const kRuling = getOriginKingdom(newCast);
     const kDirection = oracleKingdoms[newCast.tridentDirection] || oracleKingdoms[1];
     const entitiesInfo = getEntitiesForCast(newCast);
     const autoGuardian =
@@ -532,9 +548,14 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
         caidaData?.items.find((item) => item.key.toLowerCase().includes(key.toLowerCase()))?.value ||
         '';
       const isPositive = prescription.maioral === 'positive';
-      const issue = isPositive
+      const rawIssue = isPositive
         ? getItem('Positivo') || getItem('Maioral +') || getItem('Vitória')
         : getItem('Negativo') || getItem('Maioral −') || getItem('Maioral -') || getItem('Derrota');
+      const closedReading =
+        entry?.openCowries === 0
+          ? getAllClosedCaidaMeaning(prescription.caidaNumero, prescription.maioral)
+          : '';
+      const issue = closedReading || rawIssue;
       const advice = getItem('Conselho') || getItem('Como vencer') || getItem('O que pode mudar');
       const rawAction = prescription.atoLiturgico.split(' | Sentença de ')[0].trim();
       const hasGuardianMessage =
@@ -548,7 +569,9 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
       return {
         prescription,
         entry,
-        issue: conciseDossierText(issue || rawAction, isPositive ? 105 : 150),
+        issue: closedReading
+          ? closedReading
+          : conciseDossierText(issue || rawAction, isPositive ? 105 : 150),
         advice: conciseDossierText(advice || rawAction, 120),
         action: conciseDossierText(rawAction, 120),
         guardianMessage: hasGuardianMessage
@@ -634,7 +657,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
       // Backup imediato para a nuvem
       fetch("/api/sync/bulk-save", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${tokenSessaoAtual()}` },
         body: JSON.stringify({ [STORAGE_KEY]: updatedList })
       }).catch(console.error);
       showToast(`✅ Consulta de "${finalConsultantName}" salva e sincronizada na nuvem!`);
@@ -670,7 +693,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
       // Sincroniza exclusão na nuvem
       fetch("/api/sync/bulk-save", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${tokenSessaoAtual()}` },
         body: JSON.stringify({ [STORAGE_KEY]: updated })
       }).catch(console.error);
     } catch (err) {}
@@ -787,72 +810,71 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
     // ------------------------------------------------------------------------
     // 1. MONTAGEM DO RELATÓRIO DO CLIENTE (PROFUNDO, SÉRIO, COERENTE E FIEL AOS 7 REINOS)
     // ------------------------------------------------------------------------
-    const c7OriginKey = normalizeKingdomKey(c7?.rulingKingdomKey || 'encruzilhada');
-    const c7TargetKey = normalizeKingdomKey(c7?.directionKingdomKey || c7OriginKey);
-    const c7OriginCatalog = catalogKingdoms.find((k) => k.id === c7OriginKey);
-    const c7TargetCatalog = catalogKingdoms.find((k) => k.id === c7TargetKey);
-    const c7Comb = getKingdomCombinationByKeys(c7OriginKey, c7TargetKey);
+    // ------------------------------------------------------------------------
+    // RELATÓRIO LIMPO DO CLIENTE (molde único): visão geral -> 7 caídas diretas -> prática
+    // ------------------------------------------------------------------------
+    const AREA_SHORT_CLIENT: Record<number, string> = {
+      1: 'Cabeça/Mente',
+      2: 'Amor',
+      3: 'Dinheiro',
+      4: 'Saúde',
+      5: 'Demandas/Inimigos',
+      6: 'Destino',
+      7: 'Ancestralidade',
+    };
+    const CAIDA_CLIENT_TITLE: Record<number, string> = {
+      1: 'Sua Cabeça, Personalidade e Momento Atual',
+      2: 'Amor e Relacionamentos',
+      3: 'Dinheiro, Trabalho e Vida Material',
+      4: 'Saúde e Corpo',
+      5: 'Demandas, Inimigos e Vitórias',
+      6: 'Destino e Caminhos Futuros',
+      7: 'Ancestralidade e Raiz de Coroa',
+    };
+    const CAIDA_CLIENT_ACTION_FALLBACK: Record<number, string> = {
+      1: 'Defina uma prioridade, conclua uma pendência por vez e não pegue problema que não é seu.',
+      2: 'Converse com clareza e observe atitudes, não só palavras.',
+      3: 'Confira contas e contratos antes de assumir gasto ou acordo novo.',
+      4: 'Descanse, cuide da saúde e procure avaliação médica se os sintomas persistirem.',
+      5: 'Bico calado: não conte planos nem dinheiro. Observe em silêncio e só aja com certeza.',
+      6: 'Escolha um rumo, conclua o que ficou para trás e siga sem olhar para trás.',
+      7: 'Honre seus antepassados, mas separe a história deles da sua vida presente.',
+    };
+    const joinAreaNames = (items: string[]) =>
+      items.length === 0
+        ? 'nenhuma'
+        : items.length === 1
+          ? items[0]
+          : `${items.slice(0, -1).join(', ')} e ${items[items.length - 1]}`;
+    const openAreaNames = targetCaidas
+      .filter((c) => c.maioral === 'positive')
+      .map((c) => AREA_SHORT_CLIENT[c.stepNumber] || `${c.stepNumber}ª caída`);
+    const lockedAreaNames = targetCaidas
+      .filter((c) => c.maioral === 'negative')
+      .map((c) => AREA_SHORT_CLIENT[c.stepNumber] || `${c.stepNumber}ª caída`);
+    const regraDoMomento = synthesis
+      ? `${synthesis.overallVerdictSummary} Comece por aqui: ${synthesis.priorityOrder[0]?.instruction || orientacaoMaioral}`
+      : `${vereditoMaioral}. ${orientacaoMaioral}`;
 
     const clientLines: string[] = [
-      `*LEITURA ORACULAR COMPLETA DAS 7 CAÍDAS — QUIMBANDA YPYKUÉRA (FAMÍLIA KA'AUNA)* `,
-      `*Gabinete Sacerdotal • Tata Quimbanda Andyrá*`,
+      `*LEITURA ORACULAR COMPLETA DAS 7 CAÍDAS — QUIMBANDA YPYKUÉRA (FAMÍLIA KA'AUNA)*`,
+      `*Família Ka'auna • Tata Quimbanda Andyrá*`,
       `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
       `*Consulente:* ${targetName}`,
       ...(targetBirth ? [`*Data de Nascimento:* ${targetBirth}`] : []),
       `*Data da Consulta:* ${targetDate}`,
-      `*Motivo / Propósito da Consulta:* ${targetReason}`,
+      `*Motivo da Consulta:* ${targetReason}`,
       `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
       ``,
-      `*VISÃO GERAL E CRUZAMENTO DAS PORTAS DO SEU JOGO*`,
-      `• *Resultado Geral das 7 Caídas:* ${posCount} Caída(s) com Caminho Aberto [+] • ${negCount} Caída(s) em Alerta / Bloqueio [−]`,
-      `• *Seus Guardiões Ancestrais de Raiz (7ª Caída):* *${exuRaiz}* & *${pombagiraRaiz}*`,
-      `• *Diagnóstico Geral da Mesa:* ${vereditoMaioral}`,
-      ...(synthesis
-        ? [
-            `• *Síntese do Momento:* ${synthesis.overallVerdictSummary.replace(/macumba de corte/gi, 'intervenção espiritual de corte')}`,
-            ``,
-            `*Como as áreas da sua vida estão se influenciando mutuamente nesta consulta:*`,
-            `• *1. Sua Cabeça × Demandas Externas (1ª e 5ª Caídas):* ${synthesis.headVsDemandDiagnosis.analysis.replace(/com a macumba da 5ª Caída/gi, 'com o trabalho espiritual de corte na 5ª Caída').replace(/fazer primeiro a macumba de corte da 5ª Caída/gi, 'realizar primeiro o trabalho espiritual de corte da 5ª Caída')}`,
-            `• *2. Vida Amorosa × Vida Financeira (2ª e 3ª Caídas):* ${synthesis.loveAndGoldDiagnosis.analysis}`,
-            `• *3. Saúde do Corpo × Energia Espiritual (4ª e 5ª Caídas):* ${synthesis.bodyAndHealthDiagnosis.analysis.replace(/O trabalho de troca vital na 4ª Caída/gi, 'O cuidado espiritual na 4ª Caída')}`,
-            `• *4. Sua Ancestralidade × Sua Mente e Destino (7ª, 1ª e 6ª Caídas):* ${synthesis.ancestralCrownEcho.analysis}`,
-          ]
-        : []),
+      `*VISÃO GERAL DO JOGO*`,
+      `• *Resultado:* ${posCount} área(s) aberta(s) (+) e ${negCount} travada(s) (−).`,
+      `• *Abertas:* ${joinAreaNames(openAreaNames)}.`,
+      `• *Travadas:* ${joinAreaNames(lockedAreaNames)}.`,
+      `• *Guardiões Ancestrais de Raiz (7ª Caída):* ${exuRaiz} e ${pombagiraRaiz}.`,
+      `• *Regra do momento:* ${regraDoMomento}`,
       ``,
-      `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
-      `*EXAME PROFUNDO DO SEU JOGO — CAÍDA POR CAÍDA (1ª A 7ª CAÍDA)*`,
+      `*AS 7 CAÍDAS — COMPLETO E DIRETO*`,
     ];
-
-    const caidaCustomHeaders: Record<number, { title: string; subtitle: string }> = {
-      1: {
-        title: `1ª CAÍDA — SUA ENERGIA, PERSONALIDADE, MENTE E CONSELHOS ATUAIS`,
-        subtitle: `Revela sua estrutura psíquica, como está sua cabeça e sua postura hoje, o que age sobre seus pensamentos e os conselhos do Oráculo.`,
-      },
-      2: {
-        title: `2ª CAÍDA — VIDA AMOROSA, SENTIMENTAL E RELACIONAMENTOS`,
-        subtitle: `Tudo o que o Oráculo vê, explica, adverte e prevê sobre seus sentimentos, vínculos afetivos, magnetismo e os bastidores do amor.`,
-      },
-      3: {
-        title: `3ª CAÍDA — VIDA MATERIAL, TRABALHO, DINHEIRO E NEGÓCIOS`,
-        subtitle: `Examina o seu fluxo financeiro, profissão, oportunidades materiais, causas de travamento ou expansão e como prosperar com firmeza.`,
-      },
-      4: {
-        title: `4ª CAÍDA — SAÚDE E ESPIRITUALIDADE (CORPO FÍSICO E CORPO ESPIRITUAL)`,
-        subtitle: `Analisa sua vitalidade física, sistema nervoso, sono, mediunidade, proteção espiritual e o que está pesando sobre o seu corpo.`,
-      },
-      5: {
-        title: `5ª CAÍDA — VITÓRIAS, CAMINHOS ABERTOS, DEMANDAS E INIMIGOS`,
-        subtitle: `Revela se o caminho está livre para vencer ou se há demanda espiritual, feitiço, inveja, traição e inimigos ocultos ou declarados.`,
-      },
-      6: {
-        title: `6ª CAÍDA — O SEU DESTINO E OS SEUS CAMINHOS FUTUROS`,
-        subtitle: `Aponta para onde sua vida está caminhando, o que se aproxima nos próximos ciclos e qual decisão definirá seu futuro.`,
-      },
-      7: {
-        title: `7ª CAÍDA — SUA ANCESTRALIDADE A FUNDO & O CASAL DE ENTIDADES DA SUA RAIZ`,
-        subtitle: `Desvenda a história profunda do seu sangue familiar e apresenta quem são o Exu e a Pombagira que governam a raiz da sua coroa.`,
-      },
-    };
 
     targetPrescriptions.forEach((p) => {
       const entry = targetCaidas.find((c) => c.stepNumber === p.caidaNumero);
@@ -870,7 +892,10 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
           )
         : null;
 
-      const originKey = normalizeKingdomKey(entry?.rulingKingdomKey || p.reinoKey);
+      const originNumber = entry
+        ? getOriginKingdomNumber({ openCowries: entry.openCowries, tridentDirection: entry.tridentDirection })
+        : 1;
+      const originKey = normalizeKingdomKey(oracleKingdoms[originNumber]?.id || p.reinoKey);
       const targetKey = normalizeKingdomKey(entry?.directionKingdomKey || p.directionKingdomKey || p.reinoKey);
       const originCatalog = catalogKingdoms.find((k) => k.id === originKey);
       const targetCatalog = catalogKingdoms.find((k) => k.id === targetKey);
@@ -881,32 +906,16 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
       const isPos = p.maioral === 'positive';
       const isCara = p.coinFace === 'cara';
       const guardiaoNome = p.chosenEntityName || entry?.chosenEntity || 'Legião do Reino';
-      const guardiaoObj =
-        ancestralEntities.find((e) => e.name.toLowerCase() === guardiaoNome.toLowerCase()) || null;
-
-      // Localiza o Povo / Falange correspondente dentro dos 7 Reinos (peoples49)
-      const matchedPovo =
-        originCatalog?.peoples49?.find(
-          (pv) =>
-            pv.rulers?.toLowerCase().includes(guardiaoNome.toLowerCase()) ||
-            (guardiaoObj?.meaning && pv.name.toLowerCase().includes(guardiaoObj.meaning.toLowerCase()))
-        ) ||
-        targetCatalog?.peoples49?.find((pv) =>
-          pv.rulers?.toLowerCase().includes(guardiaoNome.toLowerCase())
-        ) ||
-        originCatalog?.peoples49?.[0] ||
-        null;
-
-      const headerInfo = caidaCustomHeaders[p.caidaNumero] || {
-        title: `${p.caidaNumero}ª CAÍDA — ${p.caidaTitulo.toUpperCase()}`,
-        subtitle: entry?.theme || '',
-      };
+      const guardiaoEnt = ancestralEntities.find(
+        (e) => e.name.toLowerCase() === guardiaoNome.toLowerCase()
+      );
+      const guardiaoLabel =
+        guardiaoEnt?.type === 'pombagira' ? 'Guardiã' : 'Guardião';
 
       const getItemVal = (caidaObj: typeof kingdomCaida, keyMatch: string) =>
         caidaObj?.items?.find((it) => it.key.toLowerCase().includes(keyMatch.toLowerCase()))?.value || '';
 
       const nucleoVal = getItemVal(kingdomCaida, 'Núcleo');
-      const arquetipoVal = getItemVal(kingdomCaida, 'Arquétipo');
       const posVal =
         getItemVal(kingdomCaida, 'Positivo') ||
         getItemVal(kingdomCaida, 'Maioral +') ||
@@ -917,23 +926,10 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
         getItemVal(kingdomCaida, 'Derrota');
       const caraVal = getItemVal(kingdomCaida, 'Cara');
       const coroaVal = getItemVal(kingdomCaida, 'Coroa');
-      const conselhoVal = getItemVal(kingdomCaida, 'Conselho');
-      const previsaoVal =
-        getItemVal(kingdomCaida, 'Previsão') ||
-        getItemVal(kingdomCaida, 'Tendência') ||
+      const conselhoVal =
+        getItemVal(kingdomCaida, 'Conselho') ||
+        getItemVal(kingdomCaida, 'Como vencer') ||
         getItemVal(kingdomCaida, 'O que pode mudar');
-      const inimigoVal = getItemVal(kingdomCaida, 'Inimigo');
-      const comoVencerVal = getItemVal(kingdomCaida, 'Como vencer');
-      const pactoRaizVal = getItemVal(kingdomCaida, 'Pacto de Raiz');
-
-      // Leitura complementar do 2º Reino (para onde o Tridente aponta) na mesma Caída
-      const targetActiveVal = isPos
-        ? getItemVal(targetKingdomCaida, 'Positivo') ||
-          getItemVal(targetKingdomCaida, 'Maioral +') ||
-          getItemVal(targetKingdomCaida, 'Vitória')
-        : getItemVal(targetKingdomCaida, 'Negativo') ||
-          getItemVal(targetKingdomCaida, 'Maioral −') ||
-          getItemVal(targetKingdomCaida, 'Derrota');
       const targetConselhoVal =
         getItemVal(targetKingdomCaida, 'Conselho') ||
         getItemVal(targetKingdomCaida, 'Como vencer') ||
@@ -943,545 +939,97 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
         p.caidaNumero === 1
           ? comb?.personalityImpact || comb?.spiritual || ''
           : p.caidaNumero === 2
-          ? comb?.love || ''
-          : p.caidaNumero === 3
-          ? comb?.financial || ''
-          : p.caidaNumero === 7
-          ? comb?.ancestralImpact || comb?.spiritual || ''
-          : comb?.spiritual || '';
+            ? comb?.love || ''
+            : p.caidaNumero === 3
+              ? comb?.financial || ''
+              : p.caidaNumero === 7
+                ? comb?.ancestralImpact || comb?.spiritual || ''
+                : comb?.spiritual || '';
+
+      const todosFechados = entry?.openCowries === 0;
+      const closedReading = todosFechados
+        ? getAllClosedCaidaMeaning(p.caidaNumero, p.maioral)
+        : '';
+      const acontecendo = (
+        todosFechados
+          ? [closedReading, isCara ? caraVal : coroaVal]
+          : [nucleoVal, isPos ? posVal : negVal, isCara ? caraVal : coroaVal, crossingSectorDetail]
+      )
+        .filter(Boolean)
+        .filter((v, i, a) => a.indexOf(v) === i)
+        .join(' ')
+        .trim();
+      let oQueFazer =
+        conselhoVal ||
+        targetConselhoVal ||
+        exam?.diretrizPraticaConsulente ||
+        CAIDA_CLIENT_ACTION_FALLBACK[p.caidaNumero] ||
+        '';
+      if (p.caidaNumero === 5 && !isPos && !oQueFazer.toLowerCase().startsWith('bico calado')) {
+        oQueFazer = `Bico calado: não conte planos nem dinheiro. ${oQueFazer}`;
+      }
+
+      const reinosTexto =
+        todosFechados
+          ? `Todos os búzios fechados → ${getKingdomShortName(p.directionKingdomName || '')}`
+          : `${getKingdomShortName(p.reinoNome)} → ${getKingdomShortName(p.directionKingdomName || p.reinoNome)}`;
 
       clientLines.push(
-        `\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
-        `*${headerInfo.title}*`,
-        `_${headerInfo.subtitle}_`,
         ``,
-        `*1. O Que Respondeu na Mesa e o Fundamento dos 7 Reinos:*`,
-        `• *Queda dos Búzios (Reino de Origem):* *${p.reinoNome}* (${originCatalog?.cowrieSignificance || `${entry?.openCowries || 1} Búzios Abertos`})`,
-        `• *Direção do Tridente (Para onde a energia caminha):* *${p.directionKingdomName || p.reinoNome}* (${targetCatalog ? `Princípio: ${targetCatalog.principle} — ${targetCatalog.movement}` : ''})`,
-        ...(originCatalog
-          ? [
-              `• *A Pergunta Central que o ${originCatalog.name} faz nesta área:* _"${originCatalog.essentialQuestion}"_`,
-              `• *Fundamento deste Reino na sua leitura:* ${originCatalog.fundamento}`,
-              ...(originCatalog.keyPhrase ? [`• *Frase-Chave do ${originCatalog.name}:* _"${originCatalog.keyPhrase}"_`] : []),
-            ]
-          : []),
-        `• *Sentença do Búzio Negro (Maioral):* *${isPos ? 'CAMINHO ABERTO / POSITIVO [+]' : 'EM ALERTA / BLOQUEIO [−]'}*`,
-        `• *Raiz na Moeda (${isCara ? 'CARA — Campo Espiritual (Ku-Mpemba)' : 'COROA — Campo Material (Ku-Nseke)'}):* ${(isCara ? caraVal : coroaVal) || exam?.vereditoDireto || ''}`
+        `*${p.caidaNumero}ª Caída — ${CAIDA_CLIENT_TITLE[p.caidaNumero] || p.caidaTitulo}*`,
+        `• *Reinos e sentença:* ${reinosTexto} • ${isPos ? 'Positiva [+]' : 'Negativa [−]'} • ${isCara ? 'Espiritual (Cara)' : 'Material (Coroa)'}`,
+        p.caidaNumero === 7
+          ? `• *Guardiões de raiz:* ${exuRaiz} e ${pombagiraRaiz}`
+          : `• *${guardiaoLabel} desta caída:* ${guardiaoNome}`,
+        ...(acontecendo ? [`• *O que está acontecendo:* ${acontecendo}`] : []),
+        ...(oQueFazer ? [`• *O que fazer:* ${oQueFazer}`] : []),
+        ...(entry?.sacerdotalNotes ? [`• *Observação do Tata:* ${entry.sacerdotalNotes}`] : [])
       );
-
-      // Bloco da Entidade / Guardião e Povo que respondeu na Caída (para as Caídas 1 a 6; a 7ª tem a seção completa do Casal de Raiz)
-      const guardianSubBlock: string[] = [
-        ``,
-        `*3. O Guardião e a Legião que Respondeu nesta Caída:*`,
-        `• *Entidade na Frente desta Porta:* *${guardiaoNome}* ${guardiaoObj ? `— _${guardiaoObj.meaning}_` : ''}`,
-        ...(matchedPovo
-          ? [`• *Falange / Povo nos 7 Reinos (${matchedPovo.name}):* ${matchedPovo.description}`]
-          : []),
-        ...(guardiaoObj?.description
-          ? [`• *Como ${guardiaoNome} atua e trabalha:* ${guardiaoObj.description}`]
-          : []),
-        ...(guardiaoObj?.personalityArchetype && p.caidaNumero !== 7
-          ? [`• *Influência e Postura que ${guardiaoNome} exige aqui:* ${guardiaoObj.personalityArchetype}`]
-          : []),
-        ...(guardiaoObj?.oracleVoice || p.entityCaidaReading
-          ? [`• *Palavra Direta de ${guardiaoNome} na Mesa:* _"${guardiaoObj?.oracleVoice || p.entityCaidaReading}"_`]
-          : []),
-      ];
-
-      // CONTEÚDO ESPECÍFICO DE CADA UMA DAS 7 CAÍDAS (PROFUNDO, COMPLETO E SEM REPETIÇÕES)
-      if (p.caidaNumero === 1) {
-        clientLines.push(
-          ``,
-          `*2. Leitura Profunda da Sua Energia, Personalidade e Cabeça Hoje:*`,
-          ...(nucleoVal ? [`• *Estrutura da Sua Personalidade (${p.reinoNome}):* ${nucleoVal}`] : []),
-          ...(arquetipoVal ? [`• *Seu Arquétipo de Conduta:* ${arquetipoVal}`] : []),
-          `• *Como sua energia mental está vibrando agora (${isPos ? 'Em Força e Lucidez [+]' : 'Em Tensão e Sobrecarga [−]'}):* ${isPos ? posVal : negVal}`,
-          `• *${isPos ? 'Ponto de Sombra que você deve vigiar para não perder essa força' : 'Potencial de Força que você precisa resgatar na sua cabeça'}:* ${isPos ? negVal : posVal}`,
-          `• *A Origem do que você está sentindo (${isCara ? 'Moeda em Cara — Raiz Espiritual e Intuitiva' : 'Moeda em Coroa — Raiz Prática e Comportamental'}):* ${isCara ? caraVal : coroaVal}`,
-          ...(isCara && coroaVal
-            ? [`• *Reflexo no seu comportamento prático (Coroa):* ${coroaVal}`]
-            : !isCara && caraVal
-            ? [`• *Reflexo na sua sensibilidade espiritual (Cara):* ${caraVal}`]
-            : []),
-          ...(comb
-            ? [
-                `• *Cruzamento dos Reinos na Sua Cabeça (${comb.title} — ${comb.formula}):* ${comb.summary} ${isPos ? comb.positive : comb.tension} ${crossingSectorDetail}`,
-              ]
-            : []),
-          ...(originKey !== targetKey && targetActiveVal
-            ? [
-                `• *Para onde sua mente está caminhando no ${p.directionKingdomName}:* ${targetActiveVal}`,
-              ]
-            : []),
-          ...guardianSubBlock,
-          ``,
-          `*4. Conselhos e Direcionamento do Oráculo para Sua Cabeça:*`,
-          ...(conselhoVal ? [`• *Conselho Central do ${p.reinoNome}:* ${conselhoVal}`] : []),
-          ...(originKey !== targetKey && targetConselhoVal
-            ? [`• *Diretriz de Travessia no ${p.directionKingdomName}:* ${targetConselhoVal}`]
-            : []),
-          ...(previsaoVal ? [`• *Tendência Imediata para seus próximos passos:* ${previsaoVal}`] : []),
-          ...(originCatalog
-            ? [
-                `• *O que fortalece sua vitória pessoal:* ${originCatalog.whenFavorable.join(' • ')}.`,
-                `• *Armadilhas e erros que você deve cortar:* ${originCatalog.whenTension.join(' • ')}.`,
-              ]
-            : [])
-        );
-      } else if (p.caidaNumero === 2) {
-        clientLines.push(
-          ``,
-          `*2. Tudo o que o Oráculo Vê, Explica e Adverte sobre Sua Vida Amorosa:*`,
-          ...(originCatalog?.domains.love
-            ? [`• *A Lei do ${p.reinoNome} nos Seus Afetos:* ${originCatalog.domains.love}`]
-            : []),
-          `• *Diagnóstico Real da Sua Vida Sentimental (${isPos ? 'Caminho Aberto [+]' : 'Em Alerta / Bloqueio [−]'}):* ${isPos ? posVal : negVal}`,
-          `• *${isPos ? 'Armadilha Afetiva que você deve evitar para manter essa abertura' : 'O que precisa acontecer para virar a chave e abrir o amor'}:* ${isPos ? negVal : posVal}`,
-          `• *O que age nos bastidores do coração (${isCara ? 'Moeda em Cara — Influência Espiritual / Oculta' : 'Moeda em Coroa — Situação Concreta / Comportamental'}):* ${isCara ? caraVal : coroaVal}`,
-          ...(isCara && coroaVal
-            ? [`• *Reflexo na convivência e atitudes práticas:* ${coroaVal}`]
-            : !isCara && caraVal
-            ? [`• *Reflexo espiritual e energético no vínculo:* ${caraVal}`]
-            : []),
-          ...(comb
-            ? [
-                `• *Cruzamento Amoroso (${comb.title} — ${comb.formula}):* ${comb.love || comb.summary} (${isPos ? comb.positive : comb.tension})`,
-              ]
-            : []),
-          ...(originKey !== targetKey && targetActiveVal
-            ? [
-                `• *Desfecho apontado pelo Tridente no ${p.directionKingdomName}:* ${targetActiveVal}`,
-              ]
-            : []),
-          ...guardianSubBlock,
-          ``,
-          `*4. Previsão, Advertências e Conselhos para o Seu Coração:*`,
-          ...(previsaoVal ? [`• *O que o Oráculo Prevê no Amor:* ${previsaoVal}`] : []),
-          ...(conselhoVal ? [`• *Conselho Amoroso do ${p.reinoNome}:* ${conselhoVal}`] : []),
-          ...(originKey !== targetKey && targetConselhoVal
-            ? [`• *Conselho do ${p.directionKingdomName} para a Relação:* ${targetConselhoVal}`]
-            : []),
-          ...(originCatalog
-            ? [
-                `• *Posturas que favorecem sua vida afetiva:* ${originCatalog.whenFavorable.slice(0, 4).join(' • ')}.`,
-                `• *Erros que destroem o encanto nesta porta:* ${originCatalog.whenTension.slice(0, 4).join(' • ')}.`,
-              ]
-            : [])
-        );
-      } else if (p.caidaNumero === 3) {
-        clientLines.push(
-          ``,
-          `*2. Diagnóstico Completo da Sua Vida Material, Trabalho, Dinheiro e Negócios:*`,
-          ...(originCatalog?.domains.financial
-            ? [`• *Como o ${p.reinoNome} rege seu Dinheiro e Trabalho:* ${originCatalog.domains.financial}`]
-            : []),
-          `• *Situação Atual das Suas Finanças (${isPos ? 'Caminho Aberto [+]' : 'Em Alerta / Travamento [−]'}):* ${isPos ? posVal : negVal}`,
-          `• *${isPos ? 'Risco Financeiro que você deve vigiar' : 'Potencial de Ganho que será liberado após o destravamento'}:* ${isPos ? negVal : posVal}`,
-          `• *A Causa Real desse Cenário Financeiro (${isCara ? 'Moeda em Cara — Causa Espiritual / Olho-Gordo / Guarda' : 'Moeda em Coroa — Causa Material / Gestão / Estratégia'}):* ${isCara ? caraVal : coroaVal}`,
-          ...(isCara && coroaVal
-            ? [`• *Exigência prática nos negócios e contratos:* ${coroaVal}`]
-            : !isCara && caraVal
-            ? [`• *Influência espiritual sobre sua porta financeira:* ${caraVal}`]
-            : []),
-          ...(comb
-            ? [
-                `• *Cruzamento Material (${comb.title} — ${comb.formula}):* ${comb.financial || comb.summary} (${isPos ? comb.positive : comb.tension})`,
-              ]
-            : []),
-          ...(originKey !== targetKey && targetActiveVal
-            ? [
-                `• *Para onde corre o seu dinheiro no ${p.directionKingdomName}:* ${targetActiveVal}`,
-              ]
-            : []),
-          ...guardianSubBlock,
-          ``,
-          `*4. Previsão e Estratégia Prática para Prosperar:*`,
-          ...(previsaoVal ? [`• *Previsão Material e Profissional:* ${previsaoVal}`] : []),
-          ...(conselhoVal ? [`• *Conselho Financeiro do ${p.reinoNome}:* ${conselhoVal}`] : []),
-          ...(originKey !== targetKey && targetConselhoVal
-            ? [`• *Conselho Comercial do ${p.directionKingdomName}:* ${targetConselhoVal}`]
-            : []),
-          ...(originCatalog
-            ? [
-                `• *Chaves de prosperidade neste Reino:* ${originCatalog.whenFavorable.slice(0, 4).join(' • ')}.`,
-                `• *Armadilhas que causam perda de dinheiro aqui:* ${originCatalog.whenTension.slice(0, 4).join(' • ')}.`,
-              ]
-            : [])
-        );
-      } else if (p.caidaNumero === 4) {
-        clientLines.push(
-          ``,
-          `*2. Exame da Sua Saúde Física e da Sua Espiritualidade (Corpo Físico e Corpo Espiritual):*`,
-          `• *Estado Atual da Sua Vitalidade e Escudo Espiritual (${isPos ? 'Firme e Protegido [+]' : 'Em Alerta / Desgaste [−]'}):* ${isPos ? posVal : negVal}`,
-          `• *${isPos ? 'Cuidado Preventivo para não abrir brechas no corpo' : 'Restauração Vital esperada após a limpeza e o cuidado'}:* ${isPos ? negVal : posVal}`,
-          `• *Análise do Corpo Físico × Corpo Espiritual (${isCara ? 'Moeda em Cara — Origem Espiritual / Energética' : 'Moeda em Coroa — Origem Física / Orgânica e Rotina'}):* ${isCara ? caraVal : coroaVal}`,
-          ...(isCara && coroaVal
-            ? [`• *Reflexo no corpo biológico e cuidados médicos necessários:* ${coroaVal}`]
-            : !isCara && caraVal
-            ? [`• *Reflexo no campo espiritual e mediúnico:* ${caraVal}`]
-            : []),
-          ...(originCatalog?.domains.spiritual
-            ? [`• *Fundamento Espiritual do ${p.reinoNome} sobre o seu Corpo:* ${originCatalog.domains.spiritual}`]
-            : []),
-          ...(comb
-            ? [
-                `• *Cruzamento na Saúde e Espiritualidade (${comb.title} — ${comb.formula}):* ${comb.spiritual || comb.summary} (${isPos ? comb.positive : comb.tension})`,
-              ]
-            : []),
-          ...(originKey !== targetKey && targetActiveVal
-            ? [
-                `• *Desdobramento no ${p.directionKingdomName}:* ${targetActiveVal}`,
-              ]
-            : []),
-          ...guardianSubBlock,
-          ``,
-          `*4. Conselhos de Preservação da Saúde e Fechamento de Corpo:*`,
-          ...(conselhoVal ? [`• *Conselho do ${p.reinoNome} para Seu Corpo e Espírito:* ${conselhoVal}`] : []),
-          ...(originKey !== targetKey && targetConselhoVal
-            ? [`• *Recomendação Complementar do ${p.directionKingdomName}:* ${targetConselhoVal}`]
-            : []),
-          ...(originCatalog
-            ? [
-                `• *O que restaura sua força vital:* ${originCatalog.whenFavorable.slice(0, 3).join(' • ')}.`,
-                `• *O que drena sua saúde e energia:* ${originCatalog.whenTension.slice(0, 3).join(' • ')}.`,
-              ]
-            : [])
-        );
-      } else if (p.caidaNumero === 5) {
-        clientLines.push(
-          ``,
-          `⚔️ *2. Vitórias, Caminhos Abertos, Demandas e Inimigos (Exame Completo de Guerra e Defesa):*`,
-          `• *Seu caminho está aberto ou há demanda ativa?* ${isPos ? `*CAMINHO DE VITÓRIA ABERTO [+]:* ${posVal}` : `*ALERTA DE DEMANDA, BLOQUEIO OU OPOSIÇÃO ATIVA [−]:* ${negVal}`}`,
-          `• *${isPos ? 'Ponto onde o inimigo tentaria explorar se você baixar a guarda' : 'Como será a sua Vitória quando esta demanda for cortada'}:* ${isPos ? negVal : posVal}`,
-          `• *Origem da disputa ou ataque (${isCara ? 'Moeda em Cara — Demanda Espiritual / Feitiço / Olho-Gordo Enviado' : 'Moeda em Coroa — Inimigo Terreno / Traição / Disputa Concreta'}):* ${isCara ? caraVal : coroaVal}`,
-          ...(isCara && coroaVal
-            ? [`• *Como essa oposição também se manifesta nas pessoas ao redor:* ${coroaVal}`]
-            : !isCara && caraVal
-            ? [`• *Reflexo espiritual dessa disputa:* ${caraVal}`]
-            : []),
-          ...(inimigoVal
-            ? [`• *Perfil Exato do Inimigo / Oposição apontado pelo Reino:* ${inimigoVal}`]
-            : []),
-          ...(comb
-            ? [
-                `• *Dinâmica de Guerra no Cruzamento (${comb.title} — ${comb.formula}):* ${comb.summary} (${isPos ? comb.positive : comb.tension})`,
-              ]
-            : []),
-          ...(originKey !== targetKey && targetActiveVal
-            ? [
-                `• *Campo de Batalha no ${p.directionKingdomName}:* ${targetActiveVal}`,
-              ]
-            : []),
-          ...guardianSubBlock,
-          ``,
-          `*4. Estratégia de Guerra — Como Vencer e se Defender:*`,
-          ...(comoVencerVal ? [`• *Como Vencer no ${p.reinoNome}:* ${comoVencerVal}`] : []),
-          ...(originKey !== targetKey && targetConselhoVal
-            ? [`• *Estratégia Complementar no ${p.directionKingdomName}:* ${targetConselhoVal}`]
-            : []),
-          ...(originCatalog
-            ? [
-                `• *Armas a seu favor:* ${originCatalog.whenFavorable.slice(0, 3).join(' • ')}.`,
-                `• *Brechas que você jamais deve dar ao inimigo:* ${originCatalog.whenTension.slice(0, 3).join(' • ')}.`,
-              ]
-            : [])
-        );
-      } else if (p.caidaNumero === 6) {
-        clientLines.push(
-          ``,
-          `*2. O Seu Destino e para Onde Seus Caminhos Estão Conduzindo:*`,
-          `• *Horizonte do Seu Futuro Próximo (${isPos ? 'Caminho Aberto [+]' : 'Alerta de Rota [−]'}):* ${isPos ? posVal : negVal}`,
-          `• *${isPos ? 'Desvio de Rota que você deve evitar no futuro' : 'O Destino Maior que se abrirá após corrigir esta rota'}:* ${isPos ? negVal : posVal}`,
-          `• *O que o Destino cobra de você agora (${isCara ? 'Moeda em Cara — Chamado Espiritual de Destino' : 'Moeda em Coroa — Decisão e Mudança Prática na Vida'}):* ${isCara ? caraVal : coroaVal}`,
-          ...(isCara && coroaVal
-            ? [`• *Passo concreto que acompanha esse chamado espiritual:* ${coroaVal}`]
-            : !isCara && caraVal
-            ? [`• *Compromisso espiritual que sustenta essa mudança material:* ${caraVal}`]
-            : []),
-          ...(comb
-            ? [
-                `• *Cruzamento de Destino (${comb.title} — ${comb.formula}):* ${comb.summary} (${isPos ? comb.positive : comb.tension})`,
-              ]
-            : []),
-          ...(originKey !== targetKey && targetActiveVal
-            ? [
-                `• *Para onde o Tridente conduz o seu futuro no ${p.directionKingdomName}:* ${targetActiveVal}`,
-              ]
-            : []),
-          ...guardianSubBlock,
-          ``,
-          `*4. A Chave de Virada do Seu Futuro:*`,
-          ...(previsaoVal ? [`• *O que precisa ser feito para selar seu destino (${p.reinoNome}):* ${previsaoVal}`] : []),
-          ...(originKey !== targetKey && targetConselhoVal
-            ? [`• *Chave de Passagem para o ${p.directionKingdomName}:* ${targetConselhoVal}`]
-            : []),
-          ...(originCatalog
-            ? [
-                `• *Sinais de que você está no caminho certo:* ${originCatalog.whenFavorable.slice(0, 4).join(' • ')}.`,
-              ]
-            : [])
-        );
-      } else if (p.caidaNumero === 7) {
-        const targetPactoVal = getItemVal(targetKingdomCaida, 'Pacto de Raiz');
-        clientLines.push(
-          ``,
-          `*2. Sua Ancestralidade a Fundo e a História do Seu Sangue Familiar:*`,
-          ...(posVal
-            ? [`• *A Força, o Sangue e os Dons que Você Herdou dos Seus Antepassados (${p.reinoNome}):* ${posVal}`]
-            : []),
-          ...(negVal
-            ? [`• *Dores, Fardos e Ciclos Repetitivos da Árvore Familiar que Você Veio Encerrar:* ${negVal}`]
-            : []),
-          `• *Como sua Ancestralidade atua hoje (${isCara ? 'Moeda em Cara — Assinatura Espiritual na Coroa' : 'Moeda em Coroa — Memória Prática e Familiar'}):* ${isCara ? caraVal : coroaVal}`,
-          ...(isCara && coroaVal
-            ? [`• *Histórico concreto na árvore genealógica (Coroa):* ${coroaVal}`]
-            : !isCara && caraVal
-            ? [`• *Assinatura espiritual dos Guardiões na sua coroa (Cara):* ${caraVal}`]
-            : []),
-          ...(pactoRaizVal ? [`• *O Pacto de Honra do Seu Sangue no ${p.reinoNome}:* ${pactoRaizVal}`] : []),
-          ...(c7Comb
-            ? [
-                `• *Cruzamento da Sua Raiz Ancestral (${c7Comb.title} — ${c7Comb.formula}):* ${c7Comb.summary} (${isPos ? c7Comb.positive : c7Comb.tension}) ${c7Comb.ancestralImpact || ''}`,
-              ]
-            : []),
-          ...(c7OriginKey !== c7TargetKey && targetActiveVal
-            ? [
-                `• *Herança Complementar do Tridente no ${c7TargetCatalog?.name || p.directionKingdomName}:* ${targetActiveVal}`,
-                ...(targetPactoVal ? [`• *Preceito de Linhagem no ${c7TargetCatalog?.name || p.directionKingdomName}:* ${targetPactoVal}`] : []),
-              ]
-            : []),
-          ...(conselhoVal ? [`• *Conselho Ancestral Direto para Sua Vida:* ${conselhoVal}`] : []),
-          ``,
-          `*3. O Casal de Entidades da Sua Raiz (Quem Governa e Protege Sua Coroa na 7ª Caída):*`,
-          `Na Quimbanda Ypykuéra, todo ser humano possui um Par de Guardiões de Raiz que sustenta sua coroa espiritual, protege sua caminhada e responde pela sua ancestralidade. No seu jogo, apresentaram-se:`,
-          ``,
-          `*SEU EXU ANCESTRAL DE RAIZ: ${exuRaiz.toUpperCase()}*`,
-          ...(exuRaizObj
-            ? [
-                `• *Título e Reino na Quimbanda:* ${exuRaizObj.meaning} (Reino de Regência: ${exuRaizObj.primaryKingdom.toUpperCase()})`,
-                `• *Quem ele é e como protege seus caminhos:* ${exuRaizObj.description}`,
-                ...(exuRaizObj.personalityArchetype
-                  ? [
-                      `• *Traços de ${exuRaiz} na sua própria personalidade:* ${exuRaizObj.personalityArchetype}`,
-                    ]
-                  : []),
-                ...(exuRaizObj.ancestralRootRole
-                  ? [
-                      `• *O papel de ${exuRaiz} na sua linhagem e destino:* ${exuRaizObj.ancestralRootRole}`,
-                    ]
-                  : []),
-                `• *Elementos de Afinidade:* Bebida: ${exuRaizObj.beverage} • Fumo: ${exuRaizObj.smoke} • Ervas: ${exuRaizObj.herbs.join(', ')}`,
-                ...(exuRaizObj.oracleVoice
-                  ? [`• *Recado Direto de ${exuRaiz} para Você:* _"${exuRaizObj.oracleVoice}"_`]
-                  : []),
-              ]
-            : []),
-          ``,
-          `*SUA POMBAGIRA ANCESTRAL DE RAIZ: ${pombagiraRaiz.toUpperCase()}*`,
-          ...(pombagiraRaizObj
-            ? [
-                `• *Título e Reino na Quimbanda:* ${pombagiraRaizObj.meaning} (Reino de Regência: ${pombagiraRaizObj.primaryKingdom.toUpperCase()})`,
-                `• *Quem ela é, como encanta e como defende você:* ${pombagiraRaizObj.description}`,
-                ...(pombagiraRaizObj.personalityArchetype
-                  ? [
-                      `• *Traços de ${pombagiraRaiz} nos seus sentimentos, intuição e temperamento:* ${pombagiraRaizObj.personalityArchetype}`,
-                    ]
-                  : []),
-                ...(pombagiraRaizObj.ancestralRootRole
-                  ? [
-                      `• *O que ${pombagiraRaiz} cura, corta e abre na sua história:* ${pombagiraRaizObj.ancestralRootRole}`,
-                    ]
-                  : []),
-                `• *Elementos de Afinidade:* Bebida: ${pombagiraRaizObj.beverage} • Fumo: ${pombagiraRaizObj.smoke} • Ervas: ${pombagiraRaizObj.herbs.join(', ')}`,
-                ...(pombagiraRaizObj.oracleVoice
-                  ? [`• *Recado Direto de ${pombagiraRaiz} para Você:* _"${pombagiraRaizObj.oracleVoice}"_`]
-                  : []),
-              ]
-            : [])
-        );
-      }
-
-      if (entry?.sacerdotalNotes) {
-        clientLines.push(`• *Observação Sacerdotal do Tata Andyrá nesta Caída:* ${entry.sacerdotalNotes}`);
-      }
     });
 
-    // Explicação autêntica de Bate-Folha de Quimbanda para cada folha do jogo (com avisos de segurança)
-    const QUIMBANDA_BATE_FOLHA_MAP: Record<string, string> = {
-      'arruda': 'Folha quente de quebra de olho-gordo, inveja pesada e miasma espiritual; corta pragas lançadas e limpa o corpo de cargas negativas. (⚠️ Uso externo; gestantes e peles muito sensíveis devem usar bem diluída).',
-      'guiné': 'Erva de corte e proteção espiritual; desmancha feitiçaria rasteira, afasta espíritos obsessores e cria um escudo contra mau-olhado. (⚠️ Uso exclusivamente externo; nunca ingerir).',
-      'aroeira': 'Folha de fogo e guerra; usada para sacudimento pesado, quebra de demanda brava, afastamento de espíritos obsessores e fechamento de corpo. (⚠️ CUIDADO: Pode causar reação alérgica em peles sensíveis — use poucas folhas bem diluídas e teste um pingo no antebraço antes).',
-      'espada-de-são-jorge': 'Folha de corte reto e defesa ativa; rasga larvas espirituais, corta demandas enviadas e protege o corpo e a entrada da casa. (⚠️ Uso exclusivamente externo; corte em pedaços sem esfregar a seiva na pele).',
-      'espada de são jorge': 'Folha de corte reto e defesa ativa; rasga larvas espirituais, corta demandas enviadas e protege o corpo e a entrada da casa. (⚠️ Uso exclusivamente externo; corte em pedaços sem esfregar a seiva na pele).',
-      'pinhão-roxo': 'Folha de força drástica contra feitiços, amarrações e vampirismo espiritual; neutraliza ataques ocultos e estanca perseguições. (⚠️ CUIDADO: A seiva leitosa é irritante — use apenas 2 ou 3 folhas inteiras sem espremer o leite, coe muito bem e nunca deixe cair nos olhos).',
-      'pinhão roxo': 'Folha de força drástica contra feitiços, amarrações e vampirismo espiritual; neutraliza ataques ocultos e estanca perseguições. (⚠️ CUIDADO: A seiva leitosa é irritante — use apenas 2 ou 3 folhas inteiras sem espremer o leite, coe muito bem e nunca deixe cair nos olhos).',
-      'casca de alho': 'Elemento de descarrego e cegamento de inimigos; repele espíritos obsessores, corta inveja sobre o dinheiro e limpa ambientes carregados.',
-      'cebola roxa': 'Puxa para fora traições, fofocas, intrigas e cargas de feitiçaria lançadas contra o relacionamento ou comércio.',
-      'folha de fogo': 'Folha quente de resposta rápida; queima amarrações, devolve demandas à origem e reativa a força de reação do corpo. (⚠️ CUIDADO: Folha quente; use pouca quantidade bem diluída e coe bem).',
-      'pimenta-da-costa': 'Semente de comando e fogo na Quimbanda; esquenta o sangue espiritual, desperta a guarda e corta olho-gordo na hora. (⚠️ CUIDADO: Use apenas 3 a 7 sementinhas inteiras sem amassar para não arder a pele nem atingir olhos e mucosas).',
-      'urtiga': 'Folha brava de defesa e contra-ataque; chicoteia e afasta espíritos parasitas e pessoas que tentam sugar sua força vital. (⚠️ CUIDADO REDOBRADO: Possui pelos urticantes que queimam e coçam forte a pele! Manuseie sem encostar a mão nua, ferva muito bem apenas 1 folha pequena e coe obrigatoriamente em pano fino ou filtro de café, ou substitua por outra erva da lista se tiver pele sensível/alergia).',
-      'raiz de urtiga': 'Raiz de corte severo e defesa; arranca pela base vínculos de vampirismo espiritual e afasta inimigos ocultos. (⚠️ CUIDADO REDOBRADO: Ferva bem e coe obrigatoriamente em pano fino ou filtro de café; se tiver pele sensível ou alergia, substitua por outra erva da lista).',
-      'mamona roxa': 'Folha tradicional de puxada de ebó; funciona como uma esponja que suga o carrego pesado e o feitiço grudado no corpo. (⚠️ CUIDADO: Planta de seiva forte — nunca ingira, use apenas 1 folha limpa sem o talo, coe bem e evite se tiver pele alérgica).',
-      'bambu': 'Quebra demandas de vento, afasta Almas perdidas e cria uma barreira firme que não deixa o ataque inimigo derrubar você. (⚠️ Coe bem em pano ou peneira fina para retirar os pelinhos da folha).',
-      'folha de bambu': 'Quebra demandas de vento, afasta Almas perdidas e cria uma barreira firme que não deixa o ataque inimigo derrubar você. (⚠️ Coe bem em pano ou peneira fina para retirar os pelinhos da folha).',
-      'folha de chorão': 'Desata laços de tristeza profunda, luto antigo, abandono e choro acumulado no peito.',
-      'cipó-chumbo': 'Corta amarrações afetivas ou espirituais e desfaz nós que prendem a vida da pessoa no mesmo lugar.',
-      'picão-preto': 'Limpa o rastro dos pés e destranca caminhos terrestres que foram fechados por inveja ou praga.',
-      'erva-tostão': 'Descarrega o peso que desce para as pernas e o ventre, renovando a vitalidade física após desgastes pesados.',
-      'cipó-mil-homens': 'Raiz e cipó de alto poder na Quimbanda; afasta espíritos obsessores violentos, puxando toda carga para a terra. (⚠️ Uso exclusivamente externo; gestantes não devem utilizar).',
-      'jurema-preta': 'Árvore sagrada de raiz e encantaria; firma a coroa espiritual, fortalece a intuição e conecta você à força da Mata e dos antepassados.',
-      'vence-demanda': 'Folha de vitória em disputas; quebra forças contrárias no trabalho, na justiça e na vida pessoal, colocando você por cima da oposição.',
-      'quebra-demanda': 'Desmancha trabalhos feitos contra seus caminhos e rompe bloqueios que travam seus negócios e sua paz.',
-      'eucalipto': 'Limpa o cansaço espiritual, alivia o peso no peito e varre correntes de doença e tristeza do corpo.',
-      'samambaia': 'Folha da mata fechada que esconde e protege o seu rastro contra os olhos de inimigos e invejosos.',
-      'tiririca': 'Erva de resistência e corte de intriga; afasta pessoas interesseiras e protege o seu território.',
-      'folha de fumo': 'Folha sagrada dos Guardiões (Petum); limpa miasmas densos, alimenta a força de Exu e Pombagira e impõe respeito no mundo invisível. (⚠️ Uso externo ou em defumação; no banho, use apenas 1 pedaço pequeno bem diluído para não dar tontura por absorção na pele).',
-      'cipó-caboclo': 'Desamarra caminhos trancados e limpa o corpo de cargas adquiridas na rua ou no trabalho.',
-      'dente-de-leão': 'Levanta o ânimo abatido, limpa o amargor de decepções passadas e abre espaço para novas oportunidades.',
-      'erva-moura': 'Folha de Kalunga para esfriar feitiços quentes, puxar inflamações espirituais e limpar cargas de doença. (⚠️ Uso exclusivamente externo; planta tóxica se ingerida).',
-      'fedegoso': 'Erva forte de cemitério e encruzilhada para afastar cobranças espirituais, pragas rogadas e espíritos obsessores. (⚠️ Uso exclusivamente externo).',
-      'losna': 'Erva amarga de Pombagira e da Kalunga; corta ilusões, rompe laços com ex-parceiros ou amores tóxicos e aguça a visão espiritual. (⚠️ Uso externo no banho; gestantes devem evitar).',
-      'comigo-ninguém-pode': 'Folha de guarda implacável; barra a entrada de inveja, feitiço e traição na sua casa e no seu caminho. (⚠️ ATENÇÃO MÁXIMA: Planta tóxica e cáustica — NUNCA jogue no corpo em banho nem ingira! Uso exclusivo em vaso de guarda ou ritual de chão).',
-      'barba-de-velho': 'Limpa mágoas familiares antigas e traz sabedoria e paciência na condução do destino.',
-      'cipó-cruz': 'Fecha o corpo contra feitiçaria enviada e protege o sangue contra perdas de vitalidade.',
-      'gengibre': 'Raiz quente de movimento e dinheiro; esquenta os caminhos frios, desperta a coragem e acelera a entrada de negócios.',
-      'hortelã-pimenta': 'Refresca a cabeça cansada, clareia as ideias para tomar decisões certas e movimenta a sorte financeira.',
-      'abre-caminho': 'Folha clássica para destrancar portas de emprego, comércio, clientes e novas oportunidades materiais.',
-      'levante': 'Erva para levantar quem está caído; recupera a força do corpo, o ânimo moral e a disposição para vencer.',
-      'elevante': 'Erva para levantar quem está caído; recupera a força do corpo, o ânimo moral e a disposição para vencer.',
-      'manjericão roxo': 'Folha de equilíbrio, realeza e firmeza da coroa; traz paz para a cabeça, afasta confusão e fortalece o vínculo com seus Guardiões.',
-      'manjericão-roxo': 'Folha de equilíbrio, realeza e firmeza da coroa; traz paz para a cabeça, afasta confusão e fortalece o vínculo com seus Guardiões.',
-      'manjericão branco': 'Folha de pacificação da coroa espiritual, clareza de pensamento e proteção do lar.',
-      'manjericão': 'Folha de equilíbrio, realeza e firmeza da coroa; traz paz para a cabeça e fortalece o vínculo com seus Guardiões.',
-      'louro': 'Folha de triunfo, ouro e prestígio; atrai dinheiro, vitória comercial, reconhecimento e respeito profissional.',
-      'alecrim': 'Erva de clareza, saúde e prosperidade; limpa a tristeza, afasta o cansaço mental e abre caminhos com firmeza.',
-      'vence-tudo': 'Folha de confirmação de vitória para superar obstáculos difíceis no trabalho, na justiça e na vida financeira.',
-      'folha da fortuna': 'Ímã de fartura material, retenção de dinheiro e multiplicação de ganhos honestos.',
-      'alfazema': 'Erva de pacificação e limpeza suave; acalma o coração angustiado, melhora o sono e traz harmonia para dentro de casa.',
-      'rosas vermelhas': 'Flor de poder, encanto, sedução e paixão das Pombagiras; desperta o magnetismo pessoal, o amor-próprio e a atração afetiva.',
-      'rosa vermelha': 'Flor de poder, encanto, sedução e paixão das Pombagiras; desperta o magnetismo pessoal, o amor-próprio e a atração afetiva.',
-      'rosas brancas': 'Flor de paz, respeito ancestral e limpeza do coração; acalma conflitos, honra a linhagem e traz serenidade à cabeça.',
-      'rosa branca': 'Flor de paz, respeito ancestral e limpeza do coração; acalma conflitos, honra a linhagem e traz serenidade à cabeça.',
-      'jasmim': 'Flor de encanto e sedução; atrai olhares favoráveis, adoça relacionamentos e abre portas pela simpatia e diplomacia.',
-      'macela': 'Acalma os nervos desgastados, devolve o sono tranquilo e alivia o aperto no peito causado por preocupações.',
-      'algodoeiro': 'Folha de prosperidade firme e proteção da família, cobrindo o corpo com paz e estabilidade.',
-      'canela': 'Especiaria quente de ouro e paixão; esquenta a vida amorosa, chama clientes, movimenta vendas e atrai dinheiro rápido.',
-      'cravo-da-índia': 'Atrai dinheiro, firma a palavra nos negócios e corta a inveja de quem olha para o seu progresso.',
-      'anis-estrelado': 'Aguça a intuição, avisa em sonhos sobre traições ou oportunidades e traz sorte em negociações.',
-      'erva-doce': 'Adoça o gênio, acalma brigas dentro de casa e atrai convivência harmoniosa no amor e na família.',
-      'malva-rosa': 'Folha de encanto afetivo, carinho e reconciliação; suaviza mágoas e fortalece o poder de atração.',
-      'dama-da-noite': 'Flor de mistério e magnetismo noturno das Pombagiras; desperta o poder de sedução e o domínio emocional.',
-      'patchouli': 'Erva de magnetismo sexual, atração amorosa e chamada de ouro no Reino da Lira.',
-      'hibisco': 'Flor quente que tira a vida amorosa e financeira do marasmo, despertando desejo, movimento e atitude.',
-      'amora': 'Folha que corta a amargura afetiva e ajuda a encerrar ciclos de sofrimento no amor.',
-      'pitanga': 'Folha de movimento e direção; abre os olhos para enxergar boas oportunidades e afasta a estagnação.',
-      'baunilha': 'Elemento de sedução e doçura que atrai prosperidade, clientes e harmonia afetiva.',
-      'poejo': 'Limpa o cansaço acumulado no corpo e traz leveza para atravessar fases de pressão.',
-      'sálvia': 'Folha de limpeza profunda e sabedoria; corta energias paradas e traz firmeza de pensamento.',
-      'camomila': 'Acalma a agitação nervosa, esfria cabeças quentes e restaura a paz no ambiente familiar.',
-      'verbena': 'Erva de encanto, sorte e abertura de portas sociais e amorosas.',
-      'mirra': 'Resina sagrada de proteção ancestral e limpeza pesada; afasta espíritos perturbadores e consagra o ambiente.',
-      'benjoim': 'Resina de purificação e atração de prosperidade, limpando o rastro de tristeza dentro do lar.',
-      'folha de laranjeira': 'Acalma o coração aflito, tira a insônia e traz leveza para a mente e para o lar.',
-      'noz-moscada': 'Semente de sorte, proteção de carteira e abertura de visão estratégica nos negócios.',
-      'peregum': 'Folha sagrada de sacudimento e vitória; limpa o corpo de demandas e firma a presença dos Guardiões.',
-      'folha de mangueira': 'Folha de cobertura e fartura; protege a casa e sustenta a estabilidade material da família.',
-      'folhas de mangueira': 'Folha de cobertura e fartura; protege a casa e sustenta a estabilidade material da família.',
-      'figueira': 'Árvore de fundamento dos Cruzeiros e das Matas; firma a raiz, dá resistência nas provações e protege contra traições.',
-      'folhas de figueira': 'Folha de fundamento dos Cruzeiros e das Matas; firma a raiz, dá resistência nas provações e protege contra traições.',
-      'rosa escura': 'Flor de realeza e mistério das Pombagiras de Kalunga; corta ilusões afetivas, impõe respeito e fortalece o poder pessoal.',
-      'cipreste': 'Árvore guardiã da Kalunga; absorve cargas de luto, afasta espíritos obsessores e fecha o corpo contra feitiços de cemitério.',
-      'mamona': 'Folha tradicional de puxada de ebó; funciona como uma esponja que suga o carrego pesado e o feitiço grudado no corpo. (⚠️ CUIDADO: Planta de seiva forte — nunca ingira, use apenas 1 folha limpa sem o talo, coe bem e evite se tiver pele alérgica).',
-      'girassol': 'Flor solar de abertura, ouro, visibilidade e prosperidade; ilumina o caminho profissional e afasta a estagnação.',
-      'olíbano': 'Resina sagrada de elevação espiritual, limpeza da mente e proteção da coroa.',
-      'sândalo': 'Madeira aromática de magnetismo, pacificação e sintonia fina com os Guardiões.',
-      'artemísia': 'Erva de visão espiritual e corte de laços afetivos doentios; desperta a intuição das Pombagiras.',
-      'alevante': 'Erva para levantar quem está caído; recupera a força do corpo, o ânimo moral e a disposição para vencer.',
-      'oriri': 'Folha de refrigério e calma para a coroa espiritual, tirando dores de cabeça e agitação mental.',
-      'colônia': 'Folha de proteção da cabeça e pacificação emocional após grandes conflitos ou choques.',
-    };
-
-    const explainHerbsForClient = (herbNames: string[], isPositiveBath: boolean) => {
-      return herbNames.slice(0, 6).map((hName) => {
-        const clean = hName.toLowerCase().trim();
-        const exactOrPartial =
-          QUIMBANDA_BATE_FOLHA_MAP[clean] ||
-          Object.entries(QUIMBANDA_BATE_FOLHA_MAP).find(
-            ([k]) => clean.includes(k) || k.includes(clean)
-          )?.[1];
-        if (exactOrPartial) {
-          return `  ◦ *${hName}:* ${exactOrPartial}`;
-        }
-        return `  ◦ *${hName}:* Folha ritual para ${isPositiveBath ? 'abertura de caminhos, atração de prosperidade e fortalecimento da guarda' : 'descarrego pesado, quebra de inveja e limpeza de peso espiritual'}.`;
-      });
-    };
+    const c7PrescClient = targetPrescriptions.find((x) => x.caidaNumero === 7);
+    const diaFirmezaClient =
+      c7PrescClient?.diaDaSemana?.split('•')[0]?.replace(/\s*\([^)]*\)/g, '')?.trim() || '';
+    const saudacaoQuando = diaFirmezaClient
+      ? `Toda ${diaFirmezaClient.toLowerCase()} (ou antes de sair de casa)`
+      : 'Toda semana, no dia de firmeza deles (ou antes de sair de casa)';
+    const ervasLimpezaClient = ervasCorteList.length > 0 ? ervasCorteList.slice(0, 6) : ['Arruda', 'Guiné', 'Aroeira'];
+    const ervasAberturaClient =
+      ervasFirmezaList.length > 0 ? ervasFirmezaList.slice(0, 6) : ['Alecrim', 'Manjericão-Roxo', 'Abre-Caminho', 'Canela'];
 
     clientLines.push(
-      `\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
-      `*RECOMENDAÇÕES GERAIS DO JOGO, CUIDADOS DIÁRIOS, BANHOS E COMO SE CONECTAR DE VERDADE*`,
-      `_(Orientações do Tata Quimbanda Andyrá para você aplicar no seu dia a dia com segurança)_`,
       ``,
-      `*1. COMO SE CONECTAR DE VERDADE COM SEUS GUARDIÕES (DÚVIDAS NORMAIS DE QUEM BUSCA APOIO ESPIRITUAL):*`,
-      `Muita gente procura ajuda espiritual mas tem receio de errar, acha que não sabe rezar ou tem medo de Exu e Pombagira. Quem domina os rituais pesados de chão é o Tata no terreiro, mas **a sua conexão pessoal de amor, respeito e confiança com ${exuRaiz} e ${pombagiraRaiz} é construída no seu dia a dia** assim:`,
-      `• *“Eu não sei rezar bonito. Como devo falar com Exu e Pombagira?”*`,
-      `  Exu e Pombagira não querem palavras difíceis nem rezas decoradas. Eles conhecem o seu coração antes de você abrir a boca. Fale com *${exuRaiz}* e *${pombagiraRaiz}* como quem conversa com um pai, uma mãe e um amigo leal de guerra: sem medo, sem vergonha dos seus desejos humanos (amor, dinheiro, justiça, proteção) e com total sinceridade.`,
-      `• *“Como faço minha saudação semanal para criar vínculo com eles?”*`,
-      `  Toda **segunda-feira** (ou sempre que precisar de força antes de sair de casa), após tomar seu banho, fique de pé e diga em voz firme ou em pensamento claro: *"Laroyê ${exuRaiz}! Salve a sua força e a sua guarda na minha vida! Mojubá ${pombagiraRaiz}! Salve o seu encanto, a sua visão e a sua proteção no meu caminho!"*. Peça que tirem da sua frente pessoas falsas, abram suas portas e caminhem à sua frente.`,
-      `• *“Posso acender vela ou colocar bebida para eles dentro de casa? Como fazer com respeito?”*`,
-      `  **Pode e deve sim!** Exu e Pombagira **são os seus Ancestrais e Guardiões de sangue e coroa** — tratá-los como se não pudessem entrar dentro do seu lar é preconceito de doutrina alheia que não compreende a Quimbanda. Se você tiver um **local apropriado, limpo, digno e seguro dentro da sua casa** (um canto reservado de respeito, um altar ou aparador firme, apenas evitando o banheiro), você pode e deve colocar **1 copo com água limpa**, **1 taça/copo com a bebida deles** (*${exuRaizObj?.beverage || 'cachaça/whisky'}* para ${exuRaiz} ou *${pombagiraRaizObj?.beverage || 'champanhe/vinho/licor'}* para ${pombagiraRaiz}) e acender **1 vela branca, vermelha ou preta** em um pires seguro, conversando com seus Ancestrais de coração aberto. (Apenas trabalhos pesados de corte de demanda e ebós de rua exigem a mão do Tata no Terreiro).`,
-      `• *“Como eu sei que eles estão me ouvindo e caminhando comigo?”*`,
-      `  Os Guardiões de Quimbanda respondem através de sinais muito claros: aquela intuição forte que avisa no peito *"não confie naquela pessoa"* ou *"não vá por aquele lugar"*, sonhos que mostram a verdade de uma situação, livramentos de última hora, máscaras de pessoas falsas caindo na sua frente e uma força súbita de ânimo quando você achava que ia cair.`,
+      `*O QUE FAZER NA PRÁTICA*`,
       ``,
-      `*2. CUIDADOS DIÁRIOS E POSTURA DE VIDA RECOMENDADOS PELO SEU JOGO:*`,
-      `• *A Lei do Segredo (Bico Calado):* O maior inimigo de um caminho aberto é a língua solta. Não conte seus planos financeiros, quanto você ganha, seus projetos, sua vida amorosa e muito menos os cuidados ou trabalhos espirituais que você está fazendo para ninguém. O que ninguém sabe, a inveja não alcança.`,
-      `• *Ao Sair e ao Entrar em Casa:* Ao cruzar a porta da rua pela manhã, peça que *${exuRaiz}* e *${pombagiraRaiz}* vão na frente abrindo seus caminhos. Ao voltar da rua (especialmente se passou por hospitais, velórios, brigas ou lugares pesados), tire os sapatos na entrada e tome seu banho antes de deitar na sua cama.`,
-      `• *Cuidado com sua Casa e sua Cabeça:* Evite trazer para dentro da sua intimidade pessoas que vivem reclamando da vida ou que demonstram inveja disfarçada de elogio, e não permita que qualquer pessoa coloque a mão no topo da sua cabeça.`,
+      `*1. Conexão e Postura no Dia a Dia*`,
+      `• *Saudação:* ${saudacaoQuando}, peça proteção e abertura em voz firme ou em pensamento para ${exuRaiz} e ${pombagiraRaiz}: "Laroyê ${exuRaiz}! Mojubá ${pombagiraRaiz}!"`,
+      `• *Em casa:* Num canto limpo e reservado (evitando o banheiro), mantenha 1 copo com água limpa, 1 taça com a bebida deles (${exuRaiz}: ${exuRaizObj?.beverage || 'cachaça'}; ${pombagiraRaiz}: ${pombagiraRaizObj?.beverage || 'vinho ou licor'}) e 1 vela branca, vermelha ou preta em pires seguro. Converse com respeito e sem medo.`,
+      `• *Lei do segredo:* Não fale sobre ganhos, projetos, vida amorosa nem cuidados espirituais para ninguém.`,
+      `• *Ao voltar:* Depois de lugares pesados (hospitais, velórios, brigas), tire os sapatos na entrada e tome banho antes de deitar.`,
       ``,
-      `*3. SEUS BANHOS DE ERVAS EM CASA (SIMPLES, SEGUROS E PASSO A PASSO):*`,
-      `Os banhos de ervas servem para limpar o peso da sua aura, acalmar a mente e despertar o magnetismo do seu corpo. Siga esta ordem simples em casa:`,
-      `⚠️ *AVISO IMPORTANTE DE CUIDADO E SEGURANÇA COM AS ERVAS (LEIA ANTES DE PREPARAR):*`,
-      `  ◦ *Uso Exclusivamente Externo:* Jamais beba ou ingira qualquer banho ritual e evite o contato da água com olhos, boca e mucosas.`,
-      `  ◦ *Cuidado com Ervas Bravas, Urticantes ou Alergênicas (especialmente Urtiga, Aroeira, Pinhão-Roxo, Mamona, Comigo-Ninguém-Pode e Pimenta):* Você **não precisa usar todas as ervas listadas** (basta escolher 3 folhas seguras que tenha facilidade de encontrar). Folhas como a **Urtiga** possuem pelos urticantes que queimam e coçam intensamente a pele; o **Pinhão-Roxo** e a **Aroeira** possuem seiva forte que pode causar alergia em peles sensíveis; e **Comigo-Ninguém-Pode** jamais deve ir ao banho. Se for utilizar *Urtiga*, *Aroeira* ou *Pinhão-Roxo*, manuseie com luva/pegador, use pouquíssima quantidade muito bem fervida e **coe obrigatoriamente em um pano fino ou filtro de papel**. Se tiver pele sensível, alergia ou for gestante, **não use urtiga nem folhas cáusticas** — use apenas as demais ervas suaves da lista e sempre pingue um pouco da água no antebraço antes para testar sua pele.`,
-      ...(ervasCorteList.length > 0
-        ? [
-            ``,
-            `*PASSO 1 — Banho de Limpeza e Descarrego (Fazer Primeiro para Tirar Peso e Inveja):*`,
-            `• *Ervas indicadas pelo seu jogo (escolha 3 delas, respeitando os avisos de segurança acima):* *${ervasCorteList.slice(0, 6).join(', ')}*`,
-            `• *Para que serve cada folha na sua limpeza e cuidados ao usar:*`,
-            ...explainHerbsForClient(ervasCorteList, false),
-            `• *Como preparar e tomar:* Ferva 1,5 litro de água limpa, desligue o fogo, coloque um punhado das 3 ervas escolhidas e tampe por 15 minutos. Coe muito bem as folhas em peneira fina ou pano limpo (jogue o bagaço das ervas no lixo fechado ou na terra). Tome seu banho normal de higiene e, por último, jogue essa água de ervas **exclusivamente do pescoço para baixo** (nunca jogue banho de descarrego na cabeça), pedindo que todo olho-gordo, cansaço, ansiedade e bloqueio escorram pelo ralo. Faça à noite (1 ou 3 noites seguidas).`,
-          ]
-        : []),
-      ...(ervasFirmezaList.length > 0
-        ? [
-            ``,
-            `*PASSO 2 — Banho de Abertura, Atração, Doçura e Força (Fazer Após o Banho de Limpeza):*`,
-            `• *Ervas indicadas pelo seu jogo (escolha 3 delas):* *${ervasFirmezaList.slice(0, 6).join(', ')}*`,
-            `• *Para que serve cada folha na sua abertura:*`,
-            ...explainHerbsForClient(ervasFirmezaList, true),
-            `• *Como preparar e tomar:* No dia seguinte ao banho de limpeza, aqueça 1,5 litro de água, desligue o fogo, coloque as ervas de abertura e abafe por 15 minutos. Coe e, após seu banho normal, despeje devagar **do pescoço para baixo**, saudando *${exuRaiz}* e *${pombagiraRaiz}* e mentalizando caminhos abertos, encanto amoroso, entrada de dinheiro e saúde firme. Deixe secar naturalmente no corpo ou enxugue sem esfregar.`,
-          ]
-        : []),
+      `*2. Banhos em Casa (uso exclusivamente externo, do pescoço para baixo)*`,
+      `*PASSO 1 — Limpeza (fazer primeiro, à noite, 1 a 3 noites seguidas)*`,
+      `• *Ervas:* escolha 3 entre ${ervasLimpezaClient.join(', ')}.`,
+      `• *Preparo:* Ferva 1,5 L de água, desligue, abafe 15 min com as ervas escolhidas, coe bem e jogue do pescoço para baixo após o banho normal. Nunca jogue na cabeça.`,
+      `• *Cuidado:* Urtiga, aroeira e pinhão-roxo são fortes: use pouco, bem diluído e coado; se tiver pele sensível ou estiver gestante, não use — escolha outras da lista e teste um pouco no antebraço antes.`,
+      `*PASSO 2 — Abertura (fazer no dia seguinte)*`,
+      `• *Ervas:* escolha 3 entre ${ervasAberturaClient.join(', ')}.`,
+      `• *Preparo:* Mesmo preparo (1,5 L, abafar 15 min, coar), do pescoço para baixo, mentalizando caminhos abertos.`,
       ``,
-      `*4. DEFUMAÇÃO SIMPLES PARA LIMPAR E ABENÇOAR SUA CASA:*`,
-      `• *Quando sentir a casa pesada, com brigas, insônia ou estagnação (Defumação de Limpeza):* Coloque em uma vasilha segura com brasa de carvão vegetal um pouco de **pó de café, casca de alho seca e arruda seca** (ou mirra). Comece **lá do fundo da casa caminhando até a porta da rua**, passando a fumaça pelos cantos e mandando embora toda carga negativa e inveja.`,
-      `• *Para atrair dinheiro, clientes, paz, harmonia e amor (Defumação de Abertura):* Após limpar, coloque na brasa **canela em pau, cravo-da-índia, folhas de louro e alecrim** (ou alfazema). Comece **da porta de entrada caminhando para dentro da casa**, chamando prosperidade, doçura e a proteção dos seus guardiões.`,
+      `*3. Defumação Simples da Casa*`,
+      `• *Limpeza:* Pó de café, casca de alho seca e arruda seca (ou mirra) na brasa, do fundo da casa para a porta da rua.`,
+      `• *Abertura:* Canela em pau, cravo-da-índia, louro e alecrim (ou alfazema) na brasa, da porta de entrada para dentro.`,
       ``,
-      `*5. O QUE É TRABALHO ESPIRITUAL DO TATA ANDYRÁ NO TERREIRO (INTERVENÇÃO SACERDOTAL):*`,
-      `Os banhos, defumações e cuidados acima são a sua parte em casa para manter seu corpo limpo e conectado. Já **os Trabalhos Espirituais de Terreiro (cortes de demanda, desmanche de feitiços, aberturas de caminho no chão e trabalhos específicos para "${targetReason}") são realizados exclusivamente pelo Tata Quimbanda Andyrá no Templo**, pois exigem mão sacerdotal iniciada, tronqueira firmada e elementos consagrados. No seu jogo, o Oráculo apontou:`,
+      `*4. No Terreiro (com o Tata Quimbanda Andyrá)*`,
       ...(portasDeCorte.length > 0
         ? [
-            `• ⚠️ *Caídas que Saíram em Alerta/Bloqueio [−] e Pedem Trabalho de Corte e Desbloqueio no Terreiro (${portasDeCorte.length}):*`,
+            `As áreas travadas pedem trabalho de limpeza e desbloqueio no chão, com o Tata:`,
             ...portasDeCorte.map(
               (p) =>
-                `  ◦ *${p.caidaNumero}ª Caída (${p.caidaTitulo.split(':')[1]?.trim() || p.caidaTitulo}):* Pede intervenção espiritual de corte e abertura na força do *${p.reinoNome}* com *${p.chosenEntityName || 'Guardião da Porta'}* para destrancar esta área.`
+                `• *${p.caidaNumero}ª Caída (${AREA_SHORT_CLIENT[p.caidaNumero] || p.caidaTitulo} — ${p.chosenEntityName || 'Guardião da Porta'}):* limpeza e desbloqueio no chão, com o Tata.`
             ),
           ]
-        : [
-            `• ✅ *Caminhos sem Bloqueio Crítico:* Todas as 7 caídas responderam positivas [+], não exigindo trabalhos pesados de desmanche.`,
-          ]),
-      `• *Direcionamento para o Seu Objetivo Principal ("${targetReason}"):*`,
-      `  ◦ Converse diretamente com o **Tata Quimbanda Andyrá** para alinhar os trabalhos espirituais no Terreiro na força de **${exuRaiz}**, **${pombagiraRaiz}** e dos Guardiões que responderam na sua mesa.`,
+        : [`• Nenhuma caída negativa: nenhum trabalho de limpeza indicado agora, só firmeza de confirmação.`]),
       ``,
       `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
       `*Ngunzo! Laroyê Exu! Mojubá Pombagira!*`,
@@ -1510,7 +1058,12 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
       const caidaData = originCatalog?.oracleCaidas7?.find((caida) => caida.caidaNumber === p.caidaNumero);
       const getItem = (key: string) =>
         caidaData?.items.find((item) => item.key.toLowerCase().includes(key.toLowerCase()))?.value || '';
-      const issue = getItem('Negativo') || getItem('Maioral −') || getItem('Maioral -') || getItem('Derrota');
+      const rawIssue = getItem('Negativo') || getItem('Maioral −') || getItem('Maioral -') || getItem('Derrota');
+      const closedReading =
+        entry?.openCowries === 0
+          ? getAllClosedCaidaMeaning(p.caidaNumero, p.maioral)
+          : '';
+      const issue = closedReading || rawIssue;
       const advice = getItem('Conselho') || getItem('Como vencer') || getItem('O que pode mudar');
       const entityMessage =
         p.entityCaidaReading?.replace(/\s+/g, ' ').trim() !== issue.replace(/\s+/g, ' ').trim()
@@ -1522,7 +1075,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
       tataLines.push(
         '',
         `${p.caidaNumero}ª · ${p.caidaTitulo.split(':')[1]?.trim() || p.caidaTitulo}`,
-        `O jogo aponta: ${conciseDossierText(issue || p.atoLiturgico)}`,
+        `O jogo aponta: ${conciseDossierText(issue || p.atoLiturgico, closedReading ? 260 : 180)}`,
         `Orientação: ${conciseDossierText(advice || p.atoLiturgico)}`,
         `Guardião: ${p.chosenEntityName || entry?.chosenEntity || 'Guardião do Reino'}${entityMessage ? ` — ${conciseDossierText(entityMessage, 130)}` : ''}`,
         `Prática: ${conciseDossierText(p.atoLiturgico.split(' | Sentença de ')[0])} · ${p.diaDaSemana.split('•')[0].trim()} · ${p.faseDaLua}${herbSummary ? ` · Ervas: ${herbSummary}` : ''}`,
@@ -1539,9 +1092,14 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
         const caidaData = catalogKingdoms
           .find((kingdom) => kingdom.id === originKey)
           ?.oracleCaidas7?.find((caida) => caida.caidaNumber === p.caidaNumero);
-        const issue = caidaData?.items.find((item) => item.key.toLowerCase().includes('positivo'))?.value || '';
+        const rawIssue = caidaData?.items.find((item) => item.key.toLowerCase().includes('positivo'))?.value || '';
+        const closedReading =
+          entry?.openCowries === 0
+            ? getAllClosedCaidaMeaning(p.caidaNumero, p.maioral)
+            : '';
+        const issue = closedReading || rawIssue;
         tataLines.push(
-          `• ${p.caidaNumero}ª · ${p.caidaTitulo.split(':')[1]?.trim() || p.caidaTitulo}: ${conciseDossierText(issue || p.atoLiturgico, 105)}`
+          `• ${p.caidaNumero}ª · ${p.caidaTitulo.split(':')[1]?.trim() || p.caidaTitulo}: ${conciseDossierText(issue || p.atoLiturgico, closedReading ? 260 : 105)}`
         );
       });
     }
@@ -1686,7 +1244,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
     try {
       const res = await fetch('/api/gemini/consultation-advice', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tokenSessaoAtual()}` },
         body: JSON.stringify({
           consultantName: consultantName.trim() || 'Consulente',
           consultantBirthDate: consultantBirthDate.trim(),
@@ -1702,6 +1260,10 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
               caidaData?.items.find((item) => item.key.toLowerCase().includes(key.toLowerCase()))?.value ||
               '';
             const isPositive = c.maioral === 'positive';
+            const isClosed = c.openCowries === 0;
+            const closedReading = isClosed
+              ? getAllClosedCaidaMeaning(c.stepNumber, c.maioral)
+              : '';
             const entityName = c.chosenEntity || p.chosenEntityName || '';
             const entityVoice =
               ancestralEntities.find((entity) => entity.name.toLowerCase() === entityName.toLowerCase())
@@ -1712,6 +1274,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
               title: c.title,
               theme: c.theme,
               openCowries: c.openCowries,
+              allCowriesClosed: isClosed,
               rulingKingdomKey: `${c.rulingKingdomName} (${c.rulingKingdomKey})`,
               tridentDirection: c.tridentDirection,
               directionKingdomKey: `${c.directionKingdomName} (${c.directionKingdomKey})`,
@@ -1721,9 +1284,14 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
               chosenEntity: entityName,
               guardianMessage: entityVoice,
               reading: {
-                verdict: isPositive
-                  ? getItem('Positivo') || getItem('Maioral +') || getItem('Vitória')
-                  : getItem('Negativo') || getItem('Maioral −') || getItem('Maioral -') || getItem('Derrota'),
+                verdict:
+                  closedReading ||
+                  (isPositive
+                    ? getItem('Positivo') || getItem('Maioral +') || getItem('Vitória')
+                    : getItem('Negativo') ||
+                      getItem('Maioral −') ||
+                      getItem('Maioral -') ||
+                      getItem('Derrota')),
                 coinContext: getItem(c.coinFace === 'cara' ? 'Cara' : 'Coroa'),
                 advice: getItem('Conselho') || getItem('Como vencer') || getItem('O que pode mudar'),
                 trend: getItem('Previsão') || getItem('Tendência'),
@@ -1784,6 +1352,11 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
   );
 
   const caida7Entry = caidas.find((c) => c.stepNumber === 7) || caidas[6];
+  const kingdomNumByKey = (key?: string) => {
+    const k = (key || '').toLowerCase();
+    const map: Record<string, number> = { encruzilhada:1, cruzeiro:2, matas:3, cemiterio:4, almas:5, lira:6, praia:7, kalunga_pequena:4, kalunga_grande:7 };
+    return map[k] || 0;
+  };
   const caida7EntitiesInfo = useMemo(() => {
     if (!caida7Entry) return null;
     return getEntitiesForCast({
@@ -1795,15 +1368,40 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
       tridentDirection: caida7Entry.tridentDirection,
     });
   }, [caida7Entry]);
+  const caida7ExuEntitiesInfo = useMemo(() => {
+    if (!caida7Entry) return null;
+    const r = kingdomNumByKey(caida7Entry.ancestralExuRulingKingdomKey);
+    const d = kingdomNumByKey(caida7Entry.ancestralExuDirectionKey);
+    if (!r || !d) return caida7EntitiesInfo;
+    return getEntitiesForCast({ fallNumber: 7, openCowries: r, maioral: caida7Entry.maioral, coin: caida7Entry.coinFace === 'cara' ? 'espiritual' : 'material', polarity: 'exu', tridentDirection: d });
+  }, [caida7Entry, caida7EntitiesInfo]);
+  const caida7PombagiraEntitiesInfo = useMemo(() => {
+    if (!caida7Entry) return null;
+    const r = kingdomNumByKey(caida7Entry.ancestralPombagiraRulingKingdomKey);
+    const d = kingdomNumByKey(caida7Entry.ancestralPombagiraDirectionKey);
+    if (!r || !d) return caida7EntitiesInfo;
+    return getEntitiesForCast({ fallNumber: 7, openCowries: r, maioral: caida7Entry.maioral, coin: caida7Entry.coinFace === 'cara' ? 'espiritual' : 'material', polarity: 'pombagira', tridentDirection: d });
+  }, [caida7Entry, caida7EntitiesInfo]);
 
   const rootExuName =
     caida7Entry?.customAncestralExu?.trim() ||
+    caida7ExuEntitiesInfo?.ancestralEntities.exuAncestral?.name ||
     caida7EntitiesInfo?.ancestralEntities.exuAncestral?.name ||
     'Exu de Raiz';
   const rootPombagiraName =
     caida7Entry?.customAncestralPombagira?.trim() ||
+    caida7PombagiraEntitiesInfo?.ancestralEntities.pombagiraAncestral?.name ||
     caida7EntitiesInfo?.ancestralEntities.pombagiraAncestral?.name ||
     'Pombagira de Raiz';
+
+  const caida7ExuCrossingLabel =
+    (caida7Entry?.ancestralExuRulingKingdomName && caida7Entry?.ancestralExuDirectionKingdomName)
+      ? `${caida7Entry.ancestralExuRulingKingdomName} × ${caida7Entry.ancestralExuDirectionKingdomName}`
+      : `${caida7ExuEntitiesInfo?.primaryKingdomName || caida7EntitiesInfo?.primaryKingdomName || '—'} × ${caida7ExuEntitiesInfo?.crossedKingdomName || caida7EntitiesInfo?.crossedKingdomName || '—'}`;
+  const caida7PombagiraCrossingLabel =
+    (caida7Entry?.ancestralPombagiraRulingKingdomName && caida7Entry?.ancestralPombagiraDirectionKingdomName)
+      ? `${caida7Entry.ancestralPombagiraRulingKingdomName} × ${caida7Entry.ancestralPombagiraDirectionKingdomName}`
+      : `${caida7PombagiraEntitiesInfo?.primaryKingdomName || caida7EntitiesInfo?.primaryKingdomName || '—'} × ${caida7PombagiraEntitiesInfo?.crossedKingdomName || caida7EntitiesInfo?.crossedKingdomName || '—'}`;
 
   const updateCaidaStep = (stepNum: number, changes: Partial<TataCaidaEntry>) => {
     setCaidas((prev) =>
@@ -1856,7 +1454,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
           <div className="flex items-center gap-2 mb-1">
             <ShieldCheck className="w-4 h-4 text-amber-400" />
             <span className="text-amber-400 font-mono text-[11px] font-bold uppercase tracking-wider">
-              Gabinete Sacerdotal • Tata Andyrá
+              Família Ka'auna • Tata Andyrá
             </span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-serif text-amber-100 font-bold flex items-center gap-2.5">
@@ -2199,6 +1797,62 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
                 />
               </div>
             </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-2">
+            <div className="bg-black/60 p-2.5 rounded-xl border border-red-900/40 space-y-2">
+              <p className="text-[10px] font-mono uppercase text-red-300 font-bold">Cruzamento do Exu Ancestral (1º jogo)</p>
+              <div className="grid grid-cols-2 gap-2">
+                <select value={caida7Entry?.ancestralExuRulingKingdomKey || ''} onChange={(e)=>{ const k=e.target.value; const name = ({encruzilhada:'Reino das Encruzilhadas',cruzeiro:'Reino dos Cruzeiros',matas:'Reino das Matas',cemiterio:'Reino da Kalunga Pequena (Cemitério)',almas:'Reino das Almas',lira:'Reino da Lira',praia:'Reino da Praia (Kalunga Grande)'} as any)[k]||''; updateCaidaStep(7,{ancestralExuRulingKingdomKey:k, ancestralExuRulingKingdomName:name}); }} className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-2 py-1.5 text-[11px] text-stone-200 focus:border-red-500 outline-none">
+                  <option value="">(usar cruzamento da 7ª)</option>
+                  <option value="encruzilhada">1 - Encruzilhadas</option>
+                  <option value="cruzeiro">2 - Cruzeiro</option>
+                  <option value="matas">3 - Matas</option>
+                  <option value="cemiterio">4 - Cemitério</option>
+                  <option value="almas">5 - Almas</option>
+                  <option value="lira">6 - Lira</option>
+                  <option value="praia">7 - Praia/Kalunga Grande</option>
+                </select>
+                <select value={caida7Entry?.ancestralExuDirectionKey || ''} onChange={(e)=>{ const k=e.target.value; const name = ({encruzilhada:'Reino das Encruzilhadas',cruzeiro:'Reino dos Cruzeiros',matas:'Reino das Matas',cemiterio:'Reino da Kalunga Pequena (Cemitério)',almas:'Reino das Almas',lira:'Reino da Lira',praia:'Reino da Praia (Kalunga Grande)'} as any)[k]||''; updateCaidaStep(7,{ancestralExuDirectionKey:k, ancestralExuDirectionKingdomName:name}); }} className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-2 py-1.5 text-[11px] text-stone-200 focus:border-red-500 outline-none">
+                  <option value="">(direção / cruzamento)</option>
+                  <option value="encruzilhada">1 - Encruzilhadas</option>
+                  <option value="cruzeiro">2 - Cruzeiro</option>
+                  <option value="matas">3 - Matas</option>
+                  <option value="cemiterio">4 - Cemitério</option>
+                  <option value="almas">5 - Almas</option>
+                  <option value="lira">6 - Lira</option>
+                  <option value="praia">7 - Praia/Kalunga Grande</option>
+                </select>
+              </div>
+              <p className="text-[10px] text-stone-500">Sugestão pelo cruzamento: <span className="text-red-200 font-semibold">{caida7ExuEntitiesInfo?.ancestralEntities.exuAncestral?.name || '—'}</span></p>
+            </div>
+            <div className="bg-black/60 p-2.5 rounded-xl border border-purple-900/40 space-y-2">
+              <p className="text-[10px] font-mono uppercase text-purple-300 font-bold">Cruzamento da Pombagira Ancestral (2º jogo)</p>
+              <div className="grid grid-cols-2 gap-2">
+                <select value={caida7Entry?.ancestralPombagiraRulingKingdomKey || ''} onChange={(e)=>{ const k=e.target.value; const name = ({encruzilhada:'Reino das Encruzilhadas',cruzeiro:'Reino dos Cruzeiros',matas:'Reino das Matas',cemiterio:'Reino da Kalunga Pequena (Cemitério)',almas:'Reino das Almas',lira:'Reino da Lira',praia:'Reino da Praia (Kalunga Grande)'} as any)[k]||''; updateCaidaStep(7,{ancestralPombagiraRulingKingdomKey:k, ancestralPombagiraRulingKingdomName:name}); }} className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-2 py-1.5 text-[11px] text-stone-200 focus:border-purple-500 outline-none">
+                  <option value="">(usar cruzamento da 7ª)</option>
+                  <option value="encruzilhada">1 - Encruzilhadas</option>
+                  <option value="cruzeiro">2 - Cruzeiro</option>
+                  <option value="matas">3 - Matas</option>
+                  <option value="cemiterio">4 - Cemitério</option>
+                  <option value="almas">5 - Almas</option>
+                  <option value="lira">6 - Lira</option>
+                  <option value="praia">7 - Praia/Kalunga Grande</option>
+                </select>
+                <select value={caida7Entry?.ancestralPombagiraDirectionKey || ''} onChange={(e)=>{ const k=e.target.value; const name = ({encruzilhada:'Reino das Encruzilhadas',cruzeiro:'Reino dos Cruzeiros',matas:'Reino das Matas',cemiterio:'Reino da Kalunga Pequena (Cemitério)',almas:'Reino das Almas',lira:'Reino da Lira',praia:'Reino da Praia (Kalunga Grande)'} as any)[k]||''; updateCaidaStep(7,{ancestralPombagiraDirectionKey:k, ancestralPombagiraDirectionKingdomName:name}); }} className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-2 py-1.5 text-[11px] text-stone-200 focus:border-purple-500 outline-none">
+                  <option value="">(direção / cruzamento)</option>
+                  <option value="encruzilhada">1 - Encruzilhadas</option>
+                  <option value="cruzeiro">2 - Cruzeiro</option>
+                  <option value="matas">3 - Matas</option>
+                  <option value="cemiterio">4 - Cemitério</option>
+                  <option value="almas">5 - Almas</option>
+                  <option value="lira">6 - Lira</option>
+                  <option value="praia">7 - Praia/Kalunga Grande</option>
+                </select>
+              </div>
+              <p className="text-[10px] text-stone-500">Sugestão pelo cruzamento: <span className="text-purple-200 font-semibold">{caida7PombagiraEntitiesInfo?.ancestralEntities.pombagiraAncestral?.name || '—'}</span></p>
+            </div>
+          </div>
+
           </div>
         </div>
       </div>
@@ -2222,17 +1876,29 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
                 </h3>
               </div>
 
-              <button
-                type="button"
-                onClick={handleRollActiveCaida}
-                disabled={isBoardThrowing}
-                className="px-4 py-2 bg-gradient-to-r from-red-800 to-amber-700 hover:brightness-110 text-white font-bold text-xs rounded-xl shadow-md flex items-center gap-1.5 transition-all cursor-pointer shrink-0 disabled:opacity-50"
-              >
-                <Dices className="w-4 h-4 text-amber-300" />
-                <span>
-                  {isBoardThrowing ? 'Lançando...' : `Sortear ${activeCaida.stepNumber}ª Caída`}
-                </span>
-              </button>
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={handleRollAll7Caidas}
+                  disabled={isBoardThrowing}
+                  className="px-4 py-2 bg-gradient-to-r from-red-800 to-amber-700 hover:brightness-110 text-white font-bold text-xs rounded-xl shadow-md flex items-center gap-1.5 transition-all cursor-pointer disabled:opacity-50"
+                >
+                  <Dices className="w-4 h-4 text-amber-300" />
+                  <span>
+                    {isBoardThrowing ? 'Lançando...' : 'Sortear as 7 Caídas (mesa completa)'}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleRollActiveCaida}
+                  disabled={isBoardThrowing}
+                  className="px-3 py-2 bg-black hover:bg-zinc-900 text-amber-300 border border-zinc-700 font-bold text-xs rounded-xl shadow-md flex items-center gap-1.5 transition-all cursor-pointer disabled:opacity-50"
+                  title="Sorteia e substitui somente a caída selecionada acima"
+                >
+                  <Dices className="w-4 h-4 text-amber-300" />
+                  <span>{`Só a ${activeCaida.stepNumber}ª Caída`}</span>
+                </button>
+              </div>
             </div>
 
             {/* O TABULEIRO INTERATIVO 2D */}
@@ -2254,14 +1920,9 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
                   <Compass className="w-4 h-4 text-amber-400" />
                   2. As 7 Caídas da Consulta (Clique na Caída para jogar ou ajustar):
                 </span>
-                <button
-                  type="button"
-                  onClick={handleRollAll7Caidas}
-                  className="px-3.5 py-1.5 bg-gradient-to-r from-red-900 to-amber-800 hover:brightness-110 border border-amber-500/50 text-amber-200 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all shadow-md cursor-pointer"
-                >
-                  <Dices className="w-4 h-4 text-amber-300" />
-                  <span>Sortear Todas as 7 Caídas de Uma Vez</span>
-                </button>
+                <span className="text-[10px] font-mono text-stone-500">
+                  O sorteio principal lança a mesa completa; clique numa caída para inspecionar ou ajustar só ela.
+                </span>
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
                 {caidas.map((c) => {
@@ -2294,7 +1955,9 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
                         {c.title.split(':')[1]?.trim() || c.title}
                       </span>
                       <span className="text-[10px] text-amber-200/90 font-mono truncate block">
-                        {getKingdomShortName(c.rulingKingdomName)} ➔ {getKingdomShortName(c.directionKingdomName)}
+                        {c.openCowries === 0
+                          ? `Todos fechados → ${getKingdomShortName(c.directionKingdomName)}`
+                          : `${getKingdomShortName(c.rulingKingdomName)} ➔ ${getKingdomShortName(c.directionKingdomName)}`}
                       </span>
                       <span className="text-[9px] text-stone-400 truncate block">
                         {c.chosenEntity || 'Legião do Reino'}
@@ -2313,11 +1976,26 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
                   <span className="text-stone-300 font-semibold">
                     1. Búzios Abertos (Reino de Origem):
                   </span>
-                  <span className="font-mono font-bold" style={{ color: KINGDOM_COLORS_LIGHT[activeCaida.openCowries] }}>
-                    {activeCaida.openCowries} Búzio(s) — {activeRulingKingdom.name}
+                  <span className="font-mono font-bold" style={{ color: KINGDOM_COLORS_LIGHT[activeCaida.openCowries] || '#fbbf24' }}>
+                    {activeCaida.openCowries === 0
+                      ? `0 Búzio(s) — Todos fechados (reino do tridente: ${activeRulingKingdom.name})`
+                      : `${activeCaida.openCowries} Búzio(s) — ${activeRulingKingdom.name}`}
                   </span>
                 </div>
-                <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-1.5">
+                <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-1.5">
+                  <button
+                    key={0}
+                    type="button"
+                    onClick={() => updateActiveCaida({ openCowries: 0 })}
+                    title="Todos os búzios fechados: a leitura nasce no reino do tridente"
+                    className={`py-1.5 px-2 rounded-xl text-center border text-[11px] font-mono transition-all cursor-pointer ${
+                      activeCaida.openCowries === 0
+                        ? 'bg-amber-950/80 border-amber-400 text-amber-200 font-bold shadow-lg'
+                        : 'bg-zinc-900 border-zinc-800 hover:text-stone-200'
+                    }`}
+                  >
+                    0. Todos fechados
+                  </button>
                   {Object.values(oracleKingdoms).map((k) => (
                     <button
                       key={k.number}
@@ -2625,6 +2303,16 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
             onUpdateAncestralPombagira={(name) =>
               updateActiveCaida({ customAncestralPombagira: name })
             }
+            step7ExuEntities={caida7ExuEntitiesInfo?.crossingExus}
+            step7PombagiraEntities={caida7PombagiraEntitiesInfo?.crossingPombagiras}
+            step7ExuCrossingLabel={caida7ExuCrossingLabel}
+            step7PombagiraCrossingLabel={caida7PombagiraCrossingLabel}
+            step7ExuPrimaryKingdomKey={caida7Entry?.ancestralExuRulingKingdomKey || caida7EntitiesInfo?.primaryKingdomKey}
+            step7ExuDirectionKingdomKey={caida7Entry?.ancestralExuDirectionKey || caida7EntitiesInfo?.crossedKingdomKey}
+            step7PombagiraPrimaryKingdomKey={caida7Entry?.ancestralPombagiraRulingKingdomKey || caida7EntitiesInfo?.primaryKingdomKey}
+            step7PombagiraDirectionKingdomKey={caida7Entry?.ancestralPombagiraDirectionKey || caida7EntitiesInfo?.crossedKingdomKey}
+            step7ExuSuggestedName={caida7ExuEntitiesInfo?.ancestralEntities.exuAncestral?.name}
+            step7PombagiraSuggestedName={caida7PombagiraEntitiesInfo?.ancestralEntities.pombagiraAncestral?.name}
           />
         </div>
 

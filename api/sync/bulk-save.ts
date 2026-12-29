@@ -2,6 +2,7 @@
 import fs from 'fs';
 import path from 'path';
 import { get, list, put } from '@vercel/blob';
+import { verifyAdminRequest } from '../_adminAuth';
 
 const STORE_FILE = path.resolve('/tmp', 'qmb_priesthood_sync.json');
 const BLOB_PATH = 'qmb_sync.json';
@@ -19,11 +20,17 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
+  if (!verifyAdminRequest(req)) {
+    return res.status(401).json({ error: 'Acesso restrito ao sacerdócio.' });
+  }
   let body: any = {};
   if (typeof req.body === 'string') {
     try { body = JSON.parse(req.body); } catch { body = {}; }
   } else {
     body = req.body || {};
+  }
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return res.status(400).json({ error: 'Payload deve ser um objeto.' });
   }
 
   // Online duravel (Vercel Blob via OIDC em producao)

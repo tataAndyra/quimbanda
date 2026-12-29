@@ -83,7 +83,7 @@ const InteractiveMoonOrb: React.FC<{
       className="relative flex items-center justify-center select-none shrink-0"
       style={{ width: size, height: size }}
     >
-      {/* Halo Astral Pulsante */}
+      {/* Halo da Lua Pulsante */}
       <div
         className={`absolute inset-0 rounded-full blur-2xl transition-all duration-700 pointer-events-none ${
           illuminationPercent > 75
@@ -170,7 +170,7 @@ const InteractiveMoonOrb: React.FC<{
 
 export const LunarMagicSection: React.FC<LunarMagicSectionProps> = ({
   isAdmin,
-  canAccessFullLunar = true,
+  canAccessFullLunar = false,
   onOpenSubscriptionModal,
   onSelectKingdom,
   onAdminCopy,
@@ -276,7 +276,7 @@ export const LunarMagicSection: React.FC<LunarMagicSectionProps> = ({
   return (
     <div id="tab-lunar-magic" className="space-y-8 animate-fadeIn">
       {/* =====================================================================
-          OBSERVATÓRIO LUNAR & ASTRAL INTERATIVO EM TEMPO REAL (SEMPRE VISÍVEL)
+          OBSERVATÓRIO LUNAR INTERATIVO EM TEMPO REAL (SEMPRE VISÍVEL)
          ===================================================================== */}
       <div className="relative bg-gradient-to-b from-zinc-950 via-black to-zinc-950 border border-amber-500/40 rounded-3xl p-6 md:p-10 shadow-2xl overflow-hidden space-y-8">
         <div className="absolute -top-24 -right-24 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
@@ -288,13 +288,13 @@ export const LunarMagicSection: React.FC<LunarMagicSectionProps> = ({
             <div className="flex flex-wrap items-center gap-2.5">
               <span className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest text-amber-400 bg-amber-500/10 border border-amber-500/30 px-3 py-1 rounded-full font-bold">
                 <Moon className="w-3.5 h-3.5" />
-                Astronomia Ancestral · Horas Planetárias · Matriarcado
+                Lua, horas planetárias e matriarcado
               </span>
 
               {!isSimulating ? (
                 <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-emerald-300 bg-emerald-950/80 border border-emerald-500/40 px-3 py-1 rounded-full font-bold">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-                  Automático em Tempo Real • {liveNow.toLocaleTimeString("pt-BR")}
+                  Agora • {liveNow.toLocaleTimeString("pt-BR")}
                 </span>
               ) : (
                 <button
@@ -302,16 +302,16 @@ export const LunarMagicSection: React.FC<LunarMagicSectionProps> = ({
                   className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-purple-200 bg-purple-950/90 hover:bg-purple-900 border border-purple-400/60 px-3 py-1 rounded-full font-bold cursor-pointer transition-all shadow-md"
                 >
                   <RefreshCw className="w-3 h-3 animate-spin" />
-                  Modo Simulador Ativo — Clique p/ Voltar ao Tempo Real
+                  Você está simulando uma data — voltar para hoje
                 </button>
               )}
             </div>
 
             <h2 className="text-3xl md:text-4xl font-serif text-stone-100 font-bold tracking-wide">
-              Lua (Îasy), Os 7 Astros, Horas Planetárias & O Sagrado Feminino
+              Lua (Îasy), os 7 astros, horas planetárias e matriarcado
             </h2>
             <p className="text-sm md:text-base text-stone-300 font-serif leading-relaxed">
-              Observatório astronômico e litúrgico interativo em tempo real: acompanhe a Lua viva no céu agora, explore as 8 Fases Lunares, as 24 Horas Planetárias Caldeias, a Numerologia Ancestral e o Tratado do Matriarcado.
+              A Lua de hoje, as 8 fases, as 24 horas planetárias caldeias, o número do dia e o tratado do matriarcado.
             </p>
           </div>
 
@@ -326,7 +326,7 @@ export const LunarMagicSection: React.FC<LunarMagicSectionProps> = ({
               }`}
             >
               <Clock className="w-4 h-4" />
-              <span>1. Relógio Astral & Horas Planetárias</span>
+              <span>1. Horas planetárias</span>
             </button>
             <button
               onClick={() => setSubTab("phases")}
@@ -337,7 +337,7 @@ export const LunarMagicSection: React.FC<LunarMagicSectionProps> = ({
               }`}
             >
               <Moon className="w-4 h-4" />
-              <span>2. As 4 Luas & Os 7 Dias dos Astros</span>
+              <span>2. As 4 Luas e os 7 dias</span>
             </button>
             <button
               onClick={() => setSubTab("numerology")}
@@ -348,7 +348,7 @@ export const LunarMagicSection: React.FC<LunarMagicSectionProps> = ({
               }`}
             >
               <FlamingSevenStar size={16} showBorder={false} />
-              <span>3. Numerologia Sagrada & Contagens</span>
+              <span>3. Número do dia e contagens</span>
             </button>
             <button
               onClick={() => setSubTab("matriarchy")}
@@ -359,7 +359,7 @@ export const LunarMagicSection: React.FC<LunarMagicSectionProps> = ({
               }`}
             >
               <BookOpen className="w-4 h-4" />
-              <span>4. Tratado do Matriarcado & Pombagira</span>
+              <span>4. Matriarcado e Pombagira</span>
             </button>
           </div>
         </div>
@@ -389,7 +389,7 @@ export const LunarMagicSection: React.FC<LunarMagicSectionProps> = ({
                   <strong>{lunarState.synodicAgeDays} dias</strong> / 29.5d
                 </div>
                 <div className="bg-black/70 border border-zinc-800 rounded-xl px-3 py-1.5">
-                  <span className="text-stone-500 block text-[10px]">ÂNGULO ASTRAL</span>
+                  <span className="text-stone-500 block text-[10px]">ÂNGULO DA LUA</span>
                   <strong>{lunarState.phaseAngleDeg}°</strong> ({lunarState.phaseKey.toUpperCase()})
                 </div>
               </div>
@@ -442,7 +442,7 @@ export const LunarMagicSection: React.FC<LunarMagicSectionProps> = ({
               <div className="bg-black/80 border border-amber-500/30 rounded-2xl p-4 space-y-2 flex flex-col justify-between">
                 <div>
                   <span className="text-[10px] font-mono uppercase text-amber-400 font-bold block">
-                    Vibração Numerológica ({effectiveDate.toLocaleDateString("pt-BR")})
+                    Número do dia ({effectiveDate.toLocaleDateString("pt-BR")})
                   </span>
                   <div className="text-lg font-serif font-bold text-stone-100 mt-0.5">
                     Número {lunarState.dayNumerology.number} — {lunarState.dayNumerology.name}
@@ -565,26 +565,26 @@ export const LunarMagicSection: React.FC<LunarMagicSectionProps> = ({
           </div>
           <div className="space-y-2 max-w-2xl">
             <span className="text-[10px] font-mono uppercase tracking-widest text-amber-400 font-bold bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/30">
-              ACERVO LITÚRGICO COMPLETO • PLANO MENSAL, TRIMESTRAL OU ANUAL 777
+              PLANO MENSAL, TRIMESTRAL OU ANUAL
             </span>
             <h3 className="text-2xl font-serif text-amber-300 font-bold">
-              Desbloqueie a Tabela Completa das 24 Horas Planetárias, Regências de Exu/Pombagira nas 4 Luas, Numerologia & Tratado do Matriarcado
+              Tabela das 24 horas planetárias, regências nas 4 Luas, número do dia e tratado do matriarcado
             </h3>
             <p className="text-sm text-stone-300 font-serif leading-relaxed">
-              O Observatório Lunar em Tempo Real acima é livre para consulta. Para acessar os segredos de feitiçaria de cada fase lunar, colheita de folhas (Ka'a), tabela das 24 Horas Caldeias e os 3 Capítulos do Matriarcado Sagrado, ative seu plano.
+              A Lua de hoje, acima, é aberta para todo mundo. O resto — o trabalho de cada fase, a colheita de folhas (Ka'a), a tabela das 24 horas e os 3 capítulos do matriarcado — abre a partir do plano Mensal.
             </p>
           </div>
           <button
             onClick={onOpenSubscriptionModal}
             className="px-6 py-3.5 bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-600 hover:brightness-110 text-black font-black rounded-xl text-xs uppercase tracking-wider shadow-lg transition-all flex items-center gap-2 cursor-pointer"
           >
-            <Lock className="w-4 h-4" /> Desbloquear Acervo Completo de Lua & Astros
+            <Lock className="w-4 h-4" /> Ver os planos
           </button>
         </div>
       ) : (
         <>
           {/* =====================================================================
-              ABA 1: RELÓGIO ASTRAL & AS 24 HORAS PLANETÁRIAS CALDEIAS
+              ABA 1: RELÓGIO DA LUA & AS 24 HORAS PLANETÁRIAS
              ===================================================================== */}
           {subTab === "realtime" && (
             <div className="space-y-8">
@@ -882,7 +882,7 @@ export const LunarMagicSection: React.FC<LunarMagicSectionProps> = ({
                     </div>
                     <div className="bg-zinc-950 border border-amber-500/30 rounded-xl p-3 text-xs font-serif max-w-sm">
                       <span className="text-[10px] font-mono uppercase text-amber-400 block font-bold">
-                        Arquétipo & Rosto Feminino:
+                        Rosto Feminino da Lua:
                       </span>
                       <strong className="text-stone-100 block">{activePhase.archetype}</strong>
                       <span className="text-stone-400 italic">{activePhase.feminineFace}</span>
@@ -962,7 +962,7 @@ export const LunarMagicSection: React.FC<LunarMagicSectionProps> = ({
                       </div>
                       <div className="pt-3 border-t border-zinc-900">
                         <strong className="text-purple-400 font-mono uppercase block mb-1">
-                          Segredo Ritual Antigo:
+                          Fundamento desta Lua:
                         </strong>
                         <p className="text-stone-200 leading-relaxed">{activePhase.ritualSecret}</p>
                       </div>
@@ -1022,7 +1022,7 @@ export const LunarMagicSection: React.FC<LunarMagicSectionProps> = ({
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-serif">
                     <div className="bg-zinc-950 p-4 rounded-xl border border-zinc-800 space-y-2">
-                      <strong className="text-amber-400 font-mono uppercase block">Essência & Domínio Mágico:</strong>
+                      <strong className="text-amber-400 font-mono uppercase block">Força e domínio:</strong>
                       <p className="text-stone-200">{activeDayInfo.energeticEssence}</p>
                       <p className="text-stone-300 italic">{activeDayInfo.magicalDomination}</p>
                     </div>
@@ -1109,7 +1109,7 @@ export const LunarMagicSection: React.FC<LunarMagicSectionProps> = ({
                       Cálculo de Data de Nascimento ou Data de Trabalho Ritual
                     </span>
                     <h3 className="text-2xl font-serif font-bold text-stone-100">
-                      Calculadora Interativa de Vibração Numerológica
+                      Calcular o número de uma data
                     </h3>
                   </div>
                   <div className="flex items-center gap-2">
@@ -1136,7 +1136,7 @@ export const LunarMagicSection: React.FC<LunarMagicSectionProps> = ({
                       Fórmula Calculada: {customNumerologyResult.formula}
                     </span>
                     <h4 className="text-xl font-serif font-bold text-stone-100">
-                      Vibração {customNumerologyResult.vibration.number}: {customNumerologyResult.vibration.name}
+                      Número {customNumerologyResult.vibration.number}: {customNumerologyResult.vibration.name}
                     </h4>
                     <p className="text-xs text-amber-200 font-mono">
                       {customNumerologyResult.vibration.tupiConcept} • {customNumerologyResult.vibration.astrologicalLink}
@@ -1150,7 +1150,7 @@ export const LunarMagicSection: React.FC<LunarMagicSectionProps> = ({
                   </div>
                 ) : (
                   <p className="text-xs text-stone-400 font-serif italic">
-                    Selecione qualquer data acima (nascimento de um consulente ou dia de um ritual) para revelar a vibração regente, ou explore os 9 Números Sagrados e os 6 Números Mestres abaixo.
+                    Selecione qualquer data acima (nascimento de um consulente ou dia de um ritual) para revelar a vibração regente, ou explore os 9 Números Sagrados e os 5 Números Mestres abaixo.
                   </p>
                 )}
               </div>
@@ -1181,7 +1181,7 @@ export const LunarMagicSection: React.FC<LunarMagicSectionProps> = ({
                           <div className="text-right">
                             {isTodayNum && (
                               <span className="text-[9px] font-mono uppercase bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full border border-amber-500/40 block mb-0.5">
-                                Vibração de Hoje
+                                Hoje
                               </span>
                             )}
                             <span className="text-[11px] font-mono text-amber-400">{num.astrologicalLink}</span>
@@ -1205,7 +1205,7 @@ export const LunarMagicSection: React.FC<LunarMagicSectionProps> = ({
                           </div>
                           <div>
                             <strong className="font-mono uppercase text-[10px] text-red-400 block">
-                              Alerta de Sombra:
+                              Cuidado:
                             </strong>
                             {num.shadowWarning}
                           </div>
@@ -1216,14 +1216,14 @@ export const LunarMagicSection: React.FC<LunarMagicSectionProps> = ({
                 </div>
               </div>
 
-              {/* Os 6 Números Mestres da Quimbanda (3, 7, 9, 14, 21, 63) */}
+              {/* Os 5 Números Mestres da Quimbanda (3, 7, 9, 14, 21) */}
               <div className="bg-zinc-950 border border-amber-500/30 rounded-2xl p-6 md:p-8 space-y-6">
                 <div>
                   <span className="text-xs font-mono uppercase text-amber-400">
                     Geometria e Contagem Litúrgica Superior
                   </span>
                   <h3 className="text-2xl font-serif font-bold text-stone-100">
-                    As Grandes Chaves Numéricas da Quimbanda Ypykuéra (3 · 7 · 9 · 14 · 21 · 63)
+                    As Grandes Chaves Numéricas da Quimbanda Ypykuéra (3 · 7 · 9 · 14 · 21)
                   </h3>
                 </div>
 

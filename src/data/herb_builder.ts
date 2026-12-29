@@ -58,93 +58,55 @@ const CANONICAL_REINOS_MAP: Record<string, string> = {
   "Reino das Almas": "Reino das Almas",
   "Reino da Lira": "Reino da Lira",
   "Reino da Praia (Kalunga Grande)": "Reino da Praia (Kalunga Grande)",
-  "Reino das Tronqueiras": "Reino dos Cruzeiros",
-  "Reino do Comércio": "Reino da Lira",
-  "Reino dos Healers": "Reino das Almas",
 };
 
+// Só os 7 planetas da casa. Fora disso, sem regência registrada ("Outro").
+const PLANETAS_DA_CASA = ["Sol", "Lua", "Mercúrio", "Vênus", "Marte", "Júpiter", "Saturno"];
+
+export function planetaDaCasa(planeta: string | undefined): Herb["planetaRegente"] {
+  return (PLANETAS_DA_CASA.includes(planeta || "") ? planeta : "Outro") as Herb["planetaRegente"];
+}
+
+/**
+ * Só devolve reino que já estava registrado na ficha.
+ * Não infere reino, falange nem entidade: campo sem registro fica vazio
+ * e a tela esconde. Fundamento não se inventa por template.
+ */
 export function normalizeHerbReinos(
   rawReinos: string[] | undefined,
-  energia: "Planta Quente" | "Planta Morna" | "Planta Fria",
-  elementos: string[],
-  planeta: string,
-  textHint: string
+  _energia?: string,
+  _elementos?: string[],
+  _planeta?: string,
+  _textHint?: string
 ): string[] {
   const mapped: string[] = [];
-  const lower = textHint.toLowerCase();
-
-  if (rawReinos && rawReinos.length > 0) {
-    for (const r of rawReinos) {
-      const clean = CANONICAL_REINOS_MAP[r.trim()] || r.trim();
-      if (
-        [
-          "Reino das Encruzilhadas",
-          "Reino dos Cruzeiros",
-          "Reino das Matas",
-          "Reino da Kalunga Pequena (Cemitério)",
-          "Reino das Almas",
-          "Reino da Lira",
-          "Reino da Praia (Kalunga Grande)",
-        ].includes(clean) &&
-        !mapped.includes(clean)
-      ) {
-        mapped.push(clean);
-      }
-    }
+  for (const r of rawReinos || []) {
+    const clean = CANONICAL_REINOS_MAP[r.trim()];
+    if (clean && !mapped.includes(clean)) mapped.push(clean);
   }
+  return mapped;
+}
 
-  // Infer natural kingdoms from liturgical traits if missing or single after deduplication
-  const inferSecondary = (): string => {
-    if (
-      /kalunga|cemitério|tumba|caveira|osso|morte|obsessor|kiumba|desobsess|exorcism/.test(lower) ||
-      planeta === "Saturno"
-    ) {
-      return mapped.includes("Reino da Kalunga Pequena (Cemitério)")
-        ? "Reino dos Cruzeiros"
-        : "Reino da Kalunga Pequena (Cemitério)";
-    }
-    if (
-      /amor|seduç|paixão|ouro|moeda|dinheiro|comércio|sorte|client|riqueza|cabaré|cigano/.test(lower) ||
-      planeta === "Vênus" ||
-      planeta === "Júpiter"
-    ) {
-      return mapped.includes("Reino da Lira") ? "Reino das Encruzilhadas" : "Reino da Lira";
-    }
-    if (
-      /praia|mar|rio|cachoeira|água|lodo|vento|tempestade|onda|areia/.test(lower) ||
-      elementos.includes("Água")
-    ) {
-      return mapped.includes("Reino da Praia (Kalunga Grande)")
-        ? "Reino das Almas"
-        : "Reino da Praia (Kalunga Grande)";
-    }
-    if (/cruzeiro|porteira|guarda|sentinela|tranca|demanda|guerra/.test(lower) || planeta === "Marte") {
-      return mapped.includes("Reino das Encruzilhadas")
-        ? "Reino dos Cruzeiros"
-        : "Reino das Encruzilhadas";
-    }
-    if (/alma|lomba|ancestral|sonho|intuiç|oráculo|calma|repouso/.test(lower) || planeta === "Lua") {
-      return mapped.includes("Reino das Almas") ? "Reino dos Cruzeiros" : "Reino das Almas";
-    }
-    return mapped.includes("Reino das Matas") ? "Reino das Encruzilhadas" : "Reino das Matas";
-  };
-
-  if (mapped.length === 0) {
-    const first = inferSecondary();
-    mapped.push(first);
-  }
-  if (mapped.length === 1) {
-    const sec = inferSecondary();
-    if (!mapped.includes(sec)) {
-      mapped.push(sec);
-    } else {
-      const fallback =
-        mapped[0] === "Reino das Encruzilhadas" ? "Reino dos Cruzeiros" : "Reino das Encruzilhadas";
-      mapped.push(fallback);
-    }
-  }
-
-  return mapped.slice(0, 2);
+/** Explicação só com o que a ficha registra: energia, planeta, elemento, reinos. */
+export function explicacaoRegistrada(
+  nome: string,
+  reinos: string[],
+  energia: string | undefined,
+  elementos: string[] | undefined,
+  planeta: string | undefined
+): string {
+  const partes: string[] = [];
+  if (energia) partes.push(energia.toLowerCase());
+  if (elementos && elementos.length > 0) partes.push(`elemento ${elementos.join(" e ")}`);
+  partes.push(
+    planeta && PLANETAS_DA_CASA.includes(planeta)
+      ? `regência de ${planeta}`
+      : "sem regência planetária registrada nesta ficha"
+  );
+  const base = `${nome}: ${partes.join(", ")}.`;
+  return reinos.length > 0
+    ? `${base} Reino registrado: ${reinos.join("; ")}.`
+    : `${base} Sem reino registrado nesta ficha.`;
 }
 
 export function deriveQuimbandaLineage(
@@ -153,103 +115,247 @@ export function deriveQuimbandaLineage(
   energia: "Planta Quente" | "Planta Morna" | "Planta Fria",
   elementos: string[],
   planeta: string,
-  textHint: string
+  _textHint?: string
 ): { falanges: string[]; entidades: string[]; explicacao: string } {
-  const lower = `${nome} ${textHint}`.toLowerCase();
-  const falanges: string[] = [];
-  const entidades: string[] = [];
+  // Sem registro próprio, falange e entidade ficam vazias. Não derivar.
+  return {
+    falanges: [],
+    entidades: [],
+    explicacao: explicacaoRegistrada(nome, reinos, energia, elementos, planeta),
+  };
+}
 
-  for (const reino of reinos) {
-    if (reino === "Reino das Encruzilhadas") {
-      if (energia === "Planta Quente" || planeta === "Marte" || /corte|demanda|defesa|porteira|espada|espinho/.test(lower)) {
-        falanges.push("Povo das Encruzilhadas da Rua", "Povo das Encruzilhadas dos Trilhos");
-        entidades.push("Exu Tranca Ruas das Encruzilhadas", "Exu Tiriri", "Exu Marabô");
-      } else if (/ouro|dinheiro|comércio|abertura|caminho/.test(lower)) {
-        falanges.push("Povo das Encruzilhadas da Lira", "Povo das Encruzilhadas da Rua");
-        entidades.push("Exu Rei das Sete Encruzilhadas", "Maria Padilha das Encruzilhadas", "Exu Veludo");
-      } else {
-        falanges.push("Povo das Encruzilhadas das Matas", "Povo das Encruzilhadas da Lomba");
-        entidades.push("Exu Sete Encruzilhadas", "Pombagira Sete Encruzilhadas", "Exu Meia-Noite");
-      }
-    } else if (reino === "Reino dos Cruzeiros") {
-      if (energia === "Planta Quente" || /guarda|tranca|corte|feitiç/.test(lower)) {
-        falanges.push("Povo dos Cruzeiros da Estrada", "Povo dos Cruzeiros da Kalunga Pequena");
-        entidades.push("Exu Rei dos Cruzeiros", "Exu Tranca Tudo", "Exu dos Sete Cruzeiros");
-      } else {
-        falanges.push("Povo dos Cruzeiros das Almas", "Povo dos Cruzeiros das Matas");
-        entidades.push("Pombagira Rainha dos Cruzeiros", "Maria Mulambo do Cruzeiro", "Exu Figueira");
-      }
-    } else if (reino === "Reino da Kalunga Pequena (Cemitério)") {
-      if (/osso|caveira|casca|raiz|veneno|tóxic|corte/.test(lower) || energia === "Planta Quente") {
-        falanges.push("Povo das Caveiras", "Povo da Porteira da Kalunga Pequena");
-        entidades.push("Exu Tatá Caveira", "Rosa Caveira", "Exu Quebra Ossos", "Exu Sete Porteiras");
-      } else {
-        falanges.push("Povo das Tumbas", "Povo das Mirongas", "Povo da Kalunga da Mata");
-        entidades.push("Exu Rei da Kalunga", "Pombagira Rainha do Cemitério", "Exu Mironga", "Exu Sete Catacumbas");
-      }
-    } else if (reino === "Reino das Almas") {
-      if (/cura|bálsamo|pulmão|fígado|estômago|chá|calm|banho/.test(lower)) {
-        falanges.push("Povo das Almas da Mata", "Povo da Lomba");
-        entidades.push("Exu Curador", "Exu Rei das Almas", "Pombagira Rainha das Almas");
-      } else {
-        falanges.push("Povo da Lomba", "Povo das Almas do Oriente");
-        entidades.push("Exu Tranca Ruas das Almas", "Maria Padilha das Almas", "Pombagira Maria Quitéria", "Exu Sete Lombas");
-      }
-    } else if (reino === "Reino da Lira") {
-      if (/amor|paixão|rosa|perfum|doce|atraç|feitiç|seduç/.test(lower) || planeta === "Vênus") {
-        falanges.push("Povo do Cabaré", "Povo do Oriente");
-        entidades.push("Maria Padilha Rainha da Lira", "Pombagira Sete Saias", "Pombagira Cigana", "Exu Veludo");
-      } else {
-        falanges.push("Povo do Ouro", "Povo do Comércio", "Povo dos Malandros");
-        entidades.push("Exu Lucifér / Rei da Lira", "Exu Chama Dinheiro", "Pombagira Chama Dinheiro", "Zé Pelintra");
-      }
-    } else if (reino === "Reino da Praia (Kalunga Grande)") {
-      if (/vento|tempestade|ar|fumaç|defuma/.test(lower) || elementos.includes("Ar")) {
-        falanges.push("Povo dos Ventos", "Povo das Cachoeiras");
-        entidades.push("Exu Ventania", "Pombagira Rosa dos Ventos", "Pombagira das Sete Cachoeiras");
-      } else if (/lodo|mangue|pântano|raiz|descarrego/.test(lower)) {
-        falanges.push("Povo do Lodo", "Povo das Pedras");
-        entidades.push("Exu do Lodo", "Pombagira do Lodo", "Exu Pedra Lisa");
-      } else {
-        falanges.push("Povo do Mar", "Povo dos Rios");
-        entidades.push("Exu Rei das Praias", "Pombagira Rainha das Praias", "Exu Maré", "Pombagira Menina da Praia");
-      }
-    } else if (reino === "Reino das Matas") {
-      if (energia === "Planta Quente" || /espinho|cipó|veneno|caça|guerra|defesa|corte/.test(lower)) {
-        falanges.push("Povo das Árvores", "Povo das Serras");
-        entidades.push("Exu Pantera Negra", "Pombagira Rainha das Matas", "Exu Marabá", "Exu Serra Negra");
-      } else {
-        falanges.push("Povo das Árvores", "Povo das Campinas");
-        entidades.push("Exu Curador", "Exu das Matas", "Pombagira das Matas", "Exu Campina");
-      }
+const semUso = (tema: string) => `Sem uso de ${tema} registrado para esta erva na casa.`;
+const semPreparo = (preparo: string) =>
+  `Sem ${preparo} ${preparo === "defumação" || preparo === "garrafada" ? "registrada" : "registrado"} para esta erva na casa. Não fazer sem orientação da casa.`;
+
+// ---------------------------------------------------------------------------
+// Coerência ausência × uso de preparo.
+// Se um campo da ficha registra uso de banho/pó/defumação/garrafada/chá/
+// amuleto/óleo/incenso, o campo específico desse preparo não pode declarar
+// ausência: ele reflete a frase já registrada na ficha, sem inventar receita
+// nem preparo novo. Compressa/xarope/gargarejo/inalação/cataplasma não têm
+// campo próprio: refletem em cura, e não ficam servidos no campo errado
+// (chá/garrafada). Vale no builder e de novo no texto servido (herbs.ts).
+// ---------------------------------------------------------------------------
+
+type CampoPreparo =
+  | "banhos"
+  | "defumacoes"
+  | "amuletos"
+  | "pos"
+  | "oleos"
+  | "incensos"
+  | "garrafadas"
+  | "chas";
+
+const PREPAROS: { campo: CampoPreparo; rotulo: string; padrao: RegExp; ingerir: boolean }[] = [
+  {
+    campo: "banhos",
+    rotulo: "banho",
+    padrao: /\bbanhos?\b|\blavar (o corpo|a cabeça|os pés|as pernas|o cabelo|os cabelos)\b|\blavagem (da cabeça|do corpo|dos pés)\b|\bescalda-pés\b/i,
+    ingerir: false,
+  },
+  {
+    campo: "defumacoes",
+    rotulo: "defumação",
+    padrao:
+      /defuma|queim\w+[^.]{0,60}\bbrasa|brasa[^.]{0,60}(fumaça|purifica)|fumaças? purificantes|queimar (as |os )?(folhas|ervas|cascas|resina|galhos)/i,
+    ingerir: false,
+  },
+  {
+    campo: "amuletos",
+    rotulo: "amuleto",
+    padrao:
+      /amuleto|patuá|talismã|\b(guardad[oa]s?|levar|carregar|colocar|posto|posta)\b[^.]{0,60}\b(bolso|carteira|bolsa|chaveiro)\b/i,
+    ingerir: false,
+  },
+  { campo: "pos", rotulo: "pó", padrao: /(?<![\wÀ-ÿ-])pó(s)?(?![\wÀ-ÿ-])|\bpara soprar\b/i, ingerir: false },
+  { campo: "oleos", rotulo: "óleo", padrao: /(?<![\wÀ-ÿ])óleo(s)?(?![\wÀ-ÿ])|\bazeite\b/i, ingerir: false },
+  { campo: "incensos", rotulo: "incenso", padrao: /\bincenso(s)?\b/i, ingerir: false },
+  {
+    campo: "garrafadas",
+    rotulo: "garrafada",
+    padrao:
+      /garrafada|poç(ão|ões)|\bcurt\w*\b[^.]{0,60}\b(cachaça|álcool|vinho|pinga)\b(?![^.]{0,60}\b(passar|aplicar|esfregar|compressa)\b)/i,
+    ingerir: true,
+  },
+  {
+    campo: "chas",
+    rotulo: "chá",
+    padrao:
+      /(?<![\wÀ-ÿ])chá(s)?(?![\wÀ-ÿ])|(?=.*(?<![\wÀ-ÿ])(infusão|infusões|decocção|decocções)(?![\wÀ-ÿ]))(?=.*\b(beber|tomar|ingerir|dose|doses|colher|colheres|bebida|bebido)\b)(?!.*\b(lavar|gargarejo|bochecho|banho|enxaguar|passar|compressa)\b)/i,
+    ingerir: true,
+  },
+];
+
+const PREPARO_SEM_CAMPO =
+  /compressa|xarope|gargarejo|bochecho|inalação|cataplasma|emplastro|pomada/i;
+
+function ehAusenciaPreparo(texto: string): boolean {
+  return /^Sem (banho|defumação|amuleto|pó|óleo|incenso|garrafada|chá) registrad/i.test(
+    (texto || "").trim()
+  );
+}
+
+function frasesDe(texto: string): string[] {
+  return (texto || "")
+    .split(/(?<=[.!?])\s+/)
+    .map((f) => f.trim())
+    .filter(Boolean);
+}
+
+/** Frase com uso registrado do preparo; menção negada ("sem banho") não conta. */
+function fraseComPreparo(texto: string, padrao: RegExp): string | null {
+  for (const frase of frasesDe(texto)) {
+    const m = frase.match(padrao);
+    if (!m || m.index === undefined) continue;
+    const antes = frase.slice(Math.max(0, m.index - 45), m.index);
+    if (/\b(sem|não|nunca|proibid\w*|evitar)\b[^,;:]*$/i.test(antes)) continue;
+    if (/^sem\b/i.test(frase)) continue;
+    return frase;
+  }
+  return null;
+}
+
+function refletirRegistro(frase: string, ingerir: boolean, aplicar = false): string {
+  const limpa = frase.replace(/\s+/g, " ").trim();
+  const comPonto = /[.!?]$/.test(limpa) ? limpa : `${limpa}.`;
+  const jaAvisa = /não (fazer|ingerir|aplicar|usar|tomar|beber)/i.test(comPonto);
+  const aviso = jaAvisa
+    ? ""
+    : aplicar
+      ? " Não aplicar na pele sem orientação da casa."
+      : ingerir
+        ? " Não fazer nem ingerir sem orientação da casa."
+        : " Não fazer sem orientação da casa.";
+  return `Registro nesta ficha: ${comPonto} Sem preparo detalhado registrado nesta ficha.${aviso}`;
+}
+
+export function reconciliarPreparos(herb: Herb): Herb {
+  const out: Herb = {
+    ...herb,
+    magiaPositiva: { ...herb.magiaPositiva },
+    magiaNegativa: { ...herb.magiaNegativa },
+  };
+
+  const fontes = (exceto?: string): { nome: string; texto: string }[] => [
+    { nome: "usosMagicos", texto: out.usosMagicos },
+    ...Object.entries(out.magiaPositiva).map(([k, v]) => ({ nome: `pos.${k}`, texto: v })),
+    { nome: "usosPopulares", texto: out.usosPopulares },
+    { nome: "usosEspirituais", texto: out.usosEspirituais },
+    ...Object.entries(out.magiaNegativa)
+      .filter(([k]) => k !== exceto)
+      .map(([k, v]) => ({ nome: `neg.${k}`, texto: v })),
+    { nome: "detalhePartes", texto: out.partes?.detalhePartes || "" },
+  ];
+
+  const buscar = (padrao: RegExp, exceto?: string, semDetalhe = false): string | null => {
+    const candidatos: { frase: string; ordem: number }[] = [];
+    fontes(exceto).forEach((fonte, ordem) => {
+      if (semDetalhe && fonte.nome === "detalhePartes") return;
+      const frase = fraseComPreparo(fonte.texto, padrao);
+      // frase já refletida de outro campo só entra se nada próprio existir
+      if (frase) candidatos.push({ frase, ordem: /^Registro nesta ficha:/i.test(frase) ? ordem + 100 : ordem });
+    });
+    candidatos.sort((a, b) => a.ordem - b.ordem || a.frase.length - b.frase.length);
+    return candidatos[0]?.frase || null;
+  };
+
+  // Preparo sem campo servido no campo errado (chá/garrafada): a frase
+  // preserva-se em cura; o campo errado volta a ausência e só reflete de
+  // novo se houver registro próprio dele em outro campo.
+  for (const campo of ["chas", "garrafadas"] as CampoPreparo[]) {
+    const atual = out.magiaNegativa[campo];
+    const padraoProprio = PREPAROS.find((p) => p.campo === campo)!.padrao;
+    if (
+      atual &&
+      !ehAusenciaPreparo(atual) &&
+      PREPARO_SEM_CAMPO.test(atual) &&
+      !fraseComPreparo(atual, padraoProprio)
+    ) {
+      const frase = fraseComPreparo(atual, PREPARO_SEM_CAMPO) || atual;
+      const aplicar = /compressa|cataplasma|emplastro|pomada/i.test(frase);
+      const registro = refletirRegistro(frase, !aplicar, aplicar);
+      out.magiaPositiva.cura = /^Sem uso de cura registrado/i.test(out.magiaPositiva.cura)
+        ? registro
+        : out.magiaPositiva.cura.includes(frase.slice(0, 40))
+          ? out.magiaPositiva.cura
+          : `${out.magiaPositiva.cura} ${registro}`;
+      out.magiaNegativa[campo] = semPreparo(campo === "chas" ? "chá" : "garrafada");
     }
   }
 
-  const uniqueFalanges = Array.from(new Set(falanges)).slice(0, 3);
-  const uniqueEntidades = Array.from(new Set(entidades)).slice(0, 4);
+  // Compressa/xarope/gargarejo/inalação/cataplasma registrados × cura ausente.
+  if (/^Sem uso de cura registrado/i.test(out.magiaPositiva.cura)) {
+    const frase = buscar(PREPARO_SEM_CAMPO);
+    if (frase) {
+      const aplicar = /compressa|cataplasma|emplastro|pomada/i.test(frase);
+      out.magiaPositiva.cura = refletirRegistro(frase, !aplicar, aplicar);
+    }
+  }
 
-  const explicacao = `Na liturgia da Quimbanda Ypykuéra, ${nome} (${energia.toLowerCase()}, regência de ${planeta} nos elementos ${elementos.join(
-    " e "
-  )}) responde diretamente à força do ${reinos.join(
-    " e do "
-  )}, sendo empregada em banhos rituais, defumações, pós e firmezas de assentamento para sustentação de corrente e operação mágica.`;
+  // Campo específico ausente × uso registrado em outro campo.
+  for (const preparo of PREPAROS) {
+    if (!ehAusenciaPreparo(out.magiaNegativa[preparo.campo])) continue;
+    const frase = buscar(preparo.padrao, preparo.campo, preparo.campo === "oleos");
+    if (frase) out.magiaNegativa[preparo.campo] = refletirRegistro(frase, preparo.ingerir);
+  }
 
-  return {
-    falanges: uniqueFalanges,
-    entidades: uniqueEntidades,
-    explicacao,
+  // Reverso: uso mágico/espiritual ausente × preparo ou uso positivo registrado.
+  const preparosComRegistro = PREPAROS.filter(
+    (p) => !ehAusenciaPreparo(out.magiaNegativa[p.campo])
+  ).map((p) => p.rotulo);
+  if (/^Sem uso mágico registrado/i.test(out.usosMagicos) && preparosComRegistro.length > 0) {
+    out.usosMagicos = `Uso registrado nesta ficha nos preparos abaixo (${preparosComRegistro.join(", ")}); sem outro uso mágico registrado nesta ficha.`;
+  }
+  const positivoComRegistro = Object.values(out.magiaPositiva).some(
+    (v) => v && !/^Sem uso de/i.test(v)
+  );
+  if (/^Sem uso espiritual registrado/i.test(out.usosEspirituais) && positivoComRegistro) {
+    out.usosEspirituais =
+      "Uso registrado nesta ficha nos campos abaixo; sem outro uso espiritual registrado nesta ficha.";
+  }
+
+  // Sinônimo de preparo (mezinha, cozimento, decocção, infusão, xarope,
+  // gargarejo, cataplasma, emplastro, beber, engolir) em campo servido sem
+  // aviso ganha aviso no próprio campo. Precauções são o campo de aviso e
+  // ficam como estão; banho/lavagem externos avisam contra ingerir.
+  const SINONIMO_PREPARO =
+    /mezinhas?|cozimentos?|decocç(ão|ões)|infus(ão|ões)|xaropes?|gargarejos?|cataplasmas?|emplastros?|\bbeber\b|\bengolir\b/i;
+  const JA_AVISA =
+    /não (fazer|ingerir|aplicar|usar|tomar|beber|passar)|sem orientação|proibid|evitar|contraindicad|não é receita/i;
+  const comAviso = (texto: string): string => {
+    if (!texto || !SINONIMO_PREPARO.test(texto) || JA_AVISA.test(texto)) return texto;
+    if (/cataplasma|emplastro|compressa|gargarejo|enxaguar|passar/i.test(texto))
+      return `${texto} Não fazer nem aplicar sem orientação da casa.`;
+    if (/\bbanhos?\b|lavar|lavagem/i.test(texto))
+      return `${texto} Não ingerir sem orientação da casa.`;
+    return `${texto} Não fazer nem ingerir sem orientação da casa.`;
   };
+  out.usosEspirituais = comAviso(out.usosEspirituais);
+  out.usosMagicos = comAviso(out.usosMagicos);
+  out.usosPopulares = comAviso(out.usosPopulares);
+  out.descricaoBotanica = comAviso(out.descricaoBotanica);
+  out.partes = { ...out.partes, detalhePartes: comAviso(out.partes.detalhePartes) };
+  for (const k of Object.keys(out.magiaPositiva) as (keyof HerbMagiaPositiva)[])
+    out.magiaPositiva[k] = comAviso(out.magiaPositiva[k]);
+  for (const k of Object.keys(out.magiaNegativa) as (keyof HerbMagiaNegativa)[])
+    out.magiaNegativa[k] = comAviso(out.magiaNegativa[k]);
+  for (const k of Object.keys(out.simbolismo) as (keyof HerbSimbolismo)[])
+    out.simbolismo[k] = comAviso(out.simbolismo[k]);
+
+  return out;
 }
 
 export function buildHerb(input: HerbInput): Herb {
   const nome = input.nomePopular;
   const energia = input.classificacaoEnergia || "Planta Morna";
-  const elementos = input.elementos || ["Terra"];
-  const planeta = input.planetaRegente || "Lua";
-  const textHint = `${input.usosEspirituais || ""} ${input.usosMagicos || ""} ${input.usosAfroBrasileiros || ""}`;
+  const elementos = input.elementos || [];
+  const planeta = planetaDaCasa(input.planetaRegente);
 
   const defaultPartes: HerbPartsUtilized = {
-    folhas: true,
+    folhas: false,
     flores: false,
     raizes: false,
     sementes: false,
@@ -258,114 +364,106 @@ export function buildHerb(input: HerbInput): Herb {
     cascas: false,
     resina: false,
     seiva: false,
-    detalhePartes: `As folhas e partes ativas de ${nome} concentram sua força vegetal e princípios voláteis utilizados nos preparos rituais de terreiro.`,
+    detalhePartes: "Parte usada e descrição botânica ainda não registradas nesta ficha.",
     ...input.partes,
   };
 
-  const reinos = normalizeHerbReinos(
-    input.associacoes?.reinos,
-    energia,
-    elementos,
-    planeta,
-    textHint
-  );
-
-  const derived = deriveQuimbandaLineage(nome, reinos, energia, elementos, planeta, textHint);
+  const reinos = normalizeHerbReinos(input.associacoes?.reinos);
 
   const defaultAssociacoes: HerbAssociation = {
     reinos,
-    falanges:
-      input.associacoes?.falanges && input.associacoes.falanges.length > 0
-        ? input.associacoes.falanges
-        : derived.falanges,
-    entidades:
-      input.associacoes?.entidades && input.associacoes.entidades.length > 0
-        ? input.associacoes.entidades
-        : derived.entidades,
-    explicacao: input.associacoes?.explicacao || derived.explicacao,
+    falanges: input.associacoes?.falanges || [],
+    entidades: input.associacoes?.entidades || [],
+    explicacao:
+      input.associacoes?.explicacao ||
+      explicacaoRegistrada(
+        nome,
+        reinos,
+        input.classificacaoEnergia,
+        input.elementos,
+        input.planetaRegente
+      ),
   };
 
   const defaultMagiaPositiva: HerbMagiaPositiva = {
-    aberturaCaminhos: `Desobstrui trancamentos cotidianos e fortalece a marcha material e espiritual do praticante.`,
-    protecao: `Firma uma barreira vegetal ativa contra inveja, mau-olhado e projeções mentais hostis.`,
-    prosperidade: `Atrai fluxo de sustento, movimento comercial e estabilidade material.`,
-    amor: `Favorece o magnetismo pessoal, o respeito mútuo e o alinhamento afetivo sem submissão.`,
-    justica: `Sustenta a firmeza de palavra, a postura justa e a defesa contra calúnias e emboscadas.`,
-    cura: `Auxilia na recomposição vital do corpo energético após desgastes físicos e espirituais.`,
-    mediunidade: `Prepara e estabiliza o aparelho mediúnico para o acoplamento seguro da corrente em terra.`,
-    ancestralidade: `Conecta o praticante à memória dos antigos mestres erveiros, pajés e guardiões da terra.`,
-    sonhos: `Protege o repouso noturno contra assédios astrais e favorece avisos lúcidos em sonho.`,
-    transformacao: `Atua na virada de ciclos de estagnação, despertando atitude e poder de decisão.`,
-    purificacao: `Limpa miasmas, larvas astrais e resíduos densos acumulados no campo vital.`,
+    aberturaCaminhos: semUso("abertura de caminhos"),
+    protecao: semUso("proteção"),
+    prosperidade: semUso("prosperidade"),
+    amor: semUso("amor"),
+    justica: semUso("justiça"),
+    cura: semUso("cura"),
+    mediunidade: semUso("mediunidade"),
+    ancestralidade: semUso("ancestralidade"),
+    sonhos: semUso("sonhos"),
+    transformacao: semUso("transformação"),
+    purificacao: semUso("purificação"),
     ...input.magiaPositiva,
   };
 
   const defaultMagiaNegativa: HerbMagiaNegativa = {
-    banimento: `Expulsão direta de kiumbas, Almas perdidas e parasitas astrais alojados no ambiente ou na aura.`,
+    banimento:
+      "Sem uso de banimento registrado para esta erva na casa. Carga pesada, sujeira de demanda e espírito encostado no corpo se tratam com orientação da casa, não por receita de ficha.",
     banhos:
-      energia === "Planta Quente"
-        ? `Banho ritual tomado estritamente do pescoço para baixo para corte de cargas densas e descarrego.`
-        : `Banho ritual preparado por maceração ou infusão morna para limpeza e recomposição energética.`,
-    defumacoes: `Queima das folhas ou partes secas em brasa viva para purificar o terreiro, o lar ou o comércio.`,
-    amuletos: `Elemento vegetal consagrado em patuás, guias ou firmezas de tronqueira para guarda contínua.`,
-    pos: `Folhas secas piladas e reduzidas a pó fino (kuîgûara) para sopro ritual de abertura ou banimento.`,
-    oleos: `Maceração oleosa empregada na unção de velas, ferros e ferramentas rituais.`,
-    incensos: `Composição aromática natural para defumação de chamada e limpeza de atmosfera espiritual.`,
-    garrafadas: `Uso restrito à tradição fitoterápica popular sob conhecimento rigoroso de dosagem e toxicidade.`,
-    chas: `Emprego tradicional conforme a segurança fitoterápica da espécie, priorizando sempre o uso ritual externo.`,
+      energia === "Planta Quente" && input.classificacaoEnergia
+        ? "Planta quente: banho só do pescoço para baixo, com orientação da casa."
+        : semPreparo("banho"),
+    defumacoes: semPreparo("defumação"),
+    amuletos: semPreparo("amuleto"),
+    pos: semPreparo("pó"),
+    oleos: semPreparo("óleo"),
+    incensos: semPreparo("incenso"),
+    garrafadas: semPreparo("garrafada"),
+    chas: semPreparo("chá"),
     ...input.magiaNegativa,
   };
 
   const defaultPrecaucoes: HerbPrecaucoes = {
-    toxicidade: `Segura no uso ritual externo tradicional (banhos e defumações). Respeitar sempre a dosagem em qualquer uso interno.`,
-    contraindicacoes: `Evitar contato direto de infusões concentradas com mucosas sensíveis, olhos ou feridas abertas.`,
-    riscoParaAnimais: `Manter folhas, sementes e preparados rituais fora do alcance de cães, gatos e outros animais domésticos.`,
-    riscoParaCriancas: `Armazenar ervas secas, pós e banhos longe do alcance direto de crianças pequenas.`,
-    riscoParaGestantes: `Gestantes devem restringir o uso a defumações suaves do ambiente, evitando chás ou banhos quentes de descarrego.`,
+    toxicidade:
+      "Toxicidade não registrada nesta ficha. Não ingerir, não passar na pele nem nos olhos sem orientação da casa.",
+    contraindicacoes:
+      "Contraindicação não registrada nesta ficha. Não ingerir, não passar na pele nem nos olhos sem orientação da casa.",
+    riscoParaAnimais:
+      "Risco para animais não registrado nesta ficha. Manter fora do alcance de animais.",
+    riscoParaCriancas:
+      "Risco para crianças não registrado nesta ficha. Manter fora do alcance de crianças e não usar em criança sem orientação da casa.",
+    riscoParaGestantes:
+      "Segurança na gestação não registrada nesta ficha. Não ingerir nem usar sem orientação da casa e de profissional de saúde.",
     ...input.precaucoes,
   };
 
   const defaultSimbolismo: HerbSimbolismo = {
-    mitos: `Reconhecida pelos antigos mestres raizeiros como planta de sentinela e fundamento vivo da terra.`,
-    lendas: `A tradição oral ensina que sua presença no quintal ou na porteira atua como termômetro e escudo contra demandas.`,
-    folclore: `No saber popular brasileiro, seus ramos são empregados em benzimentos de corte de quebranto e abertura de sorte.`,
-    curiosidades: `Adapta-se com vigor ao solo brasileiro, concentrando seus óleos e princípios ativos conforme a fase lunar e o horário da colheita.`,
-    referenciasHistoricas: `Registrada nos cadernos de botânica médica e nos receituários tradicionais de raizeiros e pajés do Brasil.`,
+    mitos: "Sem mito registrado no acervo da casa.",
+    lendas: "Sem lenda registrada no acervo da casa.",
+    folclore: "Sem registro de folclore no acervo da casa.",
+    curiosidades: "Sem curiosidade registrada no acervo da casa.",
+    referenciasHistoricas: "",
     ...input.simbolismo,
   };
 
-  return {
+  return reconciliarPreparos({
     id: input.id,
     letra: input.letra,
     nomePopular: input.nomePopular,
     nomeCientifico: input.nomeCientifico,
     outrosNomes: input.outrosNomes || [],
-    familiaBotanica: input.familiaBotanica || "Botânica Tradicional",
-    origem: input.origem || "Nativa ou Aclimatada no Brasil",
-    regioes: input.regioes || ["Todo o Brasil"],
-    altura: input.altura || "Porte variável",
-    tipoDePlanta: input.tipoDePlanta || "Arbusto ou Erva",
-    cicloDeVida: input.cicloDeVida || "Perene",
+    familiaBotanica: input.familiaBotanica || "",
+    origem: input.origem || "",
+    regioes: input.regioes || [],
+    altura: input.altura || "",
+    tipoDePlanta: input.tipoDePlanta || "",
+    cicloDeVida: input.cicloDeVida || "",
     descricaoBotanica:
       input.descricaoBotanica ||
-      `${nome} (${input.nomeCientifico}) é uma espécie vegetal de marcada presença na flora medicinal e ritualística brasileira, reconhecida pela potência de suas folhas, cascas ou raízes nos trabalhos de fundamento.`,
+      "Parte usada e descrição botânica ainda não registradas nesta ficha.",
     partes: defaultPartes,
     usosEspirituais: input.usosEspirituais,
-    usosMagicos:
-      input.usosMagicos ||
-      `Empregada em banhos rituais de maceração ou decocção, defumações de limpeza e firmezas de ponto nos 7 Reinos da Quimbanda Ypykuéra.`,
-    usosMedicinaisTridicionais:
-      input.usosMedicinaisTridicionais ||
-      `Utilizada na fitoterapia popular brasileira em infusões, decocções ou compressas tópicas conforme suas propriedades tradicionais.`,
-    usosIndigenas:
-      input.usosIndigenas ||
-      `Empregada pelos povos originários e pajés em banhos de fortalecimento, defumações de cura e preparos da medicina da floresta.`,
-    usosAfroBrasileiros:
-      input.usosAfroBrasileiros ||
-      `Planta de fundamento na Quimbanda Ypykuéra e na macumba antiga, utilizada em banhos de preparação, sacudimentos, lavagem de assentamentos e firmezas de força.`,
-    usosPopulares:
-      input.usosPopulares ||
-      `Consagrada na sabedoria das antigas rezadeiras e raizeiros para banhos revigorantes, benzimentos e proteção doméstica.`,
+    usosMagicos: input.usosMagicos || "Sem uso mágico registrado para esta erva na casa.",
+    // Sem fonte especificada, estes campos ficam vazios e a tela esconde.
+    // Não restaurar texto de outra tradição como fundamento da casa.
+    usosMedicinaisTridicionais: "",
+    usosIndigenas: "",
+    usosAfroBrasileiros: "",
+    usosPopulares: input.usosPopulares || "Sem uso popular registrado para esta erva na casa.",
     classificacaoEnergia: energia,
     elementos: elementos,
     planetaRegente: planeta,
@@ -374,5 +472,5 @@ export function buildHerb(input: HerbInput): Herb {
     magiaNegativa: defaultMagiaNegativa,
     precaucoes: defaultPrecaucoes,
     simbolismo: defaultSimbolismo,
-  };
+  });
 }

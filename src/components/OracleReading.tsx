@@ -3,45 +3,43 @@ import { motion, AnimatePresence } from 'motion/react';
 import { ArrowRight, RotateCw, Dices, CheckCircle2, ShieldCheck, Compass, Lock, QrCode, Unlock, History, BookMarked, BookOpen, Save, Filter, Search, ChevronDown, ChevronUp, UserCheck, Copy, Download } from 'lucide-react';
 import { FlamingSevenStar } from './FlamingSevenStar';
 import { exportConsultationPdf } from '../utils/exportConsultationPdf';
-import { oracleKingdoms, caidasDefinitions, CastResult, generateCast, getEntitiesForCast, isCoinSpiritual, getKingdomCombinationByKeys, getMacumbaFundamentoForCast, generateCrossedTableSynthesis, normalizeKingdomKey, getKingdomShortName } from '../data/oracle';
+import { oracleKingdoms, caidasDefinitions, CastResult, generateCast, getEntitiesForCast, isCoinSpiritual, getKingdomCombinationByKeys, getMacumbaFundamentoForCast, generateCrossedTableSynthesis, normalizeKingdomKey, getKingdomShortName, isAllCowriesClosed, getAllClosedCaidaMeaning, getOriginKingdom } from '../data/oracle';
 import { kingdoms } from '../data/kingdoms';
 import { generateCompleteCaidaExamination } from '../data/tataMasterCodex';
 import { ORACLE_OPENING_PRAYER } from '../data/history';
 import { QuimbandaBoardGame } from './QuimbandaBoardGame';
 import { OracleHistoryModal } from './OracleHistoryModal';
 import { OracleStudyGuide } from './OracleStudyGuide';
-import { TataConsultationStudio } from './TataConsultationStudio';
 import { KingdomCaidaBlockGrid } from './KingdomCaidaBlockGrid';
 import { PastReading, AncestralEntity } from '../types';
 
 export interface OracleReadingProps {
   hasSubscription?: boolean;
+  canAccessKingdomCombinations?: boolean;
   isAdmin?: boolean;
   onOpenSubscriptionModal?: () => void;
-  onOpenTataStudio?: () => void;
   initialMode?: 'ritual' | 'study' | 'interactive' | 'tata-consultation';
 }
 
-export const OracleReading: React.FC<OracleReadingProps> = ({ 
+export const OracleReading: React.FC<OracleReadingProps> = ({
   hasSubscription = false,
+  canAccessKingdomCombinations = false,
   isAdmin = false,
   onOpenSubscriptionModal,
-  onOpenTataStudio,
   initialMode
 }) => {
   const [completedCaidas, setCompletedCaidas] = useState<CastResult[]>([]);
   const [currentStep, setCurrentStep] = useState<number>(1); // 1 to 7 = step to throw, 8 = complete summary
   const [mode, setMode] = useState<'ritual' | 'study'>(initialMode === 'study' ? 'study' : 'ritual');
 
+  // Área pública do Oráculo: estudo/prévia. Nada aqui redireciona para a Área do Tata.
   useEffect(() => {
     if (initialMode === 'study') {
       setMode('study');
-    } else if ((initialMode === 'interactive' || initialMode === 'tata-consultation') && onOpenTataStudio) {
-      onOpenTataStudio();
     } else {
       setMode('ritual');
     }
-  }, [initialMode, onOpenTataStudio]);
+  }, [initialMode]);
   const [studyInitialCaida, setStudyInitialCaida] = useState<number>(1);
   const [isThrowing, setIsThrowing] = useState<boolean>(false);
   const [showPaywall, setShowPaywall] = useState<boolean>(false);
@@ -77,12 +75,12 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
 
       const clientLines: string[] = [
         `*LEITURA ORACULAR COMPLETA DAS 7 CAÍDAS — QUIMBANDA YPYKUÉRA (FAMÍLIA KA'AUNA)* `,
-        `*Gabinete Sacerdotal • Tata Quimbanda Andyrá*`,
+        `*Família Ka'auna — Tata Quimbanda Andyrá*`,
         `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
         `*Data da Consulta:* ${new Date().toLocaleDateString('pt-BR')}`,
         `*Resultado das 7 Caídas:* ${posCount} Caída(s) com Caminho Aberto [+] • ${negCount} Caída(s) em Alerta / Bloqueio [−]`,
         `*Guardiões Ancestrais de Raiz (7ª Caída):* *${exuRaiz}* & *${pombagiraRaiz}*`,
-        ...(synth ? [`*Sentença Geral:* ${synth.overallVerdictTitle} — ${synth.overallVerdictSummary.replace(/macumba de corte/gi, 'intervenção espiritual de corte')}`] : []),
+        ...(synth ? [`*Sentença Geral:* ${synth.overallVerdictTitle} — ${synth.overallVerdictSummary}`] : []),
         `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
       ];
 
@@ -90,7 +88,7 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
         clientLines.push(
           ``,
           `*Como as áreas da sua vida estão se influenciando hoje:*`,
-          `• *Sua Cabeça × Demandas Externas (1ª e 5ª Caídas):* ${synth.headVsDemandDiagnosis.analysis.replace(/com a macumba da 5ª Caída/gi, 'com trabalho espiritual de corte na 5ª Caída')}`,
+          `• *Sua Cabeça × Demandas Externas (1ª e 5ª Caídas):* ${synth.headVsDemandDiagnosis.analysis}`,
           `• *Vida Amorosa × Vida Financeira (2ª e 3ª Caídas):* ${synth.loveAndGoldDiagnosis.analysis}`,
           `• *Saúde do Corpo × Energia Espiritual (4ª e 5ª Caídas):* ${synth.bodyAndHealthDiagnosis.analysis}`,
           `• *Sua Ancestralidade × Seu Destino (7ª e 6ª Caídas):* ${synth.ancestralCrownEcho.analysis}`
@@ -102,7 +100,9 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
 
       completedCaidas.forEach((cast, idx) => {
         const def = caidasDefinitions[idx] || caidasDefinitions[0];
-        const rKing = oracleKingdoms[cast.openCowries] || oracleKingdoms[7];
+        const isClosed = isAllCowriesClosed(cast);
+        const closedMeaning = isClosed ? getAllClosedCaidaMeaning(def.id, cast.maioral) : '';
+        const rKing = getOriginKingdom(cast);
         const dKing = oracleKingdoms[cast.tridentDirection] || oracleKingdoms[7];
         const mac = getMacumbaFundamentoForCast({ ...cast, fallNumber: def.id });
         const entInfo = getEntitiesForCast(cast);
@@ -147,14 +147,14 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
           `\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
           `*${def.title.toUpperCase()}*`,
           `*O que saiu no seu jogo nesta caída:*`,
-          `• *Reino que Respondeu:* ${rKing.name} (${cast.openCowries} Búzios) caminhando para ${dKing.name} (Princípio: ${dKing.principle} — ${dKing.movement})`,
+          `• *Reino que Respondeu:* ${isClosed ? `Todos os búzios fechados — reino regente do tridente: ${rKing.name}` : `${rKing.name} (${cast.openCowries} Búzios)`} caminhando para ${dKing.name} (Princípio: ${dKing.principle} — ${dKing.movement})`,
           `• *Resposta do Oráculo:* ${isPos ? '✅ CAMINHO ABERTO / POSITIVO [+]' : '⚠️ EM ALERTA / BLOQUEIO [−]'}`,
-          `• *Onde está a raiz da questão:* ${isSpirit ? 'No Campo Espiritual (energia, intuição, feitiço ou espiritualidade)' : 'No Campo Material (atitudes práticas, convivência, rotina ou decisões)'}`,
+          `• *Onde está a raiz da questão:* ${isSpirit ? 'No campo espiritual (Ku-Mpemba): feitiço, olho-gordo, espírito encostado, intuição ou ancestralidade — o jogo inteiro confirma qual deles' : 'No campo material (Ku-Nseke): conduta, dinheiro, corpo físico, acordo com gente ou erro prático'}`,
           `• *Entidade na Frente desta Caída:* *${chosenEnt?.name || 'Legião do Reino'}*`,
           ``,
           `*O que o Oráculo Vê, Explica e Adverte nesta Área:*`,
-          ...(nucleoVal ? [`• *Essência / Personalidade:* ${nucleoVal}`] : []),
-          `• *Situação Real (${isPos ? 'Positivo [+]' : 'Em Alerta [−]'}):* ${isPos ? posVal : negVal}`,
+          ...(nucleoVal ? [`• *Núcleo da caída:* ${nucleoVal}`] : []),
+          `• *Situação Real (${isClosed ? 'Todos os búzios fechados' : isPos ? 'Positivo [+]' : 'Em Alerta [−]'}):* ${isClosed ? closedMeaning : isPos ? posVal : negVal}`,
           `• *Causa (${isSpirit ? 'Espiritual' : 'Material'}):* ${isSpirit ? caraVal : coroaVal}`,
           ...(inimigoVal ? [`• *Perfil do Inimigo / Oposição:* ${inimigoVal}`] : []),
           ...(pactoRaizVal ? [`• *Pacto de Raiz da Linhagem:* ${pactoRaizVal}`] : []),
@@ -171,7 +171,7 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
             ...(exuRaizObj
               ? [
                   `*Seu Exu de Raiz: ${exuRaizObj.name}* (${exuRaizObj.meaning}) — ${exuRaizObj.description}`,
-                  ...(exuRaizObj.personalityArchetype ? [`• *Na sua personalidade:* ${exuRaizObj.personalityArchetype}`] : []),
+                  ...(exuRaizObj.personalityArchetype ? [`• *No seu jeito de cabeça:* ${exuRaizObj.personalityArchetype}`] : []),
                   ...(exuRaizObj.ancestralRootRole ? [`• *Na sua linhagem:* ${exuRaizObj.ancestralRootRole}`] : []),
                   ...(exuRaizObj.oracleVoice ? [`• *Recado de ${exuRaizObj.name}:* _"${exuRaizObj.oracleVoice}"_`] : []),
                 ]
@@ -179,7 +179,7 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
             ...(pombagiraRaizObj
               ? [
                   `*Sua Pombagira de Raiz: ${pombagiraRaizObj.name}* (${pombagiraRaizObj.meaning}) — ${pombagiraRaizObj.description}`,
-                  ...(pombagiraRaizObj.personalityArchetype ? [`• *Nos seus sentimentos e intuição:* ${pombagiraRaizObj.personalityArchetype}`] : []),
+                  ...(pombagiraRaizObj.personalityArchetype ? [`• *No seu jeito de cabeça:* ${pombagiraRaizObj.personalityArchetype}`] : []),
                   ...(pombagiraRaizObj.ancestralRootRole ? [`• *Na sua história:* ${pombagiraRaizObj.ancestralRootRole}`] : []),
                   ...(pombagiraRaizObj.oracleVoice ? [`• *Recado de ${pombagiraRaizObj.name}:* _"${pombagiraRaizObj.oracleVoice}"_`] : []),
                 ]
@@ -239,7 +239,8 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
     ];
     completedCaidas.forEach((cast, idx) => {
       const def = caidasDefinitions[idx] || caidasDefinitions[0];
-      const rKing = oracleKingdoms[cast.openCowries] || oracleKingdoms[7];
+      const isClosed = isAllCowriesClosed(cast);
+      const rKing = getOriginKingdom(cast);
       const dKing = oracleKingdoms[cast.tridentDirection] || oracleKingdoms[7];
       const mac = getMacumbaFundamentoForCast({ ...cast, fallNumber: def.id });
       const entInfo = getEntitiesForCast(cast);
@@ -252,7 +253,10 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
       lines.push(
         `==================================================`,
         `*${def.id}ª CAÍDA — ${(def.theme || def.title).toUpperCase()}*`,
-        `• *Reino de Origem:* ${rKing.name} (${cast.openCowries} búzios) ➔ *Tridente:* ${dKing.name} (Princípio: ${dKing.principle} — ${dKing.movement})`,
+        `• *Reino de Origem:* ${isClosed ? `Todos os búzios fechados — reino regente do tridente: ${rKing.name}` : `${rKing.name} (${cast.openCowries} búzios)`} ➔ *Tridente:* ${dKing.name} (Princípio: ${dKing.principle} — ${dKing.movement})`,
+        ...(isClosed
+          ? [`• *Todos os búzios fechados:* ${getAllClosedCaidaMeaning(def.id, cast.maioral)}`]
+          : []),
         `• *Búzio Negro (Maioral):* ${cast.maioral === 'positive' ? 'POSITIVO [+] (Firmeza)' : 'NEGATIVO [−] (Corte / Ebó)'}`,
         `• *Polaridade:* ${cast.polarity === 'exu' ? 'Direita/Acima — Exu' : 'Esquerda/Abaixo — Pombagira'} | *Moeda:* ${isCoinSpiritual(cast.coin) ? 'Cara (Espiritual)' : 'Coroa (Material)'}`,
         `• *Guardião Regente:* ${chosenEnt ? `${chosenEnt.name} (${chosenEnt.primaryKingdom})` : 'Legião do Reino'}`,
@@ -285,12 +289,9 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
 
   const activeCast = completedCaidas.length > 0 ? completedCaidas[completedCaidas.length - 1] : null;
 
-  // Enforce strict Free Mode locks whenever subscription is inactive
+  // Modo gratuito: estudo público liberado; a prévia do jogo para nas 6 primeiras caídas
   useEffect(() => {
     if (!hasSubscription) {
-      if (mode === 'study') {
-        setMode('ritual');
-      }
       if (completedCaidas.length > 6) {
         setCompletedCaidas(prev => prev.slice(0, 6));
       }
@@ -316,7 +317,7 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
         caidasSummary: allCasts.map((c, i) => ({
           step: i + 1,
           title: caidasDefinitions[i]?.title || `Caída ${i + 1}`,
-          rulingKingdom: oracleKingdoms[c.openCowries]?.name || "Reino",
+          rulingKingdom: getOriginKingdom(c).name,
           directionKingdom: oracleKingdoms[c.tridentDirection]?.name || "Direção",
           openCowries: c.openCowries,
           maioral: c.maioral
@@ -388,8 +389,9 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
 
   const renderCaidaCard = (cast: CastResult, idx: number) => {
     const definition = caidasDefinitions[idx] || caidasDefinitions[0];
-    const rulingKingdom = oracleKingdoms[cast.openCowries];
-    const directionKingdom = oracleKingdoms[cast.tridentDirection];
+    const isClosed = isAllCowriesClosed(cast);
+    const rulingKingdom = getOriginKingdom(cast);
+    const directionKingdom = oracleKingdoms[cast.tridentDirection] || oracleKingdoms[1];
     const entityResult = getEntitiesForCast(cast);
     const crossingTreaty = getKingdomCombinationByKeys(entityResult.primaryKingdomKey, entityResult.crossedKingdomKey);
     const isStep7 = definition.id === 7;
@@ -405,83 +407,83 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
     let spiritualCounsel = '';
 
     if (definition.id === 1) {
-      // 1ª Caída: Personalidade & Estrutura Psíquica
+      // 1ª Caída: Personalidade e estado atual
       const personalityBase = crossingTreaty?.personalityImpact || rulingKingdom.essence;
       if (isPositive) {
-        thematicGuidance = `${personalityBase} Sob a concordância de Maioral (+), o consulente manifesta o polo luminoso do ${rulingKingdom.name}: mente lúcida, pulso de comando e capacidade estratégica para governar o próprio destino na instância ${isSpiritual ? 'Espiritual/Intuitiva (Moeda Cara)' : 'Material/Executiva (Moeda Coroa)'}.`;
-        actionRecommendation = `Assuma a dianteira das decisões sem hesitar. O Tridente apontado para o ${directionKingdom.name} confirma que sua postura firme abrirá portas imediatas. ${crossingTreaty ? crossingTreaty.positive : ''}`;
-        spiritualCounsel = `Sustente o eixo mental com vela firme aos guardiões e sigilo sobre seus passos. ${exuRegente?.oracleVoice ? `Voz de ${exuRegente.name}: "${exuRegente.oracleVoice}"` : rulingKingdom.spiritual}`;
+        thematicGuidance = `${personalityBase} Com Maioral (+), a pessoa está lúcida e firme no ${rulingKingdom.name}: clareza para decidir e liderar no campo ${isSpiritual ? 'espiritual/intuitivo (Moeda Cara)' : 'material/prático (Moeda Coroa)'}.`;
+        actionRecommendation = `Assuma a dianteira das decisões. O tridente para o ${directionKingdom.name} confirma que postura firme abre caminho agora. ${crossingTreaty ? crossingTreaty.positive : ''}`;
+        spiritualCounsel = `Mantenha a cabeça firme com vela aos guardiões e sigilo sobre seus passos. ${exuRegente?.oracleVoice ? `Voz de ${exuRegente.name}: "${exuRegente.oracleVoice}"` : rulingKingdom.spiritual}`;
       } else {
-        thematicGuidance = `${personalityBase} Com o Búzio Negro fechado (Maioral −), há alerta sobre a sombra psíquica do ${rulingKingdom.name}: sobrecarga mental, reatividade ou dispersão de força vital na esfera ${isSpiritual ? 'Psíquica/Espiritual (Moeda Cara)' : 'Cotidiana/Material (Moeda Coroa)'}.`;
-        actionRecommendation = `Contenha impulsos, suspenda confrontos precipitados e blinde seus pensamentos contra interferências externas. ${crossingTreaty ? crossingTreaty.tension : 'Recolha-se estrategicamente antes de dar o próximo passo.'}`;
-        spiritualCounsel = `Realize banho de descarrego das ervas do ${rulingKingdom.name} e firme a guarda antes de agir. ${pombagiraRegente?.oracleVoice ? `Voz de ${pombagiraRegente.name}: "${pombagiraRegente.oracleVoice}"` : rulingKingdom.spiritual}`;
+        thematicGuidance = `${personalityBase} Com Maioral (−), há alerta no ${rulingKingdom.name}: sobrecarga mental, reação impulsiva ou dispersão no campo ${isSpiritual ? 'espiritual (Moeda Cara)' : 'material (Moeda Coroa)'}.`;
+        actionRecommendation = `Segure o impulso, não entre em confronto precipitado e proteja seus pensamentos de interferência externa. ${crossingTreaty ? crossingTreaty.tension : 'Recolha-se e organize o próximo passo antes de agir.'}`;
+        spiritualCounsel = `Faça banho de limpeza com as ervas do ${rulingKingdom.name} e firme a guarda antes de agir. ${pombagiraRegente?.oracleVoice ? `Voz de ${pombagiraRegente.name}: "${pombagiraRegente.oracleVoice}"` : rulingKingdom.spiritual}`;
       }
     } else if (definition.id === 2) {
-      // 2ª Caída: Vida Amorosa & Sentimental
+      // 2ª Caída: Vida amorosa e sentimental
       if (isPositive) {
         thematicGuidance = `${rulingKingdom.lovePositive} ${crossingTreaty ? `No cruzamento (${crossingTreaty.title}): ${crossingTreaty.love}` : ''}`;
-        actionRecommendation = `Favorece alianças leais, magnetismo pessoal e resolução franca de pendências afetivas. O vetor do ${directionKingdom.name} consolida a química e a reciprocidade.`;
-        spiritualCounsel = `Firmatura de harmonização e atração na força de ${pombagiraRegente?.name || 'Pombagira'}, honrando o respeito próprio acima de qualquer submissão.`;
+        actionRecommendation = `Converse direto e acerte o que está pendente. Não prometa o que você não vai cumprir. O ${directionKingdom.name} sustenta desejo e retorno dos dois lados.`;
+        spiritualCounsel = `Firmeza para o vínculo na força de ${pombagiraRegente?.name || 'Pombagira'}. Quem manda na sua vida é você: não aceite ficar por baixo de ninguém.`;
       } else {
         thematicGuidance = `${rulingKingdom.loveNegative} ${crossingTreaty ? `No cruzamento (${crossingTreaty.title}): ${crossingTreaty.love}` : ''}`;
-        actionRecommendation = `Corte jogos emocionais, ciúmes corrosivos, dependências ou laços já esgotados. Observe os fatos concretos e não promessas vazias.`;
-        spiritualCounsel = `Limpeza afetiva, corte de miasmas passionais e fortalecimento do amor-próprio com ${pombagiraRegente?.name || 'a Guardiã do Cruzamento'}.`;
+        actionRecommendation = `Corte jogo emocional, ciúme, dependência ou laço já esgotado. Observe fatos concretos, não promessas vazias.`;
+        spiritualCounsel = `Limpeza e corte do peso que esse laço deixou, com ${pombagiraRegente?.name || 'a guardiã do cruzamento'}. Não volte para o que já mostrou o que é.`;
       }
     } else if (definition.id === 3) {
-      // 3ª Caída: Vida Material, Trabalho & Finanças
+      // 3ª Caída: Vida material, trabalho e finanças
       if (isPositive) {
-        thematicGuidance = `${rulingKingdom.workPositive} ${crossingTreaty ? `Na equação material (${crossingTreaty.formula}): ${crossingTreaty.financial}` : ''}`;
-        actionRecommendation = `Momento propício para fechar negócios, cobrar valores devidos, expandir comércio e posicionar-se com autoridade profissional rumo ao ${directionKingdom.name}.`;
-        spiritualCounsel = `Firmatura de movimento e fartura na tronqueira com ${exuRegente?.name || 'Exu de Ouro'} (${exuRegente?.offerings || 'Padê ritual e moedas correntes'}).`;
+        thematicGuidance = `${rulingKingdom.workPositive} ${crossingTreaty ? `No cruzamento (${crossingTreaty.formula}): ${crossingTreaty.financial}` : ''}`;
+        actionRecommendation = `Bom momento para fechar negócio, cobrar valor devido, expandir o comércio e se posicionar com autoridade profissional rumo ao ${directionKingdom.name}.`;
+        spiritualCounsel = `Firmeza de movimento e fartura na tronqueira com ${exuRegente?.name || 'Exu de Ouro'} (${exuRegente?.offerings || 'Padê ritual e moedas correntes'}).`;
       } else {
         thematicGuidance = `${rulingKingdom.workNegative} ${crossingTreaty ? `Alerta material no cruzamento: ${crossingTreaty.financial}` : ''}`;
-        actionRecommendation = `Feche vazamentos financeiros, suspenda sociedades duvidosas e proteja seu capital contra inveja ou golpes no ambiente de trabalho.`;
-        spiritualCounsel = `Descarrego de trancamento financeiro e abertura de caminhos materiais na regência do ${rulingKingdom.name} com ${exuRegente?.name || 'Exu Guardião'}.`;
+        actionRecommendation = `Feche vazamentos de dinheiro, suspenda sociedade duvidosa e proteja seu capital contra inveja ou golpe no trabalho.`;
+        spiritualCounsel = `Limpeza de trava financeira e abertura de caminhos materiais sob o ${rulingKingdom.name} com ${exuRegente?.name || 'Exu Guardião'}.`;
       }
     } else if (definition.id === 4) {
-      // 4ª Caída: Saúde & Espiritualidade
+      // 4ª Caída: Saúde e espiritualidade
       if (isPositive) {
-        thematicGuidance = `Escudo vital íntegro e boa resposta de recuperação sob o axé do ${rulingKingdom.name}. A corrente do ${directionKingdom.name} sustenta a resistência física e anímica.`;
-        actionRecommendation = `Preserve o vigor com disciplina corporal, sono reparador, contato com a natureza e afastamento de ambientes vampirizadores.`;
-        spiritualCounsel = `Banho de folhas de conservação e firmeza de proteção com ${exuRegente?.herbs?.join(', ') || 'ervas sagradas do reino'}.`;
+        thematicGuidance = `Corpo protegido e boa recuperação sob o ${rulingKingdom.name}. O ${directionKingdom.name} sustenta resistência física e ânimo.`;
+        actionRecommendation = `Durma, coma e cuide do corpo. Saia de ambiente que drena você e não force além da conta.`;
+        spiritualCounsel = `Banho de folhas para segurar o corpo e firmeza de proteção com ${exuRegente?.herbs?.join(', ') || 'as ervas do reino'}.`;
       } else {
-        thematicGuidance = `Alerta para drenagem bioenergética, somatização no ponto de tensão do ${rulingKingdom.name} ou infiltração de miasmas no campo áurico (${isSpiritual ? 'origem espiritual/obsessiva' : 'origem física/estresse material'}).`;
-        actionRecommendation = `Priorize o cuidado médico e físico imediato aliado ao recolhimento estratégico. Corte o contato com focos de exaustão e conflito.`;
-        spiritualCounsel = `Sacudimento e banho de descarrego profundo com ${exuRegente?.herbs?.join(', ') || 'Guiné, Arruda e Aroeira'}, firmando ponto de guarda na Kalunga/Matas.`;
+        thematicGuidance = `Alerta no ${rulingKingdom.name}: cansaço, tensão no corpo ou peso espiritual (${isSpiritual ? 'campo espiritual' : 'campo material: estresse físico'}).`;
+        actionRecommendation = `Priorize cuidado médico e descanso. Corte contato com foco de exaustão e conflito.`;
+        spiritualCounsel = `Limpeza com ramos, banho forte com ${exuRegente?.herbs?.join(', ') || 'Guiné, Arruda e Aroeira'} e ponto de guarda na Kalunga/Matas.`;
       }
     } else if (definition.id === 5) {
-      // 5ª Caída: Vitória & Demanda
+      // 5ª Caída: Vitória e demanda
       if (isPositive) {
-        thematicGuidance = `Soberania de guarda: os sentinelas do ${rulingKingdom.name} cruzados com o ${directionKingdom.name} neutralizam emboscadas e garantem superioridade estratégica sobre adversários.`;
-        actionRecommendation = `Mantenha o silêncio de guerra: quem mostra o jogo antes da hora entrega a vitória. Avance com frieza e precisão.`;
-        spiritualCounsel = `Reforço de ponto firmado a ${exuRegente?.name || 'Exu'} e ${pombagiraRegente?.name || 'Pombagira'} em agradecimento pela blindagem ativa.`;
+        thematicGuidance = `Guarda firme no ${rulingKingdom.name} cruzado com o ${directionKingdom.name}: adversários não avançam e sua posição fica mais forte.`;
+        actionRecommendation = `Mantenha silêncio sobre seus planos: quem mostra o jogo cedo entrega a vantagem. Avance com calma e precisão.`;
+        spiritualCounsel = `Reforce o ponto firmado de ${exuRegente?.name || 'Exu'} e ${pombagiraRegente?.name || 'Pombagira'} em agradecimento pela proteção ativa.`;
       } else {
-        thematicGuidance = `Demanda ativa, olho-gordo focado ou quizila espiritual detectada no eixo ${rulingKingdom.name} × ${directionKingdom.name} (${isSpiritual ? 'feitiço, projeção astral ou cobrança espiritual' : 'traição, boicote humano ou intriga material'}).`;
-        actionRecommendation = `Tranque sua intimidade a sete chaves, vigie quem frequenta sua casa ou negócios e corte imediatamente laços com traidores.`;
-        spiritualCounsel = `Quebra de demanda imediata, reversão de feitiço e assentamento de defesa com ${exuRegente?.name || 'Exu Guardião'} (${exuRegente?.offerings || 'Padê de dendê e pimenta'}).`;
+        thematicGuidance = `Alerta de demanda/oposição no ${rulingKingdom.name} × ${directionKingdom.name} (${isSpiritual ? 'campo espiritual: possível feitiço ou cobrança' : 'campo material: traição, boicote ou disputa'}).`;
+        actionRecommendation = `Feche sua intimidade, observe quem frequenta sua casa ou negócio e corte laço com quem comprovadamente prejudica você.`;
+        spiritualCounsel = `Corte de demanda, quebra de feitiço e defesa firmada com ${exuRegente?.name || 'Exu Guardião'} (${exuRegente?.offerings || 'Padê de dendê e pimenta'}).`;
       }
     } else if (definition.id === 6) {
-      // 6ª Caída: Destino & Caminhos
+      // 6ª Caída: Destino e caminhos
       if (isPositive) {
-        thematicGuidance = `Estrada real destrancada: o fluxo sai do ${rulingKingdom.name} e encontra realização plena no ${directionKingdom.name}. Ciclo de ascensão e colheita madura.`;
-        actionRecommendation = `Atravesse a porteira que se abre sem olhar para trás. O momento exige coragem de expansão e compromisso com o novo ciclo.`;
-        spiritualCounsel = `Oferenda de confirmação de caminhos na força de ${exuRegente?.name || 'Exu'} para selar a travessia vitoriosa.`;
+        thematicGuidance = `Caminho aberto: sai do ${rulingKingdom.name} e se realiza no ${directionKingdom.name}. Tempo de avançar e colher o que foi plantado.`;
+        actionRecommendation = `Entre pela porta que se abriu. Assuma o compromisso e não volte para a rota que já fechou.`;
+        spiritualCounsel = `Oferenda de confirmação de caminhos na força de ${exuRegente?.name || 'Exu'} para firmar a travessia.`;
       } else {
-        thematicGuidance = `Encruzilhada de provação no eixo ${rulingKingdom.name} × ${directionKingdom.name}: insistir em velhos hábitos ou atalhos ilusórios causará atraso e repetição de ciclo.`;
-        actionRecommendation = `Mude a rota e a estratégia antes de avançar. Descarte o que já morreu para que o caminho novo possa responder.`;
-        spiritualCounsel = `Firmatura de clareza e destrancamento de encruzilhada com ${exuRegente?.name || 'Exu'} e ${pombagiraRegente?.name || 'Pombagira'}.`;
+        thematicGuidance = `Alerta no ${rulingKingdom.name} × ${directionKingdom.name}: insistir em hábito velho ou atalho falso repete o atraso.`;
+        actionRecommendation = `Mude a rota e a estratégia antes de avançar. Deixe o que já acabou para o caminho novo responder.`;
+        spiritualCounsel = `Firmeza de clareza e destrancamento de encruzilhada com ${exuRegente?.name || 'Exu'} e ${pombagiraRegente?.name || 'Pombagira'}.`;
       }
     } else {
-      // 7ª Caída: Ancestralidade, Mortos (Bakulu) & Raiz de Coroa
+      // 7ª Caída: Ancestralidade (Bakulu) e raiz de coroa
       const ancestralBase = crossingTreaty?.ancestralImpact || rulingKingdom.spiritual;
       if (isPositive) {
-        thematicGuidance = `${ancestralBase} Com Maioral Aberto (+), a linhagem ancestral e os Guardiões de Raiz (${exuRegente?.name || 'Exu'} e ${pombagiraRegente?.name || 'Pombagira'}) estão em plena aliança com a coroa do consulente na instância ${isSpiritual ? 'Sacerdotal e Mediúnica (Moeda Cara)' : 'Patrimonial e Familiar (Moeda Coroa)'}.`;
-        actionRecommendation = `Assuma sua herança espiritual sem medo: sua intuição, sua força de comando e sua resistência vêm de quem caminhou antes de você. ${exuRegente?.ancestralRootRole ? `Papel de ${exuRegente.name} na sua coroa: ${exuRegente.ancestralRootRole}` : ''}`;
-        spiritualCounsel = `Firmeza de honra à Raiz Ancestral no ${rulingKingdom.name} (${exuRegente?.offerings || 'Vela, padê, bebida e fumo'}). ${pombagiraRegente?.oracleVoice ? `Sentença de ${pombagiraRegente.name}: "${pombagiraRegente.oracleVoice}"` : ''}`;
+        thematicGuidance = `${ancestralBase} Com Maioral (+), os guardiões de raiz (${exuRegente?.name || 'Exu'} e ${pombagiraRegente?.name || 'Pombagira'}) estão em aliança com sua coroa no campo ${isSpiritual ? 'espiritual (Moeda Cara)' : 'material e familiar (Moeda Coroa)'}.`;
+        actionRecommendation = `Assuma sua herança sem medo: intuição, força de comando e resistência vêm de quem caminhou antes de você. ${exuRegente?.ancestralRootRole ? `Papel de ${exuRegente.name} na sua coroa: ${exuRegente.ancestralRootRole}` : ''}`;
+        spiritualCounsel = `Firmeza em honra à raiz ancestral no ${rulingKingdom.name} (${exuRegente?.offerings || 'Vela, padê, bebida e fumo'}). ${pombagiraRegente?.oracleVoice ? `Voz de ${pombagiraRegente.name}: "${pombagiraRegente.oracleVoice}"` : ''}`;
       } else {
-        thematicGuidance = `${ancestralBase} Com Maioral Fechado (−), a 7ª Caída aponta cobrança de fundamento, afastamento da própria raiz ou repetição da dívida de sangue ou cobrança dos antepassados não resolvidos (${isSpiritual ? 'chamado aos ancestrais ignorado ou quizila de raiz (Moeda Cara)' : 'padrão hereditário de perdas, conflitos ou escassez (Moeda Coroa)'}).`;
-        actionRecommendation = `Interrompa imediatamente a repetição das dores dos seus antepassados. Reconcilie-se com sua história e dê lugar de honra à sua proteção espiritual. ${pombagiraRegente?.ancestralRootRole ? `Atuação de ${pombagiraRegente.name} na sua linhagem: ${pombagiraRegente.ancestralRootRole}` : ''}`;
-        spiritualCounsel = `Pacto de reconciliação e assentamento de força com ${exuRegente?.name || 'Exu de Raiz'} (${exuRegente?.offerings || 'Padê ritual'}) e ${pombagiraRegente?.name || 'Pombagira de Raiz'} (${pombagiraRegente?.offerings || 'Oferenda ritual'}) para pacificar a árvore ancestral.`;
+        thematicGuidance = `${ancestralBase} Com Maioral (−), a 7ª caída pede atenção à raiz: pendência com antepassados, afastamento da própria história ou padrão familiar repetido (${isSpiritual ? 'campo espiritual (Moeda Cara)' : 'campo material (Moeda Coroa)'}).`;
+        actionRecommendation = `Pare de repetir a dor de quem veio antes. Encare sua história de frente e dê lugar de honra à sua proteção. ${pombagiraRegente?.ancestralRootRole ? `Atuação de ${pombagiraRegente.name} na sua linhagem: ${pombagiraRegente.ancestralRootRole}` : ''}`;
+        spiritualCounsel = `Firmeza para a raiz com ${exuRegente?.name || 'Exu de Raiz'} (${exuRegente?.offerings || 'padê ritual'}) e ${pombagiraRegente?.name || 'Pombagira de Raiz'} (${pombagiraRegente?.offerings || 'oferenda ritual'}). Pare de repetir a dor da família e dê lugar de honra a quem guarda você.`;
       }
     }
 
@@ -516,7 +518,11 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
           <div className="flex flex-wrap gap-2">
             <div className="px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 flex items-center gap-2">
               <Dices className="w-4 h-4 text-amber-500" />
-              <span className="text-amber-500 font-bold font-mono">{cast.openCowries} Abertos ({getKingdomShortName(rulingKingdom.name)})</span>
+              <span className="text-amber-500 font-bold font-mono">
+                {isClosed
+                  ? `Todos fechados (reino do tridente: ${getKingdomShortName(rulingKingdom.name)})`
+                  : `${cast.openCowries} Abertos (${getKingdomShortName(rulingKingdom.name)})`}
+              </span>
             </div>
             <div className={`px-3 py-1 rounded-full border flex items-center gap-2 ${isPositive ? 'bg-emerald-950/30 border-emerald-900/50' : 'bg-red-950/30 border-red-900/50'}`}>
               {isPositive ? <CheckCircle2 className="w-4 h-4 text-emerald-500" /> : <FlamingSevenStar size={16} showBorder={false} />}
@@ -574,7 +580,7 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
                 <div className="flex items-center gap-2">
                   <Compass className="w-4 h-4 text-amber-400 shrink-0" />
                   <span className="text-xs font-mono uppercase tracking-wider text-amber-300 font-bold">
-                    Alquimia do Cruzamento: {crossingTreaty.title}
+                    Cruzamento: {crossingTreaty.title}
                   </span>
                 </div>
                 <span className="text-[10px] font-mono px-2.5 py-0.5 rounded bg-amber-950/80 text-amber-200 border border-amber-700/50 font-semibold">
@@ -589,7 +595,7 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
                 <div className={`p-3 rounded-xl border ${isPositive ? 'bg-emerald-950/30 border-emerald-700/50 text-emerald-200' : 'bg-red-950/30 border-red-800/50 text-red-200'}`}>
                   <strong className="font-mono uppercase text-[10px] block mb-1 tracking-wider">
-                    {isPositive ? 'Polo Luminoso Ativo no Cruzamento:' : '⚠ Tensão & Sombra Ativa no Cruzamento:'}
+                    {isPositive ? 'Lado aberto do cruzamento:' : '⚠ Lado fechado do cruzamento:'}
                   </strong>
                   <span className="leading-relaxed">{isPositive ? crossingTreaty.positive : crossingTreaty.tension}</span>
                 </div>
@@ -597,7 +603,7 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
                 {definition.id === 1 && crossingTreaty.personalityImpact ? (
                   <div className="p-3 rounded-xl border bg-amber-950/20 border-amber-800/40 text-amber-100">
                     <strong className="font-mono uppercase text-[10px] text-amber-400 block mb-1 tracking-wider">
-                      Impacto na Personalidade & Psique:
+                      Na cabeça da pessoa:
                     </strong>
                     <span className="leading-relaxed">{crossingTreaty.personalityImpact}</span>
                   </div>
@@ -611,7 +617,7 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
                 ) : (
                   <div className="p-3 rounded-xl border bg-zinc-900/60 border-zinc-800 text-stone-300">
                     <strong className="font-mono uppercase text-[10px] text-amber-400 block mb-1 tracking-wider">
-                      Reflexo Específico ({definition.theme}):
+                      Nesta caída ({definition.theme}):
                     </strong>
                     <span className="leading-relaxed">
                       {definition.id === 2
@@ -629,17 +635,22 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
           {/* SÍNTESE DO TEMA DA CAÍDA E ORIENTAÇÕES PRÁTICAS (DISPONÍVEL NA PRÉVIA DE 6 CAÍDAS) */}
           <div className="bg-black/90 p-4 rounded-xl border border-zinc-800/90 space-y-2">
             <span className="text-xs uppercase font-mono text-amber-400 font-bold block">
-              {hasSubscription ? `Diagnóstico Oracular do Tema (${definition.theme}):` : `Prévia de Exemplo da Caída (${definition.theme}):`}
+              {hasSubscription ? `Leitura desta caída (${definition.theme}):` : `Prévia desta caída (${definition.theme}):`}
             </span>
             <p className="text-xs md:text-sm text-stone-200 font-serif leading-relaxed italic border-l-2 border-amber-500/60 pl-3">
               "{hasSubscription ? thematicGuidance : (isPositive ? `${rulingKingdom.keyPhrase} (${rulingKingdom.essence})` : `${rulingKingdom.keyPhrase} (Búzio Negro do Maioral fechado exigindo cautela e firmeza na esfera ${isSpiritual ? 'espiritual' : 'material'}).`)}"
             </p>
+            {isClosed && (
+              <p className="text-xs md:text-sm text-amber-100/90 leading-relaxed rounded-xl border border-amber-700/40 bg-amber-950/30 p-3">
+                <strong className="text-amber-200">Todos os búzios fechados:</strong> nenhuma origem abre; a leitura nasce no reino do tridente ({directionKingdom.name}). {getAllClosedCaidaMeaning(definition.id, cast.maioral)}
+              </p>
+            )}
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
             <div className="bg-black/80 p-3.5 rounded-xl border border-zinc-900 space-y-1">
               <strong className="text-xs uppercase font-mono text-emerald-400 block font-bold">
-                Ação Prática no Material:
+                O que fazer:
               </strong>
               <p className="text-xs md:text-sm text-stone-300 leading-relaxed">
                 {hasSubscription ? actionRecommendation : (isPositive ? `Avance com estratégia sob a direção do ${directionKingdom.name}.` : `Contenha impulsos e observe os movimentos antes de decidir no eixo do ${directionKingdom.name}.`)}
@@ -648,7 +659,7 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
 
             <div className="bg-black/80 p-3.5 rounded-xl border border-zinc-900 space-y-1">
               <strong className="text-xs uppercase font-mono text-red-400 block font-bold">
-                Prescrição Espiritual & Firmatura:
+                Firmeza e trabalho:
               </strong>
               <p className="text-xs md:text-sm text-stone-300 leading-relaxed">
                 {hasSubscription ? spiritualCounsel : rulingKingdom.spiritual}
@@ -662,8 +673,12 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
               <h4 className="text-[11px] uppercase tracking-wider text-amber-500 font-mono font-bold">Cruzamento no Tabuleiro</h4>
               <ul className="space-y-1.5 text-xs text-stone-300">
                 <li className="flex justify-between items-center border-b border-zinc-900/60 pb-1">
-                  <span className="text-stone-400">Reino dos Búzios (Origem):</span>
-                  <span className="text-red-400 font-bold">{rulingKingdom.name} ({cast.openCowries})</span>
+                  <span className="text-stone-400">
+                    {isClosed ? 'Reino Regente (Tridente):' : 'Reino dos Búzios (Origem):'}
+                  </span>
+                  <span className="text-red-400 font-bold">
+                    {rulingKingdom.name} ({isClosed ? 'todos os búzios fechados' : cast.openCowries})
+                  </span>
                 </li>
                 <li className="flex justify-between items-center border-b border-zinc-900/60 pb-1">
                   <span className="text-stone-400">Tridente Aponta (Alvo):</span>
@@ -708,7 +723,7 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
                       ? 'bg-emerald-950/80 text-emerald-200 border-emerald-700/60'
                       : 'bg-rose-950/80 text-rose-200 border-rose-700/60'
                   }`}>
-                    {isPositive ? 'Firmeza / Sustentação (+)' : 'Macumba de Corte / Descarrego (−)'}
+                    {isPositive ? 'Firmeza / Sustentação (+)' : 'Trabalho de Limpeza / Descarrego (−)'}
                   </span>
                 </div>
 
@@ -771,10 +786,10 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
               </div>
               <div className="space-y-1">
                 <h4 className="text-sm md:text-base font-serif font-bold text-amber-300">
-                  Tratado Profundo do Cruzamento, Exus & Pombagiras e Oferendas Bloqueados
+                  Cruzamento, entidades e oferendas desta caída estão fechados
                 </h4>
                 <p className="text-xs text-stone-400 leading-relaxed">
-                  Você está visualizando a <strong className="text-stone-200">Prévia Gratuita de 6 Caídas</strong>. Assine para liberar os Guardiões que respondem neste cruzamento ({rulingKingdom.name} × {directionKingdom.name}), suas oferendas, ervas, a 7ª Caída (Ancestralidade/Raiz) e o Oráculo Interativo.
+                  Você está na <strong className="text-stone-200">prévia de 6 caídas</strong>. O jogo completo abre no plano Anual: os guardiões que respondem neste cruzamento ({rulingKingdom.name} × {directionKingdom.name}), oferendas, ervas e a 7ª caída, da raiz ancestral.
                 </p>
               </div>
             </div>
@@ -791,20 +806,28 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
           const crossingExus = entityResult.crossingExus || [];
           const crossingPombagiras = entityResult.crossingPombagiras || [];
 
+          const normalizeSearch = (text: string) =>
+            text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
           const displayedEntities = allEntities.filter(ent => {
             if (entityFilter === 'exu' && ent.type !== 'exu') return false;
             if (entityFilter === 'pombagira' && ent.type !== 'pombagira') return false;
-            if (!entitySearch) return true;
-            const q = entitySearch.toLowerCase();
-            return (
-              ent.name.toLowerCase().includes(q) ||
-              ent.meaning.toLowerCase().includes(q) ||
-              ent.description.toLowerCase().includes(q) ||
-              ent.beverage.toLowerCase().includes(q) ||
-              ent.smoke.toLowerCase().includes(q) ||
-              ent.offerings.toLowerCase().includes(q) ||
-              ent.herbs.some(h => h.toLowerCase().includes(q))
+            if (!entitySearch.trim()) return true;
+            const q = normalizeSearch(entitySearch.trim());
+            const hay = normalizeSearch(
+              [
+                ent.name,
+                ent.meaning,
+                ent.description,
+                ent.primaryKingdom,
+                ...ent.secondaryKingdoms,
+                ent.beverage,
+                ent.smoke,
+                ent.offerings,
+                ...ent.herbs,
+              ].join(' ')
             );
+            const tokens = q.split(/\s+/).filter(t => t.length > 2);
+            return tokens.length > 0 ? tokens.every(t => hay.includes(t)) : hay.includes(q);
           });
 
           const currentChosen = chosenEntitiesByStep[idx];
@@ -820,8 +843,15 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
                     </h4>
                   </div>
                   <p className="text-xs text-stone-400 mt-0.5 font-serif">
-                    Seletor de Exus e Pombagiras que respondem pela {definition.title}. O Tridente aponta para o {directionKingdom.name} convocando este cruzamento.
+                    Seletor de Exus e Pombagiras que respondem pela {definition.title}. Clique em qualquer Guardião para inspecionar e fixá-lo na ficha desta Caída.
                   </p>
+                  {isStep7 && (
+                    <p className="text-[11px] text-stone-300 mt-2">
+                      <strong className="text-amber-200">1º jogo (Exu Ancestral):</strong> {exuRegente?.name || '—'}
+                      {'  ·  '}
+                      <strong className="text-amber-200">2º jogo (Pombagira Ancestral):</strong> {pombagiraRegente?.name || '—'}
+                    </p>
+                  )}
                 </div>
 
                 {/* FILTRO INTERATIVO: TODOS | EXUS | POMBAGIRAS */}
@@ -982,7 +1012,7 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
                                 <div className="space-y-2 bg-zinc-900/70 p-3 rounded-xl border border-amber-900/30 text-[11px]">
                                   {ent.personalityArchetype && (
                                     <div>
-                                      <strong className="text-amber-300 font-mono uppercase block">Arquétipo de Personalidade:</strong>
+                                      <strong className="text-amber-300 font-mono uppercase block">Jeito de cabeça:</strong>
                                       <span className="text-stone-200 leading-relaxed">{ent.personalityArchetype}</span>
                                     </div>
                                   )}
@@ -1094,7 +1124,7 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
                     <div className="bg-red-950/20 p-3.5 rounded-xl border border-red-900/40 space-y-2 text-xs">
                       {entityResult.ancestralEntities.exuAncestral.personalityArchetype && (
                         <div>
-                          <strong className="text-amber-300 font-mono uppercase text-[10px] block">Traço de Personalidade na Coroa:</strong>
+                          <strong className="text-amber-300 font-mono uppercase text-[10px] block">Jeito de cabeça na coroa:</strong>
                           <span className="text-stone-200">{entityResult.ancestralEntities.exuAncestral.personalityArchetype}</span>
                         </div>
                       )}
@@ -1137,7 +1167,7 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
                     <div className="bg-purple-950/20 p-3.5 rounded-xl border border-purple-900/40 space-y-2 text-xs">
                       {entityResult.ancestralEntities.pombagiraAncestral.personalityArchetype && (
                         <div>
-                          <strong className="text-amber-300 font-mono uppercase text-[10px] block">Traço de Personalidade na Coroa:</strong>
+                          <strong className="text-amber-300 font-mono uppercase text-[10px] block">Jeito de cabeça na coroa:</strong>
                           <span className="text-stone-200">{entityResult.ancestralEntities.pombagiraAncestral.personalityArchetype}</span>
                         </div>
                       )}
@@ -1191,21 +1221,21 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
                   <Lock className="w-8 h-8 text-red-500" />
                 </div>
                 <div className="text-center space-y-2">
-                  <h2 className="text-2xl font-serif font-bold text-amber-300">Desbloqueie o Oráculo Sagrado & a 7ª Caída</h2>
+                  <h2 className="text-2xl font-serif font-bold text-amber-300">O jogo completo abre no plano Anual</h2>
                   <p className="text-stone-400 text-sm leading-relaxed">
-                    Libere a <strong className="text-stone-200">7ª Caída (Ancestralidade, Raiz Espiritual e Coroa)</strong>, o <strong className="text-stone-200">Arquétipo de Personalidade</strong>, o Tratado Sacerdotal das Caídas, o Oráculo Interativo e todo o acervo dos 7 Reinos.
+                    No Anual você joga as <strong className="text-stone-200">7 caídas inteiras</strong>, com a 7ª caída da raiz ancestral e da coroa, o jeito de cabeça, o exame de cada caída e o acervo dos 7 Reinos.
                   </p>
                 </div>
                 
                 <div className="bg-black p-5 rounded-2xl border border-zinc-900 space-y-4">
                   <div className="flex items-center justify-between border-b border-zinc-900 pb-3">
-                    <span className="text-stone-300 font-medium font-serif">Acesso Completo ao Oráculo & 7ª Caída</span>
+                    <span className="text-stone-300 font-medium font-serif">Plano Anual: Oráculo completo e 7ª caída</span>
                     <span className="text-amber-400 font-bold text-sm">Chave Oficial</span>
                   </div>
                   <ul className="space-y-2.5 text-xs text-stone-300">
-                    <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" /> 7ª Caída Liberada (Raiz Ancestral, Exu e Pombagira de Coroa)</li>
+                    <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" /> 7ª caída aberta: raiz ancestral, Exu e Pombagira de coroa</li>
                     <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" /> Fundamento Prático de Feitiçaria (Macumba, Padê, Ervas e Firmeza)</li>
-                    <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" /> Tratado Sacerdotal das 7 Caídas, Síntese Cruzada e Oráculo Interativo</li>
+                    <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" /> Exame das 7 caídas e síntese do jogo inteiro</li>
                     <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" /> 7 Reinos, 28 Matrizes de Cruzamento, Entidades, Ervas e Dicionário</li>
                   </ul>
                 </div>
@@ -1269,21 +1299,17 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
 
             <button
               onClick={() => {
-                if (!hasSubscription) {
-                  setShowPaywall(true);
-                  return;
-                }
                 setStudyInitialCaida(1);
                 setMode('study');
               }}
-              className={`text-xs px-3.5 py-1.5 rounded-xl border font-medium flex items-center gap-1.5 transition-all ${
-                mode === 'study' && hasSubscription
+              className={`text-xs px-3.5 py-1.5 rounded-xl border font-medium flex items-center gap-1.5 transition-all cursor-pointer ${
+                mode === 'study'
                   ? 'bg-amber-950 text-amber-200 border-amber-500/70 shadow-md ring-1 ring-amber-500/40 font-bold'
                   : 'bg-zinc-950 text-amber-400 hover:bg-zinc-900 border-amber-900/40'
               }`}
             >
-              {hasSubscription ? <BookOpen className="w-4 h-4 text-amber-400" /> : <Lock className="w-3.5 h-3.5 text-amber-400" />}
-              <span>2. Estudo Completo das 7 Caídas</span>
+              <BookOpen className="w-4 h-4 text-amber-400" />
+              <span>2. Estudo das 7 Caídas (como funciona)</span>
             </button>
 
             <button
@@ -1408,10 +1434,6 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
                 <div
                   key={def.id}
                   onClick={() => {
-                    if (!hasSubscription) {
-                      setShowPaywall(true);
-                      return;
-                    }
                     setStudyInitialCaida(def.id);
                     setMode('study');
                   }}
@@ -1422,7 +1444,7 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
                       ? 'bg-zinc-950 border-emerald-900/80 text-emerald-400 hover:border-emerald-500'
                       : 'bg-black border-zinc-900/80 text-stone-500 opacity-60 hover:opacity-100'
                   }`}
-                  title={hasSubscription ? `Etapa ${def.id}: ${def.title} (Clique para estudar no Compêndio)` : `Etapa ${def.id}: ${def.title} (Exclusivo para Assinantes)`}
+                  title={`Etapa ${def.id}: ${def.title} (Clique para estudar)`}
                 >
                   <span className="text-[10px] font-mono font-bold flex items-center gap-1">
                     {isLockedStep && <Lock className="w-2.5 h-2.5 text-amber-400" />}
@@ -1436,9 +1458,11 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
         )}
       </div>
 
-      {hasSubscription && mode === 'study' ? (
-        <OracleStudyGuide 
+      {mode === 'study' ? (
+        <OracleStudyGuide
           initialCaida={studyInitialCaida}
+          canAccessKingdomCombinations={canAccessKingdomCombinations}
+          onOpenSubscriptionModal={onOpenSubscriptionModal}
           onGoToRitual={() => setMode('ritual')}
         />
       ) : (
@@ -1454,7 +1478,7 @@ export const OracleReading: React.FC<OracleReadingProps> = ({
               allowManualDirectClick={false}
               stepNumber={currentStep <= 7 ? currentStep : 7}
               isThrowing={isThrowing}
-              hasSubscription={true}
+              hasSubscription={hasSubscription}
               onRequireSubscription={() => setShowPaywall(true)}
             />
 

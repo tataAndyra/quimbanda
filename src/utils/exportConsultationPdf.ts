@@ -139,7 +139,7 @@ export function exportConsultationPdf(
   doc.setFontSize(8.5);
   doc.setTextColor(...colors.goldLight);
   doc.text(
-    "QUIMBANDA YPYKUÉRA  •  FAMÍLIA KA'AUNA  •  GABINETE SACERDOTAL TATA ANDYRÁ",
+    "QUIMBANDA YPYKUÉRA  •  FAMÍLIA KA'AUNA  •  TATA ANDYRÁ",
     pageW / 2,
     19.5,
     { align: 'center' }
@@ -369,7 +369,7 @@ export function exportConsultationPdf(
     // B. MAJOR SECTION HEADERS (`*VISÃO GERAL...*`, `*RECOMENDAÇÕES...*`, `*EXAME...*`, `*2. ...*`, `*3. ...*`)
     // -----------------------------------------------------------------------
     if (
-      /^\*?\s*(VISÃO GERAL|EXAME PROFUNDO|RECOMENDAÇÕES GERAIS)/i.test(trimmed) ||
+      /^\*?\s*(VISÃO GERAL|AS 7 CAÍDAS|O QUE FAZER NA PRÁTICA|EXAME PROFUNDO|RECOMENDAÇÕES GERAIS)/i.test(trimmed) ||
       /^\*\s*[23]\.\s/.test(trimmed)
     ) {
       const secTitle = cleanPdfText(trimmed);

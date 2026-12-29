@@ -164,9 +164,9 @@ export const geometricStrokePrinciples: GeometricStrokePrinciple[] = [
     indigenousTerm: "Hu'y / Îaguara-rãîa (Flecha e Presa)",
     bantuTerm: "Mbele (Faca / Lâmina de Corte)",
     description:
-      "Os vértices pontiagudos, zigue-zagues de serpente (Mboîa) e pontas de lança. Na pintura de guerra indígena e na ferraria de Exu, o ângulo agudo perfura o véu astral e direciona a intenção.",
+      "Os vértices pontiagudos, zigue-zagues de serpente (Mboîa) e pontas de lança. Na pintura de guerra indígena e na ferraria de Exu, o ângulo agudo perfura o véu do invisível e direciona a intenção.",
     magicalFunction:
-      "Ataque espiritual, defesa de tronqueira, quebra de miasmas, envio de demanda justa e proteção ativa.",
+      "Ataque espiritual, defesa de tronqueira, quebra de carga de demanda, envio de demanda justa e proteção ativa.",
     svgPath: "M 20 36 L 20 8 M 12 16 L 20 6 L 28 16 M 10 24 L 20 16 L 30 24"
   },
   {
@@ -234,7 +234,7 @@ export const symbologyTreatiseSections: SymbologyTreatiseSection[] = [
     paragraphs: [
       "A feitiçaria brasileira nasceu do cruzamento de duas ciências gráficas milenares que se reconheceram no segredo da noite colonial. De um lado, o conhecimento indígena da terra, das marcas de árvores, das pedras de raio (Itá) e dos sinais de caça e pajelança da floresta; de outro, a altíssima ciência cosmológica dos povos Bantu (Kongo, Kimbundu e Umbundu), trazida pelos sacerdotes Nganga e Kimbanda.",
       "Na tradição Kongo, o universo é compreendido através da Dikenga dia Kongo: a cruz sagrada onde a linha horizontal (Kalunga) divide o mundo físico dos vivos (Ku-Nseke) do mundo ancestral dos espíritos (Ku-Mpemba), enquanto a linha vertical conecta o zênite da força solar à meia-noite profunda. Ao riscar o chão com a Mpemba (o giz de argila branca retirado do leito das águas, morada dos antepassados) ou com o carvão da fogueira, o sacerdote abria fisicamente um portal geométrico.",
-      "Da fusão entre o grafismo indígena de poder e a escrita cosmológica Bantu nasceu a nossa ciência de Pontos Riscados, Firmas e Selos. Um símbolo mágico verdadeiro nunca é um traço vazio: ele é um condensador energético. Suas retas conduzem a eletricidade espiritual, seus cruzamentos travam ou destravam destinos, e seus círculos aprisionam ou irradiam a presença dos espíritos."
+      "Da fusão entre o grafismo indígena de poder e a escrita cosmológica Bantu nasceu a nossa ciência de Pontos Riscados, Firmas e Selos. Um símbolo mágico verdadeiro não é traço vazio: ele firma a força no chão. A reta aponta o caminho, o cruzamento trava ou destrava destino, e o círculo guarda a presença do espírito."
     ],
     keyPrinciples: [
       {
@@ -250,10 +250,10 @@ export const symbologyTreatiseSections: SymbologyTreatiseSection[] = [
           "Diagrama geométrico traçado no chão, na tábua, no alguidar ou no metal para chamar uma força específica, selar um trabalho ou trancar a porteira."
       },
       {
-        term: "Condensador de Ngolo / Anga",
-        origin: "Física Oculta da Magia",
+        term: "Firmeza de Ngolo / Anga",
+        origin: "Fundamento da Casa",
         definition:
-          "Propriedade pela qual um símbolo consagrado continua pulsando e mantendo a ordem espiritual ativa mesmo depois que a vela termina de queimar."
+          "O símbolo firmado continua segurando a ordem do trabalho mesmo depois que a vela termina de queimar."
       }
     ]
   },
@@ -301,13 +301,13 @@ export const symbologyTreatiseSections: SymbologyTreatiseSection[] = [
         term: "Tridente Quadrado (Reto)",
         origin: "Polaridade Masculina / Exu",
         definition:
-          "A base reta pode indicar força telúrica, estrutura material ou guarda de Exu, conforme o fundamento do ponto."
+          "A base reta mostra força da terra, estrutura material ou guarda de Exu, conforme o fundamento do ponto."
       },
       {
         term: "Tridente Redondo (Meia-Lua)",
         origin: "Polaridade Feminina / Pombagira",
         definition:
-          "A base curva pode indicar força receptiva ou astral ligada a Pombagira, conforme o fundamento do ponto."
+          "A base curva mostra força receptiva e lunar ligada a Pombagira, conforme o fundamento do ponto."
       },
       {
         term: "Ciência Ancestral — Sabedoria Herdada pelo Grande Marabô",
@@ -461,7 +461,7 @@ export const symbologyTreatiseSections: SymbologyTreatiseSection[] = [
         term: "Pire-Anga (Cruzamento Corporal)",
         origin: "Fechamento de Corpo",
         definition:
-          "Inscrição ritual de símbolos na testa, nuca, peito, mãos e pés do iniciado para blindar a aura e selar a aliança com os Guardiões."
+          "Inscrição ritual de símbolos na testa, nuca, peito, mãos e pés do iniciado para fechar o corpo e selar a aliança com os Guardiões."
       },
       {
         term: "Fundo de Alguidar & Quartinha",
@@ -479,7 +479,7 @@ export const symbologyTreatiseSections: SymbologyTreatiseSection[] = [
         term: "Selo de Batente & Porteira",
         origin: "Guarda de Território",
         definition:
-          "Marcação gráfica oculta ou visível nas portas, janelas e cantos do imóvel para impedir a entrada de inveja, mortos revoltos e miasmas."
+          "Marcação gráfica oculta ou visível nas portas, janelas e cantos do imóvel para impedir a entrada de inveja, morto revolto e sujeira de demanda."
       }
     ]
   }
@@ -508,9 +508,9 @@ export const sacredPigments7: SacredPigment[] = [
     badgeClass: "bg-zinc-900 text-stone-200 border-zinc-600",
     materialOrigin: "Carvão vegetal de madeira sagrada apagada no marafo, fuligem de caldeirão e sumo oxidado de jenipapo.",
     spiritualEssence:
-      "Condensa o manto de Pytuna (a meia-noite absoluta), o segredo inviolável, a absorção de miasmas, a invisibilidade mágica e o poder implacável da terra preta da Kalunga.",
+      "Condensa o manto de Pytuna (a meia-noite absoluta), o segredo inviolável, o recolhimento de carga, a invisibilidade mágica e o poder implacável da terra preta da Kalunga.",
     whenToUse:
-      "Ocultamento do feiticeiro contra olhos de inimigos, trancamento de demandas, pontos de Kalunga Pequena (Cemitério), isolamento de parasitas astrais e defesa pesada na meia-noite.",
+      "Ocultamento do feiticeiro contra olhos de inimigos, trancamento de demandas, pontos de Kalunga Pequena (Cemitério), isolamento de espíritos encostados e defesa pesada na meia-noite.",
     rulingKingdoms: "Kalunga Pequena (Cemitério), Reino das Encruzilhadas (ronda da meia-noite) e Reino das Almas.",
     prohibitionOrTaboo: "Jamais risque pemba preta dentro de casa sem saber fechar o campo, para não estagnar o movimento vital do ambiente."
   },
@@ -550,7 +550,7 @@ export const sacredPigments7: SacredPigment[] = [
     badgeClass: "bg-emerald-950/60 text-emerald-300 border-emerald-500/60",
     materialOrigin: "Argila verde combinada ao sumo seco de folhas sagradas maceradas no pilão (arruda, guiné, aroeira, jurema).",
     spiritualEssence:
-      "Carrega o sangue vegetal da floresta escura (Ka'auna), a ciência médica de Posanongara e o bote silencioso de Iaguara: cura do corpo, caça astral, vigor biológico e segredo xamânico.",
+      "Carrega o sangue vegetal da floresta escura (Ka'auna), a ciência médica de Posanongara e o bote silencioso de Iaguara: cura do corpo, caça no invisível, vigor biológico e segredo xamânico.",
     whenToUse:
       "Trabalhos de cura física e espiritual, preparo e cruzamento de banhos e garrafadas, firmezas no Reino das Matas e proteção contra feitiços enterrados em árvore ou mato.",
     rulingKingdoms: "Reino das Matas e cruzamentos de cura com o Reino das Almas.",
@@ -564,7 +564,7 @@ export const sacredPigments7: SacredPigment[] = [
     badgeClass: "bg-purple-950/60 text-purple-300 border-purple-500/60",
     materialOrigin: "Pigmentos minerais violáceos, sumo de frutos escuros e resinas aromáticas de mirra e benjoim.",
     spiritualEssence:
-      "Rege o mistério do casulo de Ysoko e a autoridade espiritual do Cruzeiro: a transmutação profunda da dor em poder, a magia mental elevada, a feitiçaria das Pombagiras de Almas e o corte de obsessores.",
+      "Rege o mistério do casulo de Ysoko e a autoridade espiritual do Cruzeiro: a transmutação profunda da dor em poder, a magia mental elevada, a feitiçaria das Pombagiras de Almas e o corte de espírito encostado.",
     whenToUse:
       "Rituais de mudança radical de destino, libertação de vícios e depressões espirituais, trabalhos no Cruzeiro e chamadas de Pombagira Rainha das Almas, Maria Mulambo e Rosa Caveira.",
     rulingKingdoms: "Reino dos Cruzeiros, Reino das Almas e Kalunga Pequena.",
@@ -596,14 +596,14 @@ export const sacredSymbols22: SacredSymbol22[] = [
     category: "Elementos, Terra & Objetos",
     element: "Ar, Redemoinho & Fumaça de Tabaco (Petum)",
     commonEnergy:
-      "Condensa a energia dos espíritos do ar, das ventanias que varrem os caminhos e do sopro ritual. Na magia, é o veículo invisível que carrega a reza sussurrada e a baforada do charuto ou cachimbo através do astral instantaneamente.",
+      "Condensa a energia dos espíritos do ar, das ventanias que varrem os caminhos e do sopro ritual. Na magia, é o veículo invisível que carrega a reza sussurrada e a baforada do charuto ou cachimbo através do invisível instantaneamente.",
     graphicAnatomy:
       "Traços aéreos e curvas de expansão que evocam o giro do redemoinho, as correntes de vento e a subida da fumaça sagrada.",
     ancestralArtRoot:
       "Para os pajés antigos, Ybytu era o mensageiro que levava o sopro de tabaco (Petum) para curar à distância ou desorientar inimigos na mata.",
     kingdomResonance: ["cruzeiro", "almas", "praia", "matas"],
     ritualApplication:
-      "Defumações, consagração de charutos/cachimbos, envio de chamadas espirituais à distância e varredura de miasmas astrais.",
+      "Defumações, consagração de charutos/cachimbos, envio de chamadas espirituais à distância e varredura de carga de demanda.",
     invocationMantra: "Sopra Ybytu na encruza: leva minha fumaça e traz a resposta no vento!"
   },
   {
@@ -618,7 +618,7 @@ export const sacredSymbols22: SacredSymbol22[] = [
     commonEnergy:
       "Representa a força dos espíritos que governam a escuridão densa e a hora grande da meia-noite. Pytuna não é ausência de luz, mas o útero negro onde a magia é gerada longe dos olhos profanos e onde as rondas noturnas caminham.",
     graphicAnatomy:
-      "Arcos de cobertura e eixo de profundidade que formam uma cúpula protetora, simbolizando o véu negro da noite sobre o iniciado.",
+      "Arcos de cobertura e eixo de profundidade que formam um manto protetor, simbolizando o véu negro da noite sobre o iniciado.",
     ancestralArtRoot:
       "Ligado à tinta negra do jenipapo oxidado na pele indígena (que tornava o guerreiro invisível na floresta à noite) e à meia-noite (Mpimbi) do cosmograma Bantu.",
     kingdomResonance: ["cemiterio", "almas", "cruzeiro", "encruzilhada"],
@@ -636,7 +636,7 @@ export const sacredSymbols22: SacredSymbol22[] = [
     category: "Sorte, Riqueza & Sedução",
     element: "Terra, Metal & Mistério da Fortuna",
     commonEnergy:
-      "Representa a corrente severa e dual dos espíritos que regem a Riqueza e a Pobreza. Caramenguá é a arca que tanto pode abrir-se para derramar ouro, fartura e prosperidade sobre quem cumpre seus pactos, quanto trancar-se levando à ruína e à miséria os traidores e avarentos.",
+      "Representa a corrente severa e dual dos espíritos que regem a Riqueza e a Pobreza. Caramenguá é a arca: abre para derramar ouro, fartura e prosperidade sobre quem cumpre o pacto; tranca e leva à ruína traidor e avarento.",
     graphicAnatomy:
       "Estrutura de câmara fechada e compartimentada, funcionando como um cofre geométrico que guarda o tesouro e controla o fluxo do ter e do perder.",
     ancestralArtRoot:
@@ -678,7 +678,7 @@ export const sacredSymbols22: SacredSymbol22[] = [
     commonEnergy:
       "Representa a corrente de fogo associada a Anhangaratá e a trabalhos de defesa e corte, conforme o fundamento da casa.",
     graphicAnatomy:
-      "Projeções agressivas em pontas de fogo e garfos de combustão, desenhadas para irradiar calor astral extremo e choque imediato.",
+      "Projeções agressivas em pontas de fogo e garfos de combustão, desenhadas para irradiar calor extremo no invisível e choque imediato.",
     ancestralArtRoot:
       "A fusão do espírito primordial Anhangá com a brasa devoradora (Ratá/Tatá), temida pelos colonizadores como o próprio fogo do inferno nativo.",
     kingdomResonance: ["encruzilhada", "cemiterio", "matas"],
@@ -760,10 +760,10 @@ export const sacredSymbols22: SacredSymbol22[] = [
     graphicAnatomy:
       "Padrão que evoca presas, garras, patas articuladas e malhas animais, transmitindo alerta instintivo, bote silencioso e defesa letal.",
     ancestralArtRoot:
-      "Na tradição indígena e nos feitiços antigos de terreiro, o conhecimento do veneno dos insetos e da força da onça (Îaguara) sempre foi chave de ataque, caça astral e proteção.",
+      "Na tradição indígena e nos feitiços antigos de terreiro, o conhecimento do veneno dos insetos e da força da onça (Îaguara) sempre foi chave de ataque, caça no invisível e proteção.",
     kingdomResonance: ["matas", "cemiterio", "encruzilhada"],
     ritualApplication:
-      "Despertar do instinto de defesa, proteção contra emboscadas, agilidade estratégica e sintonia com espíritos que se manifestam com arquétipos animais.",
+      "Despertar do instinto de defesa, proteção contra emboscadas, agilidade estratégica e sintonia com espíritos que se manifestam em forma de animal.",
     invocationMantra: "Instinto de Iaguara na escuridão: olho que vigia, garra que não perdoa!"
   },
   {
@@ -796,14 +796,14 @@ export const sacredSymbols22: SacredSymbol22[] = [
     category: "Mata, Fauna & Cura",
     element: "Seiva Medicinal, Raízes, Sangue & Alquimia de Cura",
     commonEnergy:
-      "Condensa a corrente dos antigos Curandeiros, Pajés e Kimbandas: os mestres que dominam a ciência da Posanga (tanto o remédio que salva o corpo quanto o feitiço que corta a doença espiritual). É a inteligência que sabe dosar a folha, a raiz e o veneno.",
+      "Condensa a corrente dos antigos Curandeiros, Pajés e Kimbandas: os mestres que dominam a ciência da Posanga (o remédio que trata o corpo e o feitiço que corta o peso espiritual). É a inteligência que sabe dosar a folha, a raiz e o veneno.",
     graphicAnatomy:
       "Linhas entrelaçadas em equilíbrio dinâmico, representando a mistura alquímica das essências no pilão e a restauração da força vital.",
     ancestralArtRoot:
-      "Honra a raiz etimológica tanto do Pajé/Posanongara indígena quanto do próprio termo africano 'Kimbanda' (o mestre curador e médico de feitiçaria).",
+      "Liga o Pajé/Posanongara indígena ao termo africano 'Kimbanda', o mestre curador e feiticeiro.",
     kingdomResonance: ["matas", "almas", "cemiterio"],
     ritualApplication:
-      "Trabalhos de cura espiritual e física, preparo de banhos de ervas, garrafadas, sacudimentos de saúde e retirada de miasmas alojados no corpo.",
+      "Trabalhos de cura espiritual e física, preparo de banhos de ervas, garrafadas, sacudimentos de saúde e retirada de carga alojada no corpo.",
     invocationMantra: "Salve a ciência de Posanongara: na folha e na raiz está a cura do meu corpo!"
   },
   {
@@ -836,7 +836,7 @@ export const sacredSymbols22: SacredSymbol22[] = [
     category: "Elementos, Terra & Objetos",
     element: "Água Primordial (Oceanos, Rios, Cachoeiras, Chuvas, Poços & Águas Subterrâneas)",
     commonEnergy:
-      "Representa a potência universal da Água ('Y) em todas as suas manifestações sagradas — não apenas os rios e cachoeiras, mas também a imensidão salgada da Kalunga Grande (o Mar), a chuva que cai do céu (Amána), o orvalho da madrugada (Ysapy), os lagos, os poços e os lençóis subterrâneos. Na magia, a Água é o grande solvente universal, o espelho da vidência, a condutora da memória ancestral e do magnetismo emocional: a força que tanto limpa, refresca e adoça a vida quanto arrasta, dissolve ou afoga demandas pesadas nas profundezas.",
+      "Representa a Água ('Y) em todas as suas formas: rio, cachoeira, a imensidão salgada da Kalunga Grande (o Mar), chuva (Amána), orvalho da madrugada (Ysapy), lago, poço e lençol subterrâneo. Na magia, a Água dissolve, espelha a vidência e conduz memória ancestral. Limpa, refresca e adoça a vida; arrasta e afoga demanda pesada nas profundezas.",
     graphicAnatomy:
       "Traços fluidos, contínuos e ondulantes que evocam o movimento perpétuo das águas — das correntezas e quedas d'água às marés oceânicas que tudo envolvem, penetram e transformam.",
     ancestralArtRoot:
@@ -930,13 +930,13 @@ export const sacredSymbols22: SacredSymbol22[] = [
     id: "ysoko",
     number: 18,
     name: "YSOKO",
-    tupiEtymology: "Ysoko / Yso (Larva, Casulo, Crisálida, Metamorfose)",
+    tupiEtymology: "Ysoko / Yso (Casulo, Crisálida, Metamorfose)",
     subtitle: "Símbolo da Transformação, do Casulo, da Transmutação e do Renascimento",
     file: "/ysoko.png",
     category: "Noite, Morte & Transmutação",
     element: "Alquimia Interna, Casulo & Mutação Espiritual",
     commonEnergy:
-      "Representa o mistério profundo da Transformação e da Transmutação — o segredo do Casulo (Ysoko). Assim como a larva se fecha no escuro do casulo, desfaz sua forma antiga por completo e renasce com asas, este símbolo rege os processos em que o iniciado ou o destino precisa passar por uma mutação radical para emergir em um novo patamar de poder.",
+      "Representa o mistério profundo da Transformação e da Transmutação — o segredo do Casulo (Ysoko). Assim como o bicho se fecha no escuro do casulo, desfaz a forma antiga por completo e renasce com asas, este símbolo rege os processos em que o iniciado ou o destino precisa passar por uma mutação radical para emergir em um novo patamar de poder.",
     graphicAnatomy:
       "Linhas que envolvem um núcleo interno em gestação e abrem passagem para uma nova forma, retratando a anatomia oculta da crisálida e da transmutação.",
     ancestralArtRoot:
@@ -976,7 +976,7 @@ export const sacredSymbols22: SacredSymbol22[] = [
     category: "Sorte, Riqueza & Sedução",
     element: "Ouro Nativo, Moeda, Dados & Vento da Sorte",
     commonEnergy:
-      "Agrupa a corrente dos espíritos que regem o Jogo, a Sorte, a intuição certeira nas apostas da vida e o magnetismo do Ouro (Itaiúba). É a frequência dinâmica de Exus e Pombagiras da Lira e da Encruzilhada que viram a mesa a favor do seu protegido.",
+      "Agrupa a corrente dos espíritos que regem o Jogo, a Sorte, a intuição certeira nas apostas da vida e o magnetismo do Ouro (Itaiúba). É a força de Exus e Pombagiras da Lira e da Encruzilhada que viram a mesa a favor do protegido.",
     graphicAnatomy:
       "Ângulos de cruzamento rápido e câmara de atração dourada, simbolizando o giro da roda da fortuna e o brilho da moeda.",
     ancestralArtRoot:
@@ -1056,14 +1056,14 @@ export const tridentTypologies: TridentTypology[] = [
   {
     id: "tridente-redondo",
     name: "Tridente Redondo (Base em Meia-Lua / Cálice)",
-    subtitle: "O Garfo Feminino do Cálice, da Lua, do Magnetismo e do Astral",
-    polarity: "Polaridade Feminina, Receptiva, Magnética & Astral (Pombagira / Forças Lunares)",
+    subtitle: "O Garfo Feminino do Cálice, da Lua, do Magnetismo e do Invisível",
+    polarity: "Polaridade Feminina, Receptiva, Magnética e do Invisível (Pombagira / Forças Lunares)",
     geometryDescription:
       "As duas hastes laterais nascem de um arco curvo em formato de meia-lua ('U'), taça ou cálice que envolve a haste central vertical.",
     esotericMeaning:
       "A curva é o ventre gerador, o caldeirão da feitiçaria, o cálice da libação e a própria Lua. Diferente do choque frontal do ângulo reto, o tridente redondo primeiro recebe, envolve e magnetiza a energia para depois transmutá-la e lançá-la pelas três pontas. Opera sobre a mente, o desejo, o sangue, o encanto, as águas e os mistérios ocultos da noite.",
     identificationKey:
-      "Assinatura clássica das Pombagiras em todos os 7 Reinos. Quando aparece no ponto de um Exu masculino, revela que aquele Exu trabalha com forte regência lunar, magia mental/astral, encantamento, riqueza/boemia (Lira), águas (Praia) ou em par direto com uma Pombagira.",
+      "Firma clássica das Pombagiras em todos os 7 Reinos. Quando aparece no ponto de um Exu masculino, revela que aquele Exu trabalha com forte regência lunar, magia da mente e do invisível, encantamento, riqueza/boemia (Lira), águas (Praia) ou em par direto com uma Pombagira.",
     associatedLineages:
       "Pombagira Rainha das Sete Encruzilhadas, Maria Padilha, Maria Mulambo, Pombagira Cigana, Rosa Caveira, Dama da Noite, Sete Saias, e Exus de fundamento lunar ou da Lira.",
     svgPaths: [
@@ -1078,12 +1078,12 @@ export const tridentTypologies: TridentTypology[] = [
   {
     id: "tridente-em-v",
     name: "Tridente em 'V' (Angular / Ponta de Lança)",
-    subtitle: "O Garfo de Bote Rápido, Caça Astral, Perfuração e Demanda",
+    subtitle: "O Garfo de Bote Rápido, Caça, Perfuração e Demanda",
     polarity: "Polaridade Marcial, Dinâmica, Cortante & Ofensiva",
     geometryDescription:
       "As hastes laterais abrem-se em diagonal aguda diretamente a partir da haste central, formando um 'V' afiado semelhante a uma lança tripla, pé de ave de rapina ou flecha.",
     esotericMeaning:
-      "Concentra a força em um vértice e pode indicar movimento rápido, direção ou corte, conforme o fundamento do ponto.",
+      "Concentra a força em um vértice e mostra movimento rápido, direção ou corte, conforme o fundamento do ponto.",
     identificationKey:
       "Identifica falanges guerreiras, Exus das Matas, Exus caçadores e pontos riscados voltados para ataque espiritual, desmanche imediato de demandas pesadas e defesa agressiva de território.",
     associatedLineages:
@@ -1104,9 +1104,9 @@ export const tridentTypologies: TridentTypology[] = [
     subtitle: "O Selo Real do Domínio entre o Alto e o Embaixo",
     polarity: "Soberania Bipolar / Comando de Dois Planos (Chefes Coroados)",
     geometryDescription:
-      "Uma haste central que sustenta dois tridentes opostos: um voltado para o alto (Coroa/Astral) e outro voltado para baixo (Terra/Raiz/Kalunga), podendo combinar dois quadrados, dois redondos ou um quadrado e um redondo.",
+      "Uma haste central que sustenta dois tridentes opostos: um voltado para o alto (Coroa/Invisível) e outro voltado para baixo (Terra/Raiz/Kalunga), podendo combinar dois quadrados, dois redondos ou um quadrado e um redondo.",
     esotericMeaning:
-      "Expressa a lei hermética e kimbanda máxima: 'O que está em cima é como o que está embaixo'. O tridente superior capta e governa as correntes astrais, mentais e cósmicas, enquanto o tridente inferior crava a ordem no solo físico e nas profundezas da Kalunga. Quando une um tridente quadrado e um redondo na mesma haste, sela o casamento alquímico entre Exu e Pombagira.",
+      "Expressa a lei da casa: o que está em cima responde ao que está embaixo. O tridente superior comanda a corrente do alto; o inferior crava a ordem no chão e na Kalunga. Tridente quadrado e redondo na mesma haste firmam Exu e Pombagira juntos.",
     identificationKey:
       "Sinal de alta patente espiritual. Identifica Reis de Reino, Chefes de Legião e mestres da alta magia — muito característico das firmas de Exu Marabô, Exu Maioral, Exu Rei das Sete Encruzilhadas e Exu Omulu.",
     associatedLineages:
@@ -1157,7 +1157,7 @@ export const tridentTypologies: TridentTypology[] = [
     geometryDescription:
       "As três hastes do tridente podem terminar em pontas lisas, em farpas angulares (setas/anzóis) ou apresentar o corpo ondulado/flamejante como uma serpente.",
     esotericMeaning:
-      "• HASTES COM SETAS/FARPAS: Indicam direção de ataque, defesa armada e retenção (como a farpa de uma lança ou arpão: crava a ordem e não deixa a força voltar atrás).\n• HASTES SINUOSAS / FLAMEJANTES: Indicam a presença do elemento Fogo (Tatá/Labareda), da Serpente (Mboîa/Kundalini telúrica) ou de vibração elétrica rápida que penetra frestas astrais.\n• HASTES CORTADAS POR TRAÇOS (GRAUS): Os pequenos traços horizontais na haste central indicam graus de hierarquia, travas de segurança ou cruzamento de caminhos.",
+      "• HASTES COM SETAS/FARPAS: Indicam direção de ataque, defesa armada e retenção (como a farpa de uma lança ou arpão: crava a ordem e não deixa a força voltar atrás).\n• HASTES SINUOSAS / FLAMEJANTES: Indicam a presença do elemento Fogo (Tatá/Labareda), da Serpente (Mboîa, força da terra) ou de força rápida como raio que penetra frestas do invisível.\n• HASTES CORTADAS POR TRAÇOS (GRAUS): Os pequenos traços horizontais na haste central indicam graus de hierarquia, travas de segurança ou cruzamento de caminhos.",
     identificationKey:
       "Quanto mais farpas e ângulos na ponta do tridente, mais marcial e combativo é o ponto; quanto mais sinuosa a haste, mais ligada ao fogo, à magia mental, às matas ou às águas agitadas.",
     associatedLineages:
@@ -1187,9 +1187,9 @@ export const tridentTypologies: TridentTypology[] = [
     geometryDescription:
       "Estrutura real em que cada uma das três hastes principais do tridente se abre em mais três pontas menores no topo (ou três tridentes nascem de um mesmo trono/eixo), somando 9 pontas ou 3 coroas.",
     esotericMeaning:
-      "Na numerologia e na geometria oculta da Quimbanda, 3 x 3 = 9 é a consumação absoluta do poder nos três mundos (Terra, Astral e Kalunga). Representa o Trono de um Rei ou Rainha que não caminha sozinho: ao seu comando movem-se falanges inteiras de subordinados.",
+      "Na numerologia e na geometria oculta da Quimbanda, 3 x 3 = 9 é a consumação absoluta do poder nos três mundos (Terra, Invisível e Kalunga). Representa o Trono de um Rei ou Rainha que não caminha sozinho: ao seu comando movem-se falanges inteiras de subordinados.",
     identificationKey:
-      "Assinatura exclusiva de Chefes de Cabeça, Reis dos 7 Reinos, Pombagiras Rainhas Coroadas e pontos de alta hierarquia ligados ao Maioral.",
+      "Firma exclusiva de Chefes de Cabeça, Reis dos 7 Reinos, Pombagiras Rainhas Coroadas e pontos de alta hierarquia ligados ao Maioral.",
     associatedLineages:
       "Exu Maioral, Exu Lucifér, Exu Rei das 7 Encruzilhadas, Exu Marabô, Exu Rei da Kalunga, Pombagira Rainha das 7 Encruzilhadas, Rainha das Almas.",
     svgPaths: [
@@ -1223,7 +1223,7 @@ export const tridentTypologies: TridentTypology[] = [
     esotericMeaning:
       "Une a autoridade do garfo de Exu/Pombagira à sua ferramenta de execução direta: Tridente+Chave destranca ou fecha caminhos; Tridente+Foice ceifa feitiços mortais e doenças; Tridente+Espada guerreia em demanda; Tridente+Serpente opera alquimia de cura, veneno e sabedoria da mata.",
     identificationKey:
-      "Revela não apenas quem é o espírito, mas exatamente qual trabalho ele executa naquela casa ou assentamento.",
+      "Revela quem é o espírito e qual trabalho ele executa naquela casa ou assentamento.",
     associatedLineages:
       "Exu Tranca Ruas (Chave), Exu Caveira / Rosa Caveira (Foice), Exu Tiriri / Marabô (Espada), Exu Cobra / Matas (Serpente).",
     svgPaths: [
@@ -1294,7 +1294,7 @@ export const pontoRiscadoElements: PontoRiscadoElement[] = [
     category: "Geometria & Campo",
     subtitle: "A Chama Ascendente do Fogo e o Cálice Receptor da Água",
     meaning:
-      "O Triângulo é a figura geométrica primordial do número 3 (a síntese que gera o movimento). Com o vértice apontado para CIMA (Δ), representa o Fogo (Tatá), a lança que sobe ao astral, a vontade ativa, o comando masculino e a força do Maioral. Com o vértice apontado para BAIXO (∇), representa a Água ('Y), o cálice ou funil que recebe as forças do invisível para derramá-las sobre a terra e o mistério feminino.",
+      "O Triângulo é a figura geométrica primordial do número 3 (a síntese que gera o movimento). Com o vértice apontado para CIMA (Δ), representa o Fogo (Tatá), a lança que sobe ao invisível, a vontade ativa, o comando masculino e a força do Maioral. Com o vértice apontado para BAIXO (∇), representa a Água ('Y), o cálice ou funil que recebe as forças do invisível para derramá-las sobre a terra e o mistério feminino.",
     howToIdentify:
       "Pontos riscados construídos dentro ou sobre um triângulo indicam alta magia de comando mental, invocação de fogo purificador/punitivo ou condensação direta de uma falange.",
     kingdomsAndEntities:
@@ -1330,15 +1330,15 @@ export const pontoRiscadoElements: PontoRiscadoElement[] = [
   },
   {
     id: "cruzeiro-almas",
-    name: "A Cruz do Cruzeiro e do Calvário",
+    name: "A Cruz do Cruzeiro",
     category: "Cruzes & Estrelas",
-    subtitle: "O Eixo da Fé, do Julgamento Espiritual, das Almas e da Kalunga",
+    subtitle: "Comando e travessia: marco de fronteira das Almas e da Kalunga",
     meaning:
-      "Diferente da encruzilhada de braços iguais, a Cruz Latina (haste vertical mais longa que o braço horizontal, frequentemente apoiada sobre uma base de 3 degraus ou cúpula) representa o Cruzeiro — o marco sagrado das praças, das igrejas antigas, das estradas e do centro do cemitério. É o símbolo do encontro entre os vivos e os espíritos desencarnados (Almas dos Mortos).",
+      "Diferente da encruzilhada de braços iguais, a Cruz Latina (haste vertical mais longa que o braço horizontal, frequentemente apoiada sobre uma base de 3 degraus ou base arredondada) representa o Cruzeiro — marco de fronteira das praças, das estradas e do centro do cemitério, onde se comanda a travessia entre vivos e mortos.",
     howToIdentify:
       "Uma ou mais cruzes verticais no ponto riscado indicam imediatamente que a entidade opera sob o Reino dos Cruzeiros, o Reino das Almas ou o Reino da Kalunga Pequena (Cemitério).",
     kingdomsAndEntities:
-      "Exu Rei dos 7 Cruzeiros, Exu Rei das Almas, Exu Tranca Ruas das Almas, Exu Meia-Noite, Exu Caveira, Exu Omulu, Pombagira Rainha das Almas, Rosa Caveira, Maria Mulambo da Kalunga.",
+      "Exu Rei dos Cruzeiros, Exu Rei das Almas, Exu Tranca Ruas das Almas, Exu Meia-Noite, Exu Caveira, Exu Omulu, Pombagira Rainha das Almas, Rosa Caveira, Maria Mulambo da Kalunga.",
     svgPaths: [
       "M 32 8 L 32 44",
       "M 18 20 L 46 20",
@@ -1354,13 +1354,13 @@ export const pontoRiscadoElements: PontoRiscadoElement[] = [
   },
   {
     id: "estrelas-sagradas",
-    name: "As Estrelas (5, 6 e 7 Pontas)",
+    name: "O Heptagrama dos 7 Reinos",
     category: "Cruzes & Estrelas",
-    subtitle: "Pentagrama, Selo de Salomão (Hexagrama) e Heptagrama dos 7 Reinos",
+    subtitle: "A estrela de sete pontas da casa; cinco e seis pontas não são fundamento da casa",
     meaning:
-      "• ESTRELA DE 5 PONTAS (Pentagrama): Domínio da vontade espiritual sobre os 4 elementos; proteção do corpo e comando mágico.\n• ESTRELA DE 6 PONTAS (Hexagrama / Estrela de Davi): União do Fogo (Δ) e da Água (∇); altíssima sabedoria oculta, equilíbrio de polos e autoridade sobre legiões.\n• ESTRELA DE 7 PONTAS (Heptagrama): O selo supremo da Quimbanda Ypykuéra, unificando os 7 Reinos sob a chama do Maioral.\n• ESTRELAS PEQUENAS ESPALHADAS: Representam luzes guia na escuridão, falanges espirituais de apoio e a regência da madrugada.",
+      "• ESTRELA DE 7 PONTAS (Heptagrama): o ponto da casa, os 7 Reinos sob o Maioral.\n• ESTRELA DE 5 PONTAS (Pentagrama) e ESTRELA DE 6 PONTAS (Hexagrama): a casa não risca como fundamento; aparecem fora da casa e não ensinam o ponto daqui.\n• ESTRELAS PEQUENAS ESPALHADAS: luzes de guia na escuridão, falanges de apoio e guarda da madrugada.",
     howToIdentify:
-      "Estrela preenchida (preta/cheia) indica força telúrica, oculta ou noturna; estrela vazada (branca/aberta) indica irradiação astral, clareza e orientação.",
+      "Estrela preenchida (preta/cheia) indica força da terra, oculta ou noturna; estrela vazada (branca/aberta) indica irradiação no invisível, clareza e orientação.",
     kingdomsAndEntities:
       "Coroas de Exu Rei, Exu Marabô, Exu Sete Estrelas, Exu Meia-Noite, Pombagira Cigana e Pombagira Rainha.",
     svgPaths: [
@@ -1372,13 +1372,13 @@ export const pontoRiscadoElements: PontoRiscadoElement[] = [
     id: "chave-portal",
     name: "A Chave Sagrada",
     category: "Armas & Ferramentas",
-    subtitle: "O Poder de Abrir Caminhos ou Trancar Portas no Astral e na Terra",
+    subtitle: "O Poder de Abrir Caminhos ou Trancar Portas no Invisível e na Terra",
     meaning:
       "A Chave riscada em um ponto (ou formada pelos dentes laterais na haste de um tridente) simboliza a autoridade soberana sobre as passagens. Quem detém a chave decide quem entra, quem sai, qual negócio prospera e qual porta é trancada a sete chaves contra inimigos.",
     howToIdentify:
       "Identificada pelo anel circular/oval numa ponta e pelos dentes retangulares (palhetão) na outra, muitas vezes fundida ao próprio corpo do tridente.",
     kingdomsAndEntities:
-      "Assinatura clássica de Exu Tranca Ruas, Exu Sete Chaves, Exu Marabô, Exu Porteira, Exu Veludo e Guardiões de Tronqueira.",
+      "Firma clássica de Exu Tranca Ruas, Exu Sete Chaves, Exu Marabô, Exu Porteira, Exu Veludo e Guardiões de Tronqueira.",
     svgPaths: [
       "M 10 30 A 9 9 0 1 0 28 30 A 9 9 0 1 0 10 30 Z",
       "M 15 30 L 23 30",
@@ -1396,7 +1396,7 @@ export const pontoRiscadoElements: PontoRiscadoElement[] = [
     category: "Armas & Ferramentas",
     subtitle: "O Ferro de Guerra, o Corte de Demanda e a Sentença Implacável",
     meaning:
-      "Na Quimbanda, a lâmina riscada não é enfeite: é instrumento cirúrgico e bélico no astral. A Espada representa autoridade militar, comando de legião e justiça; o Punhal ou Faca representa o corte certeiro de amarrações, inveja, feitiços enviados, cordões energéticos parasitários e traições.",
+      "Na Quimbanda, a lâmina riscada não é enfeite: é instrumento cirúrgico e bélico no invisível. A Espada representa autoridade militar, comando de legião e justiça; o Punhal ou Faca representa o corte certeiro de amarrações, inveja, feitiços enviados, amarras de demanda e traições.",
     howToIdentify:
       "Quando o punhal atravessa um coração, indica domínio passional ou corte de sofrimento amoroso; quando cruza com um tridente, indica guarda armada e ponto de combate.",
     kingdomsAndEntities:
@@ -1438,7 +1438,7 @@ export const pontoRiscadoElements: PontoRiscadoElement[] = [
     category: "Armas & Ferramentas",
     subtitle: "O Sangue Vital, o Feitiço Passional, a Realeza e o Encanto da Lira",
     meaning:
-      "O Coração representa tanto o órgão vital (pulsação, sangue, coragem) quanto o trono das emoções, da paixão e do desejo. A Taça/Cálice é o recipiente sagrado onde a Pombagira mistura o filtro do encanto, a bebida ritual e a embriaguez mágica que domina a mente. A Rosa (com seus espinhos) simboliza a beleza soberana que perfura e sangra quem tenta desrespeitá-la.",
+      "O Coração é o órgão do sangue e da coragem, e também o lugar da paixão e do desejo. A Taça/Cálice é o recipiente sagrado onde a Pombagira mistura o filtro do encanto, a bebida ritual e a embriaguez mágica que domina a mente. A Rosa (com seus espinhos) simboliza a beleza soberana que perfura e sangra quem tenta desrespeitá-la.",
     howToIdentify:
       "Indicam pontos de Pombagira ou Exus da Lira voltados para magnetismo pessoal, sedução, união, domínio afetivo, autoestima real ou cura de feridas da alma.",
     kingdomsAndEntities:
@@ -1480,11 +1480,11 @@ export const pontoRiscadoElements: PontoRiscadoElement[] = [
     category: "Armas & Ferramentas",
     subtitle: "A Herança Indígena Originária, o Segredo das Ervas e o Bote da Mata",
     meaning:
-      "A Flecha e o Arco representam a mira infalível, o alcance à distância e a caça espiritual na floresta; a Serpente (Cobra) representa a força telúrica que rasteja silenciosa, o veneno que mata a demanda e o soro que cura, além da sabedoria de transmutação; a Folha aponta o domínio da fitoterapia oculta e dos encantados da floresta.",
+      "A Flecha e o Arco representam a mira infalível, o alcance à distância e a caça espiritual na floresta; a Serpente (Cobra) representa a força da terra que rasteja silenciosa, o veneno que mata a demanda e o soro que cura, além da sabedoria de transmutação; a Folha aponta o conhecimento das ervas e dos encantados da floresta.",
     howToIdentify:
       "Identificam imediatamente que a entidade pertence ou cruza com o Reino das Matas e carrega a herança direta da pajelança e dos povos originários.",
     kingdomsAndEntities:
-      "Exu Rei das Matas, Exu das Matas, Exu Arranca Toco, Exu Cobra, Exu Curador, Exu Pantera Negra, Exu Marimbondo, Pombagira das Matas.",
+      "Exu Pantera Negra (governa o Reino das Matas), Exu Rei das Matas (entidade das Matas), Exu das Matas, Exu Arranca Toco, Exu Cobra, Exu Curador, Exu Marimbondo, Pombagira das Matas.",
     svgPaths: [
       "M 12 52 L 52 12",
       "M 40 12 L 52 12 L 52 24",
@@ -1516,9 +1516,9 @@ export const pontoRiscadoElements: PontoRiscadoElement[] = [
     id: "ondas-espiral-pingos",
     name: "Ondas d'Água, Espiral de Vento e Pingos de Pemba",
     category: "Astros, Elementos & Sinais",
-    subtitle: "As Águas da Kalunga Grande, o Giro do Redemoinho e a Contagem Cabalística",
+    subtitle: "As Águas da Kalunga Grande, o Giro do Redemoinho e a Contagem das Pontas",
     meaning:
-      "• ONDAS PARALELAS: Assinatura do elemento Água ('Y) e do Reino da Praia / Kalunga Grande — movimento de maré que limpa, traz sorte ou arrasta o mal para o fundo.\n• ESPIRAL / CARACOL: O redemoinho de vento (Ybytu), o giro do tempo e a evolução/transmutação de uma força.\n• PINGOS DE PEMBA (Pontos ou Cruzinhas): Indicam a vibração numérica da entidade (ex: 3 pontos = equilíbrio da tríade; 7 pontos = força dos 7 Reinos, 7 Encruzilhadas, 7 Saias, 7 Catacumbas).",
+      "• ONDAS PARALELAS: Firma do elemento Água ('Y) e do Reino da Praia / Kalunga Grande — movimento de maré que limpa, traz sorte ou arrasta o mal para o fundo.\n• ESPIRAL / CARACOL: O redemoinho de vento (Ybytu), o giro do tempo e a evolução/transmutação de uma força.\n• PINGOS DE PEMBA (Pontos ou Cruzinhas): Indicam a contagem das pontas da entidade (ex: 3 pontos = equilíbrio da tríade; 7 pontos = força dos 7 Reinos, 7 Encruzilhadas, 7 Saias, 7 Catacumbas).",
     howToIdentify:
       "Conte sempre o número de pingos, estrelas ou traços repetidos no ponto: na Quimbanda, a quantidade exata revela o número de força daquela falange.",
     kingdomsAndEntities:
@@ -1538,7 +1538,7 @@ export const pontoRiscadoElements: PontoRiscadoElement[] = [
     category: "Cruzes & Estrelas",
     subtitle: "A Ponte Vertical entre Ku-Nseke, o Cruzeiro e o Reino das Almas",
     meaning:
-      "A Escada (formada por duas hastes paralelas cortadas por 3, 7 ou 9 degraus horizontais) representa a comunicação graduada entre o chão dos vivos e as esferas ancestrais de Ku-Mpemba. Na Quimbanda das Almas e dos Cruzeiros, indica que o espírito tem licença para subir e descer entre as camadas do astral, resgatando almas perdidas, elevando espíritos de sangue ou trazendo sentenças do alto.",
+      "A Escada (formada por duas hastes paralelas cortadas por 3, 7 ou 9 degraus horizontais) representa a comunicação graduada entre o chão dos vivos e as esferas ancestrais de Ku-Mpemba. Na Quimbanda das Almas e dos Cruzeiros, indica que o espírito tem licença para subir e descer entre as camadas do invisível, resgatando almas perdidas, elevando espíritos de sangue ou trazendo sentenças do alto.",
     howToIdentify:
       "Duas linhas paralelas verticais ou inclinadas unidas por degraus retos, quase sempre ao lado da Cruz do Cruzeiro ou na haste central do tridente.",
     kingdomsAndEntities:
@@ -1584,9 +1584,9 @@ export const pontoRiscadoElements: PontoRiscadoElement[] = [
     id: "corrente-cadeado-laco",
     name: "A Corrente de Elos e o Cadeado",
     category: "Armas & Ferramentas",
-    subtitle: "Prisão Astral de Inimigos, Contenção de Fúria e Amarração",
+    subtitle: "Prisão no Invisível de Inimigos, Contenção de Fúria e Amarração",
     meaning:
-      "Os elos entrelaçados de uma Corrente ou o desenho de um Cadeado dentro do Ponto Riscado têm dupla função na Quimbanda: quando riscados em pontos de defesa e justiça, servem para acorrentar espíritos obsessores, ladrões de sorte e inimigos declarados; quando riscados em pontos da Lira ou das Almas, selam pactos indissolúveis e amarrações afetivas ou financeiras.",
+      "Os elos entrelaçados de uma Corrente ou o desenho de um Cadeado dentro do Ponto Riscado têm dupla função na Quimbanda: quando riscados em pontos de defesa e justiça, servem para acorrentar espírito encostado, ladrão de sorte e inimigo declarado; quando riscados em pontos da Lira ou das Almas, selam pactos indissolúveis e amarrações afetivas ou financeiras.",
     howToIdentify:
       "Série de anéis ovais interligados cercando o ponto ou cadeado retangular/oval preso à base do tridente.",
     kingdomsAndEntities:
@@ -1608,7 +1608,7 @@ export const pontoRiscadoElements: PontoRiscadoElement[] = [
     category: "Astros, Elementos & Sinais",
     subtitle: "O Veículo de Petum/Ybytu que Leva a Ordem pelo Ar e Defuma a Terra",
     meaning:
-      "O desenho do Cachimbo (fornilho e haste) ou do Charuto aceso soltando espirais de fumaça representa a presença dos mestres antigos (Abaúna, Pajés, Pretos Feiticeiros e Exus de Matas/Almas) e o poder do elemento Ar (Ybytu) unido ao Fogo (Tatá). Indica que o trabalho opera pela defumação, pelo sopro encantado à distância e pela limpeza de miasmas.",
+      "O desenho do Cachimbo (fornilho e haste) ou do Charuto aceso soltando espirais de fumaça representa a presença dos mestres antigos (Abaúna, Pajés, Pretos Feiticeiros e Exus de Matas/Almas) e o poder do elemento Ar (Ybytu) unido ao Fogo (Tatá). Indica que o trabalho opera pela defumação, pelo sopro encantado à distância e pela limpeza de carga.",
     howToIdentify:
       "Fornilho curvo ou cilindro fumegante com três linhas sinuosas ascendentes saindo da ponta.",
     kingdomsAndEntities:
@@ -1632,7 +1632,7 @@ export const pontoRiscadoElements: PontoRiscadoElement[] = [
     howToIdentify:
       "Base horizontal com aro e pontas triangulares erguidas no topo da firma ou envolvendo a cabeça do tridente central.",
     kingdomsAndEntities:
-      "Exu Maioral, Exu Rei das 7 Encruzilhadas, Exu Rei dos 7 Cruzeiros, Exu Rei das Matas, Exu Rei da Kalunga, Exu Rei das Almas, Exu Rei da Lira, Exu Rei da Praia e todas as Pombagiras Rainhas.",
+      "Exu Maioral, Exu Rei das 7 Encruzilhadas, Exu Rei dos Cruzeiros, Exu Pantera Negra (governa as Matas, com Exu Rei das Matas como entidade), Exu Rei da Kalunga, Exu Rei das Almas, Exu Lucifér Rei da Lira, Exu Rei das Praias e todas as Pombagiras Rainhas.",
     svgPaths: [
       "M 12 48 L 52 48 L 52 42 L 12 42 Z",
       "M 12 42 L 10 22 L 22 32 L 32 16 L 42 32 L 54 22 L 52 42",
@@ -1669,7 +1669,7 @@ export const pontoRiscadoElements: PontoRiscadoElement[] = [
     category: "Armas & Ferramentas",
     subtitle: "O Filtro de Posanongara e Syguaraiy: Veneno, Antídoto e Encantamento",
     meaning:
-      "Quando a Serpente (Mboîa) sobe enroscada pelo pé da Taça/Cálice ou derrama seu veneno dentro dela, temos um dos símbolos mais antigos de alta feitiçaria: a união da sabedoria telúrica da Mata e da Cura (Posanongara) com o cálice de sedução e sangue da Lira (Syguaraiy). Representa o domínio sobre poções, filtros amorosos, garrafadas de cura e transmutação de veneno astral.",
+      "Quando a Serpente (Mboîa) sobe enroscada pelo pé da Taça/Cálice ou derrama seu veneno dentro dela, temos um dos símbolos mais antigos de alta feitiçaria: a união da sabedoria telúrica da Mata e da Cura (Posanongara) com o cálice de sedução e sangue da Lira (Syguaraiy). Representa o domínio sobre poções, filtros amorosos, garrafadas de cura e transmutação de veneno espiritual.",
     howToIdentify:
       "Cálice de base curva com linha sinuosa de cabeça triangular contornando a haste e mirando a borda da taça.",
     kingdomsAndEntities:
@@ -1708,18 +1708,18 @@ export const kingdomSignatureArchetypes7: KingdomSignatureArchetype[] = [
     kingdomId: "encruzilhada",
     kingdomName: "1. Reino das Encruzilhadas",
     signatureTitle: "Ponto Real de Domínio dos Quatro Caminhos e Tronqueira",
-    subtitle: "Matriz gráfica de Exu Rei das Sete Encruzilhadas, Exu Marabô, Tranca Ruas e Rainha das Sete Encruzilhadas",
-    rulingPair: "Exu Rei das 7 Encruzilhadas & Pombagira Rainha das 7 Encruzilhadas",
+    subtitle: "Matriz gráfica de Exu Rei das Sete Encruzilhadas e Pombagira Rainha das Sete Encruzilhadas, com Exu Marabô e Tranca Ruas",
+    rulingPair: "Exu Rei das Sete Encruzilhadas & Pombagira Rainha das Sete Encruzilhadas",
     geometryBreakdown: [
-      "Eixo Central em 'X' e '+' sobrepostos: Governa tanto a Encruzilhada Macho (cardinal/lei) quanto a Encruzilhada Fêmea (oblíqua/feitiço).",
-      "Tridente Quadrado Central com Tridente Redondo na Base: A união soberana da força telúrica de Exu com o magnetismo astral de Pombagira.",
+      "Eixo Central em 'X' e '+' sobrepostos: comanda a Encruzilhada Macho (cardinal/lei) e a Encruzilhada Fêmea (oblíqua/feitiço).",
+      "Tridente Quadrado Central com Tridente Redondo na Base: A união da força da terra de Exu com o encanto de Pombagira.",
       "Chave Sagrada e Espada Cruzadas: O poder de destrancar qualquer porta de comércio ou destino e cortar na lâmina quem atravessar o caminho.",
       "Sete Estrelas / Pingos na Coroa: A confirmação das 7 Encruzilhadas e das 7 passagens do Reino."
     ],
     activationProtocol:
       "Riscar com Pemba Vermelha e Branca sobre tábua ou chão de terra; cravar 7 velas bicolores (preta/vermelha) nos cruzamentos; saudar com marafo ou uísque, charuto de folha escura e padê de dendê.",
     magicalPurpose:
-      "Abertura imediata de caminhos trancados, guarda intransponível de porteira, comando sobre negócios e vitória em disputas de rua e justiça.",
+      "Finalidade: abrir caminho trancado, guardar porteira, comandar negócio e sustentar disputa de rua e de justiça. Resultado depende do jogo e do fundamento.",
     svgPaths: [
       "M 32 6 L 32 58",
       "M 6 32 L 58 32",
@@ -1744,11 +1744,11 @@ export const kingdomSignatureArchetypes7: KingdomSignatureArchetype[] = [
     id: "ponto-matriz-cruzeiro",
     kingdomId: "cruzeiro",
     kingdomName: "2. Reino dos Cruzeiros",
-    signatureTitle: "Ponto de Julgamento Espiritual, Fé e Comando dos Sete Cruzeiros",
-    subtitle: "Matriz gráfica de Exu Rei dos Sete Cruzeiros, Exu Meia-Noite, Exu Kaminaloá e Pombagira Rainha dos Cruzeiros",
-    rulingPair: "Exu Rei dos 7 Cruzeiros & Pombagira Rainha dos 7 Cruzeiros",
+    signatureTitle: "Ponto de Comando e Travessia dos Cruzeiros",
+    subtitle: "Matriz gráfica de Exu Rei dos Cruzeiros e Pombagira Rainha dos Cruzeiros; Exu Meia-Noite e Exu Kaminaloá também respondem para os Cruzeiros",
+    rulingPair: "Exu Rei dos Cruzeiros & Pombagira Rainha dos Cruzeiros",
     geometryBreakdown: [
-      "Cruz Latina Central sobre 3 Degraus (Calvário): O marco sagrado onde as correntes dos vivos e dos desencarnados são julgadas sob a lei espiritual.",
+      "Cruz Central sobre 3 Degraus: marco de fronteira onde o Cruzeiro comanda a travessia entre vivos e mortos.",
       "Dois Tridentes Guardiões Flanqueando o Cruzeiro: Um tridente quadrado (rigor da sentença) e um tridente redondo (acolhimento e transmutação).",
       "Meia-Lua e Estrela Guia no Topo: O domínio absoluto da hora grande da meia-noite (Pytuna) e da magia mental oculta.",
       "Círculo Protetor Externo: Retém a autoridade espiritual e funciona como tribunal de defesa do iniciado."
@@ -1756,7 +1756,7 @@ export const kingdomSignatureArchetypes7: KingdomSignatureArchetype[] = [
     activationProtocol:
       "Riscar com Pemba Branca e Roxa (ou Preta); acender velas roxas, pretas e brancas nos degraus da cruz; alimentar com vinho tinto seco ou cachaça de alambique e defumar com mirra, benjoim e petum.",
     magicalPurpose:
-      "Quebra de feitiços antigos e maldições antigas, justiça espiritual severa contra caluniadores, proteção na madrugada e fortalecimento da autoridade do sacerdote.",
+      "Finalidade: quebrar feitiço antigo, cobrar caluniador na justiça do Cruzeiro, guardar a madrugada e firmar a autoridade de quem comanda a mesa.",
     svgPaths: [
       "M 6 32 A 26 26 0 1 0 58 32 A 26 26 0 1 0 6 32 Z",
       "M 32 10 L 32 44",
@@ -1778,19 +1778,19 @@ export const kingdomSignatureArchetypes7: KingdomSignatureArchetype[] = [
     id: "ponto-matriz-matas",
     kingdomId: "matas",
     kingdomName: "3. Reino das Matas",
-    signatureTitle: "Ponto de Caça Astral, Segredo da Folha (Ka'a) e Bote de Iaguara",
-    subtitle: "Matriz gráfica de Exu Rei das Matas, Exu Arranca Toco, Exu Cobra, Exu Pantera Negra e Pombagira das Matas",
-    rulingPair: "Exu Rei das Matas & Pombagira Rainha das Matas",
+    signatureTitle: "Ponto da Caça, Segredo da Folha (Ka'a) e Bote de Iaguara",
+    subtitle: "Matriz gráfica de Exu Pantera Negra e Pombagira Rainha das Matas, com Exu Arranca Toco, Exu Cobra e Exu Rei das Matas como entidade das Matas",
+    rulingPair: "Exu Pantera Negra & Pombagira Rainha das Matas",
     geometryBreakdown: [
       "Tridente Central em 'V' (Ponta de Lança e Flecha): Velocidade de caça, mira infalível à distância e rompimento de emboscadas.",
       "Arco Indígena Cruzado com Serpente Sinuosa (Mboîa): A aliança direta com os espíritos originários de Pindorama (Ypykuéra), o veneno que mata a demanda e o soro que cura.",
-      "Nervuras de Folha Sagrada (Ka'a) na Base: O poder da fitoterapia oculta, das raízes, dos cipós e dos pós de Posanongara.",
+      "Nervuras de Folha Sagrada (Ka'a) na Base: O conhecimento das ervas, das raízes, dos cipós e dos pós de Posanongara.",
       "Quatro Pontas de Garra nos Cantos: A guarda instintiva de Iaguara (a onça e as feras da floresta escura)."
     ],
     activationProtocol:
       "Riscar com Pemba Verde, Branca e Carvão sobre terra de mata ou folha de mamona; acender velas verdes, pretas e brancas; servir cachaça curtida com raízes/mel, melado e soprar fumaça densa de cachimbo com tabaco de corda e jurema.",
     magicalPurpose:
-      "Trabalhos de proteção e encerramento no fundamento das Matas; não substituem cuidados de saúde.",
+      "Finalidade: proteção e encerramento no fundamento das Matas; não substitui cuidado de saúde.",
     svgPaths: [
       "M 32 56 L 32 8",
       "M 32 34 L 14 14",
@@ -1810,8 +1810,8 @@ export const kingdomSignatureArchetypes7: KingdomSignatureArchetype[] = [
     kingdomId: "cemiterio",
     kingdomName: "4. Reino da Kalunga Pequena (Cemitério)",
     signatureTitle: "Ponto de Catacumba, Foice de Teó e Guarda dos Ossos",
-    subtitle: "Matriz gráfica de Exu Rei da Kalunga, Exu Caveira, Tatá Caveira, João Caveira, Rosa Caveira e Mulambo da Kalunga",
-    rulingPair: "Exu Rei da Kalunga (Sete Catacumbas) & Pombagira Rainha da Kalunga",
+    subtitle: "Matriz gráfica de Exu Rei / Omulu, Exu Caveira, Tatá Caveira, João Caveira, Rosa Caveira e Mulambo da Kalunga",
+    rulingPair: "Exu Rei / Omulu & Pombagira Rainha do Cemitério",
     geometryBreakdown: [
       "Quadrado Central de Catacumba (Tumba Fechada): O solo sagrado onde toda vaidade termina e onde demandas mortais são sepultadas a sete palmos.",
       "Cruz Fúnebre com Tridente para Baixo e para Cima: Puxada de cargas para o fundo da terra (Teó) e subida da proteção ancestral dos mortos.",
@@ -1821,7 +1821,7 @@ export const kingdomSignatureArchetypes7: KingdomSignatureArchetype[] = [
     activationProtocol:
       "Riscar com Pemba Preta (Carvão) e Pemba Branca (Tabatinga); acender velas pretas, brancas e roxas; saudar com marafo puro, café amargo ou absinto e defumar com palha de alho, arruda, benjoim e charuto.",
     magicalPurpose:
-      "Corte definitivo de magias de morte e destruição, resgate de saúde em casos desenganados, blindagem pelos espíritos da Kalunga e encerramento de ciclos.",
+      "Finalidade: cortar magia de morte e destruição, guardar pela Kalunga e encerrar ciclo. Saúde se trata também fora do terreiro; aqui não há promessa de cura.",
     svgPaths: [
       "M 18 20 L 46 20 L 46 46 L 18 46 Z",
       "M 32 6 L 32 58",
@@ -1845,7 +1845,7 @@ export const kingdomSignatureArchetypes7: KingdomSignatureArchetype[] = [
     kingdomId: "almas",
     kingdomName: "5. Reino das Almas",
     signatureTitle: "Ponto da Escada Ancestral, do Tridente das Almas e do Casulo (Ysoko)",
-    subtitle: "Matriz gráfica de Exu Rei das Almas, Exu Omulu, Exu Tranca Ruas das Almas, Exu Giramundo e Pombagira Rainha das Almas",
+    subtitle: "Matriz gráfica de Exu Rei das Almas e Pombagira Rainha das Almas, com Exu Tranca Ruas das Almas e Exu Giramundo; Exu Rei / Omulu também responde para as Almas",
     rulingPair: "Exu Rei das Almas & Pombagira Rainha das Almas",
     geometryBreakdown: [
       "Tridente Real das Almas Coroado no Topo e na Base: O eixo soberano de Exu Rei e Pombagira Rainha das Almas ligando Ku-Nseke a Ku-Mpemba.",
@@ -1856,7 +1856,7 @@ export const kingdomSignatureArchetypes7: KingdomSignatureArchetype[] = [
     activationProtocol:
       "Riscar com Pemba Branca, Preta e Roxa; acender velas brancas, pretas e roxas; servir vinho, cachaça branca ou licor e soprar fumaça de cachimbo ou fumo de corda com incenso de olíbano e mirra.",
     magicalPurpose:
-      "Harmonização e força da ancestralidade de sangue, cura de angústias, traumas e obsessões psíquicas, elevação espiritual e transmutação de vida.",
+      "Finalidade: firmar ancestralidade de sangue, tratar angústia e trauma na força das Almas e virar a vida de quem pede.",
     svgPaths: [
       "M 32 6 L 32 58",
       "M 18 18 L 46 18",
@@ -1885,10 +1885,10 @@ export const kingdomSignatureArchetypes7: KingdomSignatureArchetype[] = [
     kingdomId: "lira",
     kingdomName: "6. Reino da Lira (Cabaré, Ouro & Boemia)",
     signatureTitle: "Ponto Real da Taça de Syguaraiy, do Cofre de Caramenguá e da Sorte",
-    subtitle: "Matriz gráfica de Exu Rei da Lira (Lucifér/Sete Liras), Exu do Ouro, Zé Pelintra, Maria Padilha, Cigana e Dama da Noite",
-    rulingPair: "Exu Rei das 7 Liras & Pombagira Rainha das 7 Liras (Maria Padilha)",
+    subtitle: "Matriz gráfica de Exu Lucifér e Maria Padilha Rainha da Lira, com Exu do Ouro, Zé Pelintra, Cigana e Dama da Noite",
+    rulingPair: "Exu Lucifér / Rei da Lira & Maria Padilha Rainha da Lira",
     geometryBreakdown: [
-      "Tridente Redondo em Cálice Cruzado com Tridente Quadrado Dourado: A fusão do fascínio irresistível do Cabaré com o poder financeiro e estratégico da praça.",
+      "Tridente Redondo em Cálice Cruzado com Tridente Quadrado Dourado: A força do Cabaré junto com o dinheiro e a estratégia da praça.",
       "Taça Sagrada e Coração Flamejante no Centro: O domínio sobre a paixão, a sexualidade livre, o encanto da voz, a arte e o magnetismo pessoal.",
       "Cofre Geométrico (Caramenguá) e Moedas de Ouro (Tecoara-Itaiúba): A chave que destranca a riqueza, atrai clientes, gira a sorte nos negócios e impede a miséria.",
       "Estrela Real e Coroa Radiante: O brilho solar e noturno de quem nasceu para reinar nos salões da vida."
@@ -1896,7 +1896,7 @@ export const kingdomSignatureArchetypes7: KingdomSignatureArchetype[] = [
     activationProtocol:
       "Riscar com Pemba Vermelha e Amarela (Dourada); acender velas vermelhas, amarelas/douradas e pretas; servir champanhe, uísque, conhaque ou licor, moedas correntes, rosas vermelhas e cigarrilha ou charuto.",
     magicalPurpose:
-      "Prosperidade financeira rápida, abertura de comércio e vendas, sorte em jogos e negócios, sedução, união amorosa ardente e brilho social.",
+      "Finalidade: dinheiro que circula, comércio e venda que andam, sorte em jogo e negócio, sedução e união amorosa na força da Lira.",
     svgPaths: [
       "M 32 56 L 32 8",
       "M 14 18 C 14 38, 50 38, 50 18",
@@ -1918,8 +1918,8 @@ export const kingdomSignatureArchetypes7: KingdomSignatureArchetype[] = [
     kingdomId: "praia",
     kingdomName: "7. Reino da Praia (Kalunga Grande)",
     signatureTitle: "Ponto das Sete Ondas de 'Y, da Âncora Real e da Virada de Maré",
-    subtitle: "Matriz gráfica de Exu Rei da Praia (Marechal), Exu do Lodo, Exu Maré, Pombagira Rainha da Praia e Sete Ondas",
-    rulingPair: "Exu Rei da Praia (Marechal) & Pombagira Rainha da Praia",
+    subtitle: "Matriz gráfica de Exu Rei das Praias e Pombagira Rainha das Praias, com Exu do Lodo, Exu Maré e Sete Ondas",
+    rulingPair: "Exu Rei das Praias & Pombagira Rainha das Praias",
     geometryBreakdown: [
       "Tridente-Âncora Central Cravado nas Ondas: A autoridade soberana sobre o abismo oceânico (Kalunga Grande), capaz de firmar o barco na tempestade.",
       "Três Faixas de Ondas Sinuosas ('Y): O movimento perpétuo da maré que lava feitiços na espuma, renova a sorte e puxa o mal para o fundo salgado.",
@@ -1929,7 +1929,7 @@ export const kingdomSignatureArchetypes7: KingdomSignatureArchetype[] = [
     activationProtocol:
       "Riscar com Pemba Branca, Azul/Ciano ou Amarela na areia ou no chão; acender velas brancas, azuis, amarelas ou vermelhas; servir gim, rum, espumante ou água de coco com marafo, frutas tropicais e fumo aromático.",
     magicalPurpose:
-      "Limpeza profunda de cargas emocionais e espirituais, virada rápida de maré financeira, fluxo de clientes, equilíbrio passional e proteção em viagens e mudanças.",
+      "Finalidade: limpar carga do corpo e da coroa, virar maré de dinheiro, fazer cliente circular e guardar viagem e mudança.",
     svgPaths: [
       "M 28 10 A 4 4 0 1 0 36 10 A 4 4 0 1 0 28 10 Z",
       "M 32 14 L 32 46",
@@ -1979,7 +1979,7 @@ export const sealSynergyCombos: SealSynergyCombo[] = [
     title: "Chama do Cabaré, Sedução Irresistível & Domínio Passional",
     formula: "SYGUARAIY (#07) + TATÁ (#21)",
     purpose:
-      "Associado a trabalhos de atração, autoestima e cuidado afetivo, sem coerção de outra pessoa.",
+      "Trabalho de desejo, amarração e adoçamento na força de Pombagira, com autoestima e comando afetivo.",
     ritualExecution:
       "Riscar com pemba vermelha sobre prato de barro ou vidro; colocar maçã vermelha, rosas sem espinhos, mel com canela, perfume pessoal, taça de espumante ou licor e acender 7 velas vermelhas.",
     invocation: "Arde Tatá no coração e no sangue; reina Syguaraiy no desejo, no olhar e na vontade!"
@@ -2039,10 +2039,10 @@ export const sealSynergyCombos: SealSynergyCombo[] = [
     title: "Tempestade de Limpeza: A Vassoura do Vento e a Lavagem das Águas",
     formula: "YBYTU (#01) + Y [ÁGUA] (#13)",
     purpose:
-      "Descarrego completo de ambientes pesados e corpos estagnados: primeiro o vento e a fumaça (Ybytu) varrem as larvas do ar, depois as águas ('Y) lavam, refrescam e abrem o fluxo da sorte.",
+      "Descarrego completo de ambientes pesados e corpos estagnados: primeiro o vento e a fumaça (Ybytu) varrem a sujeira de demanda do ar, depois as águas ('Y) lavam, refrescam e abrem o fluxo da sorte.",
     ritualExecution:
       "Defumar toda a casa e a pessoa sob o selo de Ybytu de dentro para fora; em seguida, aplicar o banho lustral ou lavagem de chão consagrado sobre o selo de 'Y (Água).",
-    invocation: "Ybytu varre todo miasma no vento; a água viva de Y lava, refresca e traz a bonança!"
+    invocation: "Ybytu varre toda carga no vento; a água viva de Y lava, refresca e traz a bonança!"
   },
   {
     id: "combo-anhanga-abauna",
@@ -2104,7 +2104,7 @@ export const pontoReadingSteps: PontoReadingStep[] = [
     title: "Anatomia dos Tridentes (Quem Assina: Exu ou Pombagira)",
     question: "O tridente é Quadrado, Redondo, em 'V' ou Duplo?",
     instruction:
-      "Examine a base de cada tridente riscado. Base QUADRADA (reta) identifica a força masculina, telúrica e direta de Exu. Base REDONDA (meia-lua) identifica a força feminina, magnética e astral de Pombagira (ou regência lunar/fluídica). Base em 'V' identifica ataque rápido e caça. Tridente DUPLO (em cima e embaixo) identifica um Chefe Coroado que governa dois planos, como Exu Marabô.",
+      "Examine a base de cada tridente riscado. Base QUADRADA (reta) identifica a força masculina, telúrica e direta de Exu. Base REDONDA (meia-lua) identifica a força feminina, magnética e lunar de Pombagira (ou regência lunar/fluídica). Base em 'V' identifica ataque rápido e caça. Tridente DUPLO (em cima e embaixo) identifica um Chefe Coroado que governa dois planos, como Exu Marabô.",
     example: "Tridente de base quadrada cruzado com tridente de base redonda = Trabalho cruzado ou firma de casal (Exu e Pombagira atuando juntos)."
   },
   {
@@ -2117,11 +2117,11 @@ export const pontoReadingSteps: PontoReadingStep[] = [
   },
   {
     stepNumber: 5,
-    title: "Vetor das Pontas e Contagem Cabalística",
-    question: "Para onde a força aponta e qual é o número vibratório da falange?",
+    title: "Vetor das Pontas e Contagem das Pontas",
+    question: "Para onde a força aponta e quantas pontas a falange risca?",
     instruction:
-      "Verifique se as pontas dos tridentes miram para cima/fora (irradiação e defesa na porteira) ou para baixo (aterramento e puxada no solo). Por fim, conte os pingos de pemba, estrelas, cruzes ou traços na haste (1, 3, 5, 7): eles confirmam a contagem sagrada daquela falange (ex: 7 Encruzilhadas, 7 Saias, 7 Facadas, 7 Catacumbas).",
-    example: "Sete estrelas ou sete pingos de pemba ao redor de um tridente = Confirmação da vibração septenária no nome ou na legião do espírito."
+      "Verifique se as pontas dos tridentes miram para cima/fora (irradiação e defesa na porteira) ou para baixo (aterramento e puxada no solo). Por fim, conte os pingos de pemba, estrelas, cruzes ou traços na haste (1, 3, 5, 7): eles confirmam a contagem das pontas daquela falange (ex: 7 Encruzilhadas, 7 Saias, 7 Facadas, 7 Catacumbas).",
+    example: "Sete estrelas ou sete pingos de pemba ao redor de um tridente = Confirmação das sete pontas no nome ou na legião do espírito."
   }
 ];
 

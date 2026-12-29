@@ -11,10 +11,10 @@ export const entities: AncestralEntity[] = [
     meaning: 'Rei e Soberano Supremo do Reino da Lira',
     beverage: 'Vinho, Conhaque, Whisky', smoke: 'Charuto, Fumo de corda, Cigarro de filtro vermelho',
     offerings: 'Ouro, Moedas de alto valor, Bife mal passado com mel, Farofa de milho, Mel puro', herbs: ['Sândalo', 'Alecrim', 'Gengibre'],
-    description: 'Governa o Reino da Lira. Personifica o triunfo da vontade e do intelecto sobre a matéria, o poder aquisitivo e a soberana elevação de consciência. Concede clareza estratégica, magnetismo real, sabedoria em grandes negócios e abertura de caminhos financeiros.',
-    personalityArchetype: 'Intelecto solar, postura altiva, autonomia de pensamento, ambição lúcida e recusa absoluta à servidão moral ou mediocridade.',
-    ancestralRootRole: 'Na 7ª Caída, coroa filhos chamados a romper ciclos de submissão e pobreza familiar através do conhecimento, da liderança e do domínio da palavra.',
-    oracleVoice: 'Ilumine a própria cabeça antes de pedir coroa: quem domina a razão e o próprio valor governa a praça.'
+    description: 'Governa o Reino da Lira. É liberdade de ser e de viver: quebra corrente, dogma e religião imposta, e veste a demonização sem pedir licença. Abre caminho financeiro, firma a palavra em negócio grande e devolve à pessoa o comando do próprio valor.',
+    personalityArchetype: 'Postura firme, cabeça própria, ambição limpa e recusa de servidão moral e de mediocridade.',
+    ancestralRootRole: 'Na 7ª Caída, coroa quem precisa romper submissão e pobreza familiar com trabalho, liderança e domínio da palavra.',
+    oracleVoice: 'Quem sabe o próprio valor não pede licença para viver: quebre a corrente e governe a praça.'
   },
   {
     id: 'padilha-lira', name: 'Maria Padilha Rainha da Lira', type: 'pombagira',
@@ -22,9 +22,9 @@ export const entities: AncestralEntity[] = [
     meaning: 'Rainha e Soberana do Reino da Lira',
     beverage: 'Champagne, Vinho, Licor', smoke: 'Cigarrilha',
     offerings: 'Rosas vermelhas aveludadas, Frutas cristalizadas, Joias, Maçãs vermelhas com mel', herbs: ['Rosa Vermelha', 'Canela', 'Manjericão'],
-    description: 'Soberana do Reino da Lira. Rege a inteligência rápida, o poder magnético de atração, a altivez, a eloquência diplomática e o equilíbrio inabalável da autoestima e do comando afetivo.',
-    personalityArchetype: 'Presença magnética, olhar que lê intenções em segundos, elegância natural, independência afetiva e palavra que encanta ou corta sem perder a classe.',
-    ancestralRootRole: 'Resgata a dignidade feminina e o amor-próprio na linhagem, curando gerações de mulheres ou homens humilhados em relações desiguais.',
+    description: 'Rainha do Reino da Lira. É a mulher brasileira que trabalha, constrói e vive: soberania, liberdade e beleza com comando afetivo e palavra que negocia.',
+    personalityArchetype: 'Presença forte, olhar que lê intenção, independência afetiva e palavra que encanta ou corta.',
+    ancestralRootRole: 'Levanta a dignidade e o amor-próprio na linhagem, cortando geração de humilhação em relação desigual.',
     oracleVoice: 'Nunca sente em mesa onde seu valor é negociado por baixo: quem sabe quem é jamais mendiga afeto ou lugar.'
   },
   {
@@ -33,8 +33,8 @@ export const entities: AncestralEntity[] = [
     meaning: 'Chefe do Povo / Legião do Inferno (Lira)',
     beverage: 'Cachaça, Conhaque', smoke: 'Charuto, Fumo de corda',
     offerings: 'Dendê quente, Bife mal passado, Pimentas vermelhas, Farofa com enxofre', herbs: ['Pimenta Dedo-de-Moça', 'Enxofre', 'Arruda'],
-    description: 'Chefe da Legião do Inferno. Atua nas profundezas incandescentes da psique humana para libertar o ser de comportamentos autodestrutivos, compulsões e hipocrisias, ensinando que o fogo da crise lapida o espírito.',
-    personalityArchetype: 'Intensidade vulcânica, franqueza visceral, aversão a falsos moralismos e força bruta para atravessar o próprio caos e sair temperado como aço.',
+    description: 'Chefe do Povo do Inferno, sob o comando de Lucifér e Padilha na Lira. Quebra comportamento que destrói a própria pessoa, compulsão e hipocrisia. O fogo aqui cobra verdade e corta o que prende.',
+    personalityArchetype: 'Franqueza direta, aversão a moralismo falso e força para atravessar o próprio caos sem se entregar.',
     ancestralRootRole: 'Queima maldições familiares pesadas, vícios autodestrutivos e pactos de sofrimento que corriam ocultos no sangue.',
     oracleVoice: 'Não fuja do seu próprio fogo: enfrente a verdade nua do que você deseja e queime o que te aprisiona.'
   },
@@ -44,8 +44,8 @@ export const entities: AncestralEntity[] = [
     meaning: 'Chefe do Povo / Legião do Inferno (Lira)',
     beverage: 'Vinho, Conhaque', smoke: 'Cigarrilha',
     offerings: 'Rosas vermelhas, Padê com pimenta e dendê, Velas pretas e vermelhas', herbs: ['Losna', 'Pimenta', 'Samambaia'],
-    description: 'Guia implacável na escuridão passional do ser. Acolhe e orienta almas sob intensa perturbação sentimental, transmutando obsessões, traições e dores profundas em soberania e direção firme.',
-    personalityArchetype: 'Temperamento passional, profundo, destemido diante de tabus e dotado de um radar infalível contra mentiras e traições.',
+    description: 'Guia na escuridão passional. Acolhe quem está em perturbação sentimental e vira obsessão, traição e dor antiga em direção firme.',
+    personalityArchetype: 'Temperamento passional e destemido diante de tabu, com olho certo para mentira e traição.',
     ancestralRootRole: 'Corta correntes de paixões obsessivas, tragédias passionais e dores de traição que se repetiam na árvore genealógica.',
     oracleVoice: 'Transforme a dor em força. O que te feriu não precisa te destruir.'
   },
@@ -55,7 +55,7 @@ export const entities: AncestralEntity[] = [
     meaning: 'Chefe do Povo / Legião do Cabaré (Lira)',
     beverage: 'Whisky, Conhaque, Vinho', smoke: 'Charuto',
     offerings: 'Moedas de alto valor, Padê frio com mel, Carnes assadas na brasa', herbs: ['Hortelã', 'Alecrim', 'Gengibre'],
-    description: 'Reúne a ancestralidade de diplomáticas e influentes figuras de negócios, política e estratégia noturna. Mestre na negociação e na feitiçaria de bastidor, resolve pelejas financeiras, trabalhistas, judiciais e emocionais.',
+    description: 'Chefe do Povo do Cabaré. Ancestralidade de gente de negócio, política e estratégia da noite. Negocia no bastidor e resolve peleja financeira, trabalhista, judicial e emocional.',
     personalityArchetype: 'Diplomata nato, estrategista de salão, observador frio dos desejos alheios e mestre em fechar acordos onde todos acham que ganharam.',
     ancestralRootRole: 'Concede tino político e proteção nos bastidores do poder, ensinando o descendente a negociar com reis e plebeus sem perder o controle.',
     oracleVoice: 'Conheça o desejo e o preço de quem senta à sua frente e você terá a chave de qualquer porta.'
@@ -89,7 +89,7 @@ export const entities: AncestralEntity[] = [
     beverage: 'Cerveja, Sidra, Vinho', smoke: 'Cigarro',
     offerings: 'Padê com pimenta, Navalha simbólica, Moedas correntes, Rosas vermelhas', herbs: ['Pimenta Preta', 'Alevante', 'Arruda', 'Guiné', 'Saião'],
     description: 'Estrategista afiada das ruas e da boemia. Conhecedora das fraquezas e fortalezas da alma humana, corta abusos, soluciona contendas judiciais e afetivas com agilidade e proteção contundente.',
-    personalityArchetype: 'Mulher/homem de fibra, língua direta, coragem física e moral, que não leva desaforo para casa e defende os seus na ponta do aço.',
+    personalityArchetype: 'Língua direta, coragem no corpo e na palavra, não leva desaforo para casa e defende os seus na ponta do aço.',
     ancestralRootRole: 'Corta na raiz históricos familiares de abuso, violência doméstica, exploração e traição, levantando a guarda da dignidade.',
     oracleVoice: 'Palavra macia para quem merece respeito, fio de navalha para quem tentar pisar na sua honra.'
   },
@@ -122,7 +122,7 @@ export const entities: AncestralEntity[] = [
     beverage: 'Conhaque, Whisky', smoke: 'Charuto',
     offerings: 'Moedas de alto valor, Padê amarelo com mel, Milho torrado, Fitas douradas', herbs: ['Canela', 'Girassol', 'Louro'],
     description: 'Mestre da Legião do Ouro. Ensina que a verdadeira riqueza nasce da visão estratégica aplicada à disciplina. Impulsiona a escavação de oportunidades e o giro constante da abundância material.',
-    personalityArchetype: 'Faro implacável para negócios, mente ambiciosa e organizada, aversão ao desperdício e habilidade de enxergar lucro onde ninguém vê.',
+    personalityArchetype: 'Faro certo para negócio, mente ambiciosa e organizada, aversão ao desperdício e habilidade de enxergar lucro onde ninguém vê.',
     ancestralRootRole: 'Quebra votos e maldições de miséria familiar, instaurando uma nova linhagem de fartura, patrimônio e inteligência financeira.',
     oracleVoice: 'O ouro respeita quem sabe chamá-lo pelo trabalho e guardá-lo com inteligência: abra a porta da sua casa para a fartura.'
   },
@@ -138,13 +138,13 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'Valorize o seu passe e o seu ofício: o dinheiro corre para as mãos de quem se porta como rainha.'
   },
   {
-    id: 'veludo-lira', name: 'Exu Veludo', type: 'exu',
+    id: 'veludo-lira', name: 'Exu Veludo da Lira', type: 'exu',
     primaryKingdom: 'lira', secondaryKingdoms: ['cruzeiro', 'encruzilhada'],
     meaning: 'Chefe do Povo / Legião das Praças (Lira)',
     beverage: 'Whisky, Conhaque', smoke: 'Charuto',
     offerings: 'Padê, Tecidos aveludados vermelhos, Moedas douradas', herbs: ['Alecrim', 'Manjericão', 'Hortelã', 'Cravo'],
     description: 'Entidade de refinada elegância, tato político e oratória contundente. Atua nos espaços públicos, tribunais e centros comerciais conectando correntes prósperas para selar alianças vitoriosas.',
-    personalityArchetype: 'Punho de ferro em luva de veludo: extrema educação, porte nobre, persuasão silenciosa e implacável precisão estratégica.',
+    personalityArchetype: 'Punho de ferro em luva de veludo: extrema educação, porte nobre, persuasão silenciosa e precisão seca.',
     ancestralRootRole: 'Eleva o patamar social e diplomático da linhagem, abrindo portas em ambientes de alta decisão que antes estavam fechados à família.',
     oracleVoice: 'Não grite quando um sussurro firme resolve: vença pela classe, pela aliança certa e pelo golpe sem alarde.'
   },
@@ -154,8 +154,8 @@ export const entities: AncestralEntity[] = [
     meaning: 'Chefe do Povo / Legião das Praças (Lira)',
     beverage: 'Champagne, Cidra', smoke: 'Cigarrilha',
     offerings: 'Sete almôndegas cruas com mel, 7 espigas de milho, 7 ovos cozidos, 7 búzios, 7 rosas', herbs: ['Rosas coloridas', 'Canela', 'Alfazema', 'Trombeta do Diabo'],
-    description: 'Harmoniza correntes energéticas complexas nas cidades e praças. Traz magnetismo vibrante, saúde, autoestima e aceleração imediata nas vendas e nos relacionamentos.',
-    personalityArchetype: 'Versatilidade vibrante, alegria magnética, capacidade de lidar com sete situações ao mesmo tempo e forte presença popular.',
+    description: 'Gira nas praças e na cidade. Traz presença, autoestima, venda que anda e relação que se movimenta.',
+    personalityArchetype: 'Alegria firme, capacidade de lidar com sete situações ao mesmo tempo e presença forte na praça.',
     ancestralRootRole: 'Desata nós de tristeza e estagnação familiar, trazendo movimento, fertilidade e alegria de viver para a coroa.',
     oracleVoice: 'Gire a saia do destino e sacuda a poeira da tristeza: a praça é de quem tem coragem de dançar no meio da roda.'
   },
@@ -192,8 +192,8 @@ export const entities: AncestralEntity[] = [
     meaning: 'Rei e Soberano Supremo do Reino das Almas',
     beverage: 'Vinho, Cachaça', smoke: 'Charuto',
     offerings: 'Padê de dendê e mel, Pipocas estouradas, Velas brancas e pretas, Moedas', herbs: ['Losna', 'Artemísia', 'Aroeira'],
-    description: 'Governa o Reino das Almas e as correntes ancestrais que conectam os mortos aos vivos. Rege a memória profunda, a intuição aguçada, a justiça transgeracional e o alinhamento com o sangue espiritual.',
-    personalityArchetype: 'Serenidade austera, olhar profundo que enxerga a história inteira de uma pessoa, sabedoria de ancião e autoridade silenciosa.',
+    description: 'Governa o Reino das Almas e a corrente que liga os mortos aos vivos. Rege a memória antiga, a intuição aguçada, a justiça entre gerações e o alinhamento com o sangue espiritual.',
+    personalityArchetype: 'Serenidade austera, olhar que enxerga a história inteira de uma pessoa, sabedoria de ancião e autoridade silenciosa.',
     ancestralRootRole: 'Soberano supremo da memória familiar na 7ª Caída: ordena a fila dos Bakulu, pacifica espíritos familiares inquietos e firma o destino do herdeiro.',
     oracleVoice: 'Quem esquece de onde veio perde o chão onde pisa: honre a sua raiz, mas caminhe com os seus próprios pés.'
   },
@@ -203,8 +203,8 @@ export const entities: AncestralEntity[] = [
     meaning: 'Rainha e Soberana do Reino das Almas',
     beverage: 'Vinho, Licor', smoke: 'Cigarrilha',
     offerings: 'Rosas brancas, Pipoca, Perfumes suaves, Velas prateadas e brancas', herbs: ['Artemísia', 'Rosa Branca', 'Losna'],
-    description: 'Soberana da memória ancestral e da força matriarcal profunda. Estimula a vidência, o acolhimento lúcido, a intuição certeira e o discernimento emocional perante dilemas graves.',
-    personalityArchetype: 'Postura de matriarca sábia, sensibilidade psíquica altíssima, voz que acalma tempestades e firmeza inabalável para proteger os seus.',
+    description: 'Rainha da memória ancestral e da força de matriarca. Estimula a vidência, o acolhimento lúcido, a intuição certeira e o discernimento emocional perante dilemas graves.',
+    personalityArchetype: 'Postura de matriarca: escuta, acolhe quem chega em luto e firma a proteção dos seus sem recuar.',
     ancestralRootRole: 'Conecta o consulente às grandes matriarcas e rezadeiras da sua linhagem, curando feridas maternas e dores femininas antigas.',
     oracleVoice: 'Seque a lágrima que não te pertence mais: a dor das antigas vira sabedoria e coroa na sua cabeça.'
   },
@@ -214,7 +214,7 @@ export const entities: AncestralEntity[] = [
     meaning: 'Chefe do Povo / Legião da Lomba (Almas)',
     beverage: 'Cachaça', smoke: 'Charuto',
     offerings: 'Padê de dendê servido em aclives e ladeiras, Farofa quente com pimenta', herbs: ['Pinhão Roxo', 'Aroeira', 'Guiné'],
-    description: 'Atua sobre as elevações de terra, ladeiras íngremes e morros que guardam os campos santos. Fortalece o fôlego e a vontade para superar subidas árduas e ascender na jornada da vida.',
+    description: 'Atua sobre as elevações de terra, ladeiras íngremes e morros que guardam os campos santos. Fortalece o fôlego e a vontade para subir a ladeira sem largar o fardo no meio.',
     personalityArchetype: 'Resistência incansável nas subidas da vida, visão panorâmica do alto do morro e recusa absoluta a desistir no meio da ladeira.',
     ancestralRootRole: 'Representa os antepassados que subiram ladeiras de provação carregando a família nas costas e venceram pelo esforço bruto.',
     oracleVoice: 'A subida é pesada porque o topo é alto: firme o passo na ladeira que eu seguro o seu fardo.'
@@ -225,7 +225,7 @@ export const entities: AncestralEntity[] = [
     meaning: 'Chefe do Povo / Legião da Lomba (Almas)',
     beverage: 'Vinho', smoke: 'Cigarrilha',
     offerings: 'Padê com mel e pimenta, Rosas vermelhas sem espinhos, Pipoca', herbs: ['Figueira', 'Arruda', 'Losna'],
-    description: 'Senhora da alquimia da humildade em realeza. Auxilia na libertação de fardos emocionais, na transmutação da dor em dignidade e na superação do desespero nas subidas mais duras da existência.',
+    description: 'Sobe a lomba com o fardo nas costas e devolve dignidade a quem foi humilhado. Solta peso emocional e firma a pessoa na subida mais dura.',
     personalityArchetype: 'Empatia profunda pelos que sofrem, ausência de arrogância, força fênix para se reerguer do pó e nobreza que não depende de luxo.',
     ancestralRootRole: 'Transforma o histórico de humilhação, pobreza e rejeição da família em dignidade soberana e proteção espiritual.',
     oracleVoice: 'Do trapo que jogaram na sua estrada eu teço o seu manto de rainha: levante a cabeça e suba a lomba.'
@@ -242,7 +242,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'Cada partida tem sua hora e seu caminho: solte quem precisa ir para que a sua própria alma volte a respirar.'
   },
   {
-    id: 'pombogira-almas', name: 'Pombagira das Almas', type: 'pombagira',
+    id: 'pombogira-almas', name: 'Pombagira das Almas (Povo dos Velórios)', type: 'pombagira',
     primaryKingdom: 'almas', secondaryKingdoms: ['cemiterio', 'encruzilhada'],
     meaning: 'Chefe do Povo / Legião dos Velórios (Almas)',
     beverage: 'Vinho', smoke: 'Cigarrilha',
@@ -258,7 +258,7 @@ export const entities: AncestralEntity[] = [
     meaning: 'Chefe do Povo / Legião dos Hospitais e Templos (Almas)',
     beverage: 'Água, Cachaça', smoke: 'Charuto',
     offerings: 'Padê branco, Ervas curativas, Velas lilás e brancas', herbs: ['Hortelã', 'Alecrim', 'Manjericão'],
-    description: 'Detentor da medicina astral e cirurgião invisível dos hospitais e templos. Trata moléstias físicas, psicossomáticas e espirituais, extraindo miasmas e restaurando o tônus vital.',
+    description: 'Trabalha na casa de cura das Almas, junto de hospitais e templos. Trata doença do corpo e peso espiritual, tirando carga de demanda e devolvendo força ao corpo.',
     personalityArchetype: 'Olhar clínico, vocação nata para o cuidado e a cura, paciência metódica e presença que regenera quem está ao redor.',
     ancestralRootRole: 'Herança direta de médicos, curandeiros, benzedores e cuidadores da família; protege contra doenças hereditárias e feitiços de enfermidade.',
     oracleVoice: 'Antes de curar a carne, retire o veneno da mente: a saúde nasce quando o espírito está em ordem.'
@@ -269,7 +269,7 @@ export const entities: AncestralEntity[] = [
     meaning: 'Chefe do Povo / Legião dos Hospitais e Templos (Almas)',
     beverage: 'Vinho', smoke: 'Cigarrilha',
     offerings: 'Moelas e corações de galinha com dendê e alho, 3 bifes, 3 punhais, pipocas', herbs: ['Manjericão', 'Salsa', 'Losna'],
-    description: 'Guerreira implacável de resgates astrais e cirurgias espirituais de corte. Quebra obsessões severas, expulsa kiumbas parasitas, limpa o corpo e restaura a imunidade e a honra.',
+    description: 'Guerreira de corte na casa de cura das Almas. Quebra demanda pesada, expulsa kiumba encostado, limpa o corpo e devolve força e honra.',
     personalityArchetype: 'Espírito de guerreira estrategista: disciplinada, impetuosa na defesa da justiça, leal e intolerante à covardia ou submissão.',
     ancestralRootRole: 'Ergue um escudo marcial na 7ª Caída, cortando demandas hereditárias de doença, submissão feminina e ataques espirituais.',
     oracleVoice: 'Na minha guarda não entra parasita nem covarde: empunhe a sua coragem que a sua guerra já tem comando.'
@@ -286,7 +286,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'A árvore que conhece a própria raiz não teme o machado nem o vendaval.'
   },
   {
-    id: 'pombogira-matas-almas', name: 'Pombagira das Matas', type: 'pombagira',
+    id: 'pombogira-matas-almas', name: 'Pombagira das Matas (Almas da Mata)', type: 'pombagira',
     primaryKingdom: 'almas', secondaryKingdoms: ['matas'],
     meaning: 'Chefe do Povo / Legião das Almas da Mata',
     beverage: 'Vinho, Licor', smoke: 'Cigarrilha',
@@ -313,7 +313,7 @@ export const entities: AncestralEntity[] = [
     meaning: 'Chefe do Povo / Legião das Almas da Kalunga Pequena',
     beverage: 'Vinho', smoke: 'Cigarrilha',
     offerings: 'Rosas vermelhas com espinhos, Padê de mel, Pipoca, Coração de galinha, Pé de frango, Miúdos de frango, Velas bicolores', herbs: ['Rosa Vermelha', 'Arruda', 'Losna'],
-    description: 'Senhora da alquimia entre a vida (a rosa) e a morte (a caveira). Atua no corte implacável de feitiços, na regeneração emocional após traições e na defesa justiceira dos seus protegidos.',
+    description: 'Rosa na mão e caveira no chão: vida e morte no mesmo ponto. Atua no corte seco de feitiço, na regeneração emocional após traições e na defesa justiceira dos seus protegidos.',
     personalityArchetype: 'Beleza firme com espinhos de defesa: intensa, leal, direta e capaz de florescer mesmo no terreno mais árido.',
     ancestralRootRole: 'Corta maldições sentimentais e feitiçarias de cemitério lançadas contra a família, fazendo brotar vida nova onde havia luto.',
     oracleVoice: 'Quem tenta enterrar quem é meu esquece que na minha terra até sobre o osso nasce rosa.'
@@ -324,8 +324,8 @@ export const entities: AncestralEntity[] = [
     meaning: 'Chefe do Povo / Legião das Almas da Kalunga Grande',
     beverage: 'Cachaça', smoke: 'Charuto',
     offerings: 'Padê de dendê, Moedas, Búzios, Velas brancas', herbs: ['Arruda', 'Alfazema', 'Guiné'],
-    description: 'Resgata almas perdidas nas travessias marinhas e nas tempestades emocionais. Mestre persuasivo que indica o momento exato da maré para agir nas finanças e na vida.',
-    personalityArchetype: 'Profundidade emocional controlada, intuição aguçada para o tempo certo das coisas e capacidade de navegar crises sem naufragar.',
+    description: 'Recolhe alma perdida em travessia de mar e em tempestade da vida. Mostra a hora certa da maré para agir no dinheiro e na decisão.',
+    personalityArchetype: 'Emoção contida e controlada, intuição aguçada para o tempo certo das coisas e capacidade de navegar crises sem naufragar.',
     ancestralRootRole: 'Honra os antepassados que cruzaram o mar ou rios e pacifica as dores de separação e saudade da linhagem.',
     oracleVoice: 'Espere a onda certa com a cabeça fria: quando a maré das Almas virar a seu favor, ninguém segura o seu barco.'
   },
@@ -335,8 +335,8 @@ export const entities: AncestralEntity[] = [
     meaning: 'Chefe do Povo / Legião das Almas da Kalunga Grande',
     beverage: 'Vinho, Licor', smoke: 'Cigarrilha',
     offerings: 'Sete rosas brancas, Alfazema, Moedas correntes', herbs: ['Alfazema', 'Rosa Branca', 'Losna'],
-    description: 'Provoca transformações comportamentais profundas, lavando angústias antigas nas águas salgadas e trazendo sorte, intuição e justiça em prol dos seus protegidos.',
-    personalityArchetype: 'Sensibilidade profunda, compaixão lúcida, poder de renovação emocional e sexto sentido infalível.',
+    description: 'Lava angústia antiga nas águas salgadas e traz sorte, intuição e justiça para os seus.',
+    personalityArchetype: 'Sensibilidade fina, compaixão lúcida e sexto sentido certo.',
     ancestralRootRole: 'Lava as lágrimas represadas de gerações passadas, libertando o coração do consulente para amar e prosperar em paz.',
     oracleVoice: 'Entregue ao mar o choro antigo que não tem mais conserto e receba a paz de quem tem guarda.'
   },
@@ -357,9 +357,9 @@ export const entities: AncestralEntity[] = [
     meaning: 'Chefe do Povo / Legião das Almas do Oriente',
     beverage: 'Vinho', smoke: 'Cigarrilha',
     offerings: 'Perfumes exóticos, Pós de cura, Joias, Frutas', herbs: ['Mirra', 'Sândalo', 'Canela'],
-    description: 'Emprega medicinas sutis, resinas e pós consagrados para dissolver traumas psicológicos, feridas ancestrais e desequilíbrios do corpo astral.',
+    description: 'Trabalha com resina e pó consagrado para soltar dor antiga, ferida de ancestralidade e peso no corpo e na coroa.',
     personalityArchetype: 'Sutileza estratégica, intuição terapêutica, charme misterioso e capacidade de desmanchar tensões sem alarde.',
-    ancestralRootRole: 'Purifica a memória psíquica da linhagem, dissipando nuvens de melancolia e confusão mental hereditária.',
+    ancestralRootRole: 'Limpa a memória da linhagem, dissipando melancolia e confusão mental herdada.',
     oracleVoice: 'Sopre para longe a cinza do que já passou e deixe o perfume da sabedoria guiar o seu passo.'
   },
 
@@ -439,7 +439,7 @@ export const entities: AncestralEntity[] = [
     meaning: 'Chefe do Povo / Legião dos Cruzeiros das Almas',
     beverage: 'Cachaça, Whisky', smoke: 'Charuto',
     offerings: 'Padê de dendê, Bife de gado, Velas bicolores', herbs: ['Aroeira', 'Pinhão Roxo', 'Guiné'],
-    description: 'Comandante supremo do Cruzeiro das Almas. Filtra e governa o trânsito entre os planos, barrando obsessores, quebrando demandas mortuárias e mantendo a segurança inabalável do terreiro e do lar.',
+    description: 'Comandante supremo do Cruzeiro das Almas. Filtra e governa o trânsito entre os planos, barrando espírito encostado, quebrando demanda mortuária e mantendo a segurança inabalável do terreiro e do lar.',
     personalityArchetype: 'Seriedade austera, lealdade de ferro, senso de dever inabalável e postura de guardião que nunca dorme em serviço.',
     ancestralRootRole: 'Um dos maiores guardiões de coroa na Quimbanda: fecha as portas contra maldições hereditárias e protege a família dia e noite.',
     oracleVoice: 'No Cruzeiro das Almas a lei é reta: quem caminha na verdade tem minha espada na frente e meu escudo nas costas.'
@@ -485,7 +485,7 @@ export const entities: AncestralEntity[] = [
     offerings: 'Padê de dendê, Velas cruzadas, Carnes', herbs: ['Guiné', 'Mamona', 'Aroeira'],
     description: 'Guardião austero do cruzeiro mestre e das alamedas internas do cemitério. Oferece respostas diretas, cortes fulminantes de demandas graves e proteção contra magias de morte.',
     personalityArchetype: 'Rigoroso, objetivo, destemido e avesso a meias-palavras; resolve crises graves com precisão cirúrgica.',
-    ancestralRootRole: 'Guarda os portais funerários da linhagem, impedindo que miasmas de mortes antigas atravessem para os vivos.',
+    ancestralRootRole: 'Guarda os portais funerários da linhagem, impedindo que a carga de mortes antigas atravesse para os vivos.',
     oracleVoice: 'Nos sete cruzeiros da Kalunga toda mentira cai por terra: peça o que é justo e aguente a verdade.'
   },
   {
@@ -582,13 +582,13 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'Minha capa cobre quem anda direito e minha espada tranca a rua de quem vem para te atrasar.'
   },
   {
-    id: 'maria-padilha-encruzilhadas', name: 'Maria Padilha Das Encruzilhadas', type: 'pombagira',
+    id: 'maria-padilha-encruzilhadas', name: 'Maria Padilha das Encruzilhadas', type: 'pombagira',
     primaryKingdom: 'encruzilhada', secondaryKingdoms: ['lira'],
     meaning: 'Chefe do Povo / Legião das Encruzilhadas das Ruas/Estradas',
     beverage: 'Vinho, Champagne', smoke: 'Cigarrilha',
     offerings: 'Rosas vermelhas, Maçãs, Padê com mel e pimenta', herbs: ['Rosa Vermelha', 'Canela', 'Pimenta'],
     description: 'Senhora dos mistérios urbanos e das escolhas do coração. Traz soluções rápidas no amor, abertura de negócios e proteção feroz nas cruzadas da vida.',
-    personalityArchetype: 'Personalidade magnética, decidida, dona do próprio nariz, leal a quem ama e implacável com quem trai sua confiança.',
+    personalityArchetype: 'Personalidade magnética, decidida, dona do próprio nariz, leal a quem ama e dura com quem trai sua confiança.',
     ancestralRootRole: 'Firma a autonomia afetiva e material na coroa, encerrando ciclos familiares de dependência e indecisão.',
     oracleVoice: 'Caminho dividido não leva a trono nenhum: escolha quem soma com você e deixe o resto na esquina.'
   },
@@ -626,7 +626,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'Olhe o que ficou para trás apenas para não tropeçar na mesma pedra: a encruzilhada de hoje pede escolha nova.'
   },
   {
-    id: 'pombogira-das-almas-encruzilhada', name: 'Pombagira das Almas', type: 'pombagira',
+    id: 'pombogira-das-almas-encruzilhada', name: 'Pombagira das Almas (Encruzilhadas da Lomba)', type: 'pombagira',
     primaryKingdom: 'encruzilhada', secondaryKingdoms: ['almas'],
     meaning: 'Chefe do Povo / Legião das Encruzilhadas da Lomba',
     beverage: 'Vinho', smoke: 'Cigarrilha',
@@ -642,7 +642,7 @@ export const entities: AncestralEntity[] = [
     meaning: 'Chefe do Povo / Legião das Encruzilhadas dos Trilhos',
     beverage: 'Cachaça, Whisky', smoke: 'Charuto',
     offerings: 'Padê de dendê, Carnes assadas, Moedas, Pedaço de trilho de ferro', herbs: ['Aroeira', 'Pimentas', 'Guiné'],
-    description: 'Senhor dos trilhos de ferro e da velocidade implacável. Utiliza a força do aço e do fogo para romper obstáculos gigantescos e demandas pesadas, reativando com força motriz tudo o que estava estagnado.',
+    description: 'Senhor dos trilhos de ferro e da velocidade de trilho. Utiliza a força do aço e do fogo para romper obstáculos gigantescos e demandas pesadas, reativando com força motriz tudo o que estava estagnado.',
     personalityArchetype: 'Força de locomotiva: direto, veloz, elegante no trato mas avassalador quando entra em movimento rumo a uma meta.',
     ancestralRootRole: 'Na 7ª Caída, rompe barreiras seculares de estagnação familiar, colocando a vida do descendente nos trilhos do progresso rápido.',
     oracleVoice: 'Quando a minha locomotiva entra no trilho, ou o obstáculo sai da frente ou vira poeira de ferro.'
@@ -654,7 +654,7 @@ export const entities: AncestralEntity[] = [
     beverage: 'Vinho', smoke: 'Cigarrilha',
     offerings: 'Rosas vermelhas, Padê, Velas bicolores', herbs: ['Pinhão Roxo', 'Rosa Vermelha', 'Salsa'],
     description: 'Atua com a força do ferro e do movimento contínuo para reacender projetos parados, cortar amarras que travavam a vida e abrir caminhos definitivos.',
-    personalityArchetype: 'Mulher/homem de fibra de aço, direção reta e coragem para cortar qualquer corrente que tente atrasar sua viagem.',
+    personalityArchetype: 'Direção reta e coragem para cortar qualquer corrente que tente atrasar a viagem.',
     ancestralRootRole: 'Corta nos trilhos de ferro as maldições de atraso e paralisia que prendiam a família no mesmo lugar.',
     oracleVoice: 'Não pare em estação onde ninguém te espera: mantenha o trem da sua vida em movimento.'
   },
@@ -703,13 +703,13 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'Mentira e feitiço não cruzam a minha esquina: quem tentar te enterrar vai provar da própria terra.'
   },
   {
-    id: 'meia-noite', name: 'Exu Meia Noite', type: 'exu',
+    id: 'meia-noite', name: 'Exu Meia-Noite', type: 'exu',
     primaryKingdom: 'encruzilhada', secondaryKingdoms: ['praia', 'almas'],
     meaning: 'Chefe do Povo / Legião das Encruzilhadas da Kalunga Grande',
     beverage: 'Cachaça, Whisky', smoke: 'Charuto',
     offerings: 'Padê, Moedas, Búzios, Velas', herbs: ['Arruda', 'Alfazema', 'Guiné'],
     description: 'Senhor do ponto zero entre um dia e outro e das encruzilhadas litorâneas. Domina os segredos da magia oculta, dissipa a cegueira mental e vira a sorte no silêncio da meia-noite.',
-    personalityArchetype: 'Reservado, profundo, estrategista noturno, observador silencioso que age no momento exato da virada.',
+    personalityArchetype: 'Reservado, calado, estrategista noturno, observador silencioso que age no momento exato da virada.',
     ancestralRootRole: 'Guardião dos mistérios ocultos da coroa: protege nas horas mais escuras e concede visão espiritual além do véu.',
     oracleVoice: 'No ponteiro da meia-noite um ciclo morre e outro nasce: vigie em silêncio e domine a virada.'
   },
@@ -719,7 +719,7 @@ export const entities: AncestralEntity[] = [
     meaning: 'Chefe do Povo / Legião das Encruzilhadas da Kalunga Grande',
     beverage: 'Champagne, Licor', smoke: 'Cigarrilha',
     offerings: 'Frutas cristalizadas, Rosas, Perfumes', herbs: ['Alfazema', 'Rosa Branca', 'Manjericão'],
-    description: 'Orientadora vibrante que quebra miasmas pesados, desfaz a tristeza pelo poder sonoro da sua gargalhada e abre novos rumos prósperos e felizes.',
+    description: 'Orientadora que quebra carga pesada, desfaz a tristeza pelo poder sonoro da sua gargalhada e abre novos rumos prósperos e felizes.',
     personalityArchetype: 'Espírito solar, irreverente, que desarma a maldade alheia com alegria, coragem e presença luminosa.',
     ancestralRootRole: 'Quebra a couraça de tristeza, depressão e amargura herdada na família, devolvendo o riso e a sorte.',
     oracleVoice: 'Ria na cara de quem apostou na sua queda: a minha gargalhada desmancha a demanda e abre o seu caminho.'
@@ -735,7 +735,7 @@ export const entities: AncestralEntity[] = [
     meaning: 'Rei e Soberano Supremo do Reino das Matas',
     beverage: 'Cachaça, Licor', smoke: 'Charuto',
     offerings: 'Frutas nativas, Milho torrado, Padê de dendê e mel', herbs: ['Guiné', 'Samambaia', 'Aroeira'],
-    description: 'Governa o Reino das Matas. Representa a soberania silenciosa, a justiça implacável da natureza, o instinto certeiro e a honra dentro do território selvagem, concedendo fartura, saúde e proteção contra emboscadas.',
+    description: 'Governa o Reino das Matas. Representa a soberania silenciosa, a justiça seca da natureza, o instinto certeiro e a honra dentro do território selvagem, concedendo fartura, saúde e proteção contra emboscadas.',
     personalityArchetype: 'Espírito observador, letalmente preciso, paciente na tocaia, incorruptível em seus códigos de honra e avesso a multidões.',
     ancestralRootRole: 'Concede instinto de sobrevivência infalível à coroa, blindando o território familiar contra traições e escassez.',
     oracleVoice: 'Na mata fechada quem faz barulho vira caça: observe em silêncio e dê o bote apenas na hora exata.'
@@ -763,7 +763,7 @@ export const entities: AncestralEntity[] = [
     oracleVoice: 'Respeite a sombra da árvore antiga: quem honra a raiz nunca fica desabrigado na tempestade.'
   },
   {
-    id: 'pombogira-das-matas-arvores', name: 'Pombagira das Matas', type: 'pombagira',
+    id: 'pombogira-das-matas-arvores', name: 'Pombagira das Matas (Povo das Árvores)', type: 'pombagira',
     primaryKingdom: 'matas', secondaryKingdoms: ['cruzeiro'],
     meaning: 'Chefe do Povo / Legião das Árvores (Matas)',
     beverage: 'Vinho, Licor', smoke: 'Cigarrilha',
@@ -790,7 +790,7 @@ export const entities: AncestralEntity[] = [
     meaning: 'Chefe do Povo / Legião dos Parques (Matas)',
     beverage: 'Vinho, Cerveja', smoke: 'Cigarrilha',
     offerings: 'Rosas, Padê de mel, Velas', herbs: ['Alfazema', 'Rosa Vermelha', 'Losna'],
-    description: 'Conecta a força selvagem do verde ao movimento das praças e cidades, amparando os marginalizados, desmascarando hipócritas e limpando miasmas urbanos.',
+    description: 'Conecta a força selvagem do verde ao movimento das praças e cidades, amparando os marginalizados, desmascarando hipócritas e limpando a sujeira de demanda da rua.',
     personalityArchetype: 'Despojada de vaidades fúteis, direta, sarcástica contra falsos moralistas, leal aos verdadeiros de coração.',
     ancestralRootRole: 'Desfaz a vergonha, a humilhação e o abandono na linhagem, ensinando a levantar a cabeça em qualquer terreno.',
     oracleVoice: 'Debaixo do trapo mora uma rainha livre: nunca julgue o poder de alguém pela aparência.'
@@ -801,10 +801,10 @@ export const entities: AncestralEntity[] = [
     meaning: 'Chefe do Povo / Legião das Matas da Praia',
     beverage: 'Cachaça, Whisky, Rum', smoke: 'Charuto',
     offerings: 'Padê, Moedas, Búzios, Peixe', herbs: ['Arruda', 'Alfazema', 'Guiné'],
-    description: 'Guarda as passagens entre mata, mangue e mar. No fundamento desta casa, seu nome evoca o Senhor dos Caminhos. Também simboliza o labirinto da alma: os desvios interiores que pedem discernimento para encontrar direção.',
-    personalityArchetype: 'Conselheiro e negociador perspicaz, orienta nas travessias e ajuda a distinguir um desvio de uma saída possível.',
+    description: 'Guarda a passagem entre mata, mangue e mar: lama, raiz de mangue, água salobra e trilha que some na maré. No fundamento desta casa, seu nome evoca o Senhor dos Caminhos. Mostra o desvio e a saída quando a pessoa se perde na travessia.',
+    personalityArchetype: 'Conselheiro e negociador perspicaz, orienta na travessia e ajuda a distinguir desvio de saída.',
     ancestralRootRole: 'Rege a circulação de mercadorias e saberes pelas rotas do mar. Na leitura desta casa, guarda a memória dos Malês/Muçurumins, dos navegadores e dos saberes de cura costeiros; favorece negociações e aberturas de caminho.',
-    oracleVoice: 'No labirinto da alma, não avance às cegas: reconheça a passagem, pese as escolhas e siga com clareza.'
+    oracleVoice: 'No mangue, não avance às cegas: reconheça a passagem, pese a escolha e siga com clareza.'
   },
   {
     id: 'pombogira-matas-praia', name: 'Pombagira das Matas da Praia', type: 'pombagira',
@@ -812,7 +812,7 @@ export const entities: AncestralEntity[] = [
     meaning: 'Chefe do Povo / Legião das Matas da Praia',
     beverage: 'Champagne, Vinho', smoke: 'Cigarrilha',
     offerings: 'Flores, Frutas, Perfumes', herbs: ['Alfazema', 'Samambaia', 'Pitanga'],
-    description: 'Favorece negócios portuários e comerciais, harmonizando a firmeza da terra com o magnetismo das águas para lavar traumas do passado.',
+    description: 'Negócio portuário e comercial anda com ela, harmonizando a firmeza da terra com o magnetismo das águas para lavar traumas do passado.',
     personalityArchetype: 'Equilíbrio entre firmeza prática e fluidez emocional; sedutora, serena e decidida.',
     ancestralRootRole: 'Cura memórias de perdas afetivas e financeiras da linhagem, trazendo estabilidade com leveza.',
     oracleVoice: 'Firme os pés na areia viva e deixe a brisa da mata renovar a sua sorte.'
@@ -823,7 +823,7 @@ export const entities: AncestralEntity[] = [
     meaning: 'Chefe do Povo / Legião das Campinas (Matas)',
     beverage: 'Cachaça', smoke: 'Charuto',
     offerings: 'Milho, Padê de mel e dendê', herbs: ['Guiné', 'Alecrim', 'Aroeira'],
-    description: 'Filtra energias em campos abertos, cerrados e pastagens. Estimula o crescimento amplo, a visão de longo alcance, a fartura e o fortalecimento da fé viva.',
+    description: 'Trabalha em campo aberto, cerrado e pastagem. Abre visão de longe, traz fartura e firma a pessoa no próprio chão.',
     personalityArchetype: 'Espírito livre, franco, de visão ampla, que detesta confinamento e age com clareza sob o sol ou sob a lua.',
     ancestralRootRole: 'Desbloqueia horizontes estreitos na família, trazendo prosperidade rural, imobiliária e expansão de território.',
     oracleVoice: 'Em campo aberto ninguém se esconde: caminhe com verdade que o horizonte inteiro é seu.'
@@ -845,8 +845,8 @@ export const entities: AncestralEntity[] = [
     meaning: 'Chefe do Povo / Legião das Serras (Matas)',
     beverage: 'Cachaça', smoke: 'Charuto',
     offerings: 'Padê com pedras e moedas, Carne', herbs: ['Aroeira', 'Pinhão Roxo', 'Guiné'],
-    description: 'Senhor das escarpas e matas de altitude. Fortalece o espírito com têmpera de rocha para ultrapassar caminhos íngremes e perigosos na jornada da vida.',
-    personalityArchetype: 'Austero, inabalável, resistente à dor e ao cansaço, protetor implacável que vigia do alto da serra.',
+    description: 'Senhor das escarpas e matas de altitude. Fortalece o espírito com têmpera de rocha para ultrapassar caminho íngreme e perigoso na pedra.',
+    personalityArchetype: 'Austero, inabalável, resistente à dor e ao cansaço, protetor que vigia do alto da serra.',
     ancestralRootRole: 'Concede resistência titânica à coroa nos momentos de subida árdua, impedindo quedas e traições.',
     oracleVoice: 'A subida da serra exige perna firme e peito aberto: quem não teme a altura governa o vale.'
   },
@@ -857,7 +857,7 @@ export const entities: AncestralEntity[] = [
     beverage: 'Vinho', smoke: 'Cigarrilha',
     offerings: 'Rosas, Padê, Velas', herbs: ['Pinhão Roxo', 'Rosa Vermelha', 'Arruda'],
     description: 'Protege os praticantes em travessias árduas e solitárias, concedendo coragem fria e domínio emocional perante o perigo.',
-    personalityArchetype: 'Mulher de fibra de pedra, reservada, estrategista e imune a chantagens emocionais.',
+    personalityArchetype: 'Reservada, estrategista e imune a chantagem emocional, firme como pedra de serra.',
     ancestralRootRole: 'Escudo das mulheres da linhagem que precisaram sustentar tudo sozinhas na adversidade.',
     oracleVoice: 'Na escarpa da serra o medo não tem vez: firme o passo na rocha e siga em frente.'
   },
@@ -867,8 +867,8 @@ export const entities: AncestralEntity[] = [
     meaning: 'Chefe do Povo / Legião das Minas (Matas)',
     beverage: 'Cachaça', smoke: 'Charuto',
     offerings: 'Padê de dendê, Pedras, Cristais, Moedas', herbs: ['Aroeira', 'Pimenta', 'Guiné'],
-    description: 'Senhor das minas, grutas e veios minerais. Explora o interior profundo da terra e da mente para extrair riquezas ocultas e quebrar durezas cristalizadas.',
-    personalityArchetype: 'Persistente, metódico, profundo, capaz de quebrar qualquer obstáculo pela força contínua e silenciosa.',
+    description: 'Senhor das minas, grutas e veios minerais. Explora o interior da terra e da cabeça para extrair riquezas ocultas e quebrar durezas cristalizadas.',
+    personalityArchetype: 'Persistente e metódico, capaz de quebrar qualquer obstáculo pela força contínua e silenciosa.',
     ancestralRootRole: 'Destrava riquezas soterradas, talentos ocultos da linhagem e patrimônios sólidos.',
     oracleVoice: 'O ouro mais puro dorme debaixo da pedra dura: tenha força para lapidar o próprio destino.'
   },
@@ -878,7 +878,7 @@ export const entities: AncestralEntity[] = [
     meaning: 'Chefe do Povo / Legião das Minas (Matas)',
     beverage: 'Vinho, Licor', smoke: 'Cigarrilha',
     offerings: 'Cristais, Joias, Rosas, Padê de mel', herbs: ['Arruda', 'Salsa', 'Rosas'],
-    description: 'Extrai preciosidades e virtudes da alma, promovendo o equilíbrio entre corpo, mente e espírito e atraindo prosperidade mineral.',
+    description: 'Tira valor da pedra dura: firma corpo, cabeça e espírito e atrai dinheiro guardado, patrimônio e bem que fica.',
     personalityArchetype: 'Brilho lapidado sob pressão: elegante, firme, seletiva e detentora de magnetismo raro.',
     ancestralRootRole: 'Transforma as dores e pressões do passado familiar em joias de sabedoria, valor próprio e estabilidade material.',
     oracleVoice: 'Diamante não teme o peso da terra: use a pressão do mundo para revelar o seu brilho.'
@@ -889,7 +889,7 @@ export const entities: AncestralEntity[] = [
     meaning: 'Chefe do Povo / Legião das Montanhas (Matas)',
     beverage: 'Cachaça, Vinho', smoke: 'Charuto',
     offerings: 'Padê, Moedas de valor, Velas', herbs: ['Guiné', 'Aroeira', 'Pinhão Roxo'],
-    description: 'Concentração máxima de poderes ancestrais telúricos. Auxilia no domínio sobre a ansiedade, a impulsividade e concede visão superior sobre qualquer conflito.',
+    description: 'Concentra força antiga de montanha. Segura ansiedade e impulso e dá visão de cima sobre o conflito.',
     personalityArchetype: 'Sábio contemplativo, inamovível diante de crises, cuja presença impõe silêncio e respeito imediato.',
     ancestralRootRole: 'Pilar supremo de estabilidade psíquica e autoridade espiritual da coroa.',
     oracleVoice: 'Visto do topo da montanha, todo tumulto lá embaixo é pequeno: governe sua mente pela altitude.'
@@ -900,9 +900,9 @@ export const entities: AncestralEntity[] = [
     meaning: 'Chefe do Povo / Legião das Montanhas (Matas)',
     beverage: 'Vinho, Licor', smoke: 'Cigarrilha',
     offerings: 'Rosas, Frutas doces, Padê', herbs: ['Rosa Branca', 'Alfazema', 'Alecrim'],
-    description: 'Guia da elevação espiritual e da serenidade soberana. Acalma a agressividade desmedida e previne descontroles emocionais.',
+    description: 'Guia na montanha: acalma agressividade e segura descontrole emocional.',
     personalityArchetype: 'Serenidade majestosa, visão clarividente e domínio absoluto sobre tempestades internas.',
-    ancestralRootRole: 'Eleva a frequência espiritual da linhagem, pacificando conflitos familiares antigos com sabedoria superior.',
+    ancestralRootRole: 'Firma a linhagem, pacificando conflito familiar antigo com palavra de mais velha.',
     oracleVoice: 'A montanha não se curva ao vento: mantenha seu centro inabalável e o mundo ao redor se ajustará.'
   },
 
@@ -916,7 +916,7 @@ export const entities: AncestralEntity[] = [
     meaning: 'Rei e Soberano Supremo do Reino da Kalunga Grande (Praia)',
     beverage: 'Cachaça, Whisky, Rum', smoke: 'Charuto',
     offerings: 'Peixes assados, Padê, Moedas, Conchas marinhas', herbs: ['Alfazema', 'Alecrim', 'Arruda'],
-    description: 'Governa o Reino da Kalunga Grande. Ponto de partida de novos ciclos, senhor das marés do destino, da riqueza oceânica e da renovação emocional profunda.',
+    description: 'Governa o Reino da Kalunga Grande. Ponto de partida de novos ciclos, senhor das marés do destino, da riqueza do mar e da lavagem do peso antigo.',
     personalityArchetype: 'Soberano adaptável e profundo: calmo como maré baixa com quem respeita, avassalador como ressaca marítima contra traições.',
     ancestralRootRole: 'Rege a travessia oceânica da ancestralidade: limpa dores antigas na água salgada e traz fortuna em fluxo contínuo.',
     oracleVoice: 'O mar devolve à areia tudo o que não lhe pertence: deixe a maré lavar o passado e receba o novo ciclo.'
@@ -927,9 +927,9 @@ export const entities: AncestralEntity[] = [
     meaning: 'Rainha e Soberana do Reino da Kalunga Grande (Praia)',
     beverage: 'Champagne, Licor, Cidra', smoke: 'Cigarrilha',
     offerings: 'Rosas brancas, Espelhos, Conchas, Perfumes', herbs: ['Alfazema', 'Rosa Branca', 'Salsa'],
-    description: 'Rege o sagrado feminino das águas, o magnetismo irresistível, a beleza soberana, a autoestima e a fluidez nos sentimentos e nas finanças.',
+    description: 'Rainha da Kalunga Grande. Comanda encanto, beleza, autoestima e o movimento do sentimento e do dinheiro na maré.',
     personalityArchetype: 'Hipnótica como o canto das águas, envolvente, intuitiva, vaidosa de sua realeza e dona dos mistérios do coração.',
-    ancestralRootRole: 'Restaura o amor-próprio, a fertilidade afetiva e o brilho magnético das mulheres da linhagem.',
+    ancestralRootRole: 'Restaura o amor-próprio, a fertilidade afetiva e o brilho próprio das mulheres da linhagem.',
     oracleVoice: 'Quem conhece a própria profundidade não se afoga em sentimento raso: brilhe como a espuma da maré alta.'
   },
   {
@@ -962,7 +962,7 @@ export const entities: AncestralEntity[] = [
     offerings: 'Padê, Velas brancas e azuis, Moedas', herbs: ['Alfazema', 'Alecrim', 'Aroeira'],
     description: 'Atua na queda d’água onde a força da gravidade limpa e renova toda energia, exercendo pressão implacável contra maldições, feitiços e demandas.',
     personalityArchetype: 'Intenso, purificador, vibrante, incapaz de conviver com mentiras ou estagnação.',
-    ancestralRootRole: 'Lava a coroa de miasmas pesados e choques emocionais, restaurando a vitalidade imediata.',
+    ancestralRootRole: 'Lava a coroa da carga pesada e do choque emocional, restaurando a vitalidade imediata.',
     oracleVoice: 'Debaixo da queda d’água nenhuma sujeira se segura: entregue o peso e renasça limpo.'
   },
   {
@@ -1037,8 +1037,8 @@ export const entities: AncestralEntity[] = [
     meaning: 'Chefe do Povo / Legião do Lodo (Kalunga Grande)',
     beverage: 'Vinho', smoke: 'Cigarrilha',
     offerings: 'Padê com pimenta, Flores escuras', herbs: ['Losna', 'Arruda', 'Guiné'],
-    description: 'Absorve males profundos, obsessões emocionais e podridões astrais, regenerando estruturas psíquicas e espirituais devastadas.',
-    personalityArchetype: 'Profunda, cirúrgica nas emoções ocultas, leal até o fim e implacável contra vampirismos afetivos.',
+    description: 'Puxa para o fundo malefício, obsessão e sujeira de demanda, e refaz a pessoa depois do estrago.',
+    personalityArchetype: 'Cirúrgica na emoção escondida, leal até o fim e dura contra quem suga o outro.',
     ancestralRootRole: 'Drena mágoas podres, abusos calados e dores psíquicas herdadas na linhagem feminina.',
     oracleVoice: 'Eu puxo para o fundo tudo o que tentou apodrecer a sua vida: lave a alma e levante inteira.'
   },
@@ -1070,9 +1070,9 @@ export const entities: AncestralEntity[] = [
     meaning: 'Chefe do Povo / Legião dos Ventos (Kalunga Grande)',
     beverage: 'Cachaça', smoke: 'Charuto',
     offerings: 'Padê, Moedas, Velas', herbs: ['Alecrim', 'Alevante', 'Hortelã'],
-    description: 'Senhor dos vendavais costeiros e das correntes de ar. Dispersa poluentes mentais, varre a estagnação e traz agilidade fulminante em causas urgentes.',
-    personalityArchetype: 'Rápido no raciocínio, inquieto, livre, avesso à monotonia e implacável ao varrer o que não serve.',
-    ancestralRootRole: 'Varre a confusão mental e os miasmas estagnados da família, trazendo mudanças rápidas de sorte.',
+    description: 'Senhor dos vendavais da costa. Varre confusão da cabeça, estagnação e atraso, e traz rapidez em causa urgente.',
+    personalityArchetype: 'Rápido no raciocínio, inquieto, livre, avesso à monotonia e firme ao varrer o que não serve.',
+    ancestralRootRole: 'Varre a confusão mental e a carga parada da família, trazendo mudanças rápidas de sorte.',
     oracleVoice: 'Quando a ventania passa, só fica de pé o que tem raiz verdadeira: deixe o vento levar o resto.'
   },
   {
@@ -1141,7 +1141,7 @@ export const entities: AncestralEntity[] = [
     meaning: 'Chefe do Povo / Legião das Tumbas (Kalunga Pequena)',
     beverage: 'Cachaça', smoke: 'Charuto',
     offerings: 'Padê de dendê, Velas pretas, Moedas', herbs: ['Mamona', 'Aroeira', 'Pimenta'],
-    description: 'Acompanha o silêncio das tumbas e a alquimia da decomposição, convertendo cargas densas e feitiços mortais em muralhas de proteção e estabilidade.',
+    description: 'Acompanha o silêncio das tumbas e a decomposição na terra, virando carga pesada e feitiços mortais em muralhas de proteção e estabilidade.',
     personalityArchetype: 'Reservado ao extremo, profundo, guardião de segredos que jamais vêm à tona, leal na defesa oculta.',
     ancestralRootRole: 'Guarda os ossos e a honra dos antepassados sepultados, enterrando demandas lançadas contra o nome da família.',
     oracleVoice: 'O que é enterrado nas sete catacumbas jamais volta para assombrar: confie no silêncio da terra.'
@@ -1163,9 +1163,9 @@ export const entities: AncestralEntity[] = [
     meaning: 'Chefe do Povo / Legião do Forno (Kalunga Pequena)',
     beverage: 'Cachaça', smoke: 'Charuto',
     offerings: 'Padê quente com mel/dendê, Pimentas, Raspas de gengibre', herbs: ['Pimenta', 'Enxofre', 'Gengibre'],
-    description: 'Rege os fornos crematórios, o fogo fátuo e a rápida transmutação da matéria em cinzas. Queima miasmas, larvas astrais e demandas com velocidade fulminante.',
+    description: 'Rege os fornos crematórios, o fogo fátuo e a rápida transmutação da matéria em cinzas. Queima carga, sujeira de demanda e feitiço feito com velocidade de forno.',
     personalityArchetype: 'Ígneo, direto, intolerante à falsidade, rápido no contra-ataque e purificador pelo fogo.',
-    ancestralRootRole: 'Calcina maldições hereditárias e purifica instantaneamente o campo áurico da família.',
+    ancestralRootRole: 'Calcina maldição hereditária e limpa o corpo e a coroa da família.',
     oracleVoice: 'O que não serve para a vida vira cinza no meu fogo: purifique-se e siga sem peso.'
   },
   {
@@ -1174,7 +1174,7 @@ export const entities: AncestralEntity[] = [
     meaning: 'Chefe do Povo / Legião do Forno (Kalunga Pequena)',
     beverage: 'Vinho', smoke: 'Cigarrilha',
     offerings: 'Rosas, Pimentas, Padê quente', herbs: ['Arruda', 'Pimenta', 'Gengibre'],
-    description: 'Senhora da alquimia ígnea da Kalunga. Orienta espíritos revoltados e consome paixões doentias ou feitiços de amarração no calor da sua forja.',
+    description: 'Senhora do forno da Kalunga. Orienta espíritos revoltados e consome paixões doentias ou feitiços de amarração no calor da sua forja.',
     personalityArchetype: 'Temperamento vulcânico sob controle cirúrgico; apaixonada pela verdade e letal contra covardes.',
     ancestralRootRole: 'Queima os laços de submissão e sofrimento passional da linhagem, devolvendo o fogo próprio.',
     oracleVoice: 'Passe pelo fogo sem queimar a alma: só o ouro verdadeiro resiste à minha forja.'
@@ -1186,7 +1186,7 @@ export const entities: AncestralEntity[] = [
     beverage: 'Cachaça', smoke: 'Charuto',
     offerings: 'Padê de dendê ou mel, Milho torrado, Bife de gado mal passado, Limão em rodelas, 7 pimentas', herbs: ['Aroeira', 'Cipreste', 'Mamona'],
     description: 'Senhor da ossada humana, mestre da estratégia de guerra e da igualdade suprema perante a morte. Ensina disciplina, ética, coragem e lealdade incondicional.',
-    personalityArchetype: 'Direto, sem rodeios, implacável com traidores, leal como um irmão de armas e dotado de humor ácido e certeiro.',
+    personalityArchetype: 'Direto, sem rodeios, duro com traidor, leal como um irmão de armas e dotado de humor ácido e certeiro.',
     ancestralRootRole: 'Estrutura o esqueleto moral e espiritual da coroa: mantém o descendente de pé quando tudo ao redor desmorona.',
     oracleVoice: 'Por baixo da carne somos todos caveira: tire a máscara, honre sua palavra e não tema ninguém.'
   },
@@ -1196,7 +1196,7 @@ export const entities: AncestralEntity[] = [
     meaning: 'Chefe do Povo / Legião das Caveiras (Kalunga Pequena)',
     beverage: 'Vinho', smoke: 'Cigarrilha',
     offerings: 'Rosas vermelhas, Pipoca, Velas pretas', herbs: ['Rosa Vermelha', 'Arruda', 'Losna'],
-    description: 'Guerreira implacável da Kalunga. Mergulha na raiz das angústias humanas para arrancar tumores espirituais, falsos amores e trazer cura física e moral.',
+    description: 'Guerreira da Kalunga. Vai na raiz da angústia, arranca demanda enterrada e amor falso, e traz cura do corpo e da honra.',
     personalityArchetype: 'Franca ao extremo, destemida, cirúrgica na fala e feroz na defesa de quem caminha com retidão.',
     ancestralRootRole: 'Corta na carne da ilusão familiar, fortalecendo a estrutura emocional e a saúde física da linhagem.',
     oracleVoice: 'Eu não passo a mão na cabeça da mentira: encare a verdade nua que eu garanto a sua vitória.'

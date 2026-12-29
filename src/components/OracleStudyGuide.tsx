@@ -13,15 +13,19 @@ import {
   oracleKingdoms,
   getKingdomCombinationByKeys
 } from "../data/oracle";
-import { kingdomCombinations21 } from "../data/kingdoms";
+import { kingdomCombinations28 } from "../data/kingdoms";
 
 interface OracleStudyGuideProps {
   initialCaida?: number | null;
+  canAccessKingdomCombinations?: boolean;
+  onOpenSubscriptionModal?: () => void;
   onGoToRitual?: () => void;
 }
 
 export const OracleStudyGuide: React.FC<OracleStudyGuideProps> = ({
   initialCaida = 1,
+  canAccessKingdomCombinations = false,
+  onOpenSubscriptionModal,
   onGoToRitual
 }) => {
   const [selectedCaidaNumber, setSelectedCaidaNumber] = useState<number>(
@@ -37,7 +41,7 @@ export const OracleStudyGuide: React.FC<OracleStudyGuideProps> = ({
 
   const activeCombo = getKingdomCombinationByKeys(studyK1, studyK2);
 
-  const filteredCombos = kingdomCombinations21.filter((c) => {
+  const filteredCombos = kingdomCombinations28.filter((c) => {
     if (!searchTerm.trim()) return true;
     const q = searchTerm.toLowerCase();
     return (
@@ -56,13 +60,13 @@ export const OracleStudyGuide: React.FC<OracleStudyGuideProps> = ({
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-zinc-800 pb-6">
         <div className="space-y-1.5">
           <span className="text-[11px] font-mono uppercase tracking-widest text-amber-400 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/30 inline-block font-bold">
-            Modo Estudo Sacerdotal • Ciência das 7 Caídas
+            Estudo aberto • Como ler o jogo
           </span>
           <h3 className="text-2xl md:text-3xl font-serif text-stone-100 font-bold">
-            Manual de Leitura Oracular: 7 Caídas, Búzios, Moeda & Tridente
+            Como ler o jogo: as 7 caídas, búzios, moeda e tridente
           </h3>
           <p className="text-xs md:text-sm text-stone-400 font-serif">
-            Estude o que cada uma das 7 Portas examina, como ler a polaridade de Ngunzo (+ / −), a Moeda (Cara/Coroa) e os 28 cruzamentos entre Búzios e Tridente.
+            O que cada caída examina, como ler o búzio negro do Maioral (+ / −) e a moeda (cara/coroa). Os 28 cruzamentos abrem no Trimestral e no Anual.
           </p>
         </div>
 
@@ -72,7 +76,7 @@ export const OracleStudyGuide: React.FC<OracleStudyGuideProps> = ({
             className="px-5 py-3 bg-gradient-to-r from-amber-500 to-amber-600 hover:brightness-110 text-black font-bold rounded-xl text-xs uppercase tracking-wider flex items-center gap-2 cursor-pointer shrink-0 shadow-lg"
           >
             <FlamingSevenStar size={16} showBorder={false} />
-            <span>Ir para a Mesa de Jogo</span>
+            <span>Ir para o jogo</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         )}
@@ -82,7 +86,7 @@ export const OracleStudyGuide: React.FC<OracleStudyGuideProps> = ({
       <div className="space-y-4">
         <div className="text-xs font-mono uppercase tracking-wider text-amber-400 font-bold flex items-center gap-2">
           <BookOpen className="w-4 h-4" />
-          <span>1. Anatomia das 7 Caídas (Clique em uma Porta para estudar)</span>
+          <span>1. As 7 Caídas — toque numa caída para estudar</span>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
@@ -113,7 +117,7 @@ export const OracleStudyGuide: React.FC<OracleStudyGuideProps> = ({
         <div className="bg-black/80 border border-zinc-800 rounded-2xl p-6 space-y-5">
           <div className="border-b border-zinc-800 pb-4">
             <span className="text-xs font-mono text-amber-400 uppercase font-bold">
-              Porta {activeCaida.id} de 7
+              Caída {activeCaida.id} de 7
             </span>
             <h4 className="text-xl md:text-2xl font-serif font-bold text-stone-100 mt-0.5">
               {activeCaida.title}
@@ -131,7 +135,7 @@ export const OracleStudyGuide: React.FC<OracleStudyGuideProps> = ({
             <div className="bg-emerald-950/20 border border-emerald-800/40 rounded-xl p-4 space-y-1.5">
               <span className="text-xs font-mono uppercase text-emerald-400 font-bold flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4" />
-                Foco Espiritual:
+                No campo espiritual:
               </span>
               <p className="text-xs md:text-sm text-stone-200 font-serif leading-relaxed">
                 {activeCaida.spiritualFocus}
@@ -141,7 +145,7 @@ export const OracleStudyGuide: React.FC<OracleStudyGuideProps> = ({
             <div className="bg-rose-950/20 border border-rose-800/40 rounded-xl p-4 space-y-1.5">
               <span className="text-xs font-mono uppercase text-rose-400 font-bold flex items-center gap-1.5">
                 <ShieldCheck className="w-4 h-4" />
-                Foco Material / Prático:
+                No campo material:
               </span>
               <p className="text-xs md:text-sm text-stone-200 font-serif leading-relaxed">
                 {activeCaida.materialFocus}
@@ -151,17 +155,33 @@ export const OracleStudyGuide: React.FC<OracleStudyGuideProps> = ({
         </div>
       </div>
 
+      {!canAccessKingdomCombinations ? (
+        <div className="space-y-3 pt-4 border-t border-zinc-800 text-center">
+          <p className="text-sm text-stone-300 font-serif leading-relaxed">
+            Os 28 cruzamentos dos Reinos abrem no plano Trimestral e no Anual. O estudo das 7 caídas, acima, é aberto.
+          </p>
+          {onOpenSubscriptionModal && (
+            <button
+              onClick={onOpenSubscriptionModal}
+              className="px-5 py-2.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:brightness-110 text-black font-bold rounded-xl text-xs uppercase tracking-wider cursor-pointer"
+            >
+              Ver os planos
+            </button>
+          )}
+        </div>
+      ) : (
+      <>
       {/* Part 2: Interactive Crossings Simulator */}
       <div className="space-y-4 pt-4 border-t border-zinc-800">
         <div className="text-xs font-mono uppercase tracking-wider text-amber-400 font-bold flex items-center gap-2">
           <Compass className="w-4 h-4" />
-          <span>2. Simulador de Cruzamento: Reino dos Búzios (Origem) × Reino do Tridente (Destino)</span>
+          <span>2. Cruzamento: reino dos búzios × reino do tridente</span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-1.5">
             <label className="text-xs font-mono text-stone-400 uppercase block">
-              Reino Dominante dos Búzios (Origem):
+              Reino dos búzios:
             </label>
             <select
               value={studyK1}
@@ -178,7 +198,7 @@ export const OracleStudyGuide: React.FC<OracleStudyGuideProps> = ({
 
           <div className="space-y-1.5">
             <label className="text-xs font-mono text-stone-400 uppercase block">
-              Reino Apontado pelo Tridente (Destino):
+              Reino do tridente:
             </label>
             <select
               value={studyK2}
@@ -206,7 +226,7 @@ export const OracleStudyGuide: React.FC<OracleStudyGuideProps> = ({
                 </h4>
               </div>
               <span className="text-xs font-mono px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300">
-                {studyK1 === studyK2 ? "Matriz Pura (Mesmo Reino)" : "Cruzamento de Reinos"}
+                {studyK1 === studyK2 ? "Mesmo reino" : "Cruzamento de dois reinos"}
               </span>
             </div>
 
@@ -216,15 +236,15 @@ export const OracleStudyGuide: React.FC<OracleStudyGuideProps> = ({
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs font-serif">
               <div className="bg-zinc-950 p-3.5 rounded-xl border border-zinc-800">
-                <strong className="text-rose-400 font-mono uppercase block mb-1">Amor & Desejo:</strong>
+                <strong className="text-rose-400 font-mono uppercase block mb-1">Amor:</strong>
                 <span className="text-stone-300">{activeCombo.love}</span>
               </div>
               <div className="bg-zinc-950 p-3.5 rounded-xl border border-zinc-800">
-                <strong className="text-amber-400 font-mono uppercase block mb-1">Ouro & Finanças:</strong>
+                <strong className="text-amber-400 font-mono uppercase block mb-1">Dinheiro e trabalho:</strong>
                 <span className="text-stone-300">{activeCombo.financial}</span>
               </div>
               <div className="bg-zinc-950 p-3.5 rounded-xl border border-zinc-800">
-                <strong className="text-purple-400 font-mono uppercase block mb-1">Espiritual & Demanda:</strong>
+                <strong className="text-purple-400 font-mono uppercase block mb-1">Espiritual e demanda:</strong>
                 <span className="text-stone-300">{activeCombo.spiritual}</span>
               </div>
             </div>
@@ -237,7 +257,7 @@ export const OracleStudyGuide: React.FC<OracleStudyGuideProps> = ({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <span className="text-xs font-mono uppercase tracking-wider text-stone-300 font-bold flex items-center gap-2">
             <FlamingSevenStar size={16} showBorder={false} />
-            <span>Catálogo Rápido das 28 Matrizes ({filteredCombos.length})</span>
+            <span>3. As 28 matrizes ({filteredCombos.length})</span>
           </span>
           <div className="relative w-full sm:w-72">
             <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-stone-500" />
@@ -245,7 +265,7 @@ export const OracleStudyGuide: React.FC<OracleStudyGuideProps> = ({
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="Filtrar matriz por reino ou tema..."
+              placeholder="Buscar nas 28 matrizes por reino ou tema..."
               className="w-full bg-black border border-zinc-800 rounded-xl pl-9 pr-3 py-2 text-xs text-stone-200 focus:outline-none focus:border-amber-500"
             />
           </div>
@@ -270,6 +290,8 @@ export const OracleStudyGuide: React.FC<OracleStudyGuideProps> = ({
           ))}
         </div>
       </div>
+      </>
+      )}
     </div>
   );
 };

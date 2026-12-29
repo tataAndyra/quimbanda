@@ -34,7 +34,7 @@ export function CookieNotice({ onOpenPrivacy }: { onOpenPrivacy: () => void }) {
         </button>
         <p className="flex-1 text-center text-sm leading-relaxed text-stone-300 sm:text-left">
           <strong className="text-white">Cookies e memória do navegador:</strong> este site guarda informações no seu
-          aparelho (memória local/cache) só para lembrar o seu plano e funcionar offline. Não usamos cookies de
+          aparelho, na memória do navegador, só para lembrar o seu plano e funcionar offline. Não usamos cookies de
           publicidade.{" "}
           <button
             type="button"

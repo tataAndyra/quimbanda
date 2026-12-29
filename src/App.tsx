@@ -18,7 +18,7 @@ import { FlamingSevenStar } from "./components/FlamingSevenStar";
 import { SevenStarFire } from "./components/SevenStarFire";
 import tataPerfilImg from "./assets/tata.jpeg";
 import rosaPerfilImg from "./assets/rosa_kibolongonyo.jpeg";
-import { kingdoms as kingdomsData, kingdomsTreatiseIntro, kingdomCombinations21, kingdomsEditorialRules } from "./data/kingdoms";
+import { kingdoms as kingdomsData, kingdomsTreatiseIntro, kingdomCombinations28, kingdomsEditorialRules } from "./data/kingdoms";
 import { historyChapters } from "./data/history";
 import { herbsData } from "./data/herbs";
 import { dictionaryData } from "./data/languages";
@@ -75,13 +75,6 @@ const KINGDOM_IMGS: Record<string, string> = {
 
 const ROMANOS = ["I", "II", "III", "IV", "V", "VI", "VII"];
 
-const PLANOS = [
-  { pl: "Semanal", pr: "R$ 47", pe: "Estudo Base — 7 dias de acesso aos fundamentos.", hot: false },
-  { pl: "Mensal", pr: "R$ 147", pe: "Intermediário — 30 dias · lua, astros e chefes de legião.", hot: false },
-  { pl: "Trimestral", pr: "R$ 333", pe: "Tudo Menos Oráculo — 90 dias · acervo completo de estudo.", hot: false },
-  { pl: "Anual VIP 777", pr: "R$ 777", pe: "Acesso Total + Oráculo — 365 dias · tudo liberado, inclusive o jogo.", hot: true },
-];
-
 function SecHeader({ eyebrow, title, sub }: { eyebrow: string; title: string; sub?: string }) {
   return (
     <div className="mb-10 space-y-3 text-center">
@@ -115,6 +108,66 @@ function ErvasView() {
       return h.nomePopular.toLowerCase().includes(query) || (h.usosEspirituais || "").toLowerCase().includes(query);
     });
   }, [q, energia, letra]);
+
+  // Ficha da erva: só campo com registro de verdade aparece. Campo de
+  // ausência ("Sem uso de... registrado", "não registrada nesta ficha")
+  // fica escondido, para a ficha não repetir ausência em toda erva.
+  const ehAusencia = (v?: string) =>
+    !v ||
+    !v.trim() ||
+    /^Sem (uso|mito|lenda|registro|curiosidade|banho|defumação|amuleto|pó|óleo|incenso|garrafada|chá|reino)/i.test(
+      v.trim()
+    ) ||
+    /não registrad[oa] nesta ficha|ainda não registradas|sem regência registrada/i.test(v);
+  const selDetalhes: [string, string][] = sel
+    ? ([
+        ["Família botânica", sel.familiaBotanica],
+        ["Origem", sel.origem],
+        ["Regiões", (sel.regioes || []).join(", ")],
+        ["Altura", sel.altura],
+        ["Tipo de planta", sel.tipoDePlanta],
+        ["Ciclo de vida", sel.cicloDeVida],
+        ["Elementos", (sel.elementos || []).join(", ")],
+        ["Planeta regente", sel.planetaRegente === "Outro" ? "" : sel.planetaRegente],
+        ["Reinos", (sel.associacoes?.reinos || []).join(", ")],
+        ["Falanges", (sel.associacoes?.falanges || []).join(", ")],
+        ["Entidades", (sel.associacoes?.entidades || []).join(", ")],
+        ["Parte usada", sel.partes?.detalhePartes],
+        ["Uso popular", sel.usosPopulares],
+        ["Usos medicinais tradicionais", sel.usosMedicinaisTridicionais],
+        ["Herança indígena", sel.usosIndigenas],
+        ["Fundamento afro-brasileiro", sel.usosAfroBrasileiros],
+        ["Referências históricas", sel.simbolismo?.referenciasHistoricas],
+        ["Magia positiva · Abertura de caminhos", sel.magiaPositiva?.aberturaCaminhos],
+        ["Magia positiva · Proteção", sel.magiaPositiva?.protecao],
+        ["Magia positiva · Prosperidade", sel.magiaPositiva?.prosperidade],
+        ["Magia positiva · Amor", sel.magiaPositiva?.amor],
+        ["Magia positiva · Justiça", sel.magiaPositiva?.justica],
+        ["Magia positiva · Cura", sel.magiaPositiva?.cura],
+        ["Magia positiva · Mediunidade", sel.magiaPositiva?.mediunidade],
+        ["Magia positiva · Ancestralidade", sel.magiaPositiva?.ancestralidade],
+        ["Magia positiva · Sonhos", sel.magiaPositiva?.sonhos],
+        ["Magia positiva · Transformação", sel.magiaPositiva?.transformacao],
+        ["Magia positiva · Purificação", sel.magiaPositiva?.purificacao],
+        ["Magia negativa · Banimento", sel.magiaNegativa?.banimento],
+        ["Magia negativa · Banhos", sel.magiaNegativa?.banhos],
+        ["Magia negativa · Defumações", sel.magiaNegativa?.defumacoes],
+        ["Magia negativa · Amuletos", sel.magiaNegativa?.amuletos],
+        ["Magia negativa · Pós", sel.magiaNegativa?.pos],
+        ["Magia negativa · Óleos", sel.magiaNegativa?.oleos],
+        ["Magia negativa · Incensos", sel.magiaNegativa?.incensos],
+        ["Magia negativa · Garrafadas", sel.magiaNegativa?.garrafadas],
+        ["Magia negativa · Chás", sel.magiaNegativa?.chas],
+        ["Precaução · Contraindicações", sel.precaucoes?.contraindicacoes],
+        ["Precaução · Risco para animais", sel.precaucoes?.riscoParaAnimais],
+        ["Precaução · Risco para crianças", sel.precaucoes?.riscoParaCriancas],
+        ["Precaução · Risco para gestantes", sel.precaucoes?.riscoParaGestantes],
+        ["Mitos", sel.simbolismo?.mitos],
+        ["Lendas", sel.simbolismo?.lendas],
+        ["Folclore", sel.simbolismo?.folclore],
+        ["Curiosidades", sel.simbolismo?.curiosidades],
+      ] as [string, string][]).filter(([, v]) => !ehAusencia(v))
+    : [];
 
   return (
     <div className="space-y-6">
@@ -184,7 +237,9 @@ function ErvasView() {
             <h4 className="font-serif text-lg font-bold text-white">{h.nomePopular}</h4>
             <p className="mt-1 text-[11px] font-bold uppercase tracking-[.2em] text-red-400">{h.classificacaoEnergia}</p>
             <p className="mt-2 text-sm italic leading-relaxed text-stone-300 line-clamp-3">{h.usosEspirituais}</p>
-            <p className="mt-3 text-xs text-stone-400">{(h.associacoes?.reinos || []).join(" · ")}</p>
+            {(h.associacoes?.reinos || []).length > 0 && (
+              <p className="mt-3 text-xs text-stone-400">{(h.associacoes?.reinos || []).join(" · ")}</p>
+            )}
           </button>
         ))}
       </div>
@@ -193,11 +248,23 @@ function ErvasView() {
         <div ref={detalheRef} className="scroll-mt-28 rounded-xl border border-red-500/45 bg-black/80 p-6 shadow-2xl md:p-8">
           <p className="text-[11px] font-semibold uppercase tracking-[.45em] text-red-400">Erva selecionada</p>
           <h3 className="mt-3 font-serif text-2xl font-bold text-white">{sel.nomePopular}</h3>
-          <p className="mt-1 text-sm italic text-stone-400">{sel.nomeCientifico} · {sel.classificacaoEnergia} · {(sel.associacoes?.reinos || []).join(" · ")}</p>
+          <p className="mt-1 text-sm italic text-stone-400">
+            {[sel.nomeCientifico, sel.classificacaoEnergia, (sel.associacoes?.reinos || []).join(" · ")].filter(Boolean).join(" · ")}
+          </p>
           <p className="mt-4 whitespace-pre-line text-base leading-relaxed text-stone-200">{sel.usosEspirituais}</p>
-          {sel.usosMagicos && <p className="mt-3 whitespace-pre-line text-base leading-relaxed text-stone-300">{sel.usosMagicos}</p>}
-          {sel.descricaoBotanica && <p className="mt-3 whitespace-pre-line text-base italic leading-relaxed text-stone-400">{sel.descricaoBotanica}</p>}
-          {sel.precaucoes?.toxicidade && <p className="mt-3 text-base leading-relaxed text-red-200">Precaução: {sel.precaucoes.toxicidade}</p>}
+          {selDetalhes.length > 0 && (
+            <dl className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {selDetalhes.map(([rotulo, valor]) => (
+                <div key={rotulo} className="rounded-xl border border-red-900/50 bg-black/60 p-4">
+                  <dt className="text-[11px] font-bold uppercase tracking-[.2em] text-red-400">{rotulo}</dt>
+                  <dd className="mt-1 text-sm leading-relaxed text-stone-200">{valor}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          {!ehAusencia(sel.usosMagicos) && <p className="mt-3 whitespace-pre-line text-base leading-relaxed text-stone-300">{sel.usosMagicos}</p>}
+          {!ehAusencia(sel.descricaoBotanica) && <p className="mt-3 whitespace-pre-line text-base italic leading-relaxed text-stone-400">{sel.descricaoBotanica}</p>}
+          {!ehAusencia(sel.precaucoes?.toxicidade) && <p className="mt-3 text-base leading-relaxed text-red-200">Precaução: {sel.precaucoes.toxicidade}</p>}
         </div>
       )}
     </div>
@@ -239,6 +306,41 @@ function DicionarioView() {
             {sel.literalMeaning || sel.meaning || sel.m || ""}
             {(sel.originLanguage || sel.language || sel.l) ? ` (${sel.originLanguage || sel.language || sel.l})` : ""}
           </p>
+          {(() => {
+            // Verbete completo: pronúncia, sentido espiritual e relação com a
+            // tradição, quando há registro. Ausência declarada não aparece.
+            const pronuncia = sel.pronunciation || "";
+            const simulacao =
+              (sel as unknown as { phoneticGuide?: { pronunciationSimulation?: string } })
+                .phoneticGuide?.pronunciationSimulation || "";
+            const espiritual =
+              sel.spiritualMeaning && !/^Sem uso ritual direto/i.test(sel.spiritualMeaning)
+                ? sel.spiritualMeaning
+                : "";
+            const relacao =
+              sel.relevanceToTradition &&
+              !/sem uso ritual direto registrado na casa/i.test(sel.relevanceToTradition)
+                ? sel.relevanceToTradition
+                : "";
+            const campos: [string, string][] = (
+              [
+                ["Pronúncia", [pronuncia, simulacao].filter(Boolean).join(" — ")],
+                ["Sentido espiritual", espiritual],
+                ["Relação com a tradição", relacao],
+              ] as [string, string][]
+            ).filter(([, v]) => v.trim().length > 0);
+            if (campos.length === 0) return null;
+            return (
+              <dl className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {campos.map(([rotulo, valor]) => (
+                  <div key={rotulo} className="rounded-xl border border-red-900/50 bg-black/60 p-4">
+                    <dt className="text-[11px] font-bold uppercase tracking-[.2em] text-red-400">{rotulo}</dt>
+                    <dd className="mt-1 text-sm leading-relaxed text-stone-200">{valor}</dd>
+                  </div>
+                ))}
+              </dl>
+            );
+          })()}
         </div>
       )}
     </div>
@@ -343,7 +445,7 @@ function EntidadeMedalhao({ ent, size = 44, porGenero = false }: { ent: (typeof 
   );
 }
 
-function EntidadesView({ selInicialId, soPrincipais = false, onVerPlanos }: { selInicialId?: string | null; soPrincipais?: boolean; onVerPlanos?: () => void }) {
+function EntidadesView({ selInicialId, entidadeLiberada, previaGratuita = false, onVerPlanos }: { selInicialId?: string | null; entidadeLiberada: (entityId: string) => boolean; previaGratuita?: boolean; onVerPlanos?: () => void }) {
   const [q, setQ] = useState("");
   const [selId, setSelId] = useState<string | null>(selInicialId ?? entidadesOrdenadas[0]?.id ?? null);
   const [reinoFiltro, setReinoFiltro] = useState("all");
@@ -363,18 +465,33 @@ function EntidadesView({ selInicialId, soPrincipais = false, onVerPlanos }: { se
     return () => mq.removeEventListener("change", aoMudar);
   }, [detalheAberto]);
 
-  const baseEntidades = soPrincipais ? entidadesOrdenadas.filter((e) => PRINCIPAL_KINGDOM_ENTITY_IDS.has(e.id)) : entidadesOrdenadas;
+  const baseEntidades = entidadesOrdenadas.filter((e) => entidadeLiberada(e.id));
+  const catalogoCompleto = baseEntidades.length >= ancestralEntities.length;
+  const normBusca = (texto: string) => texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const filtradas = baseEntidades.filter((e) => {
-    const needle = q.trim().toLowerCase();
+    const needle = normBusca(q.trim());
+    const hay = normBusca(
+      [
+        e.name,
+        e.meaning,
+        e.description,
+        e.beverage,
+        e.offerings,
+        ...(e.herbs || []),
+        e.primaryKingdom,
+        ...(e.secondaryKingdoms || []),
+      ].join(" ")
+    );
+    const tokens = needle.split(/\s+/).filter((t) => t.length > 2);
     const matchQ =
       !needle ||
-      e.name.toLowerCase().includes(needle) ||
-      e.meaning.toLowerCase().includes(needle) ||
-      e.description.toLowerCase().includes(needle) ||
-      e.beverage.toLowerCase().includes(needle) ||
-      e.offerings.toLowerCase().includes(needle) ||
-      (e.herbs || []).some((h) => h.toLowerCase().includes(needle));
-    const matchReino = reinoFiltro === "all" || normReino(e.primaryKingdom) === reinoFiltro;
+      (tokens.length > 0 ? tokens.every((t) => hay.includes(t)) : hay.includes(needle));
+    // Fundamento de cruzamento: o guardião responde tanto pelo reino principal
+    // quanto pelos reinos que ele cruza (ex.: Pombagira das Encruzilhadas das Matas).
+    const matchReino =
+      reinoFiltro === "all" ||
+      normReino(e.primaryKingdom) === reinoFiltro ||
+      (e.secondaryKingdoms || []).some((k) => normReino(k) === reinoFiltro);
     const matchTipo = tipoFiltro === "all" || e.type === tipoFiltro;
     return matchQ && matchReino && matchTipo;
   });
@@ -468,7 +585,7 @@ function EntidadesView({ selInicialId, soPrincipais = false, onVerPlanos }: { se
               <div className="space-y-3 rounded-xl border border-red-900/50 bg-black/70 p-5 text-base leading-relaxed md:text-lg">
                 {sel.personalityArchetype && (
                   <p>
-                    <strong className="mb-1 block font-mono text-[11px] font-bold uppercase tracking-widest text-amber-300">Arquétipo de Personalidade</strong>
+                    <strong className="mb-1 block font-mono text-[11px] font-bold uppercase tracking-widest text-amber-300">Jeito de cabeça</strong>
                     <span className="text-stone-200">{sel.personalityArchetype}</span>
                   </p>
                 )}
@@ -577,7 +694,7 @@ function EntidadesView({ selInicialId, soPrincipais = false, onVerPlanos }: { se
             <div className="space-y-3 rounded-xl border border-red-900/50 bg-black/70 p-4 text-base leading-relaxed">
               {sel.personalityArchetype && (
                 <p>
-                  <strong className="mb-1 block font-mono text-[11px] font-bold uppercase tracking-widest text-amber-300">Arquétipo de Personalidade</strong>
+                  <strong className="mb-1 block font-mono text-[11px] font-bold uppercase tracking-widest text-amber-300">Jeito de cabeça</strong>
                   <span className="text-stone-200">{sel.personalityArchetype}</span>
                 </p>
               )}
@@ -696,11 +813,11 @@ function EntidadesView({ selInicialId, soPrincipais = false, onVerPlanos }: { se
         <p className="text-base italic text-stone-300">
           {filtrando ? (
             <>
-              {filtradas.length} {filtradas.length === 1 ? "guardião" : "guardiões"} (de {ancestralEntities.length})
+              {filtradas.length} {filtradas.length === 1 ? "guardião" : "guardiões"} (de {baseEntidades.length} liberados para você)
             </>
-          ) : soPrincipais ? (
+          ) : !catalogoCompleto ? (
             <>
-              14 Entidades principais dos 7 Reinos <span className="not-italic text-stone-500">(prévia gratuita — catálogo completo nos planos)</span>
+              {baseEntidades.length} entidades liberadas para você <span className="not-italic text-stone-500">(de {ancestralEntities.length} no catálogo{previaGratuita ? " — prévia gratuita" : ""})</span>
             </>
           ) : (
             <>
@@ -713,7 +830,7 @@ function EntidadesView({ selInicialId, soPrincipais = false, onVerPlanos }: { se
             Limpar filtros
           </button>
         )}
-        {soPrincipais && onVerPlanos && (
+        {!catalogoCompleto && onVerPlanos && (
           <button type="button" onClick={onVerPlanos} className="text-sm font-mono font-bold text-red-300 underline-offset-4 hover:underline cursor-pointer">
             Ver planos
           </button>
@@ -736,8 +853,12 @@ function EntidadesView({ selInicialId, soPrincipais = false, onVerPlanos }: { se
       )}
 
         <div className="order-2 space-y-8 md:order-1">
-          {ENT_ORDEM_REINOS.map((rid) => {
-            const doReino = filtradas.filter((e) => normReino(e.primaryKingdom) === rid);
+          {(reinoFiltro !== "all" && ENT_REINO_LABEL[reinoFiltro]
+            ? [[reinoFiltro, filtradas] as const]
+            : ENT_ORDEM_REINOS.map((rid) =>
+                [rid, filtradas.filter((e) => normReino(e.primaryKingdom) === rid)] as const
+              )
+          ).map(([rid, doReino]) => {
             if (!doReino.length) return null;
             const cor = corReino(rid);
             const compadres = doReino.filter((e) => e.type === "exu");
@@ -830,7 +951,7 @@ function FeedbackConsultaAudio() {
         <div className="relative shrink-0">
           <span className={`fb-ring ${playing ? "on" : ""}`} aria-hidden="true" />
           <span className={`fb-ring fb-ring-2 ${playing ? "on" : ""}`} aria-hidden="true" />
-          <button type="button" onClick={alternar} aria-label={playing ? "Pausar feedback" : "Ouvir feedback da consulta"} className="fb-play relative z-10">
+          <button type="button" onClick={alternar} aria-label={playing ? "Pausar depoimento" : "Ouvir depoimento da consulta"} className="fb-play relative z-10">
             {playing ? (
               <span className="flex items-center gap-1.5" aria-hidden="true">
                 <span className="block h-6 w-2 rounded-sm bg-current" />
@@ -844,7 +965,7 @@ function FeedbackConsultaAudio() {
           </button>
         </div>
         <div className="min-w-0 flex-1">
-          <p className="font-mono text-[11px] font-bold uppercase tracking-[.3em] text-red-300">Feedbacks de consulta</p>
+          <p className="font-mono text-[11px] font-bold uppercase tracking-[.3em] text-red-300">Depoimentos de consulta</p>
           <h3 className="mt-1.5 font-serif text-2xl font-bold text-white">Ouça quem passou pela consulta</h3>
           <p className="mt-1 text-base italic leading-relaxed text-stone-300">
             Tocando agora: <strong className="not-italic text-amber-200">{DEPOIMENTOS[idx].rotulo}</strong> — aperte o play e ouça.
@@ -1053,8 +1174,8 @@ export default function App() {
   ];
 
   const activeKingdom = kingdomsData.find((k) => k.id === kingdomId) || kingdomsData[0];
-  const activeCombo = kingdomCombinations21.find((c) => (c.k1 === comboK1 && c.k2 === comboK2) || (c.k1 === comboK2 && c.k2 === comboK1)) || kingdomCombinations21[0];
-  const filteredCombinations = kingdomCombinations21.filter((c) => {
+  const activeCombo = kingdomCombinations28.find((c) => (c.k1 === comboK1 && c.k2 === comboK2) || (c.k1 === comboK2 && c.k2 === comboK1)) || kingdomCombinations28[0];
+  const filteredCombinations = kingdomCombinations28.filter((c) => {
     if (!comboFilter) return true;
     const q = comboFilter.toLowerCase();
     return (c.title + " " + c.formula + " " + c.summary + " " + c.love + " " + c.financial + " " + c.spiritual).toLowerCase().includes(q);
@@ -1084,7 +1205,7 @@ export default function App() {
         }}
       >
         <div className="flex flex-col justify-center">
-          <h1 className="font-serif text-lg font-bold tracking-[.32em] text-white" style={{ textShadow: "0 2px 12px #000" }}>YPYKUERA</h1>
+          <h1 className="font-serif text-lg font-bold tracking-[.32em] text-white" style={{ textShadow: "0 2px 12px #000" }}>YPYKUÉRA</h1>
           <p className="mt-1 text-sm italic text-stone-300">Quimbanda · Família Ka'auna</p>
         </div>
         <nav className="flex flex-wrap items-center justify-center gap-x-7 gap-y-2">
@@ -1098,15 +1219,13 @@ export default function App() {
               {n.label}
             </button>
           ))}
-          {isAdmin && (
-            <button
-              onClick={() => setView("tata")}
-              className={`cursor-pointer bg-transparent px-0 py-1 text-[12px] font-semibold uppercase tracking-[.26em] transition-colors ${view === "tata" ? "text-white" : "text-red-200 hover:text-red-300"}`}
-              style={{ borderBottom: view === "tata" ? "1px solid #ff5a14" : "1px solid transparent" }}
-            >
-              Área do Tata
-            </button>
-          )}
+          <button
+            onClick={() => setView("tata")}
+            className={`cursor-pointer bg-transparent px-0 py-1 text-[12px] font-semibold uppercase tracking-[.26em] transition-colors ${view === "tata" ? "text-white" : "text-red-200 hover:text-red-300"}`}
+            style={{ borderBottom: view === "tata" ? "1px solid #ff5a14" : "1px solid transparent" }}
+          >
+            Área do Tata
+          </button>
           <button
             onClick={() => setIsSubscriptionModalOpen(true)}
             className="cursor-pointer bg-transparent px-0 py-1 text-[12px] font-semibold uppercase tracking-[.26em] text-stone-300 transition-colors hover:text-red-300"
@@ -1157,7 +1276,7 @@ export default function App() {
                   <span className="mt-2 block text-3xl tracking-[.14em] md:text-5xl" style={{ color: "transparent", WebkitTextStroke: "1.6px #fff" }}>YPYKUÉRA</span>
                 </h2>
                 <p className="mt-4 max-w-2xl text-lg italic leading-relaxed text-stone-200" style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
-                  Na boca da mata escura, onde a terra cruza e o búzio responde: <strong className="text-red-300">conhece a tua raiz, conhece os teus guardiões.</strong>
+                  Quimbanda de raiz, sem enfeite: <strong className="text-red-300">você conhece sua raiz e os guardiões da sua coroa.</strong>
                 </p>
                 <div className="mt-6 flex flex-wrap justify-center gap-4">
                   <button onClick={() => setView("grimorio")} className="bg-gradient-to-b from-red-700 to-red-900 px-8 py-3.5 font-serif text-sm font-bold uppercase tracking-[.22em] text-white shadow-lg shadow-red-900/50 transition hover:brightness-125">
@@ -1171,7 +1290,7 @@ export default function App() {
             </section>
 
             <section>
-              <SecHeader eyebrow="Território sagrado" title="Os 7 Reinos" sub="Sete matas, sete leis — toca num reino para abrir o território dele." />
+              <SecHeader eyebrow="Território sagrado" title="Os 7 Reinos" sub="Sete Reinos, sete leis. Toque num reino para abrir." />
               <div className="grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-7">
                 {kingdomsData.map((k, idx) => (
                   <button key={k.id} onClick={() => showKingdom(k.id)} className="group relative h-44 overflow-hidden rounded-lg border border-red-900/50 text-left shadow-xl">
@@ -1187,7 +1306,7 @@ export default function App() {
             </section>
 
             <section>
-              <SecHeader eyebrow="Atendimento sacerdotal" title="Consultas" sub="Quem conduz o jogo e quem escuta a tua chegada." />
+              <SecHeader eyebrow="Atendimento sacerdotal" title="Consultas" sub="Quem conduz o jogo e atende você." />
               <div className="grid gap-6 md:grid-cols-2">
                 {[
                   { img: tataPerfilImg, name: "Tata Quimbanda Andyrá", desc: "Sacerdote e dirigente da casa. Jogo completo das sete caídas, quebra de demanda e trabalhos nos sete reinos." },
@@ -1211,35 +1330,20 @@ export default function App() {
 
         {view === "oraculo" && (
           <div className="space-y-8 rounded-2xl border border-red-500/45 p-4 shadow-[0_30px_80px_rgba(0,0,0,.85)] md:p-8" style={{ background: "linear-gradient(165deg, rgba(28,6,4,.94), rgba(10,2,1,.96))" }}>
-            <SecHeader eyebrow="Jogo sagrado" title="Oráculo das 7 Caídas" sub="Sete portas na terra: do primeiro sinal à revelação da coroa." />
-            {!planPermissions.canAccessOracle ? (
-              <div className="rounded-3xl border-2 border-red-500/40 bg-black/70 p-8 text-center shadow-2xl md:p-14">
-                <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full border-2 border-red-500/60 bg-red-950/60">
-                  <Lock className="h-10 w-10 text-red-400" />
-                </div>
-                <h3 className="mt-6 font-serif text-2xl font-bold text-white md:text-3xl">Oráculo completo no Plano Anual VIP</h3>
-                <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-stone-300">
-                  Lançamento interativo dos 7 búzios, moeda sagrada, tridente de ferro, exame completo de cada caída e a 7ª caída de raiz ancestral.
-                </p>
-                <button onClick={() => setIsSubscriptionModalOpen(true)} className="mt-7 bg-gradient-to-b from-red-700 to-red-900 px-8 py-3.5 font-serif text-sm font-bold uppercase tracking-[.22em] text-white shadow-lg transition hover:brightness-125">
-                  Desbloquear Tudo no Plano Anual VIP (R$ 777,00)
-                </button>
-              </div>
-            ) : (
-              <OracleReading
-                hasSubscription={true}
-                isAdmin={isAdmin}
-                initialMode="ritual"
-                onOpenSubscriptionModal={() => setIsSubscriptionModalOpen(true)}
-                onOpenTataStudio={() => setView("tata")}
-              />
-            )}
+            <SecHeader eyebrow="Família Ka'auna" title="Oráculo das 7 Caídas" sub="Prévia do jogo para todo mundo. O jogo completo, com as 7 caídas, abre no plano Anual." />
+            <OracleReading
+              hasSubscription={planPermissions.canAccessOracle}
+              canAccessKingdomCombinations={planPermissions.canAccessKingdomCombinations}
+              isAdmin={false}
+              initialMode="ritual"
+              onOpenSubscriptionModal={() => setIsSubscriptionModalOpen(true)}
+            />
           </div>
         )}
 
         {view === "reinos" && (
           <div className="space-y-10">
-            <SecHeader eyebrow="Território sagrado" title="Os 7 Reinos" sub="Cada reino, uma mata. Cada mata, um povo que guarda a casa." />
+            <SecHeader eyebrow="Território sagrado" title="Os 7 Reinos" sub="Sete Reinos. Cada um com seu povo, sua lei e quem guarda a casa." />
             <figure className="relative overflow-hidden rounded-2xl border border-red-500/40 shadow-2xl">
               <img src={KINGDOM_IMGS[activeKingdom.id] || "/reino_almas.jpg"} alt="" className="h-[220px] w-full object-cover" style={{ filter: "brightness(.65) sepia(.5) hue-rotate(-16deg) saturate(1.3) contrast(1.2)" }} />
               <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/70 to-transparent px-6 pb-5 pt-16 text-center font-serif text-sm uppercase tracking-[.3em] text-white" style={{ textShadow: "0 2px 12px #000" }}>
@@ -1402,7 +1506,7 @@ export default function App() {
 
             <div className="rounded-2xl border border-red-500/40 bg-black/70 p-6 shadow-2xl md:p-8">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="font-serif text-xl font-bold text-white">Os 7 Povos do Reino <span className="text-sm italic text-stone-400">(Codificação de 49 Povos)</span></h3>
+                <h3 className="font-serif text-xl font-bold text-white">Os 7 Povos do Reino <span className="text-sm italic text-stone-400">(Codificação tradicional de 49 Povos)</span></h3>
                 <span className="rounded-full border border-red-500/50 bg-red-950/60 px-3 py-1 text-xs font-bold text-red-200">7 Falanges</span>
               </div>
               <div className="mt-5 grid gap-4">
@@ -1419,14 +1523,12 @@ export default function App() {
                   </div>
                 ))}
               </div>
-              {(activeKingdom.peoples63 || []).length > 0 && (
-                <p className="mt-5 text-sm italic leading-relaxed text-stone-400">63 Povos: {(activeKingdom.peoples63 || []).join(" · ")}</p>
-              )}
             </div>
 
+            {planPermissions.canAccessKingdomCombinations ? (
             <div className="rounded-2xl border border-red-500/40 bg-black/70 p-6 shadow-2xl md:p-8">
-              <h3 className="font-serif text-xl font-bold text-white">Simulador de Cruzamento de Reinos</h3>
-              <p className="mt-2 text-sm italic text-stone-400">Informação dos cruzamentos — a leitura completa do tratado original.</p>
+              <h3 className="font-serif text-xl font-bold text-white">Cruzamentos dos Reinos</h3>
+              <p className="mt-2 text-sm italic text-stone-400">Os 28 cruzamentos: 7 do mesmo reino e 21 de reino com reino.</p>
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
                 <div>
                   <label className="mb-2 block text-xs font-bold uppercase text-stone-400">Reino 1 (Origem / Búzios)</label>
@@ -1464,7 +1566,7 @@ export default function App() {
                   </div>
                 </div>
               )}
-              <input value={comboFilter} onChange={(e) => setComboFilter(e.target.value)} placeholder="Buscar nos 21 cruzamentos..." className="mt-6 w-full rounded-full border border-red-500/50 bg-[#120504] px-5 py-3 text-[15px] text-stone-100 outline-none focus:border-red-400" />
+              <input value={comboFilter} onChange={(e) => setComboFilter(e.target.value)} placeholder="Buscar nos 28 cruzamentos (7 puros + 21 cruzados)..." className="mt-6 w-full rounded-full border border-red-500/50 bg-[#120504] px-5 py-3 text-[15px] text-stone-100 outline-none focus:border-red-400" />
               <div className="mt-5 grid gap-3 md:grid-cols-2">
                 {filteredCombinations.map((c) => (
                   <button key={c.id} onClick={() => { setComboK1(c.k1); setComboK2(c.k2); }} className="rounded-xl border border-red-900/50 bg-black/60 p-4 text-left transition hover:border-red-400">
@@ -1476,6 +1578,14 @@ export default function App() {
                 {filteredCombinations.length === 0 && <p className="text-sm italic text-stone-400">Nenhum cruzamento encontrado para essa busca.</p>}
               </div>
             </div>
+            ) : (
+              <div className="mx-auto max-w-2xl rounded-2xl border border-red-500/40 bg-black/80 p-6 text-center">
+                <Lock className="mx-auto h-8 w-8 text-red-400" />
+                <h4 className="mt-3 font-serif text-xl font-bold text-white">Os 28 cruzamentos</h4>
+                <p className="mt-2 text-sm italic leading-relaxed text-stone-300">Os cruzamentos dos Reinos abrem no plano Trimestral e no Anual.</p>
+                <button onClick={() => setIsSubscriptionModalOpen(true)} className="mt-4 border border-red-500/70 bg-black/60 px-6 py-2.5 font-serif text-[11px] font-bold uppercase tracking-[.24em] text-red-200 transition hover:bg-red-950/80 hover:text-white">Ver Planos</button>
+              </div>
+            )}
 
             <div className="rounded-2xl border border-red-900/50 bg-black/60 p-6">
               <p className="font-serif text-sm font-bold tracking-wide text-red-300">{kingdomsEditorialRules.title}</p>
@@ -1496,7 +1606,7 @@ export default function App() {
 
         {view === "grimorio" && (
           <div className="space-y-8">
-            <SecHeader eyebrow="Tratado completo" title="Tratado Ypykuéra" sub="Nossa cosmologia: os 7 reinos, seus povos, pontos riscados e a lei de cada mata." />
+            <SecHeader eyebrow="Tratado completo" title="Tratado Ypykuéra" sub="Nossa cosmologia: os 7 Reinos, seus povos, pontos riscados e a lei de cada Reino." />
             <figure className="relative overflow-hidden rounded-2xl border border-red-500/40 shadow-2xl">
               <img src="/quimbanda_buzios_trident.jpg" alt="" className="h-[320px] w-full object-cover brightness-90 sepia-[.25]" />
               <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/70 to-transparent px-6 pb-5 pt-16 text-center font-serif text-sm uppercase tracking-[.3em] text-white" style={{ textShadow: "0 2px 12px #000" }}>
@@ -1606,13 +1716,13 @@ export default function App() {
         {view === "entidades" && (
           <div>
             <SecHeader eyebrow="Catálogo da casa" title="Exus e Pombagiras" sub="Guardiões de coroa e de frente dos 7 reinos — catálogo completo da casa." />
-            <EntidadesView selInicialId={entidadeDestaque} soPrincipais={!planPermissions.isSubscribed} onVerPlanos={() => setIsSubscriptionModalOpen(true)} />
+            <EntidadesView selInicialId={entidadeDestaque} entidadeLiberada={planPermissions.isSubscribed ? planPermissions.isEntityUnlocked : (entityId) => PRINCIPAL_KINGDOM_ENTITY_IDS.has(entityId)} previaGratuita={!planPermissions.isSubscribed} onVerPlanos={() => setIsSubscriptionModalOpen(true)} />
           </div>
         )}
 
         {view === "consultas" && (
           <div className="space-y-10">
-            <SecHeader eyebrow="Atendimento sacerdotal" title="Consultas" sub="Quem conduz o jogo e quem escuta a tua chegada." />
+            <SecHeader eyebrow="Atendimento sacerdotal" title="Consultas" sub="Quem conduz o jogo e atende você." />
             <PriesthoodAttendanceSection isAdmin={isAdmin} onOpenTataStudio={() => setView("tata")} />
             <FeedbackConsultaAudio />
 
@@ -1620,8 +1730,8 @@ export default function App() {
               <h3 className="mb-4 font-serif text-sm font-bold uppercase tracking-[.24em] text-red-400">Como funciona a consulta</h3>
               {[
                 ["1 — Agende pelo WhatsApp", "direto com o Tata ou a Rosa, sem intermediários"],
-                ["2 — Jogo completo das 7 Caídas", "diagnóstico da sua vida e dos seus caminhos"],
-                ["3 — Suas raízes e ancestrais", "descubra quem são seus guardiões de coroa"],
+                ["2 — Jogo completo das 7 Caídas", "cabeça, amor, dinheiro, saúde, demanda, caminhos e raiz ancestral"],
+                ["3 — Sua raiz e seus ancestrais", "seus guardiões de coroa, pelo nome"],
                 ["4 — Áudio, escrita e prescrição", "consulta completa + 3 perguntas · banhos, firmezas e acompanhamento"],
               ].map((r) => (
                 <div key={r[0]} className="flex items-baseline justify-between gap-4 border-b border-dotted border-red-500/30 px-2 py-2.5 text-base text-stone-100">
@@ -1690,7 +1800,7 @@ export default function App() {
                     <div key={p.id} className={`relative flex flex-col rounded-2xl border p-6 ${hot ? "border-red-400 bg-gradient-to-b from-red-950/70 to-black shadow-[0_0_34px_rgba(255,60,0,.3)]" : "border-red-900/50 bg-black/70"}`}>
                       {hot && (
                         <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-red-400/70 bg-gradient-to-r from-red-800 to-red-950 px-4 py-1 text-[10px] font-bold uppercase tracking-widest text-white shadow-lg">
-                          Tudo + Oráculo 777
+                          Com o Oráculo completo
                         </span>
                       )}
                       <p className="mb-3">
@@ -1743,9 +1853,9 @@ export default function App() {
                   <Lock className="h-8 w-8 text-red-400" />
                 </div>
                 <p className="mt-6 text-[11px] font-bold uppercase tracking-wider text-red-300">Acesso restrito ao sacerdócio · Tata Quimbanda Andyrá</p>
-                <h3 className="mt-3 font-serif text-2xl font-bold text-white md:text-3xl">Gabinete de Atendimento do Tata &amp; Prontuário Oracular</h3>
+                <h3 className="mt-3 font-serif text-2xl font-bold text-white md:text-3xl">Área do Tata e prontuário do jogo</h3>
                 <p className="mx-auto mt-3 max-w-lg text-base leading-relaxed text-stone-300">
-                  Esta área é de uso privado do Tata para lançamento de consultas ao vivo, edição de ancestrais de raiz, emissão de prontuários e gerenciamento de senhas.
+                  Esta área é só do Tata: lançar as consultas, editar ancestrais de raiz, emitir prontuários e gerenciar senhas.
                 </p>
                 <button onClick={() => setIsAdminModalOpen(true)} className="mt-7 bg-gradient-to-b from-red-700 to-red-900 px-8 py-3 font-serif text-sm font-bold uppercase tracking-[.22em] text-white shadow-lg transition hover:brightness-125">
                   Acessar como Tata

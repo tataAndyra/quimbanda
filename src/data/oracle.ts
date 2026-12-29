@@ -1,6 +1,6 @@
 import { ancestralEntities, entities } from './entities';
 import { AncestralEntity } from '../types';
-import { kingdomCombinations21, KingdomCombination, kingdoms } from './kingdoms';
+import { kingdomCombinations28, KingdomCombination, kingdoms } from './kingdoms';
 import { herbsData } from './herbs';
 
 export type KingdomId = 'encruzilhada' | 'cruzeiro' | 'matas' | 'cemiterio' | 'almas' | 'lira' | 'praia';
@@ -51,11 +51,11 @@ export const oracleKingdoms: Record<number, OracleKingdom> = {
       'promessas contraditórias ou informação incompleta',
       'movimentação desordenada sem direção'
     ],
-    lovePositive: 'Favorece conversa clara e decisão mútua sobre o rumo da relação.',
-    loveNegative: 'Pode indicar indecisão, promessas não cumpridas ou dificuldade para escolher entre permanecer e partir.',
-    workPositive: 'Pode favorecer contatos, propostas e negociações.',
-    workNegative: 'Aponta dispersão, propostas sem conclusão ou falta de foco.',
-    spiritual: 'Associa-se à abertura e escolha de caminhos; leia junto das demais caídas.'
+    lovePositive: 'Conversa clara e decisão dos dois sobre o rumo da relação.',
+    loveNegative: 'Indecisão, promessa não cumprida e dificuldade de escolher entre ficar e partir.',
+    workPositive: 'Contato, proposta e negociação andam.',
+    workNegative: 'Dispersão, proposta sem fecho e falta de foco.',
+    spiritual: 'Fundamento: abertura e escolha de caminho na Encruzilhada, lido junto das demais caídas.'
   },
   2: {
     id: 'cruzeiro',
@@ -81,11 +81,11 @@ export const oracleKingdoms: Record<number, OracleKingdom> = {
       'falta de clareza sobre a mediação necessária',
       'limites pessoais que precisam ser definidos'
     ],
-    lovePositive: 'Pode indicar avanço ou mudança de etapa na relação.',
-    loveNegative: 'Aponta dificuldade para resolver conflitos ou definir o rumo do vínculo.',
-    workPositive: 'Pode indicar mudança de função ou passagem para uma nova etapa profissional.',
-    workNegative: 'Aponta atrasos, barreiras ou disputa de responsabilidades.',
-    spiritual: 'Associa-se à mediação e à proteção em passagens; siga o fundamento da casa.'
+    lovePositive: 'A relação avança e muda de etapa.',
+    loveNegative: 'Conflito sem resolução e rumo do vínculo sem definição.',
+    workPositive: 'Mudança de função e passagem para etapa nova no trabalho.',
+    workNegative: 'Atraso, barreira e disputa de responsabilidade.',
+    spiritual: 'Fundamento: mediação e guarda em passagem de Cruzeiro, conforme a casa.'
   },
   3: {
     id: 'matas',
@@ -111,11 +111,11 @@ export const oracleKingdoms: Record<number, OracleKingdom> = {
       'crescimento que prejudica outras áreas',
       'isolamento ou falta de preparo'
     ],
-    lovePositive: 'Pode indicar lealdade, cuidado e crescimento conjunto.',
-    loveNegative: 'Aponta ciúme, controle ou segredos que afetam a relação.',
-    workPositive: 'Favorece crescimento gradual, autonomia e uso do conhecimento prático.',
-    workNegative: 'Aponta desgaste, falta de recursos ou condições que dificultam o avanço.',
-    spiritual: 'Associa-se a folhas, raízes e proteção das Matas; as práticas seguem o fundamento da casa.'
+    lovePositive: 'Lealdade, cuidado e crescimento dos dois.',
+    loveNegative: 'Ciúme, controle e segredo pesam na relação.',
+    workPositive: 'Crescimento gradual, autonomia e conhecimento prático em uso.',
+    workNegative: 'Desgaste, falta de recurso e condição que trava o avanço.',
+    spiritual: 'Fundamento: folha, raiz e guarda das Matas, com prática da casa.'
   },
   4: {
     id: 'cemiterio',
@@ -136,16 +136,16 @@ export const oracleKingdoms: Record<number, OracleKingdom> = {
     ],
     negative: [
       'dificuldade para aceitar um encerramento',
-      'luto ou tristeza que requer apoio',
+      'luto que pesa no corpo e na rotina',
       'deterioração de recursos e energia por insistir no que morreu',
       'ressentimento que dificulta seguir adiante',
       'manutenção de uma situação que já não funciona'
     ],
-    lovePositive: 'Pode indicar encerramento de uma dinâmica ou separação acordada.',
-    loveNegative: 'Aponta desgaste, medo de encerrar ou conflitos que precisam ser vistos com clareza.',
-    workPositive: 'Favorece fechar o que dá prejuízo e reorganizar dívidas ou projetos.',
-    workNegative: 'Pode indicar perdas ou dificuldade para encerrar um projeto inviável.',
-    spiritual: 'Associa-se à Kalunga Pequena e a trabalhos de encerramento; leia junto das demais caídas.'
+    lovePositive: 'Encerramento de uma dinâmica ou separação combinada.',
+    loveNegative: 'Desgaste, medo de encerrar e conflito que precisa ser visto de frente.',
+    workPositive: 'Fechar o que dá prejuízo e reorganizar dívida e projeto.',
+    workNegative: 'Perda e projeto inviável que precisa encerrar.',
+    spiritual: 'Fundamento: encerramento na Kalunga Pequena, lido junto das demais caídas.'
   },
   5: {
     id: 'almas',
@@ -160,9 +160,9 @@ export const oracleKingdoms: Record<number, OracleKingdom> = {
     positive: [
       'amparo e orientação ancestral',
       'aprendizado profundo com os erros do passado',
-      'reconciliação pacífica com a própria história e raízes',
+      'acerto com a própria história e com as raízes',
       'atenção à intuição e às lembranças',
-      'quebra consciente de padrões de dor herdados da família'
+      'corte de padrão de dor herdado da família'
     ],
     negative: [
       'passado interferindo de forma desordenada no presente',
@@ -171,11 +171,11 @@ export const oracleKingdoms: Record<number, OracleKingdom> = {
       'questões espirituais que precisam de confirmação',
       'incapacidade de viver o hoje por estar preso ao que já se foi'
     ],
-    lovePositive: 'Pode indicar vínculo sustentado por lealdade e história compartilhada.',
-    loveNegative: 'Aponta mágoas antigas ou questões familiares que afetam a relação.',
-    workPositive: 'Pode indicar apoio em conhecimentos e práticas transmitidos pela família.',
-    workNegative: 'Aponta pendências familiares ou crenças que afetam decisões financeiras.',
-    spiritual: 'Associa-se aos Bakulu e à memória ancestral; confirme qualquer encaminhamento no jogo.'
+    lovePositive: 'Vínculo sustentado por lealdade e história partilhada.',
+    loveNegative: 'Mágoa antiga e questão de família pesam na relação.',
+    workPositive: 'Apoio em conhecimento e prática transmitidos pela família.',
+    workNegative: 'Pendência de família e crença antiga pesam na decisão de dinheiro.',
+    spiritual: 'Fundamento: Bakulu e memória ancestral; encaminhamento se confirma no jogo.'
   },
   6: {
     id: 'lira',
@@ -201,11 +201,11 @@ export const oracleKingdoms: Record<number, OracleKingdom> = {
       'compulsões, vícios da noite e necessidade de aprovação alheia',
       'falta de compromisso ou de clareza'
     ],
-    lovePositive: 'Pode favorecer atração, prazer e convivência.',
-    loveNegative: 'Aponta falta de compromisso, infidelidade ou diferença de expectativas.',
-    workPositive: 'Pode favorecer comércio, vendas, artes e comunicação.',
-    workNegative: 'Aponta gastos por aparência, apostas arriscadas ou acordos pouco claros.',
-    spiritual: 'Associa-se a trabalhos de encanto e atração da Lira, conforme o fundamento da casa.'
+    lovePositive: 'Atração, prazer e convivência em movimento.',
+    loveNegative: 'Falta de compromisso, infidelidade e expectativa desencontrada.',
+    workPositive: 'Comércio, venda, arte e comunicação circulam.',
+    workNegative: 'Gasto por aparência, aposta arriscada e acordo pouco claro.',
+    spiritual: 'Fundamento: encanto e atração da Lira, conforme a casa.'
   },
   7: {
     id: 'praia',
@@ -218,10 +218,10 @@ export const oracleKingdoms: Record<number, OracleKingdom> = {
     essence: 'Fluxo • Deslocamento • Renovação • Distância',
     keyPhrase: 'A Praia trata de movimento, distância e renovação.',
     positive: [
-      'expansão de horizontes e oportunidades vindas de longe',
+      'oportunidade vinda de longe e mercado novo',
       'viagens ou mudanças que podem abrir possibilidades',
-      'renovação emocional e alívio de tensões',
-      'circulação de dinheiro por comércio ou parcerias',
+      'alívio de tensão depois da lavagem nas águas',
+      'circulação de dinheiro por comércio e sociedade',
       'adaptação a novas condições'
     ],
     negative: [
@@ -231,11 +231,11 @@ export const oracleKingdoms: Record<number, OracleKingdom> = {
       'inconstância nos planos e incapacidade de fixação',
       'oscilações emocionais ou materiais'
     ],
-    lovePositive: 'Pode indicar renovação da relação, viagem ou aproximação à distância.',
-    loveNegative: 'Aponta insegurança, distância ou falta de clareza sobre o futuro do vínculo.',
-    workPositive: 'Pode favorecer negócios com outras regiões, turismo ou comércio à distância.',
-    workNegative: 'Aponta instabilidade financeira, contratos incertos ou metas pouco claras.',
-    spiritual: 'Associa-se às águas da Kalunga Grande e ao Povo do Mar; siga o fundamento da casa.'
+    lovePositive: 'Relação que se renova, viagem ou aproximação de longe.',
+    loveNegative: 'Insegurança, distância e futuro do vínculo sem clareza.',
+    workPositive: 'Negócio com outra região, turismo e comércio à distância andam.',
+    workNegative: 'Instabilidade de dinheiro, contrato incerto e meta pouco clara.',
+    spiritual: 'Fundamento: águas da Kalunga Grande e Povo do Mar, conforme a casa.'
   }
 };
 
@@ -254,64 +254,64 @@ export const caidasDefinitions: CaidaDefinition[] = [
     id: 1,
     title: '1ª Caída: Personalidade & Estado Atual',
     theme: 'Personalidade & Estado Atual',
-    essentialQuestion: 'Quem é o consulente no momento e como estão suas forças mentais, atitudes e centro interior?',
-    description: 'Estado mental, lucidez estratégica, atitudes, forças internas, discernimento e momento presente do consulente.',
-    spiritualFocus: 'Sensibilidade mediúnica, equilíbrio da coroa e conexão com a tronqueira interior.',
-    materialFocus: 'Postura prática, clareza para negociar, liderança e capacidade de sustentar escolhas.'
+    essentialQuestion: 'Quem é a pessoa agora e como estão mente, atitude e equilíbrio interior?',
+    description: 'Como estão pensamento, clareza, atitude, força interior e capacidade de decidir neste momento.',
+    spiritualFocus: 'Sensibilidade, equilíbrio interior e ligação com os guardiões da coroa.',
+    materialFocus: 'Postura prática, clareza para negociar, liderança e capacidade de manter a decisão.'
   },
   {
     id: 2,
     title: '2ª Caída: Vida Amorosa & Sentimental',
     theme: 'Vida Amorosa & Sentimental',
-    essentialQuestion: 'Como estão os vínculos, o magnetismo, os afetos, a sexualidade e os acordos no campo do amor?',
-    description: 'Relacionamentos amorosos, parcerias, magnetismo afetivo, reconciliações, sexualidade e acordos do coração.',
-    spiritualFocus: 'Laços sutis, influências espirituais sobre os afetos, adoçamentos e quebra de amarras.',
-    materialFocus: 'Convivência, escolhas entre caminhos ou pessoas, alinhamento de expectativas e compromissos concretos.'
+    essentialQuestion: 'Como estão vínculo, atração, sentimento, desejo e acordo no amor?',
+    description: 'Atração, reconciliação, desejo e acordo afetivo entre duas pessoas.',
+    spiritualFocus: 'Ligações espirituais nos afetos, adoçamento, limpeza de mágoas e quebra de amarras.',
+    materialFocus: 'Convivência, escolha entre caminhos ou pessoas, expectativas alinhadas e compromissos concretos.'
   },
   {
     id: 3,
     title: '3ª Caída: Vida Material, Trabalho & Finanças',
     theme: 'Vida Material, Trabalho & Finanças',
-    essentialQuestion: 'Como fluem o sustento, o dinheiro, os negócios, os contratos e a estabilidade profissional?',
-    description: 'Profissão, comércio, fontes de renda, patrimônio, novos contratos e circulação de prosperidade do Povo do Ouro.',
-    spiritualFocus: 'Abertura de caminhos de tronqueira, quebra de quizilas financeiras e firmatura no Povo da Prosperidade.',
-    materialFocus: 'Contratos, vendas, gestão de despesas, investimentos e disciplina profissional.'
+    essentialQuestion: 'Como estão sustento, dinheiro, negócios, contratos e estabilidade no trabalho?',
+    description: 'Profissão, comércio, renda, patrimônio, contratos novos e movimento do dinheiro.',
+    spiritualFocus: 'Abertura de caminhos, quebra de travas financeiras e firmeza no Povo do Ouro.',
+    materialFocus: 'Contratos, vendas, controle de gastos, investimentos e disciplina no trabalho.'
   },
   {
     id: 4,
     title: '4ª Caída: Saúde & Espiritualidade',
     theme: 'Saúde & Espiritualidade',
-    essentialQuestion: 'Como está a vitalidade física, a imunidade, o descanso e a blindagem energética do corpo?',
-    description: 'Vitalidade física, equilíbrio sutil, imunidade corporal, aura, hábitos, banhos de ervas e descarregos de proteção.',
-    spiritualFocus: 'Corpo fechado, necessidade de descarrego, banhos de ervas de fundamento e firmatura das guardas.',
-    materialFocus: 'Descanso, rotina saudável, cuidados médicos preventivos e controle do esgotamento diário.'
+    essentialQuestion: 'Como estão energia, saúde, imunidade, descanso e proteção do corpo?',
+    description: 'Vitalidade, equilíbrio físico e espiritual, imunidade, sono, hábitos, banhos de ervas e limpeza para proteção.',
+    spiritualFocus: 'Corpo fechado, necessidade de limpeza, banhos de ervas e firmeza das guardas.',
+    materialFocus: 'Descanso, rotina saudável, cuidado médico preventivo e controle do cansaço.'
   },
   {
     id: 5,
     title: '5ª Caída: Vitória & Demanda',
     theme: 'Vitória & Demanda',
-    essentialQuestion: 'Há demandas, feitiços ou opositores ativos, e como o consulente supera as quizilas para vencer?',
-    description: 'Superação de desafios, concorrência, oposição velada, corte de demandas, quebra de feitiçarias e conquista da vitória.',
-    spiritualFocus: 'Ataques astrais, feitiçarias, inveja acumulada, necessidade de sacudimento e blindagem pesada de tronqueira.',
-    materialFocus: 'Concorrência profissional, litígios, disputas judiciais ou territoriais e estratégia para superar rivais.'
+    essentialQuestion: 'Há demanda, feitiço ou opositor ativo? Como a pessoa supera as travas para vencer?',
+    description: 'Como enfrentar desafios, concorrência e oposição; corte de demandas, quebra de feitiço e vitória.',
+    spiritualFocus: 'Ataques espirituais, feitiçarias, inveja acumulada, necessidade de limpeza e proteção reforçada.',
+    materialFocus: 'Concorrência, disputas, processos e estratégia para superar rivais.'
   },
   {
     id: 6,
     title: '6ª Caída: Destino & Caminhos',
     theme: 'Destino & Caminhos',
-    essentialQuestion: 'Para onde os passos conduzem e quais os desdobramentos futuros das escolhas feitas na encruzilhada?',
-    description: 'Direcionamento dos caminhos futuros, desdobramentos de decisões tomadas, novas portas e consequências cósmicas.',
-    spiritualFocus: 'Alinhamento com a missão de vida, ordens espirituais e proteção dos guardiões de destino.',
-    materialFocus: 'Mudanças de rumo, viagens, novas oportunidades e planejamento a médio e longo prazo.'
+    essentialQuestion: 'Para onde a pessoa está caminhando e o que vem das escolhas já feitas?',
+    description: 'Rumo futuro, resultados das decisões, novas oportunidades e consequências.',
+    spiritualFocus: 'Caminhada alinhada ao destino e proteção dos guardiões dos caminhos.',
+    materialFocus: 'Mudança de rumo, viagens, novas oportunidades e planos de médio e longo prazo.'
   },
   {
     id: 7,
     title: '7ª Caída: Ancestralidade & Raiz de Coroa',
     theme: 'Ancestralidade & Raiz de Coroa',
-    essentialQuestion: 'Qual é a linhagem ancestral, o peso dos mortos e quais Guardiões de Raiz sustentam a coroa?',
-    description: 'A linhagem sagrada dos antepassados (Bakulu/Mortos), herança familiar e a revelação do Exu e da Pombagira de Raiz.',
-    spiritualFocus: 'Culto aos ancestrais, assentamentos de raiz, confirmação dos espíritos guardiões de frente da coroa.',
-    materialFocus: 'Cura de padrões familiares repetitivos, honra ao sangue ancestral e estabilidade de vida.'
+    essentialQuestion: 'Qual é a linhagem ancestral, o peso dos antepassados e quais guardiões de raiz sustentam a coroa?',
+    description: 'Antepassados (Bakulu), herança familiar e revelação do Exu e da Pombagira de raiz.',
+    spiritualFocus: 'Culto aos ancestrais, assentamentos de raiz e confirmação dos guardiões da coroa.',
+    materialFocus: 'Cura de padrões familiares repetidos, honra aos antepassados e estabilidade de vida.'
   }
 ];
 
@@ -337,11 +337,93 @@ export function getKingdomShortName(fullName: string): string {
 
 export interface CastResult {
   fallNumber: number;
-  openCowries: number; // 1 to 7 (Reino Principal / Origem)
+  openCowries: number; // 0 (todos fechados) ou 1 a 7 (Reino Principal / Origem)
   maioral: 'positive' | 'negative';
   coin: 'espiritual' | 'material'; // Moeda: Espiritual (Cara) ou Material (Coroa)
   polarity: 'exu' | 'pombagira'; // Punhal (Direita/Macho/Exu) ou Búzio Grande (Esquerda/Fêmea/Pombagira)
   tridentDirection: number; // 1 to 7 (Reino Cruzado / Destino)
+}
+
+/** Todos os búzios brancos fechados: nenhuma origem abre. */
+export function isAllCowriesClosed(cast: Pick<CastResult, 'openCowries'>): boolean {
+  return cast.openCowries === 0;
+}
+
+/**
+ * Reino de origem da leitura. Com 1–7 búzios abertos, é o número de búzios.
+ * Com todos fechados (0), não há origem aberta: a leitura nasce no reino
+ * para onde o tridente aponta.
+ */
+export function getOriginKingdomNumber(
+  cast: Pick<CastResult, 'openCowries' | 'tridentDirection'>
+): number {
+  return cast.openCowries === 0 ? cast.tridentDirection : cast.openCowries;
+}
+
+export function getOriginKingdom(
+  cast: Pick<CastResult, 'openCowries' | 'tridentDirection'>
+): OracleKingdom {
+  return oracleKingdoms[getOriginKingdomNumber(cast)] || oracleKingdoms[1];
+}
+
+/**
+ * Significado da configuração "todos os búzios fechados" por caída e Maioral.
+ * A moeda continua decidindo o campo: Cara = espiritual, Coroa = material.
+ */
+export const ALL_CLOSED_CAIDA_MEANINGS: Record<
+  number,
+  { positive: string; negative: string }
+> = {
+  1: {
+    positive:
+      'Cabeça sem abertura dos búzios, mas Maioral aberto: a pessoa não mostra o jogo, porém por dentro está lúcida. A decisão vem do foco no reino do tridente, não de abrir caminho novo.',
+    negative:
+      'Cabeça fechada e búzios fechados: confusão e trava mental. Não force decisão agora; limpe, espere clareza e só avance quando o pensamento abrir.'
+  },
+  2: {
+    positive:
+      'Nenhum búzio abre no amor, mas Maioral aberto: o vínculo não se expande sozinho. Se houver reciprocidade, um passo concreto no reino do tridente destrava.',
+    negative:
+      'Amor fechado dos dois lados da mesa: distância, silêncio ou desgaste. Não cobre abertura que o jogo não deu; trate o fato concreto antes de insistir.'
+  },
+  3: {
+    positive:
+      'Dinheiro sem porta aberta pelos búzios, mas Maioral aberto: nada vem fácil. Ganho só pelo ponto exato que o tridente marca — contrato, cobrança ou corte de gasto certo.',
+    negative:
+      'Trabalho e dinheiro travados: búzios fechados e Maioral fechado. Segure gasto e compromisso; primeiro feche a perda, depois tente de novo.'
+  },
+  4: {
+    positive:
+      'Corpo sem abertura dos búzios, mas Maioral aberto: vigor não sobra, mas não há sinal de tombo. Sustentação mínima e cuidado contínuo, sem forçar além do corpo.',
+    negative:
+      'Corpo fechado nas duas leituras: cansaço e trava. Descanse, cuide da saúde e não exija do corpo o que ele não está entregando.'
+  },
+  5: {
+    positive:
+      'Demanda sem porta aberta pelos búzios, mas guarda de pé: o adversário não encontra brecha, porque o Maioral aberto sustenta a defesa no reino do tridente.',
+    negative:
+      'Tudo fechado contra: búzios e Maioral fechados. Não entre em disputa agora; proteja-se, junte prova e só volte quando a guarda abrir.'
+  },
+  6: {
+    positive:
+      'Caminho sem búzios abertos, mas estrada marcada pelo tridente: não há leque de opções, há um rumo só, e ele está aberto. Siga esse rumo sem inventar atalho.',
+    negative:
+      'Destino travado: búzios e Maioral fechados. Não há rumo aberto agora; segurar e corrigir a rota vale mais do que avançar no escuro.'
+  },
+  7: {
+    positive:
+      'Raiz sem búzios abertos, mas Maioral aberto: os ancestrais não abrem caminho novo; sustentam pelo reino do tridente. Honre a linhagem sem pedir porta nova.',
+    negative:
+      'Raiz fechada nas duas leituras: pendência ancestral pesa e o Maioral não alivia. Primeiro acalme a raiz (luz, água, oferenda); não cobre resposta da coroa agora.'
+  }
+};
+
+export function getAllClosedCaidaMeaning(
+  fallNumber: number,
+  maioral: 'positive' | 'negative'
+): string {
+  const entry = ALL_CLOSED_CAIDA_MEANINGS[fallNumber] || ALL_CLOSED_CAIDA_MEANINGS[1];
+  return entry[maioral];
 }
 
 export function getGeometricPolarity(tridentKingdomNumber: number): 'exu' | 'pombagira' {
@@ -365,7 +447,7 @@ export function normalizeKingdomKey(k: string): KingdomId {
 }
 
 export function getKingdomCombinationByKeys(k1: KingdomId, k2: KingdomId): KingdomCombination | null {
-  const match = kingdomCombinations21.find(
+  const match = kingdomCombinations28.find(
     c => (c.k1 === k1 && c.k2 === k2) || (c.k1 === k2 && c.k2 === k1)
   );
   return match || null;
@@ -481,7 +563,7 @@ export function getEntitiesForKingdomCrossing(
 }
 
 export function getEntitiesForCast(cast: CastResult): CaidaEntitiesResult {
-  const primaryKingdomObj = oracleKingdoms[cast.openCowries];
+  const primaryKingdomObj = getOriginKingdom(cast);
   const crossedKingdomObj = oracleKingdoms[cast.tridentDirection];
 
   const pKey = normalizeKingdomKey(primaryKingdomObj.id);
@@ -600,7 +682,7 @@ const KINGDOM_MACUMBA_BASE: Record<
     positivePade:
       'Farinha de mandioca torrada traçada com azeite de dendê morno ou mel silvestre em alguidar de barro forrado com folha de mamona; bife bovino passado no dendê com 7 rodelas de cebola roxa; 7 moedas correntes lavadas em cachaça de alambique (marafo); charuto de folha escura ou cigarrilha; coité de marafo e vela bicolor vermelha e preta (cores do Reino: Vermelho, Preto e Cinza Chumbo).',
     negativeMacumba:
-      'Ebó de corte e destrancamento de rua na Encruzilhada: alguidar de barro sem verniz com padê seco de farinha de mandioca crua, cachaça de alambique, azeite de dendê, 7 grãos de pimenta-da-costa socados e 3 pimentas malaguetas; 7 bolas de farinha com água e carvão vegetal moído para recolher trancamento de caminho; 3 a 7 ovos caipiras crus para absorver miasma; bife bovino cru com pimenta-do-reino preta para reter a demanda no solo; vela preta e vermelha.',
+      'Ebó de corte e destrancamento de rua na Encruzilhada: alguidar de barro sem verniz com padê seco de farinha de mandioca crua, cachaça de alambique, azeite de dendê, 7 grãos de pimenta-da-costa socados e 3 pimentas malaguetas; 7 bolas de farinha com água e carvão vegetal moído para recolher trancamento de caminho; 3 a 7 ovos caipiras crus para absorver carga de demanda; bife bovino cru com pimenta-do-reino preta para reter a demanda no solo; vela preta e vermelha.',
     crossingTouchPositive:
       'Riscar o ponto de chamada com pemba (Mpemba), firmar 3 pimentas-da-costa na borda do alguidar, soprar 3 baforadas de Petum (tabaco) e borrifar marafo em cruz abrindo os 4 rumos.',
     crossingTouchNegative:
@@ -642,7 +724,7 @@ const KINGDOM_MACUMBA_BASE: Record<
     positivePade:
       'Alguidar de barro forrado com pipoca (doborô) estourada na areia limpa sem sal; padê de farinha de mandioca com azeite de dendê; bife de fígado bovino passado no dendê; 9 moedas correntes; coité de café amargo sem açúcar e coité de cachaça pura de alambique; charuto escuro e vela preta, branca ou roxa firmada com respeito aos Reis e Guardiões da Kalunga Pequena.',
     negativeMacumba:
-      'Ebó pesado de sepultamento de demanda, corte de feitiço de morte e afastamento de obsessor na Kalunga Pequena: sacudimento com pipoca estourada no dendê e 9 bolas de farinha de mandioca com carvão vegetal moído passadas do pescoço aos pés; padê de dendê quente, cachaça forte, pimenta-da-costa e cinza; bife de fígado ou bofe bovino cru para troca vital (onde o carrego ou enfermidade espiritual fica retido); 7 ou 9 ovos caipiras quebrados no alguidar e vela preta.',
+      'Ebó pesado de sepultamento de demanda, corte de feitiço de morte e afastamento de espírito encostado na Kalunga Pequena: sacudimento com pipoca estourada no dendê e 9 bolas de farinha de mandioca com carvão vegetal moído passadas do pescoço aos pés; padê de dendê quente, cachaça forte, pimenta-da-costa e cinza; bife de fígado ou bofe bovino cru para troca vital (onde o carrego ou enfermidade espiritual fica retido); 7 ou 9 ovos caipiras quebrados no alguidar e vela preta.',
     crossingTouchPositive:
       'Pedir licença na porteira da Kalunga a Exu Porteira e Exu Caveira, circundar a entrega com pipoca branca sem sal e firmar a guarda de fechamento de corpo.',
     crossingTouchNegative:
@@ -658,7 +740,7 @@ const KINGDOM_MACUMBA_BASE: Record<
     negativeMacumba:
       'Ebó de desligamento de cobrança ancestral, luto crônico e maldição familiar na Lomba/Almas: passar pelo corpo bolas de farinha branca fria e pipoca sem sal para recolher o peso e o choro dos mortos; padê de farinha, água e dendê; 7 ou 9 tiras de fita preta e branca medidas no peito do consulente e cortadas a ferro para romper laços de sofrimento hereditário; 3 ovos caipiras e defumação de mirra, benjoim e incenso ao pé da ladeira.',
     crossingTouchPositive:
-      'Elevar o copo de água limpa e o vinho saudando a memória dos antepassados (Bakulu / Ypykuéra) antes de firmar no chão da Lomba, pedindo direção, intuição e bênção de sangue.',
+      'Elevar o copo de água limpa e o vinho saudando a memória dos antepassados (Bakulu / Ypykuéra) antes de firmar no chão da Lomba, pedindo direção, intuição e firmeza aos antepassados.',
     crossingTouchNegative:
       'Separar na mesa o que é luz e água de encaminhamento para as Almas perdidas do que é firmeza de guarda para o Exu e a Pombagira das Almas, desatando o vivo da dor do morto.',
     defaultHerbsPositive: ['Alfazema', 'Alecrim', 'Rosa Branca', 'Manjericão-Roxo'],
@@ -684,9 +766,9 @@ const KINGDOM_MACUMBA_BASE: Record<
     positivePade:
       'Alguidar de barro ou folha na areia firme onde a espuma da onda toca; padê de farinha de mandioca com mel de abelha, azeite doce (ou dendê) e coco fresco em lascas; frutas doces e tropicais (melão, uva, pera, manga); peixe assado na folha ou frutos do mar (camarão seco preparado no azeite); 7 moedas correntes lavadas na água salgada; taça de champanhe, vinho branco, licor ou rum; flores brancas ou vermelhas e vela azul-marinho, branca, prateada ou vermelha.',
     negativeMacumba:
-      'Sacudimento de maré vazante na Kalunga Grande para arrastar tormenta emocional, amarração e estagnação: na maré que recua, passar pelo corpo pipoca sem sal, farinha de mandioca crua, 3 ovos caipiras e ramos de Arruda, Guiné e Alfazema, entregando na onda vazante para o mar profundo dissolver no sal; padê de cachaça e dendê firmado na areia; lavar nuca, cabeça e pulsos na água do mar para cortar larvas astrais.',
+      'Sacudimento de maré vazante na Kalunga Grande para arrastar tormenta emocional, amarração e estagnação: na maré que recua, passar pelo corpo pipoca sem sal, farinha de mandioca crua, 3 ovos caipiras e ramos de Arruda, Guiné e Alfazema, entregando na onda vazante para o mar profundo dissolver no sal; padê de cachaça e dendê firmado na areia; lavar nuca, cabeça e pulsos na água do mar para cortar sujeira de demanda.',
     crossingTouchPositive:
-      'Entregar na subida da maré cheia, saudando os Reis da Praia e o povo marujo para que o movimento contínuo das ondas traga fartura, renovação emocional e abertura de negócios.',
+      'Entregar na subida da maré cheia, saudando os Reis da Praia e o povo marujo para que o movimento contínuo das ondas traga fartura, lavagem do peso antigo e abertura de negócios.',
     crossingTouchNegative:
       'Entregar na maré vazante e retirar-se da beira-mar caminhando sem olhar para a espuma onde o sacudimento foi lançado.',
     defaultHerbsPositive: ['Alfazema', 'Alecrim', 'Rosa Branca', 'Manjericão-Roxo'],
@@ -705,78 +787,78 @@ export const CAIDA_RITUAL_SPECIFICS: Record<
 > = {
   1: {
     positiveSpiritual:
-      '1ª Caída (Cabeça & Personalidade) em Cara (Espiritual): Antes de arriar a firmeza, apresente o alguidar à testa e à nuca. Peça confirmação da intuição, proteção do corpo espiritual e blindagem da coroa mediúnica.',
+      '1ª Caída (Cabeça e Personalidade) em Cara (Espiritual): antes de colocar a firmeza, apresente o alguidar perto da testa e da nuca. Peça clareza de intuição, equilíbrio espiritual e proteção da coroa.',
     positiveMaterial:
-      '1ª Caída (Cabeça & Personalidade) em Coroa (Material): Toque as 7 moedas na fronte e nas palmas das mãos antes de depositá-las no padê, firmando clareza estratégica, comando de palavra e pulso firme nas decisões.',
+      '1ª Caída (Cabeça e Personalidade) em Coroa (Material): toque as 7 moedas na testa e nas palmas das mãos antes de colocá-las no padê. Peça clareza para decidir, firmeza na palavra e segurança nas escolhas.',
     negativeSpiritual:
-      '1ª Caída (Cabeça & Personalidade) em Cara (Espiritual): Alerta no campo espiritual que pede leitura junto das demais caídas. Esta caída, sozinha, não confirma feitiço nem presença de obsessor.',
+      '1ª Caída (Cabeça e Personalidade) em Cara (Espiritual): alerta no campo espiritual. Leia esta caída junto das demais; sozinha, ela não confirma feitiço nem causa específica.',
     negativeMaterial:
-      '1ª Caída (Cabeça & Personalidade) em Coroa (Material): O alerta se manifesta no campo material, conforme a sombra específica do Reino que saiu. Oriente corte de hábito ou conduta somente quando a interpretação desta caída indicar o que deve ser corrigido.'
+      '1ª Caída (Cabeça e Personalidade) em Coroa (Material): o alerta aparece no campo material, conforme o Reino que saiu. Corrija hábito ou conduta somente quando esta caída indicar o ponto concreto de correção.'
   },
   2: {
     positiveSpiritual:
-      '2ª Caída (Amor & Alianças) em Cara (Espiritual): Imante a entrega com rosas e mel pedindo alinhamento magnético dos espíritos, limpeza de mágoas antigas e proteção espiritual sobre o vínculo afetivo.',
+      '2ª Caída (Amor e Alianças) em Cara (Espiritual): mantenha rosas e mel na entrega e peça equilíbrio entre os dois, limpeza de mágoas antigas e proteção espiritual do vínculo.',
     positiveMaterial:
-      '2ª Caída (Amor & Alianças) em Coroa (Material): Firme duas velas lado a lado no mesmo alguidar (ou perfume o trabalho) para consolidar presença física, lealdade, desejo recíproco e estabilidade sob o mesmo teto.',
+      '2ª Caída (Amor e Alianças) em Coroa (Material): coloque duas velas lado a lado no mesmo alguidar (ou perfume o trabalho) e peça presença, lealdade, desejo dos dois lados e estabilidade na convivência.',
     negativeSpiritual:
-      '2ª Caída (Amor & Alianças) em Cara (Espiritual): Aponta tensão no campo espiritual do vínculo, mas não confirma amarração, inveja ou interferência de terceiros. Compare com as outras caídas e as anotações do Tata.',
+      '2ª Caída (Amor e Alianças) em Cara (Espiritual): tensão no campo espiritual do vínculo, mas não confirma amarração, inveja ou interferência de terceiros. Compare com as outras caídas e com as anotações do Tata.',
     negativeMaterial:
-      '2ª Caída (Amor & Alianças) em Coroa (Material): Aponta conflito ou desequilíbrio concreto na relação. Observe os fatos, os limites e a reciprocidade antes de decidir o próximo passo.'
+      '2ª Caída (Amor e Alianças) em Coroa (Material): conflito ou desequilíbrio concreto na relação. Observe fatos, limites e reciprocidade antes de decidir o próximo passo.'
   },
   3: {
     positiveSpiritual:
-      '3ª Caída (Trabalho & Ouro) em Cara (Espiritual): Sopre a fumaça do charuto/cigarrilha sobre as 7 moedas pedindo que os guardiões abram a visão para negócios ocultos e atraiam clientes e parceiros antes da concorrência.',
+      '3ª Caída (Trabalho e Ouro) em Cara (Espiritual): sopre a fumaça do charuto/cigarrilha sobre as 7 moedas e peça que os guardiões abram oportunidades de negócio e atraiam clientes e parceiros antes da concorrência.',
     positiveMaterial:
-      '3ª Caída (Trabalho & Ouro) em Coroa (Material): Retire 1 das 7 moedas já consagradas no padê após a vela queimar e guarde-a na carteira, cofre ou gaveta do comércio como imã físico de faturamento contínuo.',
+      '3ª Caída (Trabalho e Ouro) em Coroa (Material): depois que a vela queimar, retire 1 das 7 moedas consagradas no padê e guarde-a na carteira, no cofre ou na gaveta do comércio como firmeza para sustentar o faturamento contínuo.',
     negativeSpiritual:
-      '3ª Caída (Trabalho & Ouro) em Cara (Espiritual): Alerta para obstáculos no campo espiritual ligados ao trabalho; não confirma inveja, feitiço ou praga sem confirmação nas demais caídas.',
+      '3ª Caída (Trabalho e Ouro) em Cara (Espiritual): alerta para obstáculos no campo espiritual ligados ao trabalho; não confirma inveja, feitiço ou praga sem confirmação nas demais caídas.',
     negativeMaterial:
-      '3ª Caída (Trabalho & Ouro) em Coroa (Material): Pode apontar dívida, prejuízo ou problema em acordos. Confira contas e contratos para localizar o ponto concreto de perda.'
+      '3ª Caída (Trabalho e Ouro) em Coroa (Material): mostra dívida, prejuízo ou problema em acordos. Confira contas e contratos para localizar o ponto concreto da perda.'
   },
   4: {
     positiveSpiritual:
-      '4ª Caída (Saúde & Vitalidade) em Cara (Espiritual): Firmeza voltada à blindagem do corpo, sono reparador e fechamento contra vampirismo energético.',
+      '4ª Caída (Saúde e Vitalidade) em Cara (Espiritual): firmeza para proteger o corpo, ter sono reparador e fechar o corpo contra desgaste de energia.',
     positiveMaterial:
-      '4ª Caída (Saúde & Vitalidade) em Coroa (Material): Peça sustentação para o sangue, nervos e órgãos físicos, aliando a firmeza ritual ao cuidado médico e fortalecimento do vigor diário.',
+      '4ª Caída (Saúde e Vitalidade) em Coroa (Material): peça sustentação do corpo e, junto da firmeza, mantenha cuidado médico e rotina de recuperação do vigor diário.',
     negativeSpiritual:
-      '4ª Caída (Saúde & Vitalidade) em Cara (Espiritual): Alerta no campo espiritual relacionado à saúde. A caída não determina a causa de sintomas nem substitui avaliação médica.',
+      '4ª Caída (Saúde e Vitalidade) em Cara (Espiritual): alerta no campo espiritual ligado à saúde. A caída não define a causa dos sintomas nem substitui avaliação médica.',
     negativeMaterial:
-      '4ª Caída (Saúde & Vitalidade) em Coroa (Material): Pede atenção à saúde física. Sintomas devem ser avaliados por um profissional de saúde; o jogo não é diagnóstico clínico.'
+      '4ª Caída (Saúde e Vitalidade) em Coroa (Material): atenção à saúde física. Sintomas devem ser avaliados por um profissional de saúde; o jogo não é diagnóstico médico.'
   },
   5: {
     positiveSpiritual:
-      '5ª Caída (Vitória & Demanda) em Cara (Espiritual): A guarda espiritual já está de pé e vigilante. Alimente a tronqueira com o padê de confirmação para manter os inimigos ocultos cegos e distantes.',
+      '5ª Caída (Vitória e Demanda) em Cara (Espiritual): a proteção está de pé e vigilante. Alimente a tronqueira com o padê de confirmação para manter adversários ocultos afastados.',
     positiveMaterial:
-      '5ª Caída (Vitória & Demanda) em Coroa (Material): Vitória concreta em disputas judiciais, comerciais ou territoriais. Firme o ponto com pulso de comando para selar a supremacia sobre concorrentes.',
+      '5ª Caída (Vitória e Demanda) em Coroa (Material): vitória concreta em disputa judicial, comercial ou territorial. Firme o ponto com ordem e firmeza para confirmar sua posição sobre os concorrentes.',
     negativeSpiritual:
-      '5ª Caída (Vitória & Demanda) em Cara (Espiritual): Alerta para conflito no campo espiritual, sem confirmar por si só feitiço ou trabalho enviado. A leitura não autoriza retaliação nem devolução de carga contra alguém; a confirmação e o encaminhamento cabem ao Tata.',
+      '5ª Caída (Vitória e Demanda) em Cara (Espiritual): alerta para conflito no campo espiritual, sem confirmar sozinho feitiço ou trabalho enviado. A leitura não autoriza retaliação nem devolução de carga contra alguém; confirmação e encaminhamento cabem ao Tata.',
     negativeMaterial:
-      '5ª Caída (Vitória & Demanda) em Coroa (Material): Alerta para disputa ou oposição no campo material. Confirme os fatos e proteja seus direitos por meios adequados; não presuma perseguição ou traição.'
+      '5ª Caída (Vitória e Demanda) em Coroa (Material): alerta para disputa ou oposição no campo material. Confirme os fatos e proteja seus direitos por meios adequados; não presuma perseguição ou traição.'
   },
   6: {
     positiveSpiritual:
-      '6ª Caída (Destino & Caminhos) em Cara (Espiritual): Confirmação de que a espiritualidade já abriu a estrada à frente; entregue a firmeza agradecendo a condução segura nos próximos passos.',
+      '6ª Caída (Destino e Caminhos) em Cara (Espiritual): os caminhos estão abertos no campo espiritual. Entregue a firmeza agradecendo pela condução segura dos próximos passos.',
     positiveMaterial:
-      '6ª Caída (Destino & Caminhos) em Coroa (Material): Caminho material pavimentado para mudanças, viagens, contratos e expansão; passe os pés próximos à firmeza pedindo passos firmes e prósperos.',
+      '6ª Caída (Destino e Caminhos) em Coroa (Material): caminho material aberto para mudança, viagem, contrato e expansão. Passe ao lado da firmeza pedindo passos firmes e bons resultados.',
     negativeSpiritual:
-      '6ª Caída (Destino & Caminhos) em Cara (Espiritual): Aponta incerteza ou obstáculo no campo espiritual dos caminhos. A caída não identifica a causa sem confirmação nas demais peças do jogo.',
+      '6ª Caída (Destino e Caminhos) em Cara (Espiritual): incerteza ou obstáculo nos caminhos, no campo espiritual. A caída não identifica a causa sozinha; confirme nas demais peças do jogo.',
     negativeMaterial:
-      '6ª Caída (Destino & Caminhos) em Coroa (Material): Pede cautela com decisões, mudanças e compromissos. Confira as condições concretas antes de assumir um caminho.'
+      '6ª Caída (Destino e Caminhos) em Coroa (Material): cautela com decisões, mudanças e compromissos. Confira as condições concretas antes de assumir um caminho.'
   },
   7: {
     positiveSpiritual:
-      '7ª Caída (Ancestralidade & Coroa) em Cara (Espiritual): Aliança sagrada com os Bakulu/Ypykuéra e confirmação direta do Exu e da Pombagira de Raiz. Apresente a firmeza saudando a coroa e a memória do sangue.',
+      '7ª Caída (Ancestralidade e Coroa) em Cara (Espiritual): ligação com os Bakulu/Ypykuéra e confirmação do Exu e da Pombagira de raiz. Apresente a firmeza saudando a coroa e a memória dos antepassados.',
     positiveMaterial:
-      '7ª Caída (Ancestralidade & Coroa) em Coroa (Material): A força ancestral sustenta o patrimônio, a casa e a dignidade física da família. Firme o agrado aos Guardiões de Raiz para manter a linhagem próspera e protegida.',
+      '7ª Caída (Ancestralidade e Coroa) em Coroa (Material): a força ancestral sustenta casa, patrimônio e dignidade da família. Firme a oferenda aos guardiões de raiz para manter a linhagem protegida e estável.',
     negativeSpiritual:
-      '7ª Caída (Ancestralidade & Coroa) em Cara (Espiritual): Pede atenção à ancestralidade e à raiz da questão. Não confirma cobrança, perturbação de morto ou afastamento dos Guardiões sem confirmação no jogo.',
+      '7ª Caída (Ancestralidade e Coroa) em Cara (Espiritual): atenção à ancestralidade e à raiz da questão. Não confirma cobrança, perturbação de morto ou afastamento dos guardiões sem confirmação no jogo.',
     negativeMaterial:
-      '7ª Caída (Ancestralidade & Coroa) em Coroa (Material): Pode apontar padrões familiares que afetam a vida material. Observe a história e as condições atuais sem concluir que há maldição.'
+      '7ª Caída (Ancestralidade e Coroa) em Coroa (Material): pode apontar padrões familiares que afetam a vida material. Observe a história e as condições atuais sem concluir que há maldição.'
   }
 };
 
 export function getMacumbaFundamentoForCast(cast: CastResult, chosenEntityName?: string): MacumbaFundamento {
-  const originKingdom = oracleKingdoms[cast.openCowries] || oracleKingdoms[1];
+  const originKingdom = getOriginKingdom(cast);
   const targetKingdom = oracleKingdoms[cast.tridentDirection] || oracleKingdoms[1];
   const originKey = normalizeKingdomKey(originKingdom.id);
   const targetKey = normalizeKingdomKey(targetKingdom.id);
@@ -791,12 +873,27 @@ export function getMacumbaFundamentoForCast(cast: CastResult, chosenEntityName?:
   const combAuthentic = getKingdomCombinationByKeys(originKey, targetKey);
 
   const entitiesInfo = getEntitiesForCast(cast);
-  const activeEntity = chosenEntityName
-    ? entities.find(e => e.name === chosenEntityName) ||
-      (cast.polarity === 'exu' ? entitiesInfo.ancestralEntities.exuAncestral : entitiesInfo.ancestralEntities.pombagiraAncestral)
-    : cast.polarity === 'exu'
-    ? entitiesInfo.ancestralEntities.exuAncestral
-    : entitiesInfo.ancestralEntities.pombagiraAncestral;
+  const fallbackByPolarity =
+    cast.polarity === 'exu'
+      ? entitiesInfo.ancestralEntities.exuAncestral
+      : entitiesInfo.ancestralEntities.pombagiraAncestral;
+  const nameMatches = chosenEntityName
+    ? entities.filter((e) => e.name.toLowerCase() === chosenEntityName.trim().toLowerCase())
+    : [];
+  const nameMatchScore = (e: (typeof nameMatches)[number]) => {
+    if (e.type !== cast.polarity) return -1;
+    const p = normalizeKingdomKey(e.primaryKingdom);
+    const sec = e.secondaryKingdoms.map(normalizeKingdomKey);
+    if (p === originKey && sec.includes(targetKey)) return 100;
+    if (p === originKey) return 80;
+    if (p === targetKey && sec.includes(originKey)) return 70;
+    if (p === targetKey) return 60;
+    if (sec.includes(originKey)) return 40;
+    if (sec.includes(targetKey)) return 30;
+    return 10;
+  };
+  const nameMatch = [...nameMatches].sort((a, b) => nameMatchScore(b) - nameMatchScore(a))[0];
+  const activeEntity = chosenEntityName ? nameMatch || fallbackByPolarity : fallbackByPolarity;
 
   const exuGuard = entitiesInfo.ancestralEntities.exuAncestral;
   const pombaGuard = entitiesInfo.ancestralEntities.pombagiraAncestral;
@@ -811,12 +908,12 @@ export function getMacumbaFundamentoForCast(cast: CastResult, chosenEntityName?:
   const ervasRecommendadas = Array.from(herbSet).slice(0, 6);
 
   const tipoOperacao = isPositive
-    ? 'Firmeza de Sustentação, Confirmação & Alimentação de Ngunzo (+)'
-    : 'Ebó / Macumba de Corte, Sacudimento, Troca Vital & Virada de Ponto (−)';
+    ? 'Firmeza de confirmação e sustentação (+)'
+    : 'Trabalho de limpeza e descarrego (−)';
 
   const subtituloOperacao = isPositive
-    ? `Maioral Positivo (+) • Moeda em ${isSpiritual ? 'Cara (Campo Espiritual)' : 'Coroa (Campo Material)'} — Firmeza de confirmação e alimentação do Ngunzo em ${originKingdom.name}${activeEntity ? ` (${activeEntity.name})` : ''}.`
-    : `Maioral Negativo (−) • Moeda em ${isSpiritual ? 'Cara (Origem Espiritual / Feitiço)' : 'Coroa (Origem Material / Conduta)'} — Limpeza de carrego, ebó de corte e virada de ponto em ${originKingdom.name}.`;
+    ? `Maioral positivo (+) • Moeda em ${isSpiritual ? 'Cara (campo espiritual)' : 'Coroa (campo material)'} — Firmeza para confirmar e sustentar em ${originKingdom.name}${activeEntity ? ` com ${activeEntity.name}` : ''}.`
+    : `Maioral negativo (−) • Moeda em ${isSpiritual ? 'Cara (campo espiritual)' : 'Coroa (campo material)'} — Limpeza, descarrego e virada do ponto em ${originKingdom.name}.`;
 
   const localDeEntrega =
     originKey === targetKey
@@ -843,8 +940,8 @@ export function getMacumbaFundamentoForCast(cast: CastResult, chosenEntityName?:
     : caidaSpecific.negativeMaterial;
 
   const banhoEDefumacao = isPositive
-    ? `Banho morno de confirmação e abertura do pescoço para baixo (${ervasRecommendadas.join(', ')}). Defumação da porta para dentro com Petum, canela, louro e ervas aromáticas.`
-    : `Banho de descarrego e corte do pescoço para baixo (${ervasRecommendadas.join(', ')}). Defumação dos fundos para a porta da rua com casca de alho, fumo de rolo, breu branco e aroeira.`;
+    ? `Banho morno de confirmação (do pescoço para baixo) com ${ervasRecommendadas.join(', ')}. Defume a casa da porta para dentro com Petum, canela, louro e ervas aromáticas.`
+    : `Banho de limpeza e corte (do pescoço para baixo) com ${ervasRecommendadas.join(', ')}. Defume do fundo da casa em direção à porta com casca de alho, fumo de rolo, breu branco e aroeira.`;
 
   return {
     tipoOperacao,
@@ -906,10 +1003,10 @@ export function generateCrossedTableSynthesis(
   const posCount = caidas.filter(c => c.maioral === 'positive').length;
   const negCount = 7 - posCount;
 
-  const k1 = oracleKingdoms[c1.openCowries];
-  const k5 = oracleKingdoms[c5.openCowries];
-  const k6 = oracleKingdoms[c6.openCowries];
-  const k7 = oracleKingdoms[c7.openCowries];
+  const k1 = getOriginKingdom(c1);
+  const k5 = getOriginKingdom(c5);
+  const k6 = getOriginKingdom(c6);
+  const k7 = getOriginKingdom(c7);
   const k7Target = oracleKingdoms[c7.tridentDirection];
   const c7Entities = getEntitiesForCast(c7);
   const c1NegativeReading = kingdoms
@@ -923,73 +1020,77 @@ export function generateCrossedTableSynthesis(
   let overallVerdictTitle = '';
   let overallVerdictSummary = '';
   if (posCount >= 5) {
-    overallVerdictTitle = `Mesa Aberta e Sustentada (${posCount}/7 Positivas)`;
-    overallVerdictSummary = `Maioria das portas abertas. ${posCount === 7 ? 'Todos os setores respondem favoravelmente.' : `Correção pontual apenas onde há alerta (${negCount} caída(s)).`}`;
+    overallVerdictTitle = `Mesa favorável (${posCount}/7 positivas)`;
+    overallVerdictSummary = `Maioria positiva. ${posCount === 7 ? 'Todas as caídas responderam positivas.' : `Atenção apenas onde houve alerta (${negCount} caída(s)).`}`;
   } else if (posCount >= 3) {
-    overallVerdictTitle = `Mesa em Disputa (${posCount} Positivas × ${negCount} Negativas)`;
-    overallVerdictSummary = `Portas abertas coexistem com travas reais (${negCount} caída(s) em Maioral Negativo). Priorizar corte antes de novos empreendimentos.`;
+    overallVerdictTitle = `Mesa em disputa (${posCount} positivas × ${negCount} negativas)`;
+    overallVerdictSummary = `Há abertura e trava ao mesmo tempo (${negCount} negativa(s)). Faça corte e limpeza antes de começar coisa nova.`;
   } else {
-    overallVerdictTitle = `Mesa com Trancamento (${negCount}/7 Negativas)`;
-    overallVerdictSummary = `Predomínio de bloqueios. Prioridade: sacudimento, corte e fechamento de corpo antes de qualquer passo.`;
+    overallVerdictTitle = `Mesa com bloqueios (${negCount}/7 negativas)`;
+    overallVerdictSummary = `Predominam os alertas. Primeiro: limpeza, corte e fechamento do corpo. Depois, qualquer outro passo.`;
   }
 
   // 2. Cruzamento 1ª Caída (Cabeça) × 5ª Caída (Demanda)
   let headVsDemandDiagnosis = {
-    title: 'Eixo Cabeça (1ª Caída) × Guerra e Demanda (5ª Caída)',
+    title: 'Cabeça (1ª Caída) × Demanda (5ª Caída)',
     badge: '',
     analysis: ''
   };
 
   if (c1.maioral === 'negative' && c5.maioral === 'positive') {
     headVsDemandDiagnosis.badge = 'ALERTA NA 1ª CAÍDA';
-    headVsDemandDiagnosis.analysis = `A 1ª caída está em alerta no ${k1.name}: ${c1NegativeReading || 'consulte a interpretação específica do Maioral (−) neste Reino.'} A 5ª caída está positiva no ${k5.name}; esse contraste, sozinho, não define a causa do alerta. Leia-o junto da moeda e dos fundamentos dos dois Reinos.`;
+    headVsDemandDiagnosis.analysis = `A 1ª caída está negativa no ${k1.name}: ${c1NegativeReading || 'leia o Maioral (−) deste Reino junto da moeda.'} A 5ª está positiva no ${k5.name}. Esse contraste, sozinho, não define a causa. Compare as duas caídas e as moedas antes de concluir.`;
   } else if (c1.maioral === 'positive' && c5.maioral === 'negative') {
-    headVsDemandDiagnosis.badge = 'ATAQUE EXTERNO';
-    headVsDemandDiagnosis.analysis = `Cabeça lúcida em ${k1.name}, mas demanda ativa em ${k5.name} (${isCoinSpiritual(c5.coin) ? 'feitiçaria/olho-gordo' : 'traição/perseguição'}). Necessário corte específico.`;
+    headVsDemandDiagnosis.badge = 'ALERTA NA 5ª CAÍDA';
+    headVsDemandDiagnosis.analysis = `A cabeça está positiva no ${k1.name}, mas a 5ª caída está negativa no ${k5.name} (${isCoinSpiritual(c5.coin) ? 'campo espiritual' : 'campo material'}). É alerta de demanda/oposição nessa área; o cruzamento sozinho não confirma feitiço nem quem agiu. Faça o corte/limpeza indicado e leia com as demais caídas.`;
   } else if (c1.maioral === 'negative' && c5.maioral === 'negative') {
-    headVsDemandDiagnosis.badge = 'VULNERABILIDADE DUPLA';
-    headVsDemandDiagnosis.analysis = `Cabeça e demanda em negativo. Carga externa encontra brecha. Priorizar corte da 5ª Caída e limpeza da 1ª Caída.`;
+    headVsDemandDiagnosis.badge = 'ALERTA NA 1ª E NA 5ª';
+    headVsDemandDiagnosis.analysis = `Cabeça e demanda estão negativas. Comece pela limpeza da 5ª caída e depois cuide da 1ª; não avance com a proteção baixa.`;
   } else {
     headVsDemandDiagnosis.badge = 'GUARDA FIRME';
-    headVsDemandDiagnosis.analysis = `Cabeça e defesa em positivo. Tronqueira ativa. Manter sigilo e firmeza.`;
+    headVsDemandDiagnosis.analysis = `Cabeça e defesa positivas no ${k1.name} e no ${k5.name}. Mantenha sigilo e firmeza.`;
   }
 
   // 3. Cruzamento 4ª Caída (Saúde/Corpo) × 5ª Caída (Demanda)
   let bodyAndHealthDiagnosis = {
-    title: 'Reflexo no Corpo Físico e Vitalidade (4ª Caída × 5ª Caída)',
+    title: 'Corpo e saúde (4ª Caída × 5ª Caída)',
     analysis: ''
   };
 
   if (c4.maioral === 'negative' && c5.maioral === 'negative') {
-    bodyAndHealthDiagnosis.analysis = `Demanda já somatizou no corpo (${oracleKingdoms[c4.openCowries].name}, ${isCoinSpiritual(c4.coin) ? 'vampirismo/insônia' : 'exaustão/queda de imunidade'}). Troca vital e descarrego urgentes.`;
+    bodyAndHealthDiagnosis.analysis = `A 4ª e a 5ª caídas estão negativas: o problema já aparece no corpo (${getOriginKingdom(c4).name}; ${isCoinSpiritual(c4.coin) ? 'cansaço, sono ruim ou sensação de peso' : 'desgaste físico e queda de energia'}). Faça limpeza/troca vital no fundamento e cuide da saúde com avaliação adequada.`;
   } else if (c4.maioral === 'negative') {
-    bodyAndHealthDiagnosis.analysis = `Queda de vitalidade em ${oracleKingdoms[c4.openCowries].name} (${isCoinSpiritual(c4.coin) ? 'drenagem energética' : 'desgaste físico'}). Banho de recomposição e cuidado com saúde.`;
+    bodyAndHealthDiagnosis.analysis = `A 4ª caída está negativa no ${getOriginKingdom(c4).name} (${isCoinSpiritual(c4.coin) ? 'peso e cansaço' : 'desgaste físico'}). Banho de recomposição, descanso e cuidado com a saúde.`;
   } else {
-    bodyAndHealthDiagnosis.analysis = `Corpo com escudo íntegro em ${oracleKingdoms[c4.openCowries].name}.`;
+    bodyAndHealthDiagnosis.analysis = `A 4ª caída está positiva no ${getOriginKingdom(c4).name}: o corpo responde bem, sem sinal de peso trazido pela 5ª caída.`;
   }
 
   // 4. Cruzamento 2ª Caída (Amor) × 3ª Caída (Ouro/Trabalho)
   let loveAndGoldDiagnosis = {
-    title: 'Interseção entre Afetos (2ª Caída) e Ouro/Trabalho (3ª Caída)',
+    title: 'Amor (2ª Caída) × Trabalho e dinheiro (3ª Caída)',
     analysis: ''
   };
 
   if (c2.maioral === 'negative' && c3.maioral === 'negative') {
-    loveAndGoldDiagnosis.analysis = `Bloqueio em afetos (${oracleKingdoms[c2.openCowries].name}) e finanças (${oracleKingdoms[c3.openCowries].name}). Desgastes emocionais drenam o fluxo. Limpar ambos os setores.`;
+    loveAndGoldDiagnosis.analysis = `Amor e finanças estão negativos (${getOriginKingdom(c2).name} e ${getOriginKingdom(c3).name}). O desgaste afetivo pode estar drenando o financeiro. Limpe os dois campos antes de decidir.`;
   } else if (c2.maioral === 'negative' && c3.maioral === 'positive') {
-    loveAndGoldDiagnosis.analysis = `Finanças abertas em ${oracleKingdoms[c3.openCowries].name}, mas afetos em ${oracleKingdoms[c2.openCowries].name} exigem cautela para não sabotar a prosperidade.`;
+    loveAndGoldDiagnosis.analysis = `O dinheiro está aberto no ${getOriginKingdom(c3).name}, mas o amor está negativo no ${getOriginKingdom(c2).name}. Resolva o desgaste afetivo para não prejudicar o que está fluindo.`;
   } else if (c2.maioral === 'positive' && c3.maioral === 'negative') {
-    loveAndGoldDiagnosis.analysis = `Afetos abertos em ${oracleKingdoms[c2.openCowries].name} oferecem apoio, mas finanças em ${oracleKingdoms[c3.openCowries].name} precisam de destravamento.`;
+    loveAndGoldDiagnosis.analysis = `O amor está aberto no ${getOriginKingdom(c2).name} e pode apoiar você, mas o financeiro está negativo no ${getOriginKingdom(c3).name}. Destrave contas e acordos antes de novo passo.`;
   } else {
-    loveAndGoldDiagnosis.analysis = `Afetos e finanças abertos simultaneamente. Bom para alianças e contratos.`;
+    loveAndGoldDiagnosis.analysis = `Amor e finanças positivos (${getOriginKingdom(c2).name} e ${getOriginKingdom(c3).name}). Bom momento para alianças, acordos e decisões junto de quem está do seu lado.`;
   }
 
   // 5. Eco de Coroa: 7ª Caída (Raiz) × 1ª Caída (Cabeça) × 6ª Caída (Destino)
-  const sameRootAsHead = c7.openCowries === c1.openCowries || c7.tridentDirection === c1.openCowries;
-  const sameRootAsDestiny = c7.openCowries === c6.openCowries || c7.tridentDirection === c6.openCowries;
+  const sameRootAsHead =
+    getOriginKingdomNumber(c7) === getOriginKingdomNumber(c1) ||
+    c7.tridentDirection === getOriginKingdomNumber(c1);
+  const sameRootAsDestiny =
+    getOriginKingdomNumber(c7) === getOriginKingdomNumber(c6) ||
+    c7.tridentDirection === getOriginKingdomNumber(c6);
 
   let ancestralCrownEcho = {
-    title: 'Selo da 7ª Caída: Raiz Ancestral, Coroa & Destino',
+    title: 'Raiz ancestral (7ª Caída) × Cabeça e Destino',
     analysis: ''
   };
 
@@ -1004,13 +1105,13 @@ export function generateCrossedTableSynthesis(
   const guardiansNames = `${resolvedExuName} e ${resolvedPombagiraName}`;
 
   if (sameRootAsHead && sameRootAsDestiny) {
-    ancestralCrownEcho.analysis = `${guardiansNames} conduzem mente e destino. 7ª Caída em ${k7.name} → ${k7Target.name} conecta com 1ª (${k1.name}) e 6ª (${k6.name}). ${c7.maioral === 'positive' ? 'Linhagem abençoando.' : 'Pendências a apaziguar.'}`;
+    ancestralCrownEcho.analysis = `${guardiansNames} ligam a raiz à cabeça e ao destino. A 7ª caída em ${k7.name} para ${k7Target.name} repete o ${k1.name} da 1ª e o ${k6.name} da 6ª. ${c7.maioral === 'positive' ? 'Linhagem sustentando.' : 'Pendências para apaziguar.'}`;
   } else if (sameRootAsHead) {
-    ancestralCrownEcho.analysis = `Cabeça ligada à raiz ancestral via ${guardiansNames}. ${c7.maioral === 'positive' ? 'Clareza sustentada.' : 'Limpar dores herdadas.'}`;
+    ancestralCrownEcho.analysis = `A raiz repete o Reino da cabeça: ${guardiansNames} sustentam mente e decisões. 7ª em ${k7.name} para ${k7Target.name}; 1ª em ${k1.name}. ${c7.maioral === 'positive' ? 'Clareza sustentada.' : 'Limpe dores e padrões herdados.'}`;
   } else if (sameRootAsDestiny) {
-    ancestralCrownEcho.analysis = `Destino ligado à ancestralidade sob ${guardiansNames}. Ciclo de resgate.`;
+    ancestralCrownEcho.analysis = `A raiz repete o Reino do destino: ${guardiansNames} acompanham os próximos passos. 7ª em ${k7.name} para ${k7Target.name}; 6ª em ${k6.name}. Ciclo de correção de rumo.`;
   } else {
-    ancestralCrownEcho.analysis = `Raiz em ${k7.name} → ${k7Target.name}, regida por ${guardiansNames}. ${c7.maioral === 'positive' ? 'Sustentação ancestral.' : 'Pendências familiares a resolver.'}`;
+    ancestralCrownEcho.analysis = `Raiz em ${k7.name} para ${k7Target.name}, sob ${guardiansNames}. ${c7.maioral === 'positive' ? 'Sustentação ancestral.' : 'Pendências familiares para resolver.'}`;
   }
 
   // 6. Ordem de Prioridade Litúrgica (3 Passos)
@@ -1019,42 +1120,43 @@ export function generateCrossedTableSynthesis(
   if (c5.maioral === 'negative' || c4.maioral === 'negative') {
     priorityOrder.push({
       step: 1,
-      title: '1º Passo — Descarrego, Corte de Demanda e Limpeza de Corpo',
-      instruction: `Antes de pedir prosperidade ou amor, execute a Macumba de Corte da ${c5.maioral === 'negative' ? `5ª Caída (${k5.name})` : `4ª Caída (${oracleKingdoms[c4.openCowries].name})`} e o banho de ervas quentes do pescoço para baixo para arrancar o miasma e fechar as brechas.`
+      title: '1º passo — Limpeza (demanda/corpo)',
+      instruction: `Antes de pedir amor, dinheiro ou viagem, faça o trabalho de limpeza indicado na ${c5.maioral === 'negative' ? `5ª caída (${k5.name})` : `4ª caída (${getOriginKingdom(c4).name})`} e tome o banho do pescoço para baixo. Remova o peso e feche o corpo.`
     });
   } else {
     priorityOrder.push({
       step: 1,
-      title: '1º Passo — Saudação e Firmeza de Tronqueira (Defesa Ativa)',
-      instruction: `Com a 5ª Caída aberta em ${k5.name}, inicie saudando a guarda com marafo, vela e charuto/cigarrilha para manter o caminho limpo contra olhos atravessados.`
+      title: '1º passo — Saudar a guarda e firmar a tronqueira',
+      instruction: `Com a 5ª caída positiva no ${k5.name}, comece saudando a guarda com marafo, vela e charuto/cigarrilha. Mantenha os caminhos limpos e não exponha seus planos.`
     });
   }
 
   if (c7.maioral === 'negative') {
     priorityOrder.push({
       step: 2,
-      title: '2º Passo — Pacificação da Raiz Ancestral e Alinhamento de Coroa (7ª Caída)',
-      instruction: `A 7ª Caída em ${k7.name} respondeu em Negativo (−). Separe a obrigação: acenda luz e água para apaziguar a memória dos antepassados (Bakulu) e arrie o agrado de ${guardiansNames} pedindo perdão de falhas e alinhamento de guarda.`
+      title: '2º passo — Cuidar da raiz ancestral (7ª Caída)',
+      instruction: `A 7ª caída respondeu negativa no ${k7.name}. Acenda luz e água para os antepassados (Bakulu), firme a oferenda de ${guardiansNames}, reconheça as falhas e peça equilíbrio e alinhamento da coroa.`
     });
   } else {
     priorityOrder.push({
       step: 2,
-      title: '2º Passo — Confirmação dos Guardiões de Raiz (7ª Caída)',
-      instruction: `Firme o ponto e o padê de confirmação para ${guardiansNames} no fundamento de ${k7.name} ➔ ${k7Target.name}, consolidando a força da sua coroa.`
+      title: '2º passo — Confirmar os guardiões de raiz (7ª Caída)',
+      instruction: `Faça a firmeza e o padê de confirmação para ${guardiansNames} no cruzamento ${k7.name} para ${k7Target.name}, sustentando sua coroa.`
     });
   }
 
   const materialOrLoveNeg = c3.maioral === 'negative' ? c3 : c2.maioral === 'negative' ? c2 : c6;
   const targetCaidaNum = materialOrLoveNeg.fallNumber;
-  const targetCaidaKingdom = oracleKingdoms[materialOrLoveNeg.openCowries];
+  const targetArea = caidasDefinitions.find((d) => d.id === targetCaidaNum)?.theme || 'área da caída';
+  const targetCaidaKingdom = getOriginKingdom(materialOrLoveNeg);
 
   priorityOrder.push({
     step: 3,
-    title: `3º Passo — Movimentação de Caminho (${targetCaidaNum}ª Caída — ${targetCaidaKingdom.name})`,
+    title: `3º passo — Agir na área (${targetCaidaNum}ª Caída — ${targetCaidaKingdom.name})`,
     instruction:
       materialOrLoveNeg.maioral === 'negative'
-        ? `Com o corpo limpo e a coroa firmada, execute o trabalho específico da ${targetCaidaNum}ª Caída em ${targetCaidaKingdom.name} para destravar o campo prático e virar o ponto para a vitória.`
-        : `Finalize entregando a Firmeza de Abertura da ${targetCaidaNum}ª Caída em ${targetCaidaKingdom.name}, imantando as moedas e pedidos para acelerar os resultados materiais e afetivos.`
+        ? `Com o corpo limpo e a coroa firmada, faça o trabalho específico da ${targetCaidaNum}ª caída no ${targetCaidaKingdom.name} para destravar ${targetArea}.`
+        : `Termine com a firmeza de abertura da ${targetCaidaNum}ª caída no ${targetCaidaKingdom.name} para movimentar ${targetArea} e confirmar o resultado.`
   });
 
   // 7. Consolidado de Ervas da Mesa
@@ -1093,7 +1195,8 @@ export function generateCrossedTableSynthesis(
 }
 
 export function generateCast(): CastResult {
-  const openCowries = Math.floor(Math.random() * 7) + 1;
+  // 0 = todos os búzios fechados (leitura pelo reino do tridente); 1–7 = origem aberta por reino
+  const openCowries = Math.floor(Math.random() * 8);
   const maioral = Math.random() > 0.5 ? 'positive' : 'negative';
   const coin = Math.random() > 0.5 ? 'espiritual' : 'material';
   const tridentDirection = Math.floor(Math.random() * 7) + 1;

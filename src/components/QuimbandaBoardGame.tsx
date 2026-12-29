@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { RotateCw, Volume2, VolumeX, Lock, Move } from 'lucide-react';
-import { CastResult, oracleKingdoms, generateCast, isCoinSpiritual, getGeometricPolarity, getKingdomShortName } from '../data/oracle';
-import { renderKingdomDataSymbol } from '../App';
+import { CastResult, oracleKingdoms, generateCast, isCoinSpiritual, getGeometricPolarity, getKingdomShortName, getOriginKingdom } from '../data/oracle';
+import { renderKingdomDataSymbol } from '../lib/renderSymbol';
 
 interface QuimbandaBoardGameProps {
   currentCast?: CastResult;
@@ -152,10 +152,10 @@ interface BoardItemInfo {
 
   const boardItemsList: Record<string, BoardItemInfo> = {
   ponto: {
-    name: 'Ponto Riscado em Pemba Branca',
-    type: 'Traçado Ritual Sagrado dos 7 Reinos',
-    symbolism: 'Cruzamento, firmação e assentamento da mandala Dikenga',
-    description: 'Riscado ritual sagrado traçado com giz de pemba branca consagrada. Estabelece a mandala cósmica dos 7 Reinos e o campo de forças para a consulta oracular.'
+    name: 'Ponto riscado em pemba branca',
+    type: 'Ponto riscado dos 7 Reinos',
+    symbolism: 'Cruzamento e firmeza do ponto riscado em pemba',
+    description: 'Ponto riscado com pemba branca. Marca no chão os 7 Reinos e firma a mesa para o jogo.'
   },
   trident_peca: {
     name: 'Tridente Único de Ferro Forjado',
@@ -165,33 +165,33 @@ interface BoardItemInfo {
   },
   moeda: {
     name: 'Moeda Ritual de Testemunha (Dois Lados Reais)',
-    type: 'Classificador de Instância (Espiritual vs Material)',
-    symbolism: 'CARA (Espiritual / Ku-Mpemba) vs COROA (Material / Ku-Nseke)',
-    description: 'Moeda metálica consagrada de bronze. Revela se a questão atua primariamente no plano Espiritual/Sutil (Cara) ou no plano Material/Concreto (Coroa).'
+    type: 'Mostra onde está a raiz da questão',
+    symbolism: 'Cara: campo espiritual (Ku-Mpemba). Coroa: campo material (Ku-Nseke).',
+    description: 'Cara, a raiz está no campo espiritual (Ku-Mpemba): feitiço, olho-gordo, espírito encostado, intuição ou ancestralidade. Coroa, a raiz está no campo material (Ku-Nseke): conduta, dinheiro, corpo, acordo com gente ou erro prático.'
   },
   buzio_grande: {
-    name: 'Búzio Grande Sagrado (Firmação à Esquerda)',
-    type: 'Firmação Receptiva (Pombagira)',
-    symbolism: 'Ancoragem de Força Receptiva e Proteção à Esquerda',
-    description: 'Búzio africano maior consagrado e assente à esquerda do tabuleiro, representando a sustentação do templo e o mistério de Pombagira.'
+    name: 'Búzio grande (firmeza à esquerda)',
+    type: 'Firmeza de Pombagira',
+    symbolism: 'Guarda o lado esquerdo da mesa',
+    description: 'Búzio grande assentado à esquerda do tabuleiro, na firmeza de Pombagira.'
   },
   punhal_direita: {
-    name: 'Punhal de Aço Ritual (Firmação à Direita)',
-    type: 'Firmação Ativa (Exu)',
-    symbolism: 'Ancoragem de Força Ativa, Lâmina de Corte e Defesa',
-    description: 'Punhal de aço forjado encravado à direita do tabuleiro, representando a lâmina de corte de demandas e defesa dos caminhos.'
+    name: 'Punhal de aço (firmeza à direita)',
+    type: 'Firmeza de Exu',
+    symbolism: 'Lâmina de corte e defesa, do lado direito',
+    description: 'Punhal de aço firmado à direita do tabuleiro: corte de demanda e defesa dos caminhos.'
   },
   buzio_negro: {
     name: 'Búzio Negro do Maioral (8º Búzio Consagrado)',
-    type: 'Firmação Soberana de Exu Maioral',
-    symbolism: 'Aberto (+) (Concordância / Luz / Expansão) vs Fechado (−) (Demanda / Tensão / Alerta)',
-    description: 'O 8º búzio do jogo: uma concha negra natural consagrada diretamente ao Maioral (é um búzio negro de concha real, NÃO uma moeda). Sua abertura revela se o Maioral aprova, ilumina e concede passagem (+) ou se aponta restrição, cobrança ou quizila (−).'
+    type: 'Firmeza do Maioral',
+    symbolism: 'Aberto (+): caminho aberto. Fechado (−): alerta.',
+    description: 'O 8º búzio do jogo: uma concha negra natural consagrada diretamente ao Maioral (é um búzio negro de concha real, NÃO uma moeda). Aberto, mostra caminho aberto (+). Fechado, mostra alerta, cobrança ou quizila (−).'
   },
   buzios_brancos: {
     name: '7 Búzios Brancos Naturais (Origem)',
-    type: 'Oráculo dos 7 Reinos Sagrados',
-    symbolism: 'Contagem de Búzios Abertos determina o 1º Reino (Origem)',
-    description: 'Sete conchas brancas sagradas de búzio africano natural. A quantidade de búzios que caem com a fenda aberta revela qual dos 7 Reinos da Quimbanda rege a matéria investigada.'
+    type: 'Os 7 Reinos no jogo',
+    symbolism: 'Quantos búzios abrem diz o reino de origem',
+    description: 'Sete búzios brancos. Quantos caem abertos diz qual dos 7 Reinos responde nesta caída.'
   }
 };
 
@@ -233,7 +233,7 @@ export const QuimbandaBoardGame: React.FC<QuimbandaBoardGameProps> = ({
   const [draggingId, setDraggingId] = useState<string | null>(null);
   const [customPositions, setCustomPositions] = useState<Record<string, { x: number; y: number }>>({});
   const [openShellIds, setOpenShellIds] = useState<number[]>(() => {
-    const count = (propCast || internalCast)?.openCowries || 1;
+    const count = (propCast || internalCast)?.openCowries ?? 1;
     return Array.from({ length: count }, (_, i) => i);
   });
 
@@ -248,7 +248,7 @@ export const QuimbandaBoardGame: React.FC<QuimbandaBoardGameProps> = ({
   // Keep openShellIds in sync when openCowries changes from external buttons or random throw
   useEffect(() => {
     if (!activeCast) return;
-    const targetOpen = Math.max(1, Math.min(7, activeCast.openCowries));
+    const targetOpen = Math.max(0, Math.min(7, activeCast.openCowries));
     setOpenShellIds((prev) => {
       if (prev.length === targetOpen) return prev;
       if (prev.length > targetOpen) {
@@ -328,16 +328,12 @@ export const QuimbandaBoardGame: React.FC<QuimbandaBoardGameProps> = ({
     if (!canManuallyAdjust) return;
     let nextOpenIds: number[];
     if (openShellIds.includes(cowrieIdx)) {
-      if (openShellIds.length > 1) {
-        nextOpenIds = openShellIds.filter((id) => id !== cowrieIdx);
-      } else {
-        // Minimum 1 open cowrie for the 7 Kingdoms: shift to the next shell so the click feels responsive
-        nextOpenIds = [(cowrieIdx + 1) % 7];
-      }
+      // Fechar o último búzio aberto é válido: configuração "todos fechados" (0 abertos)
+      nextOpenIds = openShellIds.filter((id) => id !== cowrieIdx);
     } else {
       nextOpenIds = [...openShellIds, cowrieIdx];
     }
-    const clampedCount = Math.max(1, Math.min(7, nextOpenIds.length));
+    const clampedCount = Math.max(0, Math.min(7, nextOpenIds.length));
     setOpenShellIds(nextOpenIds);
     const updated: CastResult = { ...activeCast, openCowries: clampedCount };
     setInternalCast(updated);
@@ -530,16 +526,16 @@ export const QuimbandaBoardGame: React.FC<QuimbandaBoardGameProps> = ({
   const shellPositions = getShellPositions();
 
   const kingdomSectors = [
-    { id: 1, label: "Encruzilhada", key: "encruzilhada" },
+    { id: 1, label: "Encruzilhadas", key: "encruzilhada" },
     { id: 2, label: "Cruzeiros", key: "cruzeiro" },
     { id: 3, label: "Matas", key: "matas" },
-    { id: 4, label: "Cemitério", key: "cemiterio" },
+    { id: 4, label: "Kalunga Pequena", key: "cemiterio" },
     { id: 5, label: "Almas", key: "almas" },
     { id: 6, label: "Lira", key: "lira" },
-    { id: 7, label: "Kalunga Grande", key: "praia" }
+    { id: 7, label: "Praia", key: "praia" }
   ];
 
-  const rulingKingdomData = activeCast ? oracleKingdoms[activeCast.openCowries] : null;
+  const rulingKingdomData = activeCast ? getOriginKingdom(activeCast) : null;
 
   // Polaridade única do Tridente (< Esquerda e Abaixo = Feminino | Direita e Acima = Masculino >)
   const getTridentPolarity = (directionKingdomId: number) => {
@@ -1430,17 +1426,17 @@ export const QuimbandaBoardGame: React.FC<QuimbandaBoardGameProps> = ({
             className="bg-black p-3 rounded-xl border border-zinc-900 hover:border-red-500/50 cursor-pointer transition-colors"
             onClick={() => {
               if (activeCast) {
-                const nextOpen = (activeCast.openCowries % 7) + 1;
+                const nextOpen = (activeCast.openCowries + 1) % 8;
                 const updated: CastResult = { ...activeCast, openCowries: nextOpen };
                 setInternalCast(updated);
                 if (soundEnabled) sfx.playShells();
                 if (onUpdateCast) onUpdateCast(updated);
               }
             }}
-            title="Clique para alternar o número de Búzios Brancos Abertos (1 a 7)"
+            title="Clique para alternar o número de Búzios Brancos Abertos (0 = todos fechados; 1 a 7)"
           >
             <span className="text-stone-400 block mb-0.5 font-medium">1º Reino (Búzios Brancos)</span>
-            <span className="text-red-400 font-bold text-sm block">{activeCast.openCowries} de 7 Abertos</span>
+            <span className="text-red-400 font-bold text-sm block">{activeCast.openCowries} de 7 Abertos{activeCast.openCowries === 0 ? ' — todos fechados' : ''}</span>
             <span className="text-[11px] text-stone-300 block font-serif truncate mt-0.5">
               {rulingKingdomData?.name}
             </span>
@@ -1550,11 +1546,11 @@ export const QuimbandaBoardGame: React.FC<QuimbandaBoardGameProps> = ({
                   </div>
 
                   <div className="space-y-1">
-                    <h4 className="font-serif font-bold text-amber-400 text-base">LADO A: CARA</h4>
-                    <span className="text-xs font-semibold text-stone-200 block">Plano Espiritual (Ku-Mpemba)</span>
-                    <span className="text-[11px] text-amber-300/80 font-mono block">Instância Espiritual</span>
+                    <h4 className="font-serif font-bold text-amber-400 text-base">Cara</h4>
+                    <span className="text-xs font-semibold text-stone-200 block">Campo espiritual (Ku-Mpemba)</span>
+                    <span className="text-[11px] text-amber-300/80 font-mono block">A raiz está no campo espiritual</span>
                     <p className="text-[11px] text-stone-400 leading-relaxed pt-1">
-                      Indica que a questão atua no plano sutil, mental e nas demandas espirituais.
+                      Feitiço, olho-gordo, espírito encostado, intuição ou ancestralidade. O jogo inteiro confirma qual deles.
                     </p>
                   </div>
                 </div>
@@ -1585,11 +1581,11 @@ export const QuimbandaBoardGame: React.FC<QuimbandaBoardGameProps> = ({
                   </div>
 
                   <div className="space-y-1">
-                    <h4 className="font-serif font-bold text-rose-400 text-base">LADO B: COROA</h4>
-                    <span className="text-xs font-semibold text-stone-200 block">Plano Material (Ku-Nseke)</span>
-                    <span className="text-[11px] text-purple-300/80 font-mono block">Instância Material</span>
+                    <h4 className="font-serif font-bold text-rose-400 text-base">Coroa</h4>
+                    <span className="text-xs font-semibold text-stone-200 block">Campo material (Ku-Nseke)</span>
+                    <span className="text-[11px] text-purple-300/80 font-mono block">A raiz está no campo material</span>
                     <p className="text-[11px] text-stone-400 leading-relaxed pt-1">
-                      Indica que a questão atua no plano físico, financeiro, saúde e caminhos materiais.
+                      Conduta, dinheiro, corpo físico, acordo com gente ou erro prático.
                     </p>
                   </div>
                 </div>
@@ -1609,7 +1605,7 @@ export const QuimbandaBoardGame: React.FC<QuimbandaBoardGameProps> = ({
                   onClick={() => setShowCoinModal(false)}
                   className="bg-red-950 hover:bg-red-900 text-stone-100 px-5 py-2 rounded-xl font-semibold text-xs border border-red-900/60 transition-colors cursor-pointer"
                 >
-                  Fechar Inspeção da Moeda
+                  Fechar
                 </button>
               </div>
             </motion.div>

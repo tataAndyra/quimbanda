@@ -65,7 +65,6 @@ export interface KingdomData {
     items: KingdomTerritoryItem[];
   };
   peoples49: KingdomPeople[];
-  peoples63: string[];
 }
 
 export interface KingdomCombination {
@@ -104,7 +103,7 @@ export const kingdomsEditorialRules = {
       type: "INTERPRETAÇÃO COMPARATIVA",
       color: "purple",
       badge: "COMPARATIVO",
-      description: "Uso de outra cosmologia para iluminar e refletir sobre uma questão. Exemplo: O Dikenga Bakongo oferece ferramentas férteis para pensar a circularidade da vida e a continuidade dos mortos, sem afirmar anacronicamente que os 7 Reinos nasceram prontos na África."
+      description: "Uso de outra cosmologia para comparar. Exemplo: a Dikenga bakongo ajuda a pensar a volta da vida e a continuidade dos mortos. Isso não prova que os 7 Reinos nasceram prontos na África."
     },
     {
       type: "COSMOLOGIA KA'AUNA",
@@ -123,7 +122,7 @@ export const kingdomsTreatiseIntro = {
     {
       number: "01",
       title: "Território",
-      description: "O espaço físico e telúrico em que determinada força encontra condições específicas de manifestação: cruzamentos, matas, cemitérios, praias, lombas, portos, mercados, ruas, hospitais."
+      description: "O espaço físico em que determinada força encontra condições específicas de manifestação: cruzamentos, matas, cemitérios, praias, lombas, portos, mercados, ruas, hospitais."
     },
     {
       number: "02",
@@ -186,7 +185,7 @@ export const kingdoms: KingdomData[] = [
     domains: {
       love: "A Encruzilhada não significa automaticamente separação. Ela faz a pergunta crucial: para onde essa relação está indo? Indica a escolha consciente entre permanecer ou partir, presença de alternativas, mudança na dinâmica do casal, reaproximação pela comunicação clara ou necessidade inadiável de decisão.",
       financial: "Excelente para novas oportunidades, prospecção de clientes, propostas comerciais, vendas, negociação e mudança profissional. Em tensão, alerta para excesso de propostas sem concretização, falta de foco e dispersão de recursos.",
-      spiritual: "Indica trânsito, abertura de caminhos, cruzamento de influências astrais e necessidade de discernir com rigor qual força ou entidade está realmente atuando."
+      spiritual: "Indica trânsito, abertura de caminhos, cruzamento de influências espirituais e necessidade de discernir com rigor qual força ou entidade está realmente atuando."
     },
     cowrieNumber: 1,
     cowrieSignificance: "1 Búzio Aberto — Abertura, dinamismo e direção. Responde o Senhor das Sete Encruzilhadas indicando o ponto de escolha, a chave que destrava ou o caminho que se bifurca.",
@@ -198,9 +197,9 @@ export const kingdoms: KingdomData[] = [
           { key: "Núcleo", value: "Pessoa rápida, articulada e atenta a alternativas. Costuma identificar opções e negociar, mas precisa de liberdade para escolher e se beneficia de transformar ideias em decisões concretas." },
           { key: "Maioral +", value: "Percebe oportunidades, improvisa sob pressão, lê intenções e negocia com clareza. Quando centrada, decide no momento adequado e sustenta a própria palavra." },
           { key: "Maioral −", value: "Pode pensar demais, hesitar entre caminhos, prometer no impulso e não cumprir. A dispersão entre projetos aumenta a ansiedade e deixa tarefas inacabadas." },
-          { key: "Cara", value: "Conexão direta com o Povo da Encruzilhada e com o que a encruzilhada representa: o encontro dos dois mundos, material e espiritual, no ponto onde os caminhos se cruzam e a pessoa escolhe o que abrir e o que fechar." },
+          { key: "Cara", value: "Na Encruzilhada, a pessoa escolhe o que abrir e o que fechar onde os caminhos se cruzam. É o encontro dos dois mundos, material e espiritual, e a resposta pede decisão." },
           { key: "Coroa", value: "Postura pragmática, voltada ao comércio, articulação política, alianças estratégicas e resolução rápida de entraves materiais; governa pelo diálogo e pela mobilidade." },
-          { key: "Arquétipo de Conduta", value: "Busca alternativas e tende a agir pela conversa e pela negociação. Funciona melhor quando escolhe uma prioridade e assume responsabilidade por ela." },
+          { key: "Conduta do Reino", value: "Busca alternativas e tende a agir pela conversa e pela negociação. Funciona melhor quando escolhe uma prioridade e assume responsabilidade por ela." },
           { key: "Conselho", value: "Compare as opções, escolha uma prioridade e sustente a decisão até concluir. Não prometa o que ainda não pode cumprir nem mantenha caminhos incompatíveis abertos." },
           { key: "Tendência", value: "Bifurcação iminente provocada por uma decisão inadiável que o próprio consulente terá de assumir nos próximos dias." },
         ]
@@ -236,7 +235,7 @@ export const kingdoms: KingdomData[] = [
         title: "4ª Caída: Saúde & Espiritualidade",
         items: [
           { key: "Positivo", value: "Recuperação rápida do tônus vital através de mudança de ares, novos hábitos ou acerto de tratamento; proteção ativa dos guardiões de rua mantendo o corpo fechado nos deslocamentos." },
-          { key: "Negativo", value: "Esgotamento nervoso por excesso de estímulos, insônia por mente acelerada, agitação constante e absorção de poeira astral acumulada nas ruas e ambientes carregados." },
+          { key: "Negativo", value: "Esgotamento nervoso por excesso de estímulos, insônia por mente acelerada, agitação constante e absorção de sujeira de demanda acumulada nas ruas e ambientes carregados." },
           { key: "Cara", value: "Cruzamento de múltiplas correntes espirituais sobre a coroa gerando confusão mental; exige sacudimento e firmeza de ponto na tronqueira para ordenar quem responde na guarda." },
           { key: "Coroa", value: "O desgaste vem da rotina caótica, falta de horários, estresse decisório e sobrecarga física no trabalho diário." },
           { key: "Conselho", value: "Desacelere o passo, limpe a poeira da estrada com banho de ervas de movimento e estabeleça disciplina para o corpo descansar." },
@@ -330,25 +329,25 @@ export const kingdoms: KingdomData[] = [
           label: "Encruzilhada Urbana / Próxima a Mercados, Feiras e Centros Comerciais",
           category: "Territórios Físicos & Solos",
           badge: "ASFALTO & COMÉRCIO",
-          description: "Cruzamentos movimentados onde o asfalto ferve com o trânsito da cidade, a circulação da multidão humana e o dinheiro passando de mão em mão (interpenetração direta com o Reino da Lira). Ponto ideal para movimentação financeira rápida, atração massiva de clientes, contratos, fama, visibilidade social e sucesso comercial imediato."
+          description: "Cruzamentos movimentados onde o asfalto ferve com o trânsito da cidade, a circulação da multidão humana e o dinheiro passando de mão em mão (cruza com o Reino da Lira). Ponto ideal para movimentação financeira rápida, atração massiva de clientes, contratos, fama, visibilidade social e sucesso comercial imediato."
         },
         {
           label: "Encruzilhada das Matas / Cruzamento de Trilhas e Picadas na Vegetação",
           category: "Territórios Físicos & Solos",
           badge: "TRILHAS VERDES / MATA",
-          description: "Onde picadas de caça ou trilhas de terra cortam a mata fechada ou clareiras no coração da vegetação nativa (interpenetração com o Reino das Matas). Território de Exu Tiriri das Matas e Pombagira das Matas. Rege a medicina das ervas bravas, feitiçaria com raízes e cipós, cura de moléstias, proteção contra armadilhas e quebra de demandas enterradas na mata."
+          description: "Onde picadas de caça ou trilhas de terra cortam a mata fechada ou clareiras no coração da vegetação nativa (cruza com o Reino das Matas). Território de Exu Tiriri das Matas e Pombagira das Matas. Rege a medicina das ervas bravas, feitiçaria com raízes e cipós, cura de moléstias, proteção contra armadilhas e quebra de demandas enterradas na mata."
         },
         {
           label: "Encruzilhada da Kalunga Pequena / Cruzos Internos e Portão do Cemitério",
           category: "Territórios Físicos & Solos",
           badge: "CAMPO SANTO / CALUNGA",
-          description: "Alamedas de terra e ruas de pedra que se cruzam no interior do cemitério, ou o cruzo de chão diante do portão de ferro principal (interpenetração com o Reino do Cemitério e das Almas). Território de Exu Porteira, Exu Tranca Ruas das Almas e Exu Sete Caveiras. Rege o corte cirúrgico e irrevogável de amarras, anulação de magias necromânticas, desmancho definitivo de nós e afastamento de espíritos obsessores."
+          description: "Alamedas de terra e ruas de pedra que se cruzam no interior do cemitério, ou o cruzo de chão diante do portão de ferro principal (cruza com a Kalunga Pequena e com o Reino das Almas). Território de Exu Porteira, Exu Tranca Ruas das Almas e Exu Sete Caveiras. Rege o corte cirúrgico e irrevogável de amarras, anulação de magias necromânticas, desmancho definitivo de nós e afastamento de espírito encostado."
         },
         {
           label: "Encruzilhada da Praia / Kalunga Grande / Encontro de Areia, Mar e Manguezais",
           category: "Territórios Físicos & Solos",
           badge: "ORLA & MARÉS",
-          description: "Onde caminhos terrestres desembocam na orla de areia batida, foz de rios encontrando as ondas do mar ou esteiros que se cruzam no manguezal (interpenetração com o Reino da Praia). Território de Exu Maré, Pombagira da Praia e Exu dos Rios. Rege a lavagem fluídica de quizilas pesadas que a terra não absorveu, purificação nas marés, atração e encantamento amoroso aquático e abertura de caminhos para viagens e travessias distantes."
+          description: "Onde caminhos terrestres desembocam na orla de areia batida, foz de rios encontrando as ondas do mar ou esteiros que se cruzam no manguezal (cruza com o Reino da Praia). Território de Exu Maré, Pombagira da Praia e Exu dos Rios. Rege a lavagem fluídica de quizilas pesadas que a terra não absorveu, purificação nas marés, atração e encantamento amoroso aquático e abertura de caminhos para viagens e travessias distantes."
         },
         {
           label: "Encruzilhada de Trilhos de Ferro / Linha do Trem (O Corte do Aço)",
@@ -360,7 +359,7 @@ export const kingdoms: KingdomData[] = [
           label: "Encruzilhada de Lomba / Morros, Subidas e Gargantas",
           category: "Territórios Físicos & Solos",
           badge: "ACLIVE / LOMBA",
-          description: "Cruzamentos situados no aclive de morros, topos de serra e gargantas rochosas (interpenetração com o Reino das Almas). Território de Exu das Almas da Lomba. Rege a sustentação em horas de provação, a capacidade de carregar fardos pesados, escalada de posição e visão panorâmica sobre as movimentações adversárias."
+          description: "Cruzamentos situados no aclive de morros, topos de serra e gargantas rochosas (cruza com o Reino das Almas). Território de Exu das Almas da Lomba. Rege a sustentação em horas de provação, a capacidade de carregar fardos pesados, escalada de posição e visão panorâmica sobre as movimentações adversárias."
         }
       ]
     },
@@ -369,15 +368,10 @@ export const kingdoms: KingdomData[] = [
       { name: "Povo/Legião das Encruzilhadas da Lira", rulers: "Exu Sete Encruzilhadas e Pombagira Sete Encruzilhadas", description: "Atua no cruzamento de energias ligadas à sedução, comércio, arte e magnetismo pessoal, abrindo portas para negócios e relações." },
       { name: "Povo/Legião das Encruzilhadas da Lomba", rulers: "Exu das Almas e Pombagira das Almas", description: "Domina os cruzamentos próximos aos cemitérios, encaminhando espíritos perdidos e cortando demandas enviadas por vias mortas." },
       { name: "Povo/Legião das Encruzilhadas dos Trilhos", rulers: "Exu Marabô e Pombagira Maria dos Trilhos", description: "Rege os caminhos de ferro e estradas de grande fluxo. Especialistas em quebrar obstáculos pesados e acelerar processos estagnados." },
-      { name: "Povo/Legião das Encruzilhadas das Matas", rulers: "Exu Tiriri e Pombagira das Encruzilhadas das Matas", description: "Falange que opera nas entradas de florestas e trilhas de terra. Trabalha com a magia verde e a força telúrica para descarrego e proteção." },
-      { name: "Povo/Legião das Encruzilhadas da Kalunga Pequena", rulers: "Exu Sete Caveiras e Pombagira Sete Caveiras", description: "Sentinelas das cruzes nos muros dos cemitérios. Especialistas em magia de sepultamento de demandas e proteção contra obsessores." },
-      { name: "Povo/Legião das Encruzilhadas da Kalunga Grande", rulers: "Exu Meia Noite e Pombagira Sete Gargalhadas", description: "Atua nos cruzamentos próximos às praias e calçadões, lidando com a força das marés para limpar e escoar cargas magnéticas pesadas." },
+      { name: "Povo/Legião das Encruzilhadas das Matas", rulers: "Exu Tiriri e Pombagira das Encruzilhadas das Matas", description: "Falange que opera nas entradas de florestas e trilhas de terra. Trabalha com folha, raiz e chão de mata para descarrego e proteção." },
+      { name: "Povo/Legião das Encruzilhadas da Kalunga Pequena", rulers: "Exu Sete Caveiras e Pombagira Sete Caveiras", description: "Sentinelas das cruzes nos muros dos cemitérios. Especialistas em magia de sepultamento de demandas e proteção contra espírito encostado." },
+      { name: "Povo/Legião das Encruzilhadas da Kalunga Grande", rulers: "Exu Meia-Noite e Pombagira Sete Gargalhadas", description: "Atua nos cruzamentos próximos às praias e calçadões, lidando com a força das marés para limpar e escoar carga pesada de demanda." },
     ],
-    peoples63: [
-      "Encruzilhada da Rua", "Encruzilhada da Lira", "Encruzilhada da Lomba",
-      "Encruzilhada dos Trilhos", "Encruzilhada da Mata", "Encruzilhada da Kalunga",
-      "Encruzilhada da Praça", "Encruzilhada do Espaço", "Encruzilhada da Praia"
-    ]
   },
   {
     id: "cruzeiro",
@@ -418,9 +412,9 @@ export const kingdoms: KingdomData[] = [
           { key: "Núcleo", value: "Pessoa firme e responsável em momentos de crise, com facilidade para mediar conflitos e atravessar mudanças difíceis. Valoriza limites claros e respeito aos próprios compromissos." },
           { key: "Maioral +", value: "Mantém a palavra, impõe limites justos e consegue conduzir mudanças complexas com maturidade e segurança." },
           { key: "Maioral −", value: "Pode adiar decisões, tornar-se defensiva ou assumir problemas alheios até se sobrecarregar. Uma transição iniciada pode se prolongar por falta de conclusão." },
-          { key: "Cara", value: "Conexão direta com o Povo dos Cruzeiros e com o que o cruzeiro representa: o limiar que separa e une dois mundos, o ponto onde se atravessa e se medeia, onde a passagem exige coragem e proteção. Forte mediunidade de limiar e guarda: percepção nítida de presenças no ambiente, autoridade espiritual para encaminhamento e conexão direta com os sentinelas dos Cruzeiros." },
+          { key: "Cara", value: "No Cruzeiro, a pessoa atravessa o limiar entre dois mundos e medeia a passagem. Percebe presença no ambiente e tem autoridade para encaminhar quem precisa passar, com a guarda dos sentinelas dos Cruzeiros." },
           { key: "Coroa", value: "Caráter forjado em mudanças concretas de fase, assumindo responsabilidades pesadas na família ou no trabalho; lidera pelo exemplo e pela sustentação." },
-          { key: "Arquétipo de Conduta", value: "Assume responsabilidades e ajuda a concluir mudanças difíceis. Seu desafio é não permanecer preso a uma situação que já pode ser encerrada." },
+          { key: "Conduta do Reino", value: "Assume responsabilidades e ajuda a concluir mudanças difíceis. Seu desafio é não permanecer preso a uma situação que já pode ser encerrada." },
           { key: "Conselho", value: "Defina o que precisa ser concluído, estabeleça um prazo e encerre a etapa. Ajude os outros sem assumir sozinho responsabilidades que não são suas." },
           { key: "Tendência", value: "Passagem decisiva de estágio que exigirá postura firme e encerramento de pendências intermediárias." },
         ]
@@ -553,17 +547,12 @@ export const kingdoms: KingdomData[] = [
     peoples49: [
       { name: "Povo/Legião dos Cruzeiros da Estrada/Rua", rulers: "Exu Tranca Tudo e Pombagira dos Sete Cruzeiros", description: "Sentinelas dos grandes cruzamentos urbanos e vias principais. Trabalham com firmeza e autoridade na quebra de magias lançadas nas ruas." },
       { name: "Povo/Legião dos Cruzeiros da Lira", rulers: "Exu Sete Cruzeiros da Lira e Pombagira dos Sete Cruzeiros da Lira", description: "Regem os espaços abertos de comércio e boemia, praças e feiras. Promovem atração de clientes e domínio sobre o fluxo de dinheiro." },
-      { name: "Povo/Legião dos Cruzeiros das Almas", rulers: "Exu Tranca Ruas das Almas e Maria Padilha das Almas", description: "Atuam nos cruzeiros centrais dos cemitérios (Cruzeiro das Almas), onde se firmam pactos e se afastam espíritos obsessores sob forte autoridade." },
+      { name: "Povo/Legião dos Cruzeiros das Almas", rulers: "Exu Tranca Ruas das Almas e Maria Padilha das Almas", description: "Atuam nos cruzeiros centrais dos cemitérios (Cruzeiro das Almas), onde se firmam pactos e se afasta espírito encostado sob forte autoridade." },
       { name: "Povo/Legião dos Cruzeiros das Matas", rulers: "Exu Figueira e Pombagira da Figueira", description: "Sentinelas dos troncos cortados e espaços abertos na floresta. Trabalham com a feitiçaria de raízes e troncos para amarração ou defesa." },
       { name: "Povo/Legião dos Cruzeiros da Kalunga Pequena", rulers: "Exu dos Sete Cruzeiros e Maria Mulambo do Cruzeiro", description: "Guardiões da porta e do cruzeiro mestre do cemitério. Responsáveis pelo peso e ordem no campo santo, barrando invasões no espaço dos mortos." },
       { name: "Povo/Legião dos Cruzeiros da Praça", rulers: "Exu Kirombó e Pombagira do Cruzeiro da Praça", description: "Atuam em largos e praças centrais das cidades, influenciando multidões, boatos, popularidade e a política local." },
       { name: "Povo/Legião dos Cruzeiros da Praia / Kalunga Grande", rulers: "Exu Maré e Pombagira do Cruzeiro da Praia", description: "Sentinelas dos cruzeiros próximos ao mar. Atuam na quebra de demandas e no escoamento de magias pesadas nas águas." },
     ],
-    peoples63: [
-      "Cruzeiro da Rua", "Cruzeiro da Praça", "Cruzeiro da Lira",
-      "Cruzeiro da Mata", "Cruzeiro da Kalunga", "Cruzeiro das Almas",
-      "Cruzeiro do Espaço", "Cruzeiro da Praia", "Cruzeiro do Mar"
-    ]
   },
   {
     id: "matas",
@@ -574,7 +563,7 @@ export const kingdoms: KingdomData[] = [
     movement: "Crescer, ocultar, regenerar, caçar, sobreviver",
     humanField: "Saúde, conhecimento prático, autonomia, subsistência, matéria-prima",
     keyPhrase: "A Mata nutre e devora: o que cria raízes firmes resiste a qualquer tempestade.",
-    fundamento: "A Mata não deve ser reduzida à palavra genérica 'cura'. A floresta é território de crescimento, caça, disputa, abrigo, veneno, remédio, reprodução, decomposição, ocultamento e sobrevivência. A natureza não é uma abstração boazinha: ela alimenta e mata, protege e devora, cura e envenena. Seu princípio fundamental é a vitalidade territorial — a vida que ocupa espaço, a raiz que rompe o chão e a planta que sintetiza o remédio e a toxina pela mesma capacidade bioquímica.",
+    fundamento: "A Mata não deve ser reduzida à palavra genérica 'cura'. A floresta é território de crescimento, caça, disputa, abrigo, veneno, remédio, reprodução, decomposição, ocultamento e sobrevivência. A natureza não é uma abstração boazinha: ela alimenta e mata, protege e devora, cura e envenena. Seu princípio fundamental é a vitalidade territorial — a vida que ocupa espaço, a raiz que rompe o chão e a mesma folha guarda o remédio e a toxina.",
     whenFavorable: [
       "Recuperação da vitalidade física e fortalecimento da saúde",
       "Crescimento orgânico e sólido de projetos a médio e longo prazo",
@@ -604,9 +593,9 @@ export const kingdoms: KingdomData[] = [
           { key: "Núcleo", value: "Pessoa observadora e reservada, que avalia o ambiente antes de confiar. Valoriza autonomia, segurança e conhecimento prático; costuma se expor apenas quando conhece bem a situação." },
           { key: "Maioral +", value: "Resolve problemas com praticidade, aprende com experiência, é leal a quem confia e persiste até desenvolver habilidade e segurança material." },
           { key: "Maioral −", value: "Pode desconfiar demais, isolar-se, guardar ressentimentos e esconder problemas até que cresçam. A necessidade de controle pode dificultar pedir ajuda." },
-          { key: "Cara", value: "Conexão direta com o Povo das Matas e com o que a mata representa: o território vivo onde tudo cresce, se esconde e se regenera, no ponto onde o instinto e a raiz sustentam a sobrevivência. Ligação telúrica nata com a força das folhas, raízes, animais de poder e espíritos da floresta; intuição visceral no estômago e no arrepio da pele que avisa do perigo antes da razão." },
+          { key: "Cara", value: "Nas Matas, a força está na raiz, na folha e no instinto de sobrevivência. O arrepio e o estômago avisam do perigo antes da razão; animal e espírito da floresta respondem nesse território." },
           { key: "Coroa", value: "Perfil prático e cuidadoso com os recursos: busca aprender bem um ofício, manter uma reserva e garantir o básico em casa." },
-          { key: "Arquétipo de Conduta", value: "Observa antes de agir e prefere resolver as coisas por meios práticos. Seu desafio é equilibrar privacidade com colaboração e não se fechar quando precisa de apoio." },
+          { key: "Conduta do Reino", value: "Observa antes de agir e prefere resolver as coisas por meios práticos. Seu desafio é equilibrar privacidade com colaboração e não se fechar quando precisa de apoio." },
           { key: "Conselho", value: "Proteja sua privacidade, mas procure apoio quando necessário. Escolha uma tarefa concreta, defina o próximo passo e não deixe o receio de se expor virar isolamento." },
           { key: "Tendência", value: "Amadurecimento silencioso de um plano ou estrutura que está ganhando corpo longe dos olhos alheios." },
         ]
@@ -629,7 +618,7 @@ export const kingdoms: KingdomData[] = [
         items: [
           { key: "Positivo", value: "Crescimento orgânico e inabalável, domínio de matéria-prima ou conhecimento técnico raro, acumulação de patrimônio real (terra, imóveis, estrutura) e colheita farta a médio prazo." },
           { key: "Negativo", value: "Recursos parados ou escondidos sem girar, trabalho pesado em ambiente predatório, falta de vitrine comercial ou perda por agir sem conhecer o terreno." },
-          { key: "Cara", value: "A prosperidade responde diretamente aos assentamentos de força telúrica, banhos de folhas de atração e firmeza com o Povo das Matas." },
+          { key: "Cara", value: "A prosperidade responde diretamente aos assentamentos firmados na terra da mata, banhos de folhas de atração e firmeza com o Povo das Matas." },
           { key: "Coroa", value: "O sucesso financeiro depende de especialização técnica, planejamento de safra/longo prazo e reserva estratégica de capital." },
           { key: "Conselho", value: "Não queira colher no dia seguinte ao plantio: adube a base, proteja sua fonte de renda do olho alheio e cresça com consistência." },
           { key: "Previsão", value: "Fortalecimento progressivo da base material e conquista de autonomia financeira." },
@@ -639,7 +628,7 @@ export const kingdoms: KingdomData[] = [
         caidaNumber: 4,
         title: "4ª Caída: Saúde & Espiritualidade",
         items: [
-          { key: "Positivo", value: "Forte reserva biológica, alta capacidade de regeneração celular e energética, resposta excelente a tratamentos naturais, fitoterapia e banhos de folhas frescas." },
+          { key: "Positivo", value: "Forte reserva biológica, corpo que se refaz bem depois do descarrego, com resposta boa a banho de folha fresca e tratamento natural." },
           { key: "Negativo", value: "Intoxicação acumulada, somatização de raivas engolidas em silêncio, parasitas energéticos camuflados ou esgotamento por falta de contato com elementos naturais." },
           { key: "Cara", value: "O corpo pede medicina da floresta: sacudimento com folhas bravas, defumação de resinas e reconexão urgente com o chão de mata e água viva." },
           { key: "Coroa", value: "Necessidade concreta de rever alimentação, desintoxicar o organismo, fazer exames preventivos e respeitar o ciclo biológico de sono e força." },
@@ -691,7 +680,7 @@ export const kingdoms: KingdomData[] = [
       note: "Correspondência tradicional ligada à expansão, abundância e sustentação."
     },
     rulersTradition: {
-      exu: "Exu Rei das Matas",
+      exu: "Exu Pantera Negra",
       pombagira: "Pombagira Rainha das Matas",
       note: "Liderança tradicional das falanges de caçadores, folhas bravas e raízes."
     },
@@ -702,7 +691,7 @@ export const kingdoms: KingdomData[] = [
           label: "Troncos Mestres, Raízes Profundas e Cascas Medicinais",
           category: "Botânica Oculta & Raiz",
           badge: "FITO-ALQUIMIA / CASCA",
-          description: "O sangue vegetal e as seivas amargas que guardam a farmacologia sagrada contra miasmas e venenos astrais. Ponto de firmeza de Exu Mangueira e Pombagira das Matas."
+          description: "O sangue vegetal e as seivas amargas que guardam a farmacologia sagrada contra sujeira de demanda e veneno feito. Ponto de firmeza de Exu Mangueira e Pombagira das Matas."
         },
         {
           label: "Clareiras de Silêncio, Chão Batido e Assentamentos de Mata",
@@ -726,7 +715,7 @@ export const kingdoms: KingdomData[] = [
           label: "Manguezais, Restingas e Matas de Praia",
           category: "Zonas de Transição Úmida",
           badge: "MANGUE / LODO SAGRADO",
-          description: "Onde as raízes retorcidas tocam o lodo salobre e as marés (interpenetração com o Reino da Praia). Território de Exu Kaminaloá; desmancha feitiçarias e amarrações enterradas."
+          description: "Onde as raízes retorcidas tocam o lodo salobre e as marés (cruza com o Reino da Praia). Território de Exu Kaminaloá; desmancha feitiçarias e amarrações enterradas."
         },
         {
           label: "Minas de Água Doce, Olhos d'Água e Fontes de Mata",
@@ -741,14 +730,10 @@ export const kingdoms: KingdomData[] = [
       { name: "Povo/Legião dos Parques", rulers: "Exu Morcego e Maria Farrapo da Praça", description: "Falange que adapta a força da natureza ao ambiente urbano. Especialistas em magias de ocultamento, emboscadas e feitiços plantados." },
       { name: "Povo/Legião das Matas da Praia / Kalunga Grande", rulers: "Exu Kaminaloá e Pombagira das Matas da Praia", description: "Atuam nos manguezais e restingas. Feiticeiros que manipulam a lama e as raízes do mangue para trabalhos de peso e amarração profunda." },
       { name: "Povo/Legião das Campinas", rulers: "Exu Campina e Pombagira das Campinas", description: "Falange dos campos abertos e pastos. Trabalham com a força dos ventos rasos e o domínio de gados e riquezas materiais." },
-      { name: "Povo/Legião das Serras", rulers: "Exu Serra Negra e Pombagira da Serra Negra", description: "Regem as matas altas e montanhas. Entidades de muita elevação tática, visão ampla de demandas e magia de isolamento." },
+      { name: "Povo/Legião das Serras", rulers: "Exu Serra Negra e Pombagira da Serra Negra", description: "Regem as matas altas e montanhas. Entidades que vigiam do alto, com visão ampla da demanda e magia de isolamento." },
       { name: "Povo/Legião das Minas", rulers: "Exu Sete Pedreiras e Pombagira das Sete Pedreiras", description: "Sentinelas das profundezas da terra e escavações. Especialistas em ocultar feitiços e em magias de enriquecimento pelo ouro e pedras." },
       { name: "Povo/Legião das Montanhas", rulers: "Exu Sete Montanhas e Pombagira das Sete Montanhas", description: "Regem as montanhas de rocha e mirantes altos. Entidades de poder isolado que lidam com ataques de longa distância e visões espirituais táticas." },
     ],
-    peoples63: [
-      "Árvores", "Parques", "Mata da Praia", "Campinas",
-      "Serranias", "Minas", "Cobras", "Flores", "Sementeira"
-    ]
   },
   {
     id: "cemiterio",
@@ -789,9 +774,9 @@ export const kingdoms: KingdomData[] = [
           { key: "Núcleo", value: "Pessoa profunda e seletiva, que prefere relações sinceras e percebe quando uma situação perdeu sentido. Consegue enfrentar perdas e mudanças difíceis, mas pode se fechar quando está ferida." },
           { key: "Maioral +", value: "Enxerga a realidade com clareza, consegue deixar para trás o que não funciona e mantém a calma em crises. Tem força para reorganizar a vida depois de uma perda." },
           { key: "Maioral −", value: "Pode se tornar fria, amarga ou pessimista, esconder o que sente e insistir em problemas que já deveriam ser encerrados." },
-          { key: "Cara", value: "Conexão direta com o Povo da Kalunga Pequena e com o que o cemitério representa: o encerramento sagrado, a decomposição que transforma, no ponto onde o que morreu retorna à terra e o que precisa desfazer-se é nivelado. Mediunidade densa e profunda de Kalunga Pequena: mão para descarrego pesado, percepção imediata de cargas pesadas e espíritos obsessores, e proteção severa dos guardiões das catacumbas e caveiras." },
+          { key: "Cara", value: "Na Kalunga Pequena, o que morreu retorna à terra e o que precisa acabar é nivelado. Mão para descarrego pesado, percepção de carga e de espírito encostado, guarda severa das catacumbas e das caveiras." },
           { key: "Coroa", value: "Personalidade cirúrgica e resolutiva no mundo material: excelente para reestruturar crises, liquidar pendências, gerenciar riscos e cortar excessos sem sentimentalismo." },
-          { key: "Arquétipo de Conduta", value: "Reconhece quando uma situação precisa terminar e consegue tomar decisões difíceis. Seu desafio é encerrar o que passou sem se afastar das pessoas e atividades que fazem bem." },
+          { key: "Conduta do Reino", value: "Reconhece quando uma situação precisa terminar e consegue tomar decisões difíceis. Seu desafio é encerrar o que passou sem se afastar das pessoas e atividades que fazem bem." },
           { key: "Conselho", value: "Encerre o que já não pode ser recuperado, mas mantenha as relações e rotinas que sustentam sua vida. Não confunda desapego com isolamento." },
           { key: "Tendência", value: "Morte definitiva de uma postura antiga e início de uma reconstrução estrutural sem concessões." },
         ]
@@ -812,9 +797,9 @@ export const kingdoms: KingdomData[] = [
         caidaNumber: 3,
         title: "3ª Caída: Vida Material, Trabalho & Finanças",
         items: [
-          { key: "Positivo", value: "Saneamento financeiro cirúrgico: quitação definitiva de dívidas, amputação de setores ou sociedades que davam prejuízo, inventários resolvidos e reestruturação limpa." },
+          { key: "Positivo", value: "Organização financeira: quitação de dívidas, corte de setor ou sociedade que dá prejuízo, questões materiais e de partilha resolvidas e reestruturação limpa." },
           { key: "Negativo", value: "Falência de projeto insustentável, perda de fonte de renda que já dava sinais de esgotamento, dívidas acumuladas apodrecendo o caixa e paralisia produtiva." },
-          { key: "Cara", value: "Demanda de enterramento financeiro ou miasma de escassez agindo sobre o negócio; requer descarrego pesado na terra fria da Kalunga." },
+          { key: "Cara", value: "Demanda de enterramento financeiro ou carga de escassez pesando sobre o negócio; requer descarrego pesado na terra fria da Kalunga." },
           { key: "Coroa", value: "Necessidade objetiva de fechar contas deficitárias, demitir o que não funciona, vender ativos mortos e estancar a sangria financeira imediatamente." },
           { key: "Conselho", value: "Estanque o vazamento hoje: é melhor cortar um galho podre agora do que perder a árvore inteira amanhã." },
           { key: "Previsão", value: "Fechamento de uma fase profissional ou corte necessário que liberará recursos retidos." },
@@ -824,9 +809,9 @@ export const kingdoms: KingdomData[] = [
         caidaNumber: 4,
         title: "4ª Caída: Saúde & Espiritualidade",
         items: [
-          { key: "Positivo", value: "Eliminação definitiva de foco infeccioso ou padrão nocivo, sucesso em procedimentos cirúrgicos/erradicadores e limpeza profunda de larvas e miasmas astrais." },
-          { key: "Negativo", value: "Queda severa de vitalidade, estados depressivos, luto somatizado no corpo, rigidez articular/óssea ou vampirização por espíritos obsessores." },
-          { key: "Cara", value: "Alerta máximo na Kalunga Pequena: carga mortuária, feitiço de cemitério ou obsessor acoplado drenando o tônus vital; exige sacudimento e ebó de troca/descarrego." },
+          { key: "Positivo", value: "Eliminação definitiva de foco infeccioso ou padrão nocivo, sucesso em procedimentos cirúrgicos/erradicadores e limpeza profunda de carga e sujeira de demanda." },
+          { key: "Negativo", value: "Queda severa de vitalidade, estados depressivos, luto somatizado no corpo, rigidez articular/óssea ou peso de espírito encostado sugando a pessoa." },
+          { key: "Cara", value: "Alerta máximo na Kalunga Pequena: carga mortuária, feitiço de cemitério ou espírito encostado drenando a força do corpo; exige sacudimento e ebó de troca/descarrego." },
           { key: "Coroa", value: "Atenção médica imediata a processos crônicos, ossos, dentes, imunidade e exaustão física acumulada por negligência." },
           { key: "Conselho", value: "Trate o corpo e o espírito com seriedade absoluta: descarregue a terra fria acumulada e busque acompanhamento médico rigoroso." },
         ]
@@ -859,8 +844,8 @@ export const kingdoms: KingdomData[] = [
         title: "7ª Caída: Ancestralidade & Raiz de Coroa",
         items: [
           { key: "Positivo", value: "Linhagem de tremenda resiliência diante da morte e da tragédia: antepassados que sobreviveram a epidemias, miséria extrema, viuvez precoce e perdas totais, transmitindo um sangue que não se dobra diante do infortúnio." },
-          { key: "Negativo", value: "Peso funerário severo na árvore genealógica: mortes prematuras ou violentas não elaboradas, suicídios, abortos ocultados, heranças amaldiçoadas por brigas de inventário e lutos congelados que assombram os descendentes." },
-          { key: "Cara", value: "Guardiões de Raiz de altíssima patente na Kalunga Pequena (Exu Rei da Kalunga, Omulu, Caveira, Tatá Caveira, Sete Catacumbas, Rainha do Cemitério, Rosa Caveira): escudos intransponíveis contra feitiçaria mortal." },
+          { key: "Negativo", value: "Família com história pesada: mortes cedo demais ou violentas que ninguém resolveu, suicídios, abortos escondidos, heranças em disputa na família por dinheiro e bens, e lutos antigos que continuam pesando para os descendentes." },
+          { key: "Cara", value: "Guardiões de Raiz de altíssima patente na Kalunga Pequena (Exu Rei / Omulu, Caveira, Tatá Caveira, Sete Catacumbas, Rainha do Cemitério, Rosa Caveira): escudos intransponíveis contra feitiçaria mortal." },
           { key: "Coroa", value: "História familiar marcada por rupturas definitivas, perdas materiais drásticas e reconstruções do zero absoluto." },
           { key: "Pacto de Raiz & Linhagem", value: "O pacto do seu sangue com a Kalunga é de respeito e separação justa: honre os seus mortos no altar e no campo santo, mas jamais permita que a tristeza dos que partiram governe a mesa dos vivos." },
           { key: "Conselho", value: "Dê descanso digno aos mortos da sua linhagem e encerre em você os ciclos de dor e autodestruição da família." },
@@ -876,7 +861,7 @@ export const kingdoms: KingdomData[] = [
       note: "Saturno e chumbo simbolizando o tempo inapelável, a gravidade e o corte de limites."
     },
     rulersTradition: {
-      exu: "Exu Rei da Kalunga Pequena",
+      exu: "Exu Rei / Omulu",
       pombagira: "Pombagira Rainha do Cemitério",
       note: "Regentes principais do Reino da Kalunga Pequena (Cemitério)."
     },
@@ -887,7 +872,7 @@ export const kingdoms: KingdomData[] = [
           label: "Porteira Principal de Ferro e Cal",
           category: "Portais de Entrada & Guarda",
           badge: "PORTEIRA / GUARDA",
-          description: "O portal frontal onde se pede licença, bate cabeça e saúda Exu Porteira e Exu Sete Porteiras antes de ingressar no campo consagrado. Ponto que barra perseguições astrais."
+          description: "O portal frontal onde se pede licença, bate cabeça e saúda Exu Porteira e Exu Sete Porteiras antes de ingressar no campo consagrado. Ponto que barra perseguições de espíritos encostados e cargas pesadas."
         },
         {
           label: "Catacumbas, Túmulos de Pedra e Jazigos Perpétuos",
@@ -899,13 +884,13 @@ export const kingdoms: KingdomData[] = [
           label: "Covas Rasas e Terra Fria das Sepulturas",
           category: "Terra Telúrica Funerária",
           badge: "TERRA FRIA / TRANSMUTAÇÃO",
-          description: "O solo direto que recebe a matéria orgânica e neutraliza todo excesso energético pela decomposição natural. Local de absorção e aterramento de miasmas virulentos."
+          description: "O solo direto que recebe a matéria orgânica e neutraliza todo excesso energético pela decomposição natural. Local que absorve e aterra carga pesada de demanda."
         },
         {
           label: "O Forno Crematório, Ossário e Cinzas Funerárias",
           category: "Fogo Alquímico & Ossatura",
           badge: "FORNO / CINZAS & OSSOS",
-          description: "Território de Exu Pinga Fogo e Rainha do Forno. A purificação pelo fogo ritual e a solidez mineral dos ossos (Caveiras), desfazendo larvas astrais e selando a inviolabilidade."
+          description: "Território de Exu Pinga Fogo e Rainha do Forno. A purificação pelo fogo ritual e a solidez mineral dos ossos (Caveiras), desfazendo sujeira de demanda e fechando o corpo."
         },
         {
           label: "O Cruzeiro Central do Campo Santo",
@@ -921,13 +906,9 @@ export const kingdoms: KingdomData[] = [
       { name: "Povo/Legião do Forno", rulers: "Exu Pinga Fogo e Pombagira Rainha do Forno", description: "Especialistas na cremação de energias pesadas e destruição de cordões magnéticos espessos. Destroem e derretem demandas inimigas pelo fogo." },
       { name: "Povo/Legião das Caveiras", rulers: "Exu Caveira e Pombagira Caveira", description: "A linha de frente do cemitério (Tatá Caveira, João Caveira). Operadores rigorosos e letais na cobrança de pactos quebrados, traições e feitiçarias." },
       { name: "Povo/Legião da Kalunga da Mata", rulers: "Exu Pimenta e Pombagira Maria Pimenta", description: "Unem a alquimia verde e a força de decomposição da morte. Entidades que trabalham com plantas nocivas, ervas rasteiras de cemitério e magia de putrefação." },
-      { name: "Povo/Legião da Lomba", rulers: "Exu Corcunda e Pombagira Rainha da Lomba", description: "Atuam nos barrancos e ladeiras que contornam o cemitério, cobrando taxas de passagem e guardando as fronteiras do espaço sagrado." },
+      { name: "Povo/Legião da Lomba", rulers: "Exu Corcunda e Pombagira Rainha da Lomba", description: "Atuam no barranco e na ladeira que contornam o cemitério, na fronteira do campo santo: guardam a beira da cova e cobram quem cruza o limite sem licença." },
       { name: "Povo/Legião das Mirongas", rulers: "Exu Malê e Pombagira Rainha da Mironga / Mirongueira", description: "Mestres de feitiçarias intrincadas, maldições obscuras e pactos cruzados. Atuam no ocultamento de demandas para que o inimigo jamais consiga desfazer o laço." },
     ],
-    peoples63: [
-      "Portas da Kalunga", "Tumbas", "Catacumbas", "Fornos",
-      "Caveiras", "Mata da Kalunga", "Lomba da Kalunga", "Covas", "Mirongas e Trevas"
-    ]
   },
   {
     id: "almas",
@@ -944,19 +925,19 @@ export const kingdoms: KingdomData[] = [
       "Aprendizagem com o passado e reconciliação com a própria história",
       "Resolução pacífica de pendências antigas e resgates de alma",
       "Intuição aguçada, lucidez mental e percepção profunda do invisível",
-      "Cura e quebra consciente de padrões de repetição familiar"
+      "Cura e corte de padrão de repetição familiar"
     ],
     whenTension: [
       "Passado interferindo de maneira desordenada e sufocante no presente",
       "Sentimento de culpa, remorso e apego a quem já partiu",
       "Repetição inconsciente de dores e tragédias da linhagem",
-      "Influência de espíritos obsessores ou vínculos não resolvidos",
+      "Espírito encostado ou vínculo não resolvido pesando na pessoa",
       "Pessoa vivendo mais naquilo que aconteceu do que na realidade atual"
     ],
     domains: {
       love: "Almas costuma colocar o passado dentro da leitura: ex-relacionamentos, lembranças, saudade, culpa e experiências familiares herdadas condicionando as atitudes do presente. Pergunta-se: estou amando pelo presente ou repetindo mágoas antigas?",
       financial: "Heranças, dívidas do passado sendo cobradas, negócios familiares, intuição orientando decisões práticas ou necessidade de quebrar crenças de escassez herdadas.",
-      spiritual: "Culto aos ancestrais venerados, desobsessão, encaminhamento de Almas perdidas e firmeza da linha de frente de curadores e rezadeiras."
+      spiritual: "Culto aos ancestrais, descarrego, encaminhamento de Almas perdidas e firmeza da linha de frente de curadores e rezadeiras."
     },
     cowrieNumber: 5,
     cowrieSignificance: "5 Búzios Abertos — A continuidade dos mortos, a memória e a herança. Responde o Senhor das Almas revelando o que do passado continua presente e as alianças espirituais ativas.",
@@ -968,9 +949,9 @@ export const kingdoms: KingdomData[] = [
           { key: "Núcleo", value: "Pessoa intuitiva e atenta às relações humanas, com memória forte e interesse pela história da família. A experiência passada pesa nas escolhas e pode fazê-la sentir responsabilidade por manter antigos vínculos." },
           { key: "Maioral +", value: "Compreende as pessoas com empatia e discernimento, aconselha com experiência e reconhece padrões que ajudam a evitar erros repetidos." },
           { key: "Maioral −", value: "Pode remoer mágoas, sentir culpa por situações antigas e ter dificuldade para perdoar ou se afastar de quem já não faz parte da vida." },
-          { key: "Cara", value: "Conexão direta com o Povo das Almas e com o que o reino das Almas representa: a continuidade dos mortos que ainda conduzem e influenciam os vivos, no ponto onde a memória do passado se torna presente e pede reparação. Mediunidade de audição, psicometria, sonhos premonitórios e sintonia direta com os Bakulu (ancestrais), Pretos Velhos de Quimbanda e falanges do Reino das Almas." },
+          { key: "Cara", value: "Nas Almas, os mortos continuam conduzindo os vivos e o passado pede reparação no presente. A escuta vem pelo sonho e pela fala dos Bakulu, com as falanges do Reino das Almas na frente." },
           { key: "Coroa", value: "Comportamento moldado pela história familiar, respeito à tradição, cautela baseada em experiências pregressas e senso de responsabilidade com os seus." },
-          { key: "Arquétipo de Conduta", value: "Aprende com a própria história e costuma perceber como experiências antigas afetam as relações atuais. Seu desafio é usar essa memória sem deixar que ela decida tudo no presente." },
+          { key: "Conduta do Reino", value: "Aprende com a própria história e costuma perceber como experiências antigas afetam as relações atuais. Seu desafio é usar essa memória sem deixar que ela decida tudo no presente." },
           { key: "Conselho", value: "Use a experiência passada para orientar uma escolha atual. Converse sobre o que ainda pesa, mas não tome decisões apenas por culpa, saudade ou medo de repetir uma história." },
           { key: "Tendência", value: "Retorno de uma questão, pessoa ou pendência antiga exigindo acerto definitivo de contas e libertação emocional." },
         ]
@@ -981,7 +962,7 @@ export const kingdoms: KingdomData[] = [
         items: [
           { key: "Positivo", value: "Vínculo de alma profundo, reencontro marcado por lealdade verdadeira, cura de mágoas antigas entre o casal e construção de intimidade madura onde ambos se acolhem sem máscaras." },
           { key: "Negativo", value: "Fantasmas de ex-relacionamentos assombrando a cama atual, cobrança de dívidas afetivas passadas, saudade paralisante de quem já se foi ou repetição cega do casamento infeliz dos pais." },
-          { key: "Cara", value: "Laço espiritual antigo ou promessa não resolvida entre as partes, ou interferência de espírito familiar/obsessor alimentando-se da dor e da mágoa do casal." },
+          { key: "Cara", value: "Laço espiritual antigo ou promessa não resolvida entre as partes, ou espírito encostado se alimentando da dor e da mágoa do casal." },
           { key: "Coroa", value: "Interferência direta de parentes, filhos de relações anteriores, traumas de infância não tratados ou comparações injustas com o passado." },
           { key: "Conselho", value: "Olhe para a pessoa real que está à sua frente hoje e pare de cobrar dela a conta do que outros lhe fizeram no passado." },
           { key: "Previsão", value: "Reaproximação de alguém do passado ou conversa profunda de lavagem da alma e perdão." },
@@ -992,9 +973,9 @@ export const kingdoms: KingdomData[] = [
         title: "3ª Caída: Vida Material, Trabalho & Finanças",
         items: [
           { key: "Positivo", value: "Retorno de antigos clientes fiéis, valorização da reputação e da bagagem profissional acumulada, destravamento de heranças/processos antigos ou sucesso em ofícios de cura, ensino e tradição." },
-          { key: "Negativo", value: "Dívidas antigas cobrando juros pesados, litígios familiares por bens, repetição de erros financeiros dos pais e bloqueio de prosperidade por crença inconsciente de não merecimento." },
+          { key: "Negativo", value: "Dívidas antigas cobrando juros pesados, litígios familiares por bens, repetição de erros financeiros dos pais e caminho de dinheiro fechado: trabalho que não rende e ganho que não fica na mão." },
           { key: "Cara", value: "Pendência espiritual ou promessa antiga não cumprida interferindo na abertura financeira; pede preceito e vela branca/preta para apaziguar a linha das Almas." },
-          { key: "Coroa", value: "Passivo financeiro concreto (impostos atrasados, inventário, dívida bancária ou sociedade familiar mal resolvida) que exige renegociação técnica." },
+          { key: "Coroa", value: "Passivo financeiro concreto (impostos atrasados, disputa de partilha, dívida bancária ou sociedade familiar mal resolvida) que exige renegociação." },
           { key: "Conselho", value: "Coloque as contas do passado em ordem antes de dar passos maiores: limpe o nome, cumpra o acordado e honre sua experiência." },
           { key: "Previsão", value: "Resgate de crédito, pagamento antigo que finalmente sai ou acerto de pendência retroativa." },
         ]
@@ -1004,7 +985,7 @@ export const kingdoms: KingdomData[] = [
         title: "4ª Caída: Saúde & Espiritualidade",
         items: [
           { key: "Positivo", value: "Amparo direto das falanges de cura espiritual (Povo dos Hospitais e das Almas), diagnóstico certeiro de problema antigo e fortalecimento da paz mental." },
-          { key: "Negativo", value: "Sofrimento psicossomático, angústia no peito, insônia noturna, choro sem causa aparente, absorção de dores alheias (mediunidade esponja) ou influência de espírito obsessor." },
+          { key: "Negativo", value: "Sofrimento psicossomático, angústia no peito, insônia noturna, choro sem causa aparente, absorção de dores alheias (mediunidade esponja) ou peso de espírito encostado." },
           { key: "Cara", value: "Mediunidade cobrando educação e doutrina: Almas perdidas ou parentes falecidos apegados ao campo, pedindo socorro e caminho de volta." },
           { key: "Coroa", value: "Atenção a doenças hereditárias/genéticas da família, sistema nervoso, depressão pós-luto e desgaste emocional prolongado." },
           { key: "Conselho", value: "Separe o que é dor sua do que é carga espiritual alheia; faça defumação de benjoim/mirra e banhos de alívio na força das Almas." },
@@ -1057,32 +1038,32 @@ export const kingdoms: KingdomData[] = [
     rulersTradition: {
       exu: "Exu Rei das Almas",
       pombagira: "Pombagira Rainha das Almas",
-      note: "Mestres da condução das almas, dos hospitais astrais e da sabedoria ancestral."
+      note: "Mestres da condução das almas, da casa de cura das Almas e da sabedoria ancestral."
     },
     territoriesAndMysteries: {
-      title: "Espaços Ancestrais, Elevações & Hospitais Astrais das Almas",
+      title: "Espaços Ancestrais, Elevações & Casa de Cura das Almas",
       items: [
         {
           label: "Lomba Alta, Morros e Elevações Sagradas",
-          category: "Relevos Telúricos & Altitude",
+          category: "Relevos de Terra & Altitude",
           badge: "LOMBA / ELEVAÇÃO",
-          description: "Topos de morros e subidas íngremes onde o fumo e o ponto cantado ecoam com longo alcance astral. Ponto de firmeza de Exu Sete Lombas e Maria Mulambo das Sete Lombas."
+          description: "Topos de morros e subidas íngremes onde o fumo e o ponto cantado ecoam longe. Ponto de firmeza de Exu Sete Lombas e Maria Mulambo das Sete Lombas."
         },
         {
           label: "Vigílias, Velórios e Espaços de Despedida",
           category: "Limiares de Transição do Espírito",
           badge: "VELÓRIO / DESLIGAMENTO",
-          description: "Ambientes e momentos de separação entre o corpo físico e o corpo astral. Território de Exu Marabá e Pombagira das Almas para corte de amarras dolorosas e alívio do luto."
+          description: "Ambientes e momentos de separação entre o corpo e o espírito. Território de Exu Marabá e Pombagira das Almas para corte de amarras dolorosas e alívio do luto."
         },
         {
-          label: "Santuários, Hospitais Astrais e Enfermarias de Cura",
-          category: "Socorro Espiritual & Desobsessão",
-          badge: "HOSPITAL ASTRAL / CURA",
-          description: "Falanges de médicos, rezadeiras e curadores astrais lideradas por Exu Curador e Maria Quitéria, atuando na extração de miasmas virulentos e desobsessão cirúrgica."
+          label: "Casa de Cura das Almas",
+          category: "Cura, Descarrego & Encaminhamento",
+          badge: "CASA DE CURA / ALMAS",
+          description: "Falanges de curadores e rezadeiras lideradas por Exu Curador e Maria Quitéria: tiram carga pesada de demanda, afastam espírito encostado e encaminham quem precisa seguir."
         },
         {
           label: "Almas das Matas, Cruzeiros Antigos e Kalungas Rurais",
-          category: "Ancestralidade Telúrica",
+          category: "Ancestralidade da Terra",
           badge: "MATA & CALUNGA / RAIZ",
           description: "Espíritos antigos de rezadeiros e guerreiros firmados sob a copa de árvores e cemitérios rurais esquecidos. Trazem serenidade, disciplina férrea e firmeza de cabeça."
         },
@@ -1090,12 +1071,12 @@ export const kingdoms: KingdomData[] = [
           label: "Almas do Oriente e Magia das Resinas Sagradas",
           category: "Alquimia Sutil & Resinas",
           badge: "ORIENTE / DEFUMAÇÃO FINA",
-          description: "Trabalhos astrais com resinas finas (mirra, benjoim, olíbano) e pós sutis liderados por Exu Sete Poeiras para selamento áurico e cirurgias espirituais."
+          description: "Trabalhos com resinas finas (mirra, benjoim, olíbano) e pós liderados por Exu Sete Poeiras para fechamento de corpo e corte de demanda."
         }
       ]
     },
     peoples49: [
-      { name: "Povo/Legião da Lomba", rulers: "Exu Sete Lombas e Maria Mulambo das Sete Lombas", description: "Atuam nos barrancos e ladeiras que contornam o cemitério, cobrando taxas de passagem e guardando as fronteiras do espaço sagrado." },
+      { name: "Povo/Legião da Lomba", rulers: "Exu Sete Lombas e Maria Mulambo das Sete Lombas", description: "Atuam na subida da lomba das Almas: fardo nas costas, luto que pesa e passo firme até o topo. Guardam quem sobe carregando dor antiga." },
       { name: "Povo/Legião dos Velórios", rulers: "Exu Marabá e Pombagira das Almas", description: "Especialistas em cortar os laços recentes entre o morto e os vivos, lidando com a dor, o luto e o apego." },
       { name: "Povo/Legião dos Hospitais e Templos", rulers: "Exu Curador e Pombagira Maria Quitéria", description: "Atuam na fronteira entre a vida e a morte dentro de hospitais, recolhendo os que partem e quebrando magias de enfermidade." },
       { name: "Povo/Legião das Almas da Mata", rulers: "Exu das Matas e Pombagira das Matas", description: "Espíritos antigos de feiticeiros e pajés mortos. Trabalham com feitiçarias ancestrais esquecidas e curas pela terra." },
@@ -1103,11 +1084,6 @@ export const kingdoms: KingdomData[] = [
       { name: "Povo/Legião das Almas da Kalunga Grande", rulers: "Exu Sete Almas e Pombagira Sete Almas", description: "Espíritos dos afogados e dos que morreram no mar. Falange densa que carrega magias para o fundo do oceano, sem retorno." },
       { name: "Povo/Legião das Almas do Oriente", rulers: "Exu Sete Poeiras e Pombagira Sete Poeiras", description: "Entidades de antigos iniciados e curandeiros. Possuem conhecimento oculto profundo de alquimia, cura e magia defensiva." },
     ],
-    peoples63: [
-      "Almas da Lomba", "Almas do Cativeiro", "Almas do Velório",
-      "Almas dos Hospitais", "Almas da Praia", "Almas das Igrejas e Templos",
-      "Almas do Mato", "Almas da Kalunga", "Almas do Oriente"
-    ]
   },
   {
     id: "lira",
@@ -1118,7 +1094,7 @@ export const kingdoms: KingdomData[] = [
     movement: "Atrair, persuadir, trocar, conquistar, negociar",
     humanField: "Dinheiro, sexo, arte, comércio, boemia, fama, diplomacia, visibilidade",
     keyPhrase: "A Lira negocia o valor e o desejo: quem domina a palavra e a imagem governa a praça.",
-    fundamento: "A Lira é frequentemente reduzida apenas à música ou ao cabaré, mas seu território verdadeiro é a circulação social humana. Onde houver pessoas negociando atenção, prazer, dinheiro, influência, aparência, entretenimento, informação ou prestígio, ali opera a lógica da Lira. É o reino em que alguém precisa compreender não apenas o que possui, mas como isso é percebido, valorizado e negociado pelo outro.",
+    fundamento: "A Lira é frequentemente reduzida apenas à música ou ao cabaré, mas seu território verdadeiro é a circulação social humana. Onde houver pessoas negociando atenção, prazer, dinheiro, influência, aparência, entretenimento, informação ou prestígio, ali opera a lógica da Lira. É o reino em que vale o que o outro percebe, valoriza e aceita negociar.",
     whenFavorable: [
       "Comunicação brilhante, carisma e poder magnético de atração",
       "Entrada e circulação de dinheiro, novas vendas e clientes",
@@ -1148,9 +1124,9 @@ export const kingdoms: KingdomData[] = [
           { key: "Núcleo", value: "Pessoa sociável, comunicativa e persuasiva, que percebe como se apresentar e negociar com os outros. Gosta de reconhecimento e pode influenciar pessoas pela conversa, pelo carisma e pelo senso de oportunidade." },
           { key: "Maioral +", value: "Comunica-se com confiança, cria conexões, percebe oportunidades comerciais e usa o carisma com generosidade e iniciativa." },
           { key: "Maioral −", value: "Pode depender demais de aprovação, usar a sedução para manipular, gastar para impressionar ou prometer mais do que consegue entregar." },
-          { key: "Cara", value: "Conexão direta com o Povo da Lira e com o que a lira representa: a circulação do desejo, da arte e da negociação entre pessoas, no ponto onde o encantamento e a palavra colocam em movimento o que se quer atrair. Força de encantamento nata na voz e no olhar: facilidade para magia de atração, canto, ponto cantado, perfumaria ritual e sintonia direta com Exus e Pombagiras da Lira." },
+          { key: "Cara", value: "Na Lira, desejo, arte e negociação circulam entre pessoas. Voz e olhar encantam, o ponto cantado chama, o perfume firma, e Exus e Pombagiras da Lira respondem pelo que se quer atrair." },
           { key: "Coroa", value: "Vocação natural para liderança comercial, vendas, política, artes, comunicação, eventos, direito ou qualquer arena onde a imagem e a negociação decidam o jogo." },
-          { key: "Arquétipo de Conduta", value: "Mobiliza pessoas pela comunicação e pelo carisma. Seu desafio é separar confiança verdadeira da necessidade de aprovação e transformar contatos em relações consistentes." },
+          { key: "Conduta do Reino", value: "Mobiliza pessoas pela comunicação e pelo carisma. Seu desafio é separar confiança verdadeira da necessidade de aprovação e transformar contatos em relações consistentes." },
           { key: "Conselho", value: "Use sua comunicação para construir alianças reais e acompanhe seus gastos. Não busque reconhecimento com promessas ou despesas que não pode sustentar." },
           { key: "Tendência", value: "Aumento imediato de visibilidade pública, convites, contatos estratégicos e exposição social." },
         ]
@@ -1237,9 +1213,9 @@ export const kingdoms: KingdomData[] = [
       note: "Sol e ouro representando o brilho, a visibilidade, o valor e a nobreza da palavra."
     },
     rulersTradition: {
-      exu: "Exu Rei da Lira",
+      exu: "Exu Lucifér / Rei da Lira",
       pombagira: "Maria Padilha Rainha da Lira",
-      note: "Forma de nomeação tradicionalmente registrada em certas escolas de Quimbanda."
+      note: "Soberanos do Reino da Lira: Exu Lucifér, Rei da Lira, e Maria Padilha, Rainha da Lira."
     },
     territoriesAndMysteries: {
       title: "Territórios da Malandragem, Mercados & Espaços de Circulação Social",
@@ -1277,18 +1253,14 @@ export const kingdoms: KingdomData[] = [
       ]
     },
     peoples49: [
-      { name: "Povo/Legião do Inferno", rulers: "Exu Rei dos Sete Infernos e Pombagira Rainha dos Sete Infernos", description: "Comando central da Lira e do reino. Magia pesada e irrestrita. Falange que atua na quebra absoluta de ordem e na subversão de valores." },
+      { name: "Povo/Legião do Inferno", rulers: "Exu Rei dos Sete Infernos e Pombagira Rainha dos Sete Infernos", description: "Quem comanda a Lira é Exu Lucifér e Maria Padilha. Este povo responde na quebra da ordem imposta e na subversão dos valores que prendem a pessoa. Magia pesada, sem meia medida." },
       { name: "Povo/Legião do Cabaré", rulers: "Exu Rei dos Cabarés e Rainha dos Cabarés", description: "Especialistas em fascinação, sedução e domínio dos instintos. Quebram casamentos, firmam alianças sexuais e dominam pela paixão." },
       { name: "Povo/Legião dos Malandros", rulers: "Zé Pelintra e Maria Navalha", description: "Mestres da astúcia, do jogo e da boemia. Protegem contra emboscadas na rua, trazem sorte no jogo e desviam armadilhas táticas." },
       { name: "Povo/Legião do Oriente", rulers: "Exu Pagão e Pombagira do Oriente", description: "Falange dos ciganos de esquerda. Trabalham com encantos comerciais, visão do futuro, trapaças, lucros e atração de riquezas voláteis." },
       { name: "Povo/Legião do Ouro", rulers: "Exu Chama Dinheiro e Pombagira Chama Dinheiro", description: "Especialistas na atração e circulação de dinheiro. Trabalham para alavancar comércios e trazer luxo, joias e influência financeira." },
-      { name: "Povo/Legião das Praças", rulers: "Exu Veludo e Pombagira Sete Saias", description: "Atuam nos centros de reunião urbana. Especialistas em criar boatos, espalhar fascínio, atrair público e manipular a fama." },
-      { name: "Povo/Legião do Comércio", rulers: "Exu Cigano / Exu Chama Dinheiro e Pombagira Cigana das Sete Saias", description: "Protetores dos comerciantes, que fazem cada devedor honrar o seu acordo. Quebram a concorrência, abrem vendas e firmam o fluxo de clientes e mercadorias." },
+      { name: "Povo/Legião das Praças", rulers: "Exu Veludo da Lira e Pombagira Sete Saias", description: "Atuam nos centros de reunião urbana. Especialistas em criar boatos, espalhar fascínio, atrair público e manipular a fama." },
+      { name: "Povo/Legião do Comércio", rulers: "Exu Cigano e Pombagira Cigana das Sete Saias", description: "Protetores dos comerciantes, que fazem cada devedor honrar o seu acordo. Quebram a concorrência, abrem vendas e firmam o fluxo de clientes e mercadorias." },
     ],
-    peoples63: [
-      "Infernos", "Cabarés", "Lira", "Ciganos",
-      "Oriente", "Malandros", "Lixo", "Luar", "Comércio"
-    ]
   },
   {
     id: "praia",
@@ -1301,9 +1273,9 @@ export const kingdoms: KingdomData[] = [
     keyPhrase: "A Praia é a fronteira viva da maré: o que é rígido quebra, o que flui chega ao destino.",
     fundamento: "A água não permanece estática: ela evapora, cai, corre, infiltra, desemboca e retorna. O Reino da Praia é fundamentalmente um reino de fluxo e deslocamento. A praia é uma fronteira viva: não é inteiramente terra nem inteiramente mar, mas margem cujo desenho muda com o ritmo das marés. Isso a torna o símbolo primordial da adaptação, da despedida, da chegada, das trocas distantes e da dissolução do que estava cristalizado.",
     whenFavorable: [
-      "Expansão de horizontes e oportunidades vindas de longe",
+      "Oportunidade vinda de longe e mercado novo",
       "Viagens proveitosas, deslocamentos e mudanças de cidade favoráveis",
-      "Renovação emocional profunda e liberação de pesos antigos",
+      "Lavagem do peso antigo e alívio depois do descarrego",
       "Grande circulação financeira, importação/exportação e novos contatos",
       "Alta capacidade de adaptação e movimento após longos períodos de estagnação"
     ],
@@ -1315,7 +1287,7 @@ export const kingdoms: KingdomData[] = [
       "Situações sujeitas a constantes marés de altos e baixos imprevisíveis"
     ],
     domains: {
-      love: "Pode indicar distância física (relacionamento com pessoa de outra cidade/país), encontros e desencontros periódicos, relação fluida ou necessidade de deixar determinada emoção seguir seu curso natural sem tentar represá-la à força.",
+      love: "Distância física, encontro e desencontro periódico, relação fluida. Emoção represada à força trava; deixe a maré mostrar o rumo.",
       financial: "Excelente para comércio à distância, importação/exportação, viagens a negócios, turismo, transporte e negócios com público diversificado de várias regiões.",
       spiritual: "Dissolvimento de quizilas pesadas nas marés, banhos de descarrego com sal grosso e água do mar, e firmeza dos guardiões das águas e ventos marinhos."
     },
@@ -1331,7 +1303,7 @@ export const kingdoms: KingdomData[] = [
           { key: "Maioral −", value: "Oscilações de humor podem atrapalhar a rotina; pode evitar conversas e responsabilidades incômodas, mudar de direção sem concluir o que começou e dispersar tempo, dinheiro e energia." },
           { key: "Cara", value: "No campo espiritual, a Praia movimenta o que chega e o que parte, dissolvendo e renovando situações. Pode aumentar a sensibilidade a ambientes, emoções e mudanças de ciclo; observe o efeito dessa sensibilidade sem tomar cada oscilação como sinal de interferência externa." },
           { key: "Coroa", value: "Vida prática marcada por deslocamentos, viagens, comércio amplo, múltiplos ciclos profissionais e facilidade para lidar com pessoas de diferentes culturas e lugares." },
-          { key: "Arquétipo de Conduta", value: "Adapta-se rápido e percebe mudanças com facilidade. Sua força é ajustar a rota sem perder autonomia; seu desafio é manter constância e concluir o que começa." },
+          { key: "Conduta do Reino", value: "Adapta-se rápido e percebe mudanças com facilidade. Sua força é ajustar a rota sem perder autonomia; seu desafio é manter constância e concluir o que começa." },
           { key: "Conselho", value: "Defina uma prioridade, mantenha uma rotina possível e conclua uma tarefa antes de abrir outra. Mude de rota por escolha, não para fugir de cobrança ou desconforto." },
           { key: "Previsão Positiva", value: "Se mantiver a abertura para mudanças com uma prioridade clara, tende a surgir uma mudança útil de ambiente ou uma nova oportunidade. A iniciativa pode virar recomeço sem dispersar recursos." },
           { key: "Previsão Negativa", value: "Se a fuga de cobranças e a falta de constância continuarem, mudanças de ambiente ou de planos tendem a se repetir sem encerrar as pendências, ampliando o desgaste e a dispersão." },
@@ -1342,7 +1314,7 @@ export const kingdoms: KingdomData[] = [
         caidaNumber: 2,
         title: "2ª Caída: Vida Amorosa & Sentimental",
         items: [
-          { key: "Positivo", value: "Renovação emocional profunda, lavagem de mágoas antigas, romance que ganha frescor, viagens a dois ou encontro apaixonante com alguém de fora do seu círculo habitual." },
+          { key: "Positivo", value: "Lavagem de mágoa antiga, romance que ganha frescor, viagens a dois ou encontro apaixonante com alguém de fora do seu círculo habitual." },
           { key: "Negativo", value: "Relacionamento em regime de maré (idas e vindas intermináveis), instabilidade afetiva, distância física esfriando o laço ou parceiro que escorrega e foge de compromissos firmes." },
           { key: "Cara", value: "Forte magnetismo das águas atuando sobre o coração: pede limpeza de mágoas salgadas ou firmeza de encanto na força das Pombagiras da Praia." },
           { key: "Coroa", value: "Questões práticas de distância geográfica, mudanças de rotina, viagens de trabalho ou falta de ancoragem concreta no dia a dia do casal." },
@@ -1366,9 +1338,9 @@ export const kingdoms: KingdomData[] = [
         caidaNumber: 4,
         title: "4ª Caída: Saúde & Espiritualidade",
         items: [
-          { key: "Positivo", value: "Purificação fluídica intensa, descarrego emocional completo, melhora na circulação de líquidos/hormônios e renovação da aura pelo sal e pelo vento do mar." },
+          { key: "Positivo", value: "Purificação fluídica intensa, descarrego emocional completo, melhora na circulação de líquidos/hormônios e limpeza do corpo e da coroa pelo sal e pelo vento do mar." },
           { key: "Negativo", value: "Retenção de líquidos, oscilações emocionais bruscas, tonturas, labirintite, cansaço por excesso de deslocamento ou absorção de cargas densas em ambientes úmidos." },
-          { key: "Cara", value: "Necessidade imediata de descarrego nas águas (mar, rio ou cachoeira) ou trabalho com o Povo da Kalunga Grande para levar miasmas para o fundo do oceano." },
+          { key: "Cara", value: "Necessidade imediata de descarrego nas águas (mar, rio ou cachoeira) ou trabalho com o Povo da Kalunga Grande para levar a carga para o fundo do oceano." },
           { key: "Coroa", value: "Cuidar da hidratação, rins, sistema linfático, qualidade do sono e estabilidade da rotina física durante viagens ou mudanças." },
           { key: "Conselho", value: "Lave o corpo e a cabeça das águas paradas da tristeza; estabilize seus horários e deixe a energia circular." },
         ]
@@ -1402,7 +1374,7 @@ export const kingdoms: KingdomData[] = [
         items: [
           { key: "Positivo", value: "Memória viva da Kalunga Grande (o oceano atravessado pelos antepassados): linhagem de navegadores, pescadores, imigrantes, povos litorâneos e ribeirinhos que sobreviveram às maiores tempestades e refizeram a vida além-mar." },
           { key: "Negativo", value: "Ferida ancestral de desenraizamento, diáspora, separação familiar por oceanos ou distâncias, parentes que sumiram no mundo sem deixar rastro e sensação crônica de não pertencer a lugar nenhum." },
-          { key: "Cara", value: "Guardiões de Raiz assentados na Kalunga Grande (Exu Rei das Praias, Exu Maré, Marinheiro, Exu do Lodo, Ventania, Rainha da Praia, Menina da Praia, Maria do Cais): mestres do fluxo, da limpeza profunda e da virada de sorte." },
+          { key: "Cara", value: "Guardiões de Raiz assentados na Kalunga Grande (Exu Rei das Praias, Exu Maré, Marinheiro, Exu do Lodo, Ventania, Rainha das Praias, Menina da Praia, Maria do Cais): mestres do fluxo, da limpeza profunda e da virada de sorte." },
           { key: "Coroa", value: "Família formada pelo encontro de pessoas de terras distantes, portos, litorais ou rios, marcada pelo movimento contínuo." },
           { key: "Pacto de Raiz & Linhagem", value: "O seu sangue venceu a travessia do mar aberto: honre seus ancestrais transformando o deslocamento em conquista e fazendo do seu próprio peito o seu território sagrado." },
           { key: "Conselho", value: "Cure a síndrome do desterro familiar: você não precisa fugir quando a maré sobe; construa seu porto com a força de quem carrega o oceano na coroa." },
@@ -1418,8 +1390,8 @@ export const kingdoms: KingdomData[] = [
       note: "Vênus e cobre associados ao magnetismo fluido, às marés e às conexões distantes."
     },
     rulersTradition: {
-      exu: "Exu Rei da Praia",
-      pombagira: "Pombagira Rainha da Praia",
+      exu: "Exu Rei das Praias",
+      pombagira: "Pombagira Rainha das Praias",
       note: "Comando das falanges do mar aberto, costões, portos e marinheiros."
     },
     territoriesAndMysteries: {
@@ -1466,14 +1438,10 @@ export const kingdoms: KingdomData[] = [
       { name: "Povo/Legião do Mar", rulers: "Exu Maré e Pombagira Menina da Praia", description: "Reúnem a força de destruição e renovação das ondas. Escoam magias para o abismo oceânico e trazem novas rotas e contatos comerciais de longe." },
       { name: "Povo/Legião dos Ventos", rulers: "Exu Ventania e Pombagira Rosa dos Ventos", description: "Atuam nas ventanias e tempestades litorâneas. Rápidos e voláteis, carregam feitiços a longas distâncias e provocam mudanças bruscas no cenário material." },
     ],
-    peoples63: [
-      "Rios", "Cachoeiras", "Pedreira", "Marinheiros",
-      "Mar", "Lodo", "Baianos", "Ventos", "Ilha"
-    ]
   }
 ];
 
-export const kingdomCombinations21: KingdomCombination[] = [
+export const kingdomCombinations28: KingdomCombination[] = [
   // ============================================================================
   // OS 7 CRUZAMENTOS DE REINO PURO / CONCENTRAÇÃO DUPLA (ORIGEM = ALVO)
   // ============================================================================
@@ -1488,7 +1456,7 @@ export const kingdomCombinations21: KingdomCombination[] = [
     tension: "Dificuldade para escolher entre opções ou dispersão de esforços.",
     love: "Hora da verdade na relação: ou se escolhe caminhar junto com clareza total de rumo, ou cada um toma sua estrada sem meias-palavras.",
     financial: "Multiplicação rápida de rotas comerciais, propostas simultâneas e necessidade de escolher a frente principal de ganho.",
-    spiritual: "Associa-se à abertura de caminhos; a indicação de trabalho depende das demais caídas e do fundamento da casa.",
+    spiritual: "Fundamento: abertura de caminho, com trabalho definido pelas demais caídas e pela casa.",
     personalityImpact: "Tendência a buscar alternativas e assumir decisões.",
     ancestralImpact: "Pode apontar histórias familiares ligadas a mudanças e escolhas importantes."
   },
@@ -1503,7 +1471,7 @@ export const kingdomCombinations21: KingdomCombination[] = [
     tension: "Atraso ou dificuldade para concluir uma etapa e seguir adiante.",
     love: "Passagem solene de estágio afetivo: superação de prova dura que sela a aliança ou fecha definitivamente a porteira para o que passou.",
     financial: "Liberação de processos retidos, conquista de cargo de comando e vitória sobre entraves institucionais ou burocráticos.",
-    spiritual: "Associa-se à guarda e à mediação; qualquer trabalho depende do fundamento confirmado pela casa.",
+    spiritual: "Fundamento: guarda e mediação, com trabalho confirmado pela casa.",
     personalityImpact: "Tendência a assumir responsabilidades e mediar conflitos.",
     ancestralImpact: "Pode apontar histórias familiares de travessia, mudança ou proteção."
   },
@@ -1518,7 +1486,7 @@ export const kingdomCombinations21: KingdomCombination[] = [
     tension: "Isolamento, desconfiança ou conflito por espaço e recursos.",
     love: "Vínculo de raiz profunda, lealdade instintiva e proteção feroz, mas que exige cuidado contra o ciúme territorial e o fechamento afetivo.",
     financial: "Construção sólida de patrimônio, terra, imóveis e negócios próprios que crescem como árvore de tronco grosso.",
-    spiritual: "Associa-se ao uso de folhas e raízes conforme o fundamento da casa.",
+    spiritual: "Fundamento: folha e raiz das Matas, conforme a casa.",
     personalityImpact: "Tendência à observação, reserva e autonomia.",
     ancestralImpact: "Pode apontar vínculos familiares com a terra, as plantas ou a caça."
   },
@@ -1533,7 +1501,7 @@ export const kingdomCombinations21: KingdomCombination[] = [
     tension: "Dificuldade para encerrar uma situação ou perdas ligadas à insistência no que não funciona.",
     love: "Fim inapelável de uma configuração afetiva: proíbe recaídas no que já faliu e exige transformação radical de postura.",
     financial: "Liquidação total de passivos, fechamento do que dá prejuízo e reconstrução austera sobre base limpa.",
-    spiritual: "Associa-se à Kalunga Pequena e a trabalhos de encerramento; siga o fundamento da casa.",
+    spiritual: "Fundamento: encerramento na Kalunga Pequena, conforme a casa.",
     personalityImpact: "Tendência a buscar respostas definitivas diante de perdas ou mudanças.",
     ancestralImpact: "Pode apontar histórias familiares de luto, encerramentos e reconstrução."
   },
@@ -1548,8 +1516,8 @@ export const kingdomCombinations21: KingdomCombination[] = [
     tension: "Luto, culpa ou repetição de padrões familiares que precisam ser examinados.",
     love: "Encontro de almas com forte bagagem pregressa; pede libertação de mágoas antigas para que o passado não governe o presente.",
     financial: "Resolução de heranças, resgate de direitos antigos e prosperidade guiada pela sabedoria e tradição da linhagem.",
-    spiritual: "Associa-se à ancestralidade e à memória; não presume cobrança dos mortos sem confirmação.",
-    personalityImpact: "Pode indicar sensibilidade à memória e à história da família.",
+    spiritual: "Fundamento: ancestralidade e memória; cobrança de morto só com confirmação no jogo.",
+    personalityImpact: "Sensibilidade à memória e à história da família, com peso do que veio antes.",
     ancestralImpact: "Pode apontar um papel de cuidado com a memória familiar."
   },
   {
@@ -1563,7 +1531,7 @@ export const kingdomCombinations21: KingdomCombination[] = [
     tension: "Vaidade, gastos impulsivos ou relações guiadas apenas pela aparência.",
     love: "Paixão vulcânica, erotismo intenso e poder de atração no auge; exige maturidade para não reduzir a relação a um jogo de vaidades.",
     financial: "Giro rápido e volumoso de dinheiro, fechamento de grandes negócios, lucro comercial e expansão de marca.",
-    spiritual: "Associa-se a Exu Lucifér, Maria Padilha e ao Povo do Ouro; a indicação depende das demais caídas.",
+    spiritual: "Fundamento: Exu Lucifér, Maria Padilha e Povo do Ouro respondem, com trabalho definido pelas demais caídas.",
     personalityImpact: "Tendência à comunicação, criatividade e busca de reconhecimento.",
     ancestralImpact: "Pode apontar histórias familiares ligadas à arte, ao comércio ou à vida social."
   },
@@ -1574,11 +1542,11 @@ export const kingdomCombinations21: KingdomCombination[] = [
     title: "Praia × Praia (Reino Puro)",
     formula: "Fluxo e renovação",
     summary: "A Kalunga Grande concentra a leitura em movimento, viagens, mudanças e renovação.",
-    positive: "Possibilidade de mudança, renovação emocional e circulação de oportunidades.",
+    positive: "Mudança, lavagem do peso antigo e circulação de oportunidade.",
     tension: "Instabilidade, dispersão financeira ou dificuldade para manter uma direção.",
     love: "Renovação total dos sentimentos ou romance ligado a viagem e distância; pede leito firme para não se perder na inconstância.",
     financial: "Comércio em larga escala, negócios digitais ou exteriores, logística e circulação rápida de recursos.",
-    spiritual: "Associa-se aos Reis da Praia, aos Marinheiros e ao Povo do Mar; siga o fundamento da casa.",
+    spiritual: "Fundamento: Rei e Rainha das Praias, Marinheiros e Povo do Mar respondem, conforme a casa.",
     personalityImpact: "Tendência à adaptação e à busca por movimento.",
     ancestralImpact: "Pode apontar histórias familiares de viagem, mudança ou migração."
   },
@@ -1713,9 +1681,9 @@ export const kingdomCombinations21: KingdomCombination[] = [
     formula: "Passagem + Mortos / Memória",
     summary: "Comunicação e mediação direta com o plano ancestral. Travessia de almas, resolução de pendências espirituais e amparo.",
     positive: "Orientação espiritual lúcida recebida dos guardiões; paz de espírito após perdoar mágoas e honrar quem veio antes.",
-    tension: "Espíritos perturbados atravessando o campo áurico; sensação de peso nos ombros e confusão emocional desordenada.",
+    tension: "Espírito perturbado encostado no corpo e na coroa; peso nos ombros e confusão emocional.",
     love: "Superação conjunta de traumas familiares antigos que estavam contaminando a harmonia do casal.",
-    financial: "Heranças resolvidas ou liberação de recursos que estavam travados por questões de inventário ou desacordo familiar.",
+    financial: "Heranças resolvidas ou liberação de recursos que estavam travados por disputas por questões materiais ou desacordo familiar.",
     spiritual: "Firmeza no Cruzeiro das Almas; orações e agrados aos Bakulu e antepassados para apaziguamento de coroa.",
     personalityImpact: "Mediador nato entre gerações e mundos; carrega sabedoria de conselheiro e autoridade espiritual para encaminhar dores.",
     ancestralImpact: "Conexão direta com o Cruzeiro das Almas: antepassados que pedem luz, honra e conclusão de sua missão através de você."
@@ -1806,7 +1774,7 @@ export const kingdomCombinations21: KingdomCombination[] = [
     tension: "Falta de fixação: terreno arenoso ou lamoso onde nada consegue fincar raízes com estabilidade duradoura.",
     love: "Relacionamento dinâmico, afetivo e caloroso, com viagens e convivência rica em novas experiências.",
     financial: "Negócios ligados a turismo ecológico, pesca, alimentação, logística ou distribuição ampla de bens.",
-    spiritual: "Trabalhos de descarga nos manguezais e restingas; união das forças de Oxóssi/Mata com as Mães d'Água na Quimbanda.",
+    spiritual: "Trabalhos de descarga nos manguezais e restingas; união da força das Matas com as Mães d'Água na Quimbanda.",
     personalityImpact: "Força de manguezal: sabe ser raiz firme na terra e ao mesmo tempo fluir com as marés sem quebrar.",
     ancestralImpact: "Ancestralidade costeira, ribeirinha e cabocla, habituada a tirar o sustento tanto da mata quanto das águas."
   },
@@ -1836,7 +1804,7 @@ export const kingdomCombinations21: KingdomCombination[] = [
     tension: "Encerramento doloroso de romance; desgaste grave de reputação, fofocas destruidoras ou perda financeira por excessos.",
     love: "Fim de um relacionamento que era mantido apenas por conveniência, sexo ou interesse material.",
     financial: "Dissolução de sociedades nocivas; encerramento de contratos que davam prejuízo para recuperar a saúde financeira.",
-    spiritual: "Descarrego de invejas e miasmas de cabaré; quebra de feitiços de amarração feitos por vingança ou ciúme.",
+    spiritual: "Descarrego de inveja e sujeira de demanda de cabaré; quebra de feitiços de amarração feitos por vingança ou ciúme.",
     personalityImpact: "Charme sóbrio e magnetismo cortante: seduz pela profundidade e corta sem piedade quem tenta manipulá-lo.",
     ancestralImpact: "Histórico familiar de fortunas ou paixões intensas que sofreram cortes bruscos; pede sabedoria para proteger o patrimônio e o coração."
   },
@@ -1849,7 +1817,7 @@ export const kingdomCombinations21: KingdomCombination[] = [
     summary: "Cemitério trata do que termina e se transforma; Praia movimenta, dissolve e renova. Juntos, mostram como uma perda ou encerramento afeta a vida emocional e a passagem para uma nova etapa.",
     positive: "A pessoa consegue reconhecer o fim, atravessar a perda e retomar a vida sem negar o que viveu. O encerramento libera espaço para uma mudança concreta.",
     tension: "Pode haver dificuldade em aceitar uma perda ou encerramento; a pessoa tende a voltar às lembranças, sentir vazio e adiar a construção de uma nova rotina.",
-    love: "Pode indicar o encerramento de uma relação ou a necessidade de aceitar que ela mudou. Saudade, por si só, não significa retorno; observe se existe intenção recíproca e mudança concreta.",
+    love: "Encerramento de uma relação, ou aceitação de que ela mudou. Saudade, por si só, não significa retorno; observe se existe intenção recíproca e mudança concreta.",
     financial: "Liquidação total de prejuízos antigos; descarte do que estava estragado e recomeço com mente limpa.",
     spiritual: "Entrega de cargas pesadas nas águas do mar para que o sal e as ondas façam a decomposição e purificação do axé.",
     personalityImpact: "Capacidade rara de encerrar ciclos difíceis e lavar a alma nas águas da renovação sem guardar veneno.",
@@ -1866,7 +1834,7 @@ export const kingdomCombinations21: KingdomCombination[] = [
     tension: "Mágoas, boatos ou histórias antigas podem contaminar a convivência atual. Sem conversa franca e limites, cobranças do passado tendem a dominar a relação ou a imagem pública.",
     love: "Na vida amorosa, esse encontro pode trazer lembranças, reencontros ou padrões aprendidos. Um vínculo passado pode se reaproximar, mas nostalgia não prova reciprocidade: avalie a relação pelas atitudes atuais e pela mudança concreta.",
     financial: "Antigos clientes voltando a comprar; cobrança justa de serviços prestados no passado.",
-    spiritual: "A espiritualidade pode trazer à tona memórias afetivas e influências ancestrais sobre as escolhas. Observe sonhos e padrões recorrentes sem concluir, por esse cruzamento sozinho, que exista trabalho feito ou interferência específica.",
+    spiritual: "Memória afetiva e influência ancestral pesam nas escolhas. Sonho e padrão que se repete pedem leitura junto das demais caídas, sem concluir trabalho feito só por este cruzamento.",
     personalityImpact: "A experiência acumulada ajuda a compreender pessoas e a se comunicar com sensibilidade. O desafio é não deixar que a necessidade de aprovação ou lembranças antigas conduzam as escolhas atuais.",
     ancestralImpact: "Ancestrais ligados à arte, música, comércio tradicional e sabedoria popular que continuam inspirando o consulente."
   },
