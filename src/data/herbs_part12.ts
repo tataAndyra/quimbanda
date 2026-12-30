@@ -144,7 +144,7 @@ export const herbsPart12: Herb[] = [
     usosEspirituais: "Estimula a atração afetiva e pacifica tristezas crônicas de solidão profunda.",
     usosMagicos: "Sua infusão é utilizada tradicionalmente nos banhos doces da Lua Crescente para aumentar encanto e beleza.",
     usosMedicinaisTridicionais: "Excelente revigorante físico e mental de dotes afrodisíacos, calmante respiratório de ansiedades e digestivo leve.",
-    usosAfroBrasileiros: "Erva muito querida pelas Falanges de Pomba Giras de Cabaré e Ciganos mercadores de amores por exalar doçura ativa e perfumada.",
+    usosAfroBrasileiros: "Erva muito querida pelas Falanges de Pombagiras de Cabaré e Ciganos mercadores de amores por exalar doçura ativa e perfumada.",
     associacoes: {
       reinos: ["Reino da Lira", "Reino das Matas"],
     }
@@ -312,7 +312,7 @@ export const herbsPart12: Herb[] = [
     usosEspirituais: "Descarrego drástico e proteção cortante, queimando cargas pesadas de invejas profundas ou feitiçarias enterradas sob portões.",
     usosMagicos: "Frutos frescos curtidos em cachaça ou dispostos ao redor do ritual, rebatem espíritos zombeteiros.",
     usosMedicinaisTridicionais: "Estimulante circulatório potente, carminativo gástrico brando em pequenas doses folclóricas e analgésico tópico capilar.",
-    usosAfroBrasileiros: "A rainha absoluta nas oferendas (Ebós), padês e assentamentos de Exus de Tronqueira e Pomba Giras de Lei na Quimbanda, atuando na fúria benévola protetora.",
+    usosAfroBrasileiros: "A rainha absoluta nas oferendas (Ebós), padês e assentamentos de Exus de Tronqueira e Pombagiras de Lei na Quimbanda, atuando na fúria benévola protetora.",
     associacoes: {
       reinos: ["Reino das Encruzilhadas", "Reino das Encruzilhadas"],
     }
@@ -480,7 +480,7 @@ export const herbsPart12: Herb[] = [
     usosEspirituais: "Pujante imantadora de magnetismo atrativo de ganhos, prosperidade dourada, aquecimento de corações frios e desfazimento de depressões mentais.",
     usosMagicos: "O pó de canela soprado de fora para dentro no primeiro dia de cada mês é uma milenar atração simpática de ouro. Banhos quentes de canela nas quintas de lua crescente perfumam o corpo de sedução pessoal.",
     usosMedicinaisTridicionais: "Potente termogênico corporal, estimulante metabólico, antioxidante inestimável e antisséptico de correntes digestivas e vias aéreas.",
-    usosAfroBrasileiros: "A rainha da Lira. Ingrediente indispensável em padês e pós atrativos de Pomba Giras de Lei (Pomba Gira Cigana, Pomba Gira Maria Mulambo), trazendo vigor afetivo e fartura material.",
+    usosAfroBrasileiros: "A rainha da Lira. Ingrediente indispensável em padês e pós atrativos de Pombagiras de Lei (Pombagira Cigana, Pombagira Maria Mulambo), trazendo vigor afetivo e fartura material.",
     associacoes: {
       reinos: ["Reino da Lira", "Reino das Encruzilhadas"],
     }
@@ -651,7 +651,7 @@ export const herbsPart12: Herb[] = [
     usosEspirituais: "Exímia absorvedora de cargas e negatividades densas de ambientes. Suas folhas agem como esponjas magnéticas, sugando discórdias e resíduos de mágoas e as fixando no solo.",
     usosMagicos: "As folhas grandes são estendidas no chão para receber padês e oferendas aos Exus das Almas, ou amarradas nas solas dos pés de médiuns exaustos para puxar a quentura da fadiga.",
     usosMedicinaisTridicionais: "O famoso óleo de rícino (purga) é tradicionalmente usado para evacuações e purificações hepáticas tradicionais. As folhas frescas aquecidas com azeite combatem inflamações de articulações em rezas do interior.",
-    usosAfroBrasileiros: "Indispensável na Quimbanda de Almas, de Caminhos e nos assentamentos originais de Exu e Pomba Gira. O óleo de mamona ilumina as lamparinas das tronqueiras, providenciando chama firme que protege o castelo invisível do médium contra assaltos espirituais.",
+    usosAfroBrasileiros: "Indispensável na Quimbanda de Almas, de Caminhos e nos assentamentos originais de Exu e Pombagira. O óleo de mamona ilumina as lamparinas das tronqueiras, providenciando chama firme que protege o castelo invisível do médium contra assaltos espirituais.",
     associacoes: {
       reinos: ["Reino das Almas", "Reino das Encruzilhadas"],
     }

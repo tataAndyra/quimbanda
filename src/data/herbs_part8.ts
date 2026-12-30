@@ -586,7 +586,7 @@ export const herbsPart8: Herb[] = [
     usosEspirituais: "Movimenta correntes espirituais estagnadas por preguiça ou conformismo doméstico.",
     usosMagicos: "As pétalas vermelhas em banhos de lua crescente ativam o magnetismo de conquista material e garra diária.",
     usosMedicinaisTridicionais: "Excepcional diurético fino, antioxidante arterial de primeira linhagem e suave laxante.",
-    usosAfroBrasileiros: "Fundamento ativo e Pomba Gira das Sete Encruzilhadas, soprando coragem e fôlego de guerra.",
+    usosAfroBrasileiros: "Fundamento ativo e Rainha das Sete Encruzilhadas, soprando coragem e fôlego de guerra.",
     associacoes: {
       reinos: ["Reino das Encruzilhadas", "Reino da Lira"],
     }

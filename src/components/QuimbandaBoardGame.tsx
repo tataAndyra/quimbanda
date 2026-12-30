@@ -159,9 +159,9 @@ interface BoardItemInfo {
   },
   trident_peca: {
     name: 'Tridente Único de Ferro Forjado',
-    type: 'Peça Sagrada de Direcionamento e Polaridade',
+    type: 'Peça de direção e polaridade',
     symbolism: 'Aponta o 2º Reino (Destino) e define a Polaridade: Esquerda e Abaixo = Feminino (Pombagira) | Direita e Acima = Masculino (Exu)',
-    description: 'Tridente único de ferro maciço forjado no fogo e no carvão. Lançado sobre o tabuleiro sagrado, aponta o Reino de Destino e determina a Polaridade pela geometria: Esquerda e Abaixo (Feminino / Pombagira) ou Direita e Acima (Masculino / Exu).'
+    description: 'Tridente único de ferro maciço forjado no fogo e no carvão. Lançado sobre o tabuleiro, aponta o Reino de Destino e determina a Polaridade pela geometria: Esquerda e Abaixo (Feminino / Pombagira) ou Direita e Acima (Masculino / Exu).'
   },
   moeda: {
     name: 'Moeda Ritual de Testemunha (Dois Lados Reais)',
@@ -582,7 +582,7 @@ export const QuimbandaBoardGame: React.FC<QuimbandaBoardGameProps> = ({
           <button
             onClick={() => setShowToolsPhotoModal(true)}
             className="flex items-center gap-1.5 px-3 py-1.5 bg-zinc-950 hover:bg-zinc-900 text-amber-300 rounded-lg border border-amber-500/40 transition-colors font-medium text-[11px] shadow-sm hover:scale-[1.02] cursor-pointer"
-            title="Ver fotografia em alta resolução dos instrumentos sagrados consagrados (Tridente de Ferro Batido, Búzios e Pemba)"
+            title="Ver foto dos instrumentos (tridente de ferro batido, búzios e pemba)"
           >
             <span>Instrumentos Reais (Foto)</span>
           </button>
@@ -596,7 +596,7 @@ export const QuimbandaBoardGame: React.FC<QuimbandaBoardGameProps> = ({
             }`}
             title="Alternar entre Altar Real Fotográfico de Quimbanda e Veludo Preto"
           >
-            <span>{usePhotoAltar ? 'Altar Sagrado Real' : 'Pano de Veludo'}</span>
+            <span>{usePhotoAltar ? 'Altar real' : 'Pano de Veludo'}</span>
           </button>
 
           <button
@@ -987,7 +987,7 @@ export const QuimbandaBoardGame: React.FC<QuimbandaBoardGameProps> = ({
             })}
           </g>
 
-          {/* VELAS CONSAGRADAS NO TOPO DO ALTAR (ILUMINAÇÃO RITUAL DE QUIMBANDA) */}
+          {/* VELAS CONSAGRADAS NO TOPO DO ALTAR (VELAS DO ALTAR) */}
           <g id="velas-sagrada-quimbanda" pointerEvents="none">
             {/* Vela Vermelha de Exu (Esquerda) */}
             <g transform="translate(46, 46)">
@@ -1218,7 +1218,7 @@ export const QuimbandaBoardGame: React.FC<QuimbandaBoardGameProps> = ({
                     onPointerDown={(e) => handlePiecePointerDown(e, pieceKey, pos.x, pos.y)}
                     className="cursor-grab active:cursor-grabbing"
                     title={isBlack 
-                      ? `Búzio Negro do Maioral: ${pos.isOpen ? 'Aberto (+) Concordância' : 'Fechado (−) Alerta'} (Clique para alternar ou arraste)`
+                      ? `Búzio Negro do Maioral: ${pos.isOpen ? 'Aberto (+) Sim' : 'Fechado (−) Alerta'} (Clique para alternar ou arraste)`
                       : `Búzio Branco ${pos.id + 1} (${pos.isOpen ? 'Aberto' : 'Fechado'}) — Clique para abrir/fechar ou arraste`
                     }
                   >
@@ -1449,10 +1449,10 @@ export const QuimbandaBoardGame: React.FC<QuimbandaBoardGameProps> = ({
           >
             <span className="text-stone-400 block mb-0.5 font-medium">Búzio Negro (Maioral)</span>
             <span className={`font-bold text-sm block ${activeCast.maioral === 'positive' ? 'text-emerald-400' : 'text-rose-400'}`}>
-              {activeCast.maioral === 'positive' ? 'Aberto (+) Concordância' : 'Fechado (−) Alerta'}
+              {activeCast.maioral === 'positive' ? 'Aberto (+) Sim' : 'Fechado (−) Alerta'}
             </span>
             <span className="text-[11px] text-stone-300 block mt-0.5">
-              {activeCast.maioral === 'positive' ? 'Luz / Expansão' : 'Alerta / Bloqueio'}
+              {activeCast.maioral === 'positive' ? 'Aberto / caminho andando' : 'Alerta / Bloqueio'}
             </span>
           </div>
 
@@ -1690,7 +1690,7 @@ export const QuimbandaBoardGame: React.FC<QuimbandaBoardGameProps> = ({
                     Registro Fotográfico Real do Acervo Sacerdotal
                   </span>
                   <h3 className="text-xl md:text-2xl font-serif text-stone-100 font-bold">
-                    Instrumentos Sagrados Consagrados da Quimbanda
+                    Instrumentos da Quimbanda
                   </h3>
                 </div>
                 <button
@@ -1705,7 +1705,7 @@ export const QuimbandaBoardGame: React.FC<QuimbandaBoardGameProps> = ({
               <div className="relative rounded-2xl overflow-hidden border border-zinc-800 shadow-2xl bg-black">
                 <img
                   src="/quimbanda_buzios_trident.jpg"
-                  alt="Instrumentos Sagrados da Quimbanda: Tridente de Ferro Forjado e Búzios"
+                  alt="Instrumentos da Quimbanda: tridente de ferro forjado e búzios"
                   className="w-full h-auto object-cover max-h-[380px]"
                 />
                 <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black via-black/80 to-transparent p-4 text-xs text-stone-200">
@@ -1732,7 +1732,7 @@ export const QuimbandaBoardGame: React.FC<QuimbandaBoardGameProps> = ({
                     2. Búzios Africanos Naturais & Búzio Negro
                   </strong>
                   <p className="text-stone-300 leading-relaxed font-serif">
-                    Conchas marinhas naturais calcificadas. A fenda (lábios) aberta ou fechada canaliza a fala dos mortos e dos guardiões. O 8º Búzio Negro (Maioral) sela a resposta final em concordância (+) ou alerta (−).
+                    Conchas marinhas naturais calcificadas. A fenda (lábios) aberta ou fechada canaliza a fala dos mortos e dos guardiões. O 8º Búzio Negro (Maioral) sela a resposta final: sim (+) ou alerta (−).
                   </p>
                 </div>
               </div>

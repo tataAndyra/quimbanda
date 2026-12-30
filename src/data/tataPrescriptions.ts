@@ -416,7 +416,7 @@ export interface TataPrescriptionExtraContext {
   } | null;
   macumbaFundamento?: {
     localDeEntrega: string;
-    padeEAlquimiaMaterial: string;
+    padeEMaterial: string;
     complementoDoCruzamento: string;
     atoLiturgicoDaCaida: string;
     ervasRecommendadas: string[];
@@ -500,7 +500,7 @@ export function getTataPrescriptionForCaida(
     : data.luaNegativa;
 
   // 6. Padê e Alquimia Material (exclusivo para o prontuário do Tata)
-  const basePade = extra?.macumbaFundamento?.padeEAlquimiaMaterial || (isPos ? data.padePositivo : data.padeNegativo);
+  const basePade = extra?.macumbaFundamento?.padeEMaterial || (isPos ? data.padePositivo : data.padeNegativo);
   const pade =
     fullEntity && !basePade.includes(fullEntity.name)
       ? `${basePade} | Elementos de ${fullEntity.name}: ${fullEntity.offerings} • Bebida: ${fullEntity.beverage} • Fumo: ${fullEntity.smoke}.`

@@ -1382,13 +1382,13 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
 
         writeTaggedBlock(
           '1. Quando Responde em Maioral Positivo (+) — Firmeza de Ngunzo',
-          `${posMac.padeEAlquimiaMaterial}\nToque de Confirmação: ${posMac.complementoDoCruzamento}\nErvas de Confirmação: ${posMac.ervasRecommendadas.join(', ')}\nBanho & Defumação (+): ${posMac.banhoEDefumacao}`,
+          `${posMac.padeEMaterial}\nToque de Confirmação: ${posMac.complementoDoCruzamento}\nErvas de Confirmação: ${posMac.ervasRecommendadas.join(', ')}\nBanho & Defumação (+): ${posMac.banhoEDefumacao}`,
           palette.emerald
         );
 
         writeTaggedBlock(
           '2. Quando Responde em Maioral Negativo (-) — Ebó / Macumba de Corte',
-          `${negMac.padeEAlquimiaMaterial}\nToque de Corte: ${negMac.complementoDoCruzamento}\nErvas Quentes de Descarrego: ${negMac.ervasRecommendadas.join(', ')}\nBanho & Defumação de Corte (-): ${negMac.banhoEDefumacao}`,
+          `${negMac.padeEMaterial}\nToque de Corte: ${negMac.complementoDoCruzamento}\nErvas Quentes de Descarrego: ${negMac.ervasRecommendadas.join(', ')}\nBanho & Defumação de Corte (-): ${negMac.banhoEDefumacao}`,
           palette.crimson
         );
         curY += 2;

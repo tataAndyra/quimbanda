@@ -131,8 +131,14 @@ export interface TataCaidaEntry {
   coinFace: "cara" | "coroa"; // cara = espiritual, coroa = material
   polarity: "exu" | "pombagira";
   chosenEntity?: string;
+  // Edição livre do Tata explicitamente marcada: só com esta marca um
+  // nome fora das possibilidades do cruzamento vale e sobrevive à
+  // troca de cast.
+  chosenEntityFreeEdit?: boolean;
   customAncestralExu?: string;
+  customAncestralExuFreeEdit?: boolean;
   customAncestralPombagira?: string;
+  customAncestralPombagiraFreeEdit?: boolean;
   // 7ª Caída: cruzamentos separados para confirmar Exu Ancestral e Pombagira Ancestral
   ancestralExuRulingKingdomKey?: string;
   ancestralExuRulingKingdomName?: string;
@@ -142,7 +148,10 @@ export interface TataCaidaEntry {
   ancestralPombagiraRulingKingdomName?: string;
   ancestralPombagiraDirectionKey?: string;
   ancestralPombagiraDirectionKingdomName?: string;
+  // Nota sacerdotal interna do Tata: nunca vai ao cliente.
   sacerdotalNotes?: string;
+  // Observação escrita para o cliente: só esta vai ao relatório dele.
+  clientNotes?: string;
   prescription?: {
     operationType: string;
     deliveryLocation: string;

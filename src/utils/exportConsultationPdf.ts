@@ -1,4 +1,5 @@
 import { jsPDF } from 'jspdf';
+import { quebrarTextoEmParagrafos } from '../data/oracle';
 
 export interface ConsultationPdfMetadata {
   consultantName: string;
@@ -159,8 +160,8 @@ export function exportConsultationPdf(
   doc.setTextColor(225, 218, 205);
   doc.text(
     meta.mode === 'client'
-      ? 'Documento Oficial de Orientacao Espiritual, Diagnostico das 7 Portas, Guardioes de Raiz e Banhos'
-      : 'Ficha Tecnica Interna do Tata: Diagnostico, Locais de Arriada, Pades, Ervas e Ordem de Execucao',
+      ? 'Leitura das 7 Caidas, linhagem da 7a caida e orientacoes'
+      : 'Ficha Tecnica Interna do Tata: Leitura, Locais de Arriada, Pades, Ervas e Ordem de Execucao',
     pageW / 2,
     33,
     { align: 'center' }
@@ -169,13 +170,33 @@ export function exportConsultationPdf(
   cursorY = 41;
 
   // =========================================================================
-  // 2. QUADRO DE IDENTIFICAÇÃO DO CONSULENTE & GUARDIÕES DE RAIZ
+  // 2. QUADRO DE IDENTIFICAÇÃO DA PESSOA & GUARDIÕES DE RAIZ
   // =========================================================================
-  const reasonClean = cleanPdfText(meta.consultationReason || 'Consulta Geral das 7 Portas');
+  const reasonClean = cleanPdfText(meta.consultationReason || 'Consulta das 7 Caidas');
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(9.5);
+  const rotuloW = Math.max(
+    doc.getTextWidth('PESSOA CONSULTADA:'),
+    doc.getTextWidth('LINHAGEM (7ª CAIDA):'),
+    doc.getTextWidth('PLACAR DAS 7 CAIDAS:'),
+    doc.getTextWidth('MOTIVO DA CONSULTA:')
+  );
+  const valorX = 14 + 6 + rotuloW + 3;
+  const valorW = 210 - 14 - valorX - 4;
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9.5);
-  const reasonLines = doc.splitTextToSize(reasonClean, contentW - 48);
-  const infoBoxH = Math.max(32, 24 + reasonLines.length * 4.5);
+  const reasonLines = doc.splitTextToSize(reasonClean, valorW);
+  const exuRaizLines = doc.splitTextToSize(`Exu: ${cleanPdfText(meta.exuRaiz)}`, valorW);
+  const pombagiraRaizLines = doc.splitTextToSize(
+    `Pombagira: ${cleanPdfText(meta.pombagiraRaiz)}`,
+    valorW
+  );
+  const infoBoxH = Math.max(
+    38,
+    24 +
+      (exuRaizLines.length + pombagiraRaizLines.length) * 5 +
+      reasonLines.length * 4.5
+  );
 
   doc.setFillColor(...colors.whiteBg);
   doc.setDrawColor(...colors.gold);
@@ -189,15 +210,15 @@ export function exportConsultationPdf(
   const innerX = marginX + 6;
   let infoY = cursorY + 6;
 
-  // Row 1: Consulente + Data
+  // Row 1: Pessoa + Data
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(9.5);
   doc.setTextColor(...colors.crimson);
-  doc.text('CONSULENTE:', innerX, infoY);
+  doc.text('PESSOA CONSULTADA:', innerX, infoY);
   doc.setFont('helvetica', 'bold');
   doc.setTextColor(...colors.textMain);
   const birthSuffix = meta.consultantBirth ? `  (Nasc.: ${cleanPdfText(meta.consultantBirth)})` : '';
-  doc.text(`${cleanPdfText(meta.consultantName)}${birthSuffix}`, innerX + 27, infoY);
+  doc.text(`${cleanPdfText(meta.consultantName)}${birthSuffix}`, valorX, infoY);
 
   doc.setFont('helvetica', 'bold');
   doc.setTextColor(...colors.crimson);
@@ -208,39 +229,46 @@ export function exportConsultationPdf(
 
   infoY += 6;
 
-  // Row 2: Guardiões de Raiz (7ª Caída) + Placar
+  // Row 2: Linhagem da 7ª Caída — possibilidades a confirmar jogando
+  // (ou confirmado pelo Tata, quando ele escolheu à mão). Nunca cravado.
   doc.setFont('helvetica', 'bold');
   doc.setTextColor(...colors.crimson);
-  doc.text('GUARDIOES DE RAIZ (7ª CAIDA):', innerX, infoY);
+  doc.text('LINHAGEM (7ª CAIDA):', innerX, infoY);
+  doc.setFont('helvetica', 'normal');
   doc.setTextColor(...colors.textMain);
+  doc.text(exuRaizLines, valorX, infoY);
+
+  infoY += exuRaizLines.length * 5;
+  doc.text(pombagiraRaizLines, valorX, infoY);
+
+  infoY += pombagiraRaizLines.length * 5 + 1;
+
+  // Row 3: Balanço da Mesa
+  doc.setFont('helvetica', 'bold');
+  doc.setTextColor(...colors.crimson);
+  doc.text('PLACAR DAS 7 CAIDAS:', innerX, infoY);
+  doc.setTextColor(...colors.emerald);
+  const placarAberto = `${meta.posCount} Caminho(s) Aberto(s) [+]`;
+  doc.text(placarAberto, valorX, infoY);
+  const placarAbertoW = doc.getTextWidth(placarAberto);
+  doc.setTextColor(...colors.textMuted);
+  doc.text('  |  ', valorX + placarAbertoW, infoY);
+  doc.setTextColor(...colors.crimson);
   doc.text(
-    `Exu: ${cleanPdfText(meta.exuRaiz)}   |   Pombagira: ${cleanPdfText(meta.pombagiraRaiz)}`,
-    innerX + 56,
+    `${meta.negCount} em Alerta / Bloqueio [-]`,
+    valorX + placarAbertoW + doc.getTextWidth('  |  '),
     infoY
   );
 
   infoY += 6;
 
-  // Row 3: Balanço da Mesa
-  doc.setFont('helvetica', 'bold');
-  doc.setTextColor(...colors.crimson);
-  doc.text('PLACAR DAS 7 PORTAS:', innerX, infoY);
-  doc.setTextColor(...colors.emerald);
-  doc.text(`${meta.posCount} Caminho(s) Aberto(s) [+]`, innerX + 43, infoY);
-  doc.setTextColor(...colors.textMuted);
-  doc.text('  |  ', innerX + 87, infoY);
-  doc.setTextColor(...colors.crimson);
-  doc.text(`${meta.negCount} em Alerta / Bloqueio [-]`, innerX + 94, infoY);
-
-  infoY += 6;
-
-  // Row 4: Propósito / Motivo da Consulta
+  // Row 4: Motivo da consulta
   doc.setFont('helvetica', 'bold');
   doc.setTextColor(...colors.crimson);
   doc.text('MOTIVO DA CONSULTA:', innerX, infoY);
   doc.setFont('helvetica', 'normal');
   doc.setTextColor(...colors.textMain);
-  doc.text(reasonLines, innerX + 41, infoY);
+  doc.text(reasonLines, valorX, infoY);
 
   cursorY += infoBoxH + 5;
 
@@ -251,7 +279,7 @@ export function exportConsultationPdf(
 
   // Skip the initial raw metadata lines that we already rendered in the top card
   let startIdx = 0;
-  for (let i = 0; i < Math.min(18, rawLines.length); i++) {
+  for (let i = 0; i < Math.min(40, rawLines.length); i++) {
     const l = rawLines[i].trim();
     if (
       l.includes('VISÃO GERAL') ||
@@ -262,6 +290,10 @@ export function exportConsultationPdf(
       break;
     }
   }
+
+  // Bloco em destaque aberto pelo último título: os parágrafos
+  // seguintes saem em caixa tingida até o próximo título.
+  let destaqueAtual: 'fazer' | 'naoFazer' | null = null;
 
   for (let i = startIdx; i < rawLines.length; i++) {
     const rawLine = rawLines[i];
@@ -282,6 +314,7 @@ export function exportConsultationPdf(
     // A. CAÍDA BANNER (`*1ª CAÍDA ...*`)
     // -----------------------------------------------------------------------
     if (
+      !trimmed.startsWith('•') &&
       /^\*?[1-7]ª CA[ÍI]DA/i.test(trimmed.replace(/^[^\w*]+/, ''))
     ) {
       // Look ahead up to 10 lines to see if this Caída is Positive [+] or Negative [−]
@@ -311,17 +344,18 @@ export function exportConsultationPdf(
         }
       }
 
+      destaqueAtual = null;
       doc.setFont('helvetica', 'bold');
-      doc.setFontSize(10.8);
+      doc.setFontSize(13);
       const titleLines = doc.splitTextToSize(titleClean, contentW - 42);
       doc.setFont('helvetica', 'italic');
-      doc.setFontSize(8.5);
+      doc.setFontSize(9);
       const subLines = subtitleClean ? doc.splitTextToSize(subtitleClean, contentW - 10) : [];
 
-      const bannerH = 7 + titleLines.length * 4.5 + (subLines.length > 0 ? subLines.length * 3.8 + 2 : 0);
+      const bannerH = 8.5 + titleLines.length * 5.4 + (subLines.length > 0 ? subLines.length * 4 + 2 : 0);
 
-      ensureSpace(bannerH + 18);
-      cursorY += 2;
+      ensureSpace(bannerH + 20);
+      cursorY += 4;
 
       const bannerColor = isNegativeCaida
         ? colors.negBannerBg
@@ -350,18 +384,18 @@ export function exportConsultationPdf(
 
       // Title text
       doc.setFont('helvetica', 'bold');
-      doc.setFontSize(10.5);
+      doc.setFontSize(13);
       doc.setTextColor(255, 255, 255);
-      doc.text(titleLines, marginX + 4, cursorY + 6);
+      doc.text(titleLines, marginX + 4, cursorY + 7.2);
 
       if (subLines.length > 0) {
         doc.setFont('helvetica', 'italic');
-        doc.setFontSize(8.4);
+        doc.setFontSize(9);
         doc.setTextColor(238, 232, 220);
-        doc.text(subLines, marginX + 4, cursorY + 6 + titleLines.length * 4.5 + 0.8);
+        doc.text(subLines, marginX + 4, cursorY + 7.2 + titleLines.length * 5.4 + 0.8);
       }
 
-      cursorY += bannerH + 3;
+      cursorY += bannerH + 4;
       continue;
     }
 
@@ -369,7 +403,7 @@ export function exportConsultationPdf(
     // B. MAJOR SECTION HEADERS (`*VISÃO GERAL...*`, `*RECOMENDAÇÕES...*`, `*EXAME...*`, `*2. ...*`, `*3. ...*`)
     // -----------------------------------------------------------------------
     if (
-      /^\*?\s*(VISÃO GERAL|AS 7 CAÍDAS|O QUE FAZER NA PRÁTICA|EXAME PROFUNDO|RECOMENDAÇÕES GERAIS)/i.test(trimmed) ||
+      /^\*?\s*(VISÃO GERAL|AS 7 CAÍDAS|O QUE FAZER NA PRÁTICA|ORIENTAÇÕES PRÁTICAS|COMO AS ÁREAS|EXAME PROFUNDO|RECOMENDAÇÕES GERAIS)/i.test(trimmed) ||
       /^\*\s*[23]\.\s/.test(trimmed)
     ) {
       const secTitle = cleanPdfText(trimmed);
@@ -382,13 +416,14 @@ export function exportConsultationPdf(
         }
       }
 
+      destaqueAtual = null;
       doc.setFont('helvetica', 'bold');
-      doc.setFontSize(10.5);
+      doc.setFontSize(11.5);
       const secTitleLines = doc.splitTextToSize(secTitle, contentW - 10);
-      const secH = 6.5 + secTitleLines.length * 4.4 + (secSub ? 4.5 : 0);
+      const secH = 7.5 + secTitleLines.length * 4.9 + (secSub ? 4.5 : 0);
 
-      ensureSpace(secH + 12);
-      cursorY += 2.5;
+      ensureSpace(secH + 14);
+      cursorY += 4;
 
       doc.setFillColor(...colors.mainBannerBg);
       doc.roundedRect(marginX, cursorY, contentW, secH, 1.8, 1.8, 'F');
@@ -396,18 +431,18 @@ export function exportConsultationPdf(
       doc.rect(marginX, cursorY, 3, secH, 'F');
 
       doc.setFont('helvetica', 'bold');
-      doc.setFontSize(10.2);
+      doc.setFontSize(11.5);
       doc.setTextColor(...colors.goldLight);
-      doc.text(secTitleLines, marginX + 6, cursorY + 5.5);
+      doc.text(secTitleLines, marginX + 6, cursorY + 6.2);
 
       if (secSub) {
         doc.setFont('helvetica', 'italic');
         doc.setFontSize(8.2);
         doc.setTextColor(225, 220, 210);
-        doc.text(secSub, marginX + 6, cursorY + 5.5 + secTitleLines.length * 4.4);
+        doc.text(secSub, marginX + 6, cursorY + 6.2 + secTitleLines.length * 4.9);
       }
 
-      cursorY += secH + 3;
+      cursorY += secH + 4;
       continue;
     }
 
@@ -440,14 +475,15 @@ export function exportConsultationPdf(
     // (`*1. ...*`, `*SEU EXU...*`, `*SUA POMBAGIRA...*`, `*PASSO 1...*`, `*PASSO 2...*`, `*Ordem Sacerdotal...*`)
     // -----------------------------------------------------------------------
     const isSubHeader =
-      (/^\*(PASSO|SEU EXU|SUA POMBAGIRA|SEU GUARDIÃO|SUA GUARDIÃ|ORDEM SACERDOTAL)/i.test(trimmed) && trimmed.endsWith('*')) ||
+      (/^\*(PASSO|SEU EXU|SUA POMBAGIRA|SEU GUARDIÃO|SUA GUARDIÃ|ORDEM SACERDOTAL|LINHAGEM E ANCESTRALIDADE|O QUE OS ANCESTRAIS QUEREM DIZER)/i.test(trimmed) && trimmed.endsWith('*')) ||
       (/^\*[0-9]+\./.test(trimmed) && trimmed.endsWith('*')) ||
       (trimmed.startsWith('*Como as áreas') && trimmed.endsWith('*'));
 
     if (isSubHeader && !trimmed.startsWith('•')) {
+      destaqueAtual = null;
       const subClean = cleanPdfText(trimmed);
       doc.setFont('helvetica', 'bold');
-      doc.setFontSize(9.5);
+      doc.setFontSize(10.5);
       const shLines = doc.splitTextToSize(subClean, contentW - 8);
       const shH = 3.5 + shLines.length * 4.3;
 
@@ -462,6 +498,79 @@ export function exportConsultationPdf(
       doc.setTextColor(...colors.crimson);
       doc.text(shLines, marginX + 5, cursorY + 4.8);
       cursorY += shH + 2;
+      continue;
+    }
+
+    // -----------------------------------------------------------------------
+    // D2. TÍTULO DE BLOCO DA LEITURA (`*SITUAÇÃO*`, `*TENDÊNCIA*`,
+    // `*O QUE FAZER*`, `*O QUE NÃO FAZER*`, `*FUNDAMENTO DA CAÍDA*`...)
+    // Título sozinho na linha, grande e separado do corpo. "O QUE
+    // FAZER" abre o bloco de maior destaque (faixa escura âmbar +
+    // parágrafos em caixa dourada); "O QUE NÃO FAZER" abre caixa
+    // vermelha, menor — os dois nunca se confundem.
+    // -----------------------------------------------------------------------
+    if (/^\*[^*]+\*$/.test(trimmed)) {
+      const tituloBloco = cleanPdfText(trimmed);
+      const ehFazer = tituloBloco === 'O QUE FAZER';
+      const ehNaoFazer = tituloBloco === 'O QUE NÃO FAZER';
+      const ehAncestrais = tituloBloco.startsWith('O QUE OS ANCESTRAIS QUEREM DIZER');
+      destaqueAtual = ehFazer ? 'fazer' : ehNaoFazer ? 'naoFazer' : null;
+
+      if (ehFazer || ehNaoFazer || ehAncestrais) {
+        const fonteTitulo = ehFazer ? 13 : 12;
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(fonteTitulo);
+        const tLines = doc.splitTextToSize(tituloBloco, contentW - 10);
+        const tH = 5 + tLines.length * (fonteTitulo * 0.42);
+        ensureSpace(tH + 16);
+        cursorY += ehFazer || ehAncestrais ? 3.5 : 2.5;
+        doc.setFillColor(
+          ...(ehNaoFazer ? colors.crimson : colors.mainBannerBg)
+        );
+        doc.roundedRect(marginX, cursorY, contentW, tH, 1.8, 1.8, 'F');
+        doc.setFillColor(...(ehNaoFazer ? colors.negBannerBg : colors.gold));
+        doc.rect(marginX, cursorY, 3, tH, 'F');
+        doc.setTextColor(...(ehNaoFazer ? [255, 255, 255] as [number, number, number] : colors.goldLight));
+        doc.text(tLines, marginX + 6, cursorY + 5.6);
+        cursorY += tH + 2.5;
+        continue;
+      }
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(11);
+      const tLines = doc.splitTextToSize(tituloBloco, contentW - 4);
+      ensureSpace(tLines.length * 4.9 + 14);
+      cursorY += 3.5;
+      doc.setTextColor(...colors.crimson);
+      doc.text(tLines, marginX + 2, cursorY + 4);
+      const regraY = cursorY + 4 + (tLines.length - 1) * 4.9 + 1.8;
+      doc.setDrawColor(...colors.gold);
+      doc.setLineWidth(0.45);
+      doc.line(marginX + 2, regraY, marginX + 26, regraY);
+      cursorY = regraY + 3.2;
+      continue;
+    }
+
+    // Título solto em caixa alta da cópia do Tata (sem asteriscos)
+    if (
+      trimmed.length >= 4 &&
+      trimmed.length <= 80 &&
+      /[A-ZÁÉÍÓÚÂÊÔÃÕÇ]/.test(trimmed) &&
+      !/[a-záéíóúâêôãõç]/.test(trimmed)
+    ) {
+      destaqueAtual = null;
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(11);
+      const tLines = doc.splitTextToSize(cleanPdfText(trimmed), contentW - 4);
+      ensureSpace(tLines.length * 4.9 + 14);
+      cursorY += 3.5;
+      doc.setTextColor(...colors.crimson);
+      doc.text(tLines, marginX + 2, cursorY + 4);
+      const regraY = cursorY + 4 + (tLines.length - 1) * 4.9 + 1.8;
+      doc.setDrawColor(...colors.gold);
+      doc.setLineWidth(0.45);
+      doc.line(marginX + 2, regraY, marginX + 26, regraY);
+      cursorY = regraY + 3.2;
       continue;
     }
 
@@ -544,7 +653,7 @@ export function exportConsultationPdf(
     // F. STANDARD BULLETS (`• *Label:* Value`) AND ENTITY QUOTES (`• 🗣️ *...*`)
     // -----------------------------------------------------------------------
     if (trimmed.startsWith('•') || trimmed.startsWith('- ')) {
-      const isDirectVoice = trimmed.includes('🗣️') || trimmed.includes('Voz Direta') || trimmed.includes('Recado Direto');
+      const isDirectVoice = trimmed.includes('🗣️') || trimmed.includes('Voz Direta') || trimmed.includes('Recado Direto') || trimmed.includes('Recado do Exu') || trimmed.includes('Recado da Pombagira');
       const afterBullet = trimmed.replace(/^[•\-]\s*/, '');
       const boldMatch = afterBullet.match(/^(?:[^\w*]*)\*([^*]+)\*\s*(.*)$/);
 
@@ -607,32 +716,38 @@ export function exportConsultationPdf(
           doc.circle(marginX + 2, cursorY + 2.2, 0.85, 'F');
 
           doc.setFont('helvetica', 'bold');
-          doc.setFontSize(9.2);
+          doc.setFontSize(9.8);
           doc.setTextColor(...colors.crimson);
-          doc.text(labelClean, marginX + 5, cursorY + 3.5);
+          doc.text(labelClean, marginX + 5, cursorY + 3.7);
 
           const lw = doc.getTextWidth(`${labelClean} `);
           doc.setFont('helvetica', 'normal');
-          doc.setFontSize(9.2);
+          doc.setFontSize(9.8);
           doc.setTextColor(...colors.textMain);
-          doc.text(valueClean, marginX + 5 + lw, cursorY + 3.5);
+          doc.text(valueClean, marginX + 5 + lw, cursorY + 3.7);
 
-          cursorY += 5.2;
+          cursorY += 5.6;
           continue;
         }
 
         // Case 3: Detailed multi-line analysis (`• *Label:* Long explanation...`)
-        // Render a clean card with the bold label on top and well-spaced paragraph underneath
+        // Título do bloco em destaque e valor quebrado em parágrafos curtos
         doc.setFont('helvetica', 'bold');
-        doc.setFontSize(9.1);
+        doc.setFontSize(10.5);
         const labelLines = doc.splitTextToSize(labelClean, contentW - 10);
 
         doc.setFont('helvetica', 'normal');
-        doc.setFontSize(9.3);
-        const valLines = doc.splitTextToSize(valueClean, contentW - 10);
-
-        const cardH = 4.5 + labelLines.length * 4.1 + valLines.length * 4.3;
-        ensureSpace(cardH + 2.5);
+        doc.setFontSize(10);
+        const valParagrafos = quebrarTextoEmParagrafos(valueClean).map((paragrafo) =>
+          doc.splitTextToSize(paragrafo, contentW - 12)
+        );
+        const valLinhasTotal = valParagrafos.reduce((acc, linhas) => acc + linhas.length, 0);
+        const cardH =
+          5.5 +
+          labelLines.length * 4.7 +
+          valLinhasTotal * 4.8 +
+          Math.max(0, valParagrafos.length - 1) * 2.2;
+        ensureSpace(cardH + 3);
 
         doc.setFillColor(...colors.whiteBg);
         doc.setDrawColor(...colors.borderSubtle);
@@ -640,23 +755,23 @@ export function exportConsultationPdf(
         doc.roundedRect(marginX + 1, cursorY, contentW - 1, cardH, 1.4, 1.4, 'FD');
 
         doc.setFillColor(...colors.gold);
-        doc.circle(marginX + 4.2, cursorY + 3.6, 0.85, 'F');
+        doc.circle(marginX + 4.2, cursorY + 4, 0.9, 'F');
 
         doc.setFont('helvetica', 'bold');
-        doc.setFontSize(9.1);
+        doc.setFontSize(10.5);
         doc.setTextColor(...colors.crimson);
-        doc.text(labelLines, marginX + 6.8, cursorY + 4.8);
+        doc.text(labelLines, marginX + 6.8, cursorY + 5.2);
 
         doc.setFont('helvetica', 'normal');
-        doc.setFontSize(9.3);
+        doc.setFontSize(10);
         doc.setTextColor(...colors.textMain);
-        doc.text(
-          valLines,
-          marginX + 6.8,
-          cursorY + 5.2 + labelLines.length * 4.1
-        );
+        let valY = cursorY + 5.8 + labelLines.length * 4.7;
+        for (const linhas of valParagrafos) {
+          doc.text(linhas, marginX + 6.8, valY);
+          valY += linhas.length * 4.8 + 2.2;
+        }
 
-        cursorY += cardH + 2;
+        cursorY += cardH + 2.5;
         continue;
       }
 
@@ -675,34 +790,116 @@ export function exportConsultationPdf(
     }
 
     // -----------------------------------------------------------------------
-    // G. REGULAR PARAGRAPHS OR ANSWERS TO QUESTIONS
+    // G. PARÁGRAFOS DO CORPO, CITAÇÕES E METADADOS COM RÓTULO
     // -----------------------------------------------------------------------
-    const paraClean = cleanPdfText(trimmed);
+    // Metadado com rótulo em negrito (`*Reinos e sentença:* ...`):
+    // rótulo destacado, valor legível ao lado ou logo abaixo.
+    const rotuloMatch = trimmed.match(/^\*([^*]{2,42})\*\s*(.+)$/);
+    if (rotuloMatch && !destaqueAtual) {
+      const rotulo = cleanPdfText(rotuloMatch[1]);
+      const valor = cleanPdfText(rotuloMatch[2]);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(10);
+      const rotuloW = doc.getTextWidth(`${rotulo} `);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(10);
+      if (rotuloW + doc.getTextWidth(valor) <= contentW - 6) {
+        ensureSpace(7);
+        doc.setFont('helvetica', 'bold');
+        doc.setTextColor(...colors.crimson);
+        doc.text(rotulo, marginX + 2, cursorY + 4);
+        doc.setFont('helvetica', 'normal');
+        doc.setTextColor(...colors.textMain);
+        doc.text(valor, marginX + 2 + rotuloW, cursorY + 4);
+        cursorY += 6;
+      } else {
+        const valorParagrafos = quebrarTextoEmParagrafos(valor).map((paragrafo) =>
+          doc.splitTextToSize(paragrafo, contentW - 8)
+        );
+        const totalLinhas = valorParagrafos.reduce((acc, linhas) => acc + linhas.length, 0);
+        ensureSpace(6 + totalLinhas * 4.8 + 3);
+        doc.setFont('helvetica', 'bold');
+        doc.setTextColor(...colors.crimson);
+        doc.text(rotulo, marginX + 2, cursorY + 4);
+        doc.setFont('helvetica', 'normal');
+        doc.setTextColor(...colors.textMain);
+        let valorY = cursorY + 9;
+        for (const linhas of valorParagrafos) {
+          doc.text(linhas, marginX + 4, valorY);
+          valorY += linhas.length * 4.8 + 2.2;
+        }
+        cursorY = valorY - 0.5;
+      }
+      continue;
+    }
+
+    // Citação/recado em itálico (`_"..."_`): caixa de citação própria
+    const ehCitacao = /^_".*"_$/.test(trimmed) || /^_.*_$/.test(trimmed);
+    const paraClean = cleanPdfText(trimmed.replace(/^_+|_+$/g, ''));
     if (!paraClean) continue;
+
+    if (ehCitacao && !destaqueAtual) {
+      doc.setFont('times', 'italic');
+      doc.setFontSize(10.8);
+      const qLines = doc.splitTextToSize(paraClean, contentW - 14);
+      const qH = 4.5 + qLines.length * 4.9;
+      ensureSpace(qH + 3);
+      doc.setFillColor(...colors.quoteBg);
+      doc.setDrawColor(...colors.gold);
+      doc.setLineWidth(0.3);
+      doc.roundedRect(marginX + 2, cursorY, contentW - 2, qH, 1.5, 1.5, 'FD');
+      doc.setFillColor(...colors.gold);
+      doc.rect(marginX + 2, cursorY, 2.5, qH, 'F');
+      doc.setTextColor(...colors.textMain);
+      doc.text(qLines, marginX + 7, cursorY + 5.2);
+      cursorY += qH + 2.5;
+      continue;
+    }
+
+    // Parágrafo dentro do bloco em destaque (O QUE FAZER / NÃO FAZER):
+    // caixa tingida com barra lateral grossa, texto maior no "fazer".
+    if (destaqueAtual) {
+      const ehFazer = destaqueAtual === 'fazer';
+      doc.setFont('helvetica', ehFazer ? 'bold' : 'normal');
+      doc.setFontSize(ehFazer ? 10.4 : 10);
+      const dLines = doc.splitTextToSize(paraClean, contentW - 13);
+      const dH = 4.5 + dLines.length * 4.9;
+      ensureSpace(dH + 3);
+      doc.setFillColor(...(ehFazer ? [253, 243, 214] as [number, number, number] : colors.warnBg));
+      doc.setDrawColor(...(ehFazer ? colors.gold : colors.crimson));
+      doc.setLineWidth(ehFazer ? 0.45 : 0.3);
+      doc.roundedRect(marginX, cursorY, contentW, dH, 1.5, 1.5, 'FD');
+      doc.setFillColor(...(ehFazer ? colors.gold : colors.crimson));
+      doc.rect(marginX, cursorY, ehFazer ? 3.2 : 2.5, dH, 'F');
+      doc.setTextColor(...colors.textMain);
+      doc.text(dLines, marginX + 6.5, cursorY + 5.2);
+      cursorY += dH + 2.2;
+      continue;
+    }
 
     const isIndentedAnswer = rawLine.startsWith('  ');
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(9.3);
+    doc.setFontSize(10);
     const pLines = doc.splitTextToSize(
       paraClean,
-      isIndentedAnswer ? contentW - 10 : contentW - 4
+      isIndentedAnswer ? contentW - 10 : contentW - 6
     );
 
     if (isIndentedAnswer) {
-      const ansH = 3.5 + pLines.length * 4.3;
-      ensureSpace(ansH + 2);
+      const ansH = 4 + pLines.length * 4.8;
+      ensureSpace(ansH + 2.5);
       doc.setFillColor(...colors.whiteBg);
       doc.setDrawColor(...colors.borderSubtle);
       doc.setLineWidth(0.2);
       doc.roundedRect(marginX + 3, cursorY, contentW - 3, ansH, 1.2, 1.2, 'FD');
       doc.setTextColor(...colors.textMain);
-      doc.text(pLines, marginX + 6, cursorY + 4.6);
-      cursorY += ansH + 2;
+      doc.text(pLines, marginX + 6, cursorY + 5);
+      cursorY += ansH + 2.2;
     } else {
-      ensureSpace(pLines.length * 4.4 + 2);
+      ensureSpace(pLines.length * 4.8 + 2.5);
       doc.setTextColor(...colors.textMain);
-      doc.text(pLines, marginX + 2, cursorY + 3.8);
-      cursorY += pLines.length * 4.4 + 1.8;
+      doc.text(pLines, marginX + 2, cursorY + 4.2);
+      cursorY += pLines.length * 4.8 + 2.2;
     }
   }
 
@@ -734,9 +931,9 @@ export function exportConsultationPdf(
   }
 
   const safeClientSlug =
-    cleanPdfText(meta.consultantName || 'Consulente')
+    cleanPdfText(meta.consultantName || 'Pessoa consultada')
       .replace(/[^a-zA-Z0-9_-]+/g, '_')
-      .replace(/^_+|_+$/g, '') || 'Consulente';
+      .replace(/^_+|_+$/g, '') || 'Pessoa-consultada';
 
   const fileName =
     meta.mode === 'client'

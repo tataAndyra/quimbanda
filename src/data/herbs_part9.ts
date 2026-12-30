@@ -333,7 +333,7 @@ export const herbsPart9: Herb[] = [
     usosEspirituais: "A coroa da prosperidade honesta, fartura contínua de moedas e prestígio no lar.",
     usosMagicos: "Registro popular de mastigar as sementes na noite de ano-novo, em rito tradicional, para atrair riqueza: não mastigar nem ingerir sem orientação da casa.",
     usosMedicinaisTridicionais: "Cascas de frutos ricas em compostos taninos contra infecções crônicas de gargantas dolídas bucais.",
-    usosAfroBrasileiros: "Excelente fundamento sob comando de Pomba Gira do Ouro e Exu Mulambo, atraindo calmas fortunas.",
+    usosAfroBrasileiros: "Excelente fundamento sob comando de Pombagira do Ouro e Exu Mulambo, atraindo calmas fortunas.",
     associacoes: {
       reinos: ["Reino da Lira", "Reino das Matas"],
     }
@@ -354,7 +354,7 @@ export const herbsPart9: Herb[] = [
     usosEspirituais: "Forte movimentador de corrente espiritual de magnetismo sexual, atração e reconquista amorosa digna.",
     usosMagicos: "As pétalas vermelhas em banhos de lua cheia de deitar ativam a autoestimas caídas e fascinam caminhos.",
     usosMedicinaisTridicionais: "Potente cicatrizante, asseptizante ocular suave em compressas de pétalas cozidas que ajuda quem precisa.",
-    usosAfroBrasileiros: "O exponencial absoluto de maior regência de Pomba Gira (ex: Rainha do Cabaré, Sete Saias), limpando amarras contras.",
+    usosAfroBrasileiros: "O exponencial absoluto de maior regência de Pombagira (ex: Rainha dos Cabarés, Sete Saias), limpando amarras contras.",
     associacoes: {
       reinos: ["Reino das Encruzilhadas", "Reino da Lira"],
     }
@@ -672,7 +672,7 @@ export const herbsPart9: Herb[] = [
     usosEspirituais: "Forte ativadora de correntes de fartura contínua comercial, alegria nos lares e magnetismo amoroso digno.",
     usosMagicos: "O pó aromático é soprado no primeiro dia do mês diante da porta chamando dinheiro e clientes.",
     usosMedicinaisTridicionais: "Termogênico, digestivo contra cólicas uterinas e bactericida pulmonar em inalações.",
-    usosAfroBrasileiros: "O dístico central sob o comando de Pomba Gira das Sete Encruzilhadas e Exu do Ouro, adoçando.",
+    usosAfroBrasileiros: "O dístico central sob o comando de Rainha das Sete Encruzilhadas e Exu do Ouro, adoçando.",
     associacoes: {
       reinos: ["Reino da Lira", "Reino das Encruzilhadas"],
     }

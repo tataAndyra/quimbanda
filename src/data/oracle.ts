@@ -1,7 +1,9 @@
-import { ancestralEntities, entities } from './entities';
+import { ancestralEntities } from './entities';
 import { AncestralEntity } from '../types';
 import { kingdomCombinations28, KingdomCombination, kingdoms } from './kingdoms';
 import { herbsData } from './herbs';
+import { kingdomArcana } from './kingdomArcana';
+import { caidaQuestions } from './caidaQuestions';
 
 export type KingdomId = 'encruzilhada' | 'cruzeiro' | 'matas' | 'cemiterio' | 'almas' | 'lira' | 'praia';
 
@@ -29,33 +31,33 @@ export const oracleKingdoms: Record<number, OracleKingdom> = {
     id: 'encruzilhada',
     name: 'Reino das Encruzilhadas',
     number: 1,
-    principle: 'Interseção',
+    principle: 'Cruzamento de caminhos',
     essentialQuestion: 'Que caminhos existem e qual deles será escolhido?',
     movement: 'Escolher, abrir, fechar, redirecionar',
-    humanField: 'Decisões, oportunidades, negociação, estratégia',
-    essence: 'Escolhas • Caminhos • Negociação • Redirecionamento',
+    humanField: 'Decisão, caminho que abre e caminho que fecha, conversa e acordo',
+    essence: 'Escolha • Caminho • Acordo • Mudança de rumo',
     keyPhrase: 'A Encruzilhada mostra opções e pede uma escolha.',
     positive: [
-      'novas possibilidades abertas',
-      'oportunidade que pode ser aproveitada',
+      'caminho novo aberto',
+      'chance de ganhar que dá para pegar',
       'alternativa para uma situação travada',
-      'clareza para escolher entre caminhos',
-      'novos contatos ou negociação favorável',
+      'cabeça clara para escolher o caminho',
+      'gente nova chegando e acordo bom de fechar',
       'comunicação mais direta'
     ],
     negative: [
       'indecisão ou dificuldade para avançar',
-      'dispersão de forças em múltiplos rumos',
-      'excesso de opções sem concretização',
+      'força espalhada em caminho demais',
+      'caminho demais aberto e nenhum fechado',
       'escolha sem avaliar as consequências',
-      'promessas contraditórias ou informação incompleta',
-      'movimentação desordenada sem direção'
+      'promessa que não bate e conversa pela metade',
+      'corre-corre sem rumo'
     ],
     lovePositive: 'Conversa clara e decisão dos dois sobre o rumo da relação.',
     loveNegative: 'Indecisão, promessa não cumprida e dificuldade de escolher entre ficar e partir.',
     workPositive: 'Contato, proposta e negociação andam.',
-    workNegative: 'Dispersão, proposta sem fecho e falta de foco.',
-    spiritual: 'Fundamento: abertura e escolha de caminho na Encruzilhada, lido junto das demais caídas.'
+    workNegative: 'Força espalhada, proposta que não fecha e cabeça em tudo ao mesmo tempo.',
+    spiritual: 'Fundamento: abertura e escolha de caminho na Encruzilhada, com a guarda de quem responde na rua.'
   },
   2: {
     id: 'cruzeiro',
@@ -64,88 +66,88 @@ export const oracleKingdoms: Record<number, OracleKingdom> = {
     principle: 'Travessia',
     essentialQuestion: 'O que precisa ser atravessado para chegar ao outro lado?',
     movement: 'Atravessar, comunicar, transferir, mediar',
-    humanField: 'Passagem, mediação, proteção, orientação, transição de estado',
-    essence: 'Passagem • Limites • Mediação • Transição',
-    keyPhrase: 'O Cruzeiro trata de passagens, limites e mediação.',
+    humanField: 'Passagem, limite, guarda e mudança de lugar na vida',
+    essence: 'Passagem • Limite • Guarda • Travessia',
+    keyPhrase: 'O Cruzeiro guarda a passagem e cobra respeito ao limite.',
     positive: [
-      'passagem e proteção durante uma transição',
-      'possibilidade de superar um obstáculo',
-      'mudança de uma etapa para outra',
-      'mediação ou orientação',
-      'resolução de uma situação de limite'
+      'passagem guardada na hora de atravessar',
+      'força para passar pela barreira',
+      'saída de um lugar da vida para outro',
+      'gente certa para ajudar a atravessar',
+      'acerto de limite que estava pendente'
     ],
     negative: [
-      'passagem bloqueada ou etapa incompleta',
+      'passagem travada e travessia pela metade',
       'dificuldade para decidir entre duas situações',
-      'atraso para concluir uma transição',
-      'falta de clareza sobre a mediação necessária',
-      'limites pessoais que precisam ser definidos'
+      'demora para terminar de atravessar',
+      'ninguém sabe quem ajuda a atravessar',
+      'limite que a pessoa ainda não pôs'
     ],
-    lovePositive: 'A relação avança e muda de etapa.',
-    loveNegative: 'Conflito sem resolução e rumo do vínculo sem definição.',
-    workPositive: 'Mudança de função e passagem para etapa nova no trabalho.',
+    lovePositive: 'A relação anda e muda de lugar: assume, mora junto ou acerta de vez.',
+    loveNegative: 'Briga sem acerto e rumo da relação sem definição.',
+    workPositive: 'Mudança de função e lugar novo no trabalho.',
     workNegative: 'Atraso, barreira e disputa de responsabilidade.',
-    spiritual: 'Fundamento: mediação e guarda em passagem de Cruzeiro, conforme a casa.'
+    spiritual: 'Fundamento: guarda de passagem e limite nos Cruzeiros, com corte de demanda atravessada.'
   },
   3: {
     id: 'matas',
     name: 'Reino das Matas',
     number: 3,
-    principle: 'Vitalidade territorial',
+    principle: 'Terra viva e território',
     essentialQuestion: 'O que está vivo, crescendo, escondido ou buscando sobreviver?',
     movement: 'Crescer, ocultar, regenerar, caçar, sobreviver',
-    humanField: 'Saúde, conhecimento prático, autonomia, subsistência, matéria-prima',
-    essence: 'Matas • Raízes • Recursos • Crescimento • Proteção',
-    keyPhrase: 'A Mata fala de crescimento, recursos e proteção do território.',
+    humanField: 'Corpo, saber de ofício, sustento e o que a terra dá',
+    essence: 'Mata • Raiz • Sustento • Crescimento devagar • Guarda',
+    keyPhrase: 'A Mata guarda o território e faz crescer devagar, com raiz.',
     positive: [
-      'recuperação gradual de forças',
-      'crescimento consistente de projetos',
-      'fortalecimento da autonomia e resistência pessoal',
-      'conhecimento prático aplicado com sabedoria',
-      'recursos disponíveis e conhecimento prático'
+      'força voltando devagar',
+      'trabalho crescendo firme, sem pressa',
+      'pessoa se sustentando sozinha e aguentando o peso',
+      'saber de ofício usado na hora certa',
+      'material na mão e saber para usar'
     ],
     negative: [
-      'informação oculta ou situação ainda não esclarecida',
-      'terreno desconhecido enfrentado sem preparo',
+      'coisa escondida que ainda não apareceu',
+      'entrar em chão que não conhece, sem preparo',
       'reação impulsiva ou conflito por território',
-      'crescimento que prejudica outras áreas',
+      'crescer de um lado e deixar o resto largado',
       'isolamento ou falta de preparo'
     ],
     lovePositive: 'Lealdade, cuidado e crescimento dos dois.',
     loveNegative: 'Ciúme, controle e segredo pesam na relação.',
-    workPositive: 'Crescimento gradual, autonomia e conhecimento prático em uso.',
-    workNegative: 'Desgaste, falta de recurso e condição que trava o avanço.',
-    spiritual: 'Fundamento: folha, raiz e guarda das Matas, com prática da casa.'
+    workPositive: 'Trabalho crescendo devagar, com saber de ofício e sustento na mão.',
+    workNegative: 'Cansaço, falta de material e condição que trava o trabalho.',
+    spiritual: 'Fundamento: folha, raiz, tronco e chão de mata, com guarda do território.'
   },
   4: {
     id: 'cemiterio',
     name: 'Reino da Kalunga Pequena (Cemitério)',
     number: 4,
-    principle: 'Decomposição e encerramento',
-    essentialQuestion: 'O que terminou, precisa morrer ou está sendo transformado?',
-    movement: 'Morrer, desfazer, transformar, nivelar',
-    humanField: 'Fim de ciclos, desapego, perdas, profundidade, desmanche de ilusões',
-    essence: 'Encerramento • Transformação • Retorno da Matéria',
-    keyPhrase: 'A Kalunga Pequena trata de encerramentos e transformações.',
+    principle: 'Fim e terra que recebe',
+    essentialQuestion: 'O que acabou, o que precisa acabar e o que a terra já recebeu?',
+    movement: 'Acabar, desfazer, enterrar o que morreu, igualar',
+    humanField: 'Fim do que acabou, perda, luto e ilusão desfeita',
+    essence: 'Fim • Terra • O que volta para o chão',
+    keyPhrase: 'A Kalunga Pequena encerra o que acabou e recebe na terra.',
     positive: [
-      'encerramento de uma etapa que já não funciona',
-      'interrupção de um padrão ou hábito prejudicial',
-      'transformação profunda da estrutura de vida',
+      'fim de um tempo que já não funciona',
+      'corte de costume que faz mal',
+      'vida refeita desde a base',
       'aprendizado a partir de uma perda',
-      'reorganização após o encerramento'
+      'casa e contas postas em ordem depois do fim'
     ],
     negative: [
-      'dificuldade para aceitar um encerramento',
+      'dificuldade de aceitar que acabou',
       'luto que pesa no corpo e na rotina',
-      'deterioração de recursos e energia por insistir no que morreu',
-      'ressentimento que dificulta seguir adiante',
-      'manutenção de uma situação que já não funciona'
+      'dinheiro e força apodrecendo por insistir no que morreu',
+      'mágoa guardada travando o passo',
+      'segurar situação que já não funciona'
     ],
-    lovePositive: 'Encerramento de uma dinâmica ou separação combinada.',
+    lovePositive: 'Fim do jeito antigo da relação ou separação combinada, sem briga.',
     loveNegative: 'Desgaste, medo de encerrar e conflito que precisa ser visto de frente.',
-    workPositive: 'Fechar o que dá prejuízo e reorganizar dívida e projeto.',
-    workNegative: 'Perda e projeto inviável que precisa encerrar.',
-    spiritual: 'Fundamento: encerramento na Kalunga Pequena, lido junto das demais caídas.'
+    workPositive: 'Fechar o que dá prejuízo e pôr dívida e trabalho em ordem.',
+    workNegative: 'Perda e trabalho que não se sustenta e precisa fechar.',
+    spiritual: 'Fundamento: encerramento na Kalunga Pequena, terra recebendo o que acabou.'
   },
   5: {
     id: 'almas',
@@ -154,88 +156,88 @@ export const oracleKingdoms: Record<number, OracleKingdom> = {
     principle: 'Continuidade dos mortos',
     essentialQuestion: 'O que do passado continua presente?',
     movement: 'Lembrar, conduzir, influenciar, reparar',
-    humanField: 'Ancestralidade, memória, sofrimento, vínculos antigos, herança familiar',
-    essence: 'Memória • Ancestralidade • Continuidade',
-    keyPhrase: 'As Almas trazem a memória e a ancestralidade para a leitura.',
+    humanField: 'Ancestralidade, memória, dor antiga e herança de família',
+    essence: 'Memória • Ancestralidade • Morto que continua',
+    keyPhrase: 'As Almas trazem o morto e a memória da família para a mesa.',
     positive: [
-      'amparo e orientação ancestral',
-      'aprendizado profundo com os erros do passado',
-      'acerto com a própria história e com as raízes',
-      'atenção à intuição e às lembranças',
-      'corte de padrão de dor herdado da família'
+      'amparo e aviso dos ancestrais',
+      'lição tirada do erro antigo',
+      'acerto com a própria história e com a raiz',
+      'escuta do sonho, do arrepio e da lembrança',
+      'corte da dor que vem se repetindo na família'
     ],
     negative: [
-      'passado interferindo de forma desordenada no presente',
-      'culpa crônica, remorso e apego doentio a lembranças',
-      'repetição de padrões familiares difíceis',
-      'questões espirituais que precisam de confirmação',
-      'incapacidade de viver o hoje por estar preso ao que já se foi'
+      'passado bagunçando a vida de hoje',
+      'culpa e remorso que não soltam',
+      'repetição do mesmo erro da família',
+      'morto ou pendência antiga pesando, a confirmar no jogo inteiro',
+      'não viver o hoje, preso no que já foi'
     ],
-    lovePositive: 'Vínculo sustentado por lealdade e história partilhada.',
+    lovePositive: 'Relação sustentada por lealdade e história vivida junto.',
     loveNegative: 'Mágoa antiga e questão de família pesam na relação.',
     workPositive: 'Apoio em conhecimento e prática transmitidos pela família.',
     workNegative: 'Pendência de família e crença antiga pesam na decisão de dinheiro.',
-    spiritual: 'Fundamento: Bakulu e memória ancestral; encaminhamento se confirma no jogo.'
+    spiritual: 'Fundamento: Bakulu e memória dos mortos; cobrança de morto só se confirma no jogo inteiro.'
   },
   6: {
     id: 'lira',
     name: 'Reino da Lira',
     number: 6,
-    principle: 'Circulação social',
-    essentialQuestion: 'O que está sendo desejado, negociado, comunicado ou colocado em circulação entre pessoas?',
-    movement: 'Atrair, persuadir, trocar, conquistar, negociar',
-    humanField: 'Dinheiro, sexo, arte, comércio, boemia, fama, diplomacia, visibilidade',
-    essence: 'Circulação social • Desejo • Dinheiro • Comunicação • Visibilidade',
-    keyPhrase: 'A Lira trata de valor, desejo, comunicação e vida social.',
+    principle: 'Rua, desejo e dinheiro girando',
+    essentialQuestion: 'O que está sendo desejado, vendido, falado e posto para girar entre as pessoas?',
+    movement: 'Atrair, convencer, trocar, conquistar, negociar',
+    humanField: 'Dinheiro, sexo, arte, venda, noite, nome na rua e palavra que convence',
+    essence: 'Rua • Desejo • Dinheiro • Palavra • Nome conhecido',
+    keyPhrase: 'A Lira gira desejo, dinheiro e palavra na rua.',
     positive: [
-      'boa comunicação e capacidade de negociação',
-      'oportunidades de venda ou circulação de dinheiro',
-      'visibilidade profissional e reconhecimento',
-      'diplomacia para negociar acordos',
-      'prazer e convivência social'
+      'palavra boa e jeito para negociar',
+      'venda andando e dinheiro girando',
+      'nome conhecido no trabalho e respeito na rua',
+      'jeito para fechar acordo sem briga',
+      'prazer e gente por perto'
     ],
     negative: [
-      'aparência enganosa, promessas vazias e manipulação',
-      'relações baseadas apenas em interesse financeiro ou sexual',
-      'ostentação fútil, descontrole nos gastos e endividamento',
-      'compulsões, vícios da noite e necessidade de aprovação alheia',
+      'aparência que engana, promessa vazia e conversa torta',
+      'relação só por dinheiro ou só por sexo',
+      'gasto para aparecer, conta estourada e dívida',
+      'vício da noite e necessidade de aplauso dos outros',
       'falta de compromisso ou de clareza'
     ],
-    lovePositive: 'Atração, prazer e convivência em movimento.',
+    lovePositive: 'Atração, prazer e os dois se vendo e se querendo.',
     loveNegative: 'Falta de compromisso, infidelidade e expectativa desencontrada.',
-    workPositive: 'Comércio, venda, arte e comunicação circulam.',
+    workPositive: 'Venda, arte e palavra girando: cliente chega e dinheiro anda.',
     workNegative: 'Gasto por aparência, aposta arriscada e acordo pouco claro.',
-    spiritual: 'Fundamento: encanto e atração da Lira, conforme a casa.'
+    spiritual: 'Fundamento: encanto, atração, palavra e dinheiro na Lira, sob Exu Lucifér e Maria Padilha.'
   },
   7: {
     id: 'praia',
     name: 'Reino da Praia (Kalunga Grande)',
     number: 7,
-    principle: 'Fluxo',
+    principle: 'Água que vai e volta',
     essentialQuestion: 'O que está se movimentando, chegando, partindo ou mudando de forma?',
-    movement: 'Movimentar, transportar, dissolver, renovar, expandir',
-    humanField: 'Viagens, distância, emoções, comércio exterior, adaptação, novos ciclos',
-    essence: 'Fluxo • Deslocamento • Renovação • Distância',
-    keyPhrase: 'A Praia trata de movimento, distância e renovação.',
+    movement: 'Mexer, levar, dissolver, renovar, espalhar',
+    humanField: 'Viagem, distância, sentimento, venda para longe e começo novo',
+    essence: 'Maré • Viagem • Renovação • Distância',
+    keyPhrase: 'A Praia mexe com viagem, distância e maré que renova.',
     positive: [
-      'oportunidade vinda de longe e mercado novo',
-      'viagens ou mudanças que podem abrir possibilidades',
+      'chance vinda de longe e praça nova para vender',
+      'viagem ou mudança que pode abrir caminho',
       'alívio de tensão depois da lavagem nas águas',
-      'circulação de dinheiro por comércio e sociedade',
-      'adaptação a novas condições'
+      'dinheiro girando na venda e no trato com gente',
+      'jeito de se firmar em lugar novo'
     ],
     negative: [
-      'instabilidade ou falta de direção',
-      'emoções intensas que dificultam decisões',
-      'recursos que se dispersam',
-      'inconstância nos planos e incapacidade de fixação',
-      'oscilações emocionais ou materiais'
+      'instabilidade e plano mudando toda hora',
+      'sentimento subindo e descendo e atrapalhando a decisão',
+      'dinheiro entrando e saindo sem ficar guardado',
+      'plano que muda toda hora e nada firma',
+      'humor e dinheiro subindo e descendo como maré'
     ],
     lovePositive: 'Relação que se renova, viagem ou aproximação de longe.',
-    loveNegative: 'Insegurança, distância e futuro do vínculo sem clareza.',
+    loveNegative: 'Insegurança, distância e futuro da relação sem clareza.',
     workPositive: 'Negócio com outra região, turismo e comércio à distância andam.',
-    workNegative: 'Instabilidade de dinheiro, contrato incerto e meta pouco clara.',
-    spiritual: 'Fundamento: águas da Kalunga Grande e Povo do Mar, conforme a casa.'
+    workNegative: 'Dinheiro instável, contrato incerto e rumo pouco claro.',
+    spiritual: 'Fundamento: águas da Kalunga Grande, Rei e Rainha das Praias, Marinheiros e Povo do Mar.'
   }
 };
 
@@ -254,64 +256,64 @@ export const caidasDefinitions: CaidaDefinition[] = [
     id: 1,
     title: '1ª Caída: Personalidade & Estado Atual',
     theme: 'Personalidade & Estado Atual',
-    essentialQuestion: 'Quem é a pessoa agora e como estão mente, atitude e equilíbrio interior?',
-    description: 'Como estão pensamento, clareza, atitude, força interior e capacidade de decidir neste momento.',
-    spiritualFocus: 'Sensibilidade, equilíbrio interior e ligação com os guardiões da coroa.',
-    materialFocus: 'Postura prática, clareza para negociar, liderança e capacidade de manter a decisão.'
+    essentialQuestion: 'Quem é a pessoa agora: como estão cabeça, atitude e firmeza?',
+    description: 'Como estão pensamento, clareza, atitude, força e capacidade de decidir agora.',
+    spiritualFocus: 'Cabeça, coroa e guarda: demanda sobre o pensamento, inveja e peso que confunde a decisão.',
+    materialFocus: 'Postura na rua, cabeça clara para negociar, promessa cumprida e decisão sustentada.'
   },
   {
     id: 2,
     title: '2ª Caída: Vida Amorosa & Sentimental',
     theme: 'Vida Amorosa & Sentimental',
-    essentialQuestion: 'Como estão vínculo, atração, sentimento, desejo e acordo no amor?',
+    essentialQuestion: 'Como estão atração, sentimento, desejo e acordo no amor?',
     description: 'Atração, reconciliação, desejo e acordo afetivo entre duas pessoas.',
-    spiritualFocus: 'Ligações espirituais nos afetos, adoçamento, limpeza de mágoas e quebra de amarras.',
-    materialFocus: 'Convivência, escolha entre caminhos ou pessoas, expectativas alinhadas e compromissos concretos.'
+    spiritualFocus: 'Demanda, encanto ou morto pesando sobre a relação, e mágoa antiga pedindo limpeza.',
+    materialFocus: 'Convivência, rotina dos dois, fidelidade, escolha entre ficar e partir e compromisso concreto.'
   },
   {
     id: 3,
-    title: '3ª Caída: Vida Material, Trabalho & Finanças',
-    theme: 'Vida Material, Trabalho & Finanças',
-    essentialQuestion: 'Como estão sustento, dinheiro, negócios, contratos e estabilidade no trabalho?',
-    description: 'Profissão, comércio, renda, patrimônio, contratos novos e movimento do dinheiro.',
-    spiritualFocus: 'Abertura de caminhos, quebra de travas financeiras e firmeza no Povo do Ouro.',
-    materialFocus: 'Contratos, vendas, controle de gastos, investimentos e disciplina no trabalho.'
+    title: '3ª Caída: Dinheiro, Trabalho & Sustento',
+    theme: 'Dinheiro, Trabalho & Sustento',
+    essentialQuestion: 'Como estão sustento, dinheiro, trabalho, contrato e conta para pagar?',
+    description: 'Trabalho, venda, renda, bem guardado, contrato novo e dinheiro girando ou travado.',
+    spiritualFocus: 'Caminho de dinheiro aberto ou travado por demanda, inveja ou guarda fraca.',
+    materialFocus: 'Contrato, venda, cliente, patrão, gasto controlado, dívida e trabalho feito todo dia.'
   },
   {
     id: 4,
     title: '4ª Caída: Saúde & Espiritualidade',
     theme: 'Saúde & Espiritualidade',
-    essentialQuestion: 'Como estão energia, saúde, imunidade, descanso e proteção do corpo?',
-    description: 'Vitalidade, equilíbrio físico e espiritual, imunidade, sono, hábitos, banhos de ervas e limpeza para proteção.',
-    spiritualFocus: 'Corpo fechado, necessidade de limpeza, banhos de ervas e firmeza das guardas.',
-    materialFocus: 'Descanso, rotina saudável, cuidado médico preventivo e controle do cansaço.'
+    essentialQuestion: 'Como estão força do corpo, saúde, descanso e guarda do corpo?',
+    description: 'Força do corpo, saúde, sono, costume do dia a dia e guarda do corpo.',
+    spiritualFocus: 'Peso no corpo, demanda e guarda fraca pedindo limpeza, junto do cuidado com a saúde.',
+    materialFocus: 'Descanso, sono, rotina certa, exame e médico quando o sintoma pede.'
   },
   {
     id: 5,
     title: '5ª Caída: Vitória & Demanda',
     theme: 'Vitória & Demanda',
-    essentialQuestion: 'Há demanda, feitiço ou opositor ativo? Como a pessoa supera as travas para vencer?',
-    description: 'Como enfrentar desafios, concorrência e oposição; corte de demandas, quebra de feitiço e vitória.',
-    spiritualFocus: 'Ataques espirituais, feitiçarias, inveja acumulada, necessidade de limpeza e proteção reforçada.',
-    materialFocus: 'Concorrência, disputas, processos e estratégia para superar rivais.'
+    essentialQuestion: 'Há demanda ou inimigo agindo? Como a pessoa passa pela trava e vence?',
+    description: 'Como enfrentar inimigo, concorrente e oposição; corte de demanda e vitória.',
+    spiritualFocus: 'Demanda, inveja acumulada e ataque escondido pedindo limpeza e guarda reforçada.',
+    materialFocus: 'Concorrente, disputa, processo na justiça, prova guardada e jeito de passar pelo rival.'
   },
   {
     id: 6,
     title: '6ª Caída: Destino & Caminhos',
     theme: 'Destino & Caminhos',
     essentialQuestion: 'Para onde a pessoa está caminhando e o que vem das escolhas já feitas?',
-    description: 'Rumo futuro, resultados das decisões, novas oportunidades e consequências.',
-    spiritualFocus: 'Caminhada alinhada ao destino e proteção dos guardiões dos caminhos.',
-    materialFocus: 'Mudança de rumo, viagens, novas oportunidades e planos de médio e longo prazo.'
+    description: 'Rumo daqui para frente, resultado das decisões e consequência do que já foi feito.',
+    spiritualFocus: 'Caminho andando ou travado na guarda de quem protege a estrada.',
+    materialFocus: 'Mudança de rumo, viagem, contrato, chance nova e plano para os próximos anos.'
   },
   {
     id: 7,
     title: '7ª Caída: Ancestralidade & Raiz de Coroa',
     theme: 'Ancestralidade & Raiz de Coroa',
-    essentialQuestion: 'Qual é a linhagem ancestral, o peso dos antepassados e quais guardiões de raiz sustentam a coroa?',
-    description: 'Antepassados (Bakulu), herança familiar e revelação do Exu e da Pombagira de raiz.',
-    spiritualFocus: 'Culto aos ancestrais, assentamentos de raiz e confirmação dos guardiões da coroa.',
-    materialFocus: 'Cura de padrões familiares repetidos, honra aos antepassados e estabilidade de vida.'
+    essentialQuestion: 'Qual é a linhagem ancestral, o que ela cobra e o que ela sustenta — e quem são as possibilidades a confirmar jogando?',
+    description: 'Antepassados (Bakulu), herança familiar e padrão da linhagem. A 7ª caída mostra a linhagem e as possibilidades; quem é o Exu e quem é a Pombagira se confirma jogando de novo, um jogo para cada um.',
+    spiritualFocus: 'Ancestralidade e coroa: linhagem que sustenta, pendência que cobra e recado dos ancestrais.',
+    materialFocus: 'Corte do erro que se repete na família, honra aos antepassados, casa e sustento firmados.'
   }
 ];
 
@@ -376,45 +378,45 @@ export const ALL_CLOSED_CAIDA_MEANINGS: Record<
 > = {
   1: {
     positive:
-      'Cabeça sem abertura dos búzios, mas Maioral aberto: a pessoa não mostra o jogo, porém por dentro está lúcida. A decisão vem do foco no reino do tridente, não de abrir caminho novo.',
+      'Nenhum búzio abriu na cabeça, mas o Maioral abriu: a pessoa não mostra o jogo para fora, porém por dentro enxerga a situação. Não é hora de abrir caminho novo à força; a decisão certa nasce no reino para onde o tridente aponta, e é por ali que a cabeça firma.',
     negative:
-      'Cabeça fechada e búzios fechados: confusão e trava mental. Não force decisão agora; limpe, espere clareza e só avance quando o pensamento abrir.'
+      'Cabeça fechada e búzios fechados: confusão, pensamento girando e trava para decidir. Não force decisão agora nem prometa nada de cabeça quente; trabalho de limpeza primeiro, clareza depois, e só avance quando o pensamento abrir.'
   },
   2: {
     positive:
-      'Nenhum búzio abre no amor, mas Maioral aberto: o vínculo não se expande sozinho. Se houver reciprocidade, um passo concreto no reino do tridente destrava.',
+      'Nenhum búzio abriu no amor, mas o Maioral abriu: a relação não cresce sozinha nem por saudade. Se os dois quiserem de verdade, um passo concreto no reino do tridente — conversa, acordo ou corte do que pesa — destrava o que está parado.',
     negative:
-      'Amor fechado dos dois lados da mesa: distância, silêncio ou desgaste. Não cobre abertura que o jogo não deu; trate o fato concreto antes de insistir.'
+      'Amor fechado dos dois lados da mesa: distância, silêncio ou desgaste comendo a relação. Não cobre abertura que o jogo não deu nem insista onde o outro não quer; trate o fato concreto e limpe a mágoa antes de qualquer cobrança.'
   },
   3: {
     positive:
-      'Dinheiro sem porta aberta pelos búzios, mas Maioral aberto: nada vem fácil. Ganho só pelo ponto exato que o tridente marca — contrato, cobrança ou corte de gasto certo.',
+      'Dinheiro sem porta aberta pelos búzios, mas Maioral aberto: nada vem fácil nem por sorte. Ganho só pelo ponto exato que o tridente marca — contrato certo, cobrança do que devem ou corte do gasto que sangra o caixa.',
     negative:
-      'Trabalho e dinheiro travados: búzios fechados e Maioral fechado. Segure gasto e compromisso; primeiro feche a perda, depois tente de novo.'
+      'Trabalho e dinheiro travados: búzios fechados e Maioral fechado. Segure gasto e compromisso novo, feche a perda primeiro — conta vencida, prejuízo e dívida — e só depois tente ganhar de novo.'
   },
   4: {
     positive:
-      'Corpo sem abertura dos búzios, mas Maioral aberto: vigor não sobra, mas não há sinal de tombo. Sustentação mínima e cuidado contínuo, sem forçar além do corpo.',
+      'Corpo sem abertura dos búzios, mas Maioral aberto: vigor não sobra, mas não há sinal de tombo. Sustentação e cuidado contínuo, sem forçar além do que o corpo entrega, e médico se sintoma aparecer.',
     negative:
-      'Corpo fechado nas duas leituras: cansaço e trava. Descanse, cuide da saúde e não exija do corpo o que ele não está entregando.'
+      'Corpo fechado nas duas leituras: cansaço, peso e trava. Descanse, cuide da saúde com exame e tratamento, faça a limpeza e não exija do corpo o que ele não está entregando.'
   },
   5: {
     positive:
-      'Demanda sem porta aberta pelos búzios, mas guarda de pé: o adversário não encontra brecha, porque o Maioral aberto sustenta a defesa no reino do tridente.',
+      'Demanda sem porta aberta pelos búzios, mas guarda de pé: o adversário não encontra brecha, porque o Maioral aberto sustenta a defesa no reino do tridente. Sigilo e limite fechado mantêm essa guarda.',
     negative:
-      'Tudo fechado contra: búzios e Maioral fechados. Não entre em disputa agora; proteja-se, junte prova e só volte quando a guarda abrir.'
+      'Tudo fechado contra: búzios e Maioral fechados. Não entre em disputa agora nem responda provocação; proteja-se, junte prova, faça a limpeza e só volte quando a guarda abrir.'
   },
   6: {
     positive:
-      'Caminho sem búzios abertos, mas estrada marcada pelo tridente: não há leque de opções, há um rumo só, e ele está aberto. Siga esse rumo sem inventar atalho.',
+      'Caminho sem búzios abertos, mas estrada marcada pelo tridente: não há leque de opções, há um rumo só, e ele está aberto. Siga esse rumo com passo concreto, sem inventar atalho nem abrir frente nova.',
     negative:
-      'Destino travado: búzios e Maioral fechados. Não há rumo aberto agora; segurar e corrigir a rota vale mais do que avançar no escuro.'
+      'Destino travado: búzios e Maioral fechados. Não há rumo aberto agora; segurar o passo, corrigir a rota e limpar o peso vale mais do que avançar no escuro e assinar compromisso sem condição real.'
   },
   7: {
     positive:
-      'Raiz sem búzios abertos, mas Maioral aberto: os ancestrais não abrem caminho novo; sustentam pelo reino do tridente. Honre a linhagem sem pedir porta nova.',
+      'Raiz sem búzios abertos, mas Maioral aberto: os ancestrais não abrem caminho novo nesta caída; sustentam pelo reino do tridente. Honre a linhagem, sustente a coroa e não cobre porta nova de quem já está segurando por trás.',
     negative:
-      'Raiz fechada nas duas leituras: pendência ancestral pesa e o Maioral não alivia. Primeiro acalme a raiz (luz, água, oferenda); não cobre resposta da coroa agora.'
+      'Raiz fechada nas duas leituras: pendência da família pesa e o Maioral não alivia. Primeiro acerte a raiz e faça a limpeza; não cobre resposta da coroa enquanto o padrão antigo estiver aberto.'
   }
 };
 
@@ -491,6 +493,140 @@ export interface CaidaEntitiesResult {
   };
 }
 
+/**
+ * Entidades possíveis de um cruzamento — REGRA ANTIGA do site, restaurada
+ * a pedido do Tata (2026-12-29): tem que trazer as entidades que é
+ * possível naquele cruzamento, sem faltar quem tem ligação com um dos
+ * dois reinos. Ex.: Matas × Almas traz a Pombagira da Figueira, que
+ * nasce nos Cruzeiros e é ligada às Matas pelo fundamento secundário.
+ *
+ * Ordem antiga exata, sem repetir ficha (dedupe por id):
+ *   1. pontes diretas (primary num reino, secondary no outro, ou o contrário);
+ *   2. todas com primary = reino de origem;
+ *   3. todas com primary = reino de direção;
+ *   4. todas com secondary contendo a origem OU a direção.
+ * Reino puro (origem = direção): a mesma regra antiga literal — primeiro
+ * quem nasce no reino, depois quem é ligado a ele pelo secondary.
+ * Nenhuma entidade sem ligação primary/secondary com origem ou direção
+ * entra na lista. directBridgeEntities continua sendo só o subconjunto
+ * das pontes diretas (reino puro: quem nasce no reino).
+ */
+export function isDirectBridgeEntity(
+  ent: AncestralEntity,
+  primaryKey: KingdomId,
+  crossedKey: KingdomId
+): boolean {
+  const pKey = normalizeKingdomKey(primaryKey);
+  const cKey = normalizeKingdomKey(crossedKey);
+  const entP = normalizeKingdomKey(ent.primaryKingdom);
+  const entS = ent.secondaryKingdoms.map(normalizeKingdomKey);
+  if (pKey === cKey) return entP === pKey;
+  return (entP === pKey && entS.includes(cKey)) || (entP === cKey && entS.includes(pKey));
+}
+
+/** A entidade tem alguma ligação (primary ou secondary) com o cruzamento? */
+export function isEntityLinkedToCrossing(
+  ent: AncestralEntity,
+  primaryKey: KingdomId,
+  crossedKey: KingdomId
+): boolean {
+  const pKey = normalizeKingdomKey(primaryKey);
+  const cKey = normalizeKingdomKey(crossedKey);
+  const entP = normalizeKingdomKey(ent.primaryKingdom);
+  const entS = ent.secondaryKingdoms.map(normalizeKingdomKey);
+  return entP === pKey || entP === cKey || entS.includes(pKey) || entS.includes(cKey);
+}
+
+export type EntityCrossingGroup =
+  | 'ponte-direta'
+  | 'do-reino-origem'
+  | 'do-reino-direcao'
+  | 'ligada-secundario';
+
+/** Em qual grupo do cruzamento a entidade entra (para organizar a lista). */
+export function classifyEntityInCrossing(
+  ent: AncestralEntity,
+  primaryKey: KingdomId,
+  crossedKey: KingdomId
+): EntityCrossingGroup {
+  const pKey = normalizeKingdomKey(primaryKey);
+  const cKey = normalizeKingdomKey(crossedKey);
+  const entP = normalizeKingdomKey(ent.primaryKingdom);
+  if (pKey !== cKey && isDirectBridgeEntity(ent, pKey, cKey)) return 'ponte-direta';
+  if (entP === pKey) return 'do-reino-origem';
+  if (entP === cKey) return 'do-reino-direcao';
+  return 'ligada-secundario';
+}
+
+const KINGDOM_ARTICLE: Record<KingdomId, { doReino: string; ligada: string; nasce: string; curto: string }> = {
+  encruzilhada: { doReino: 'das Encruzilhadas', ligada: 'às Encruzilhadas', nasce: 'nas Encruzilhadas', curto: 'Encruzilhadas' },
+  cruzeiro: { doReino: 'dos Cruzeiros', ligada: 'aos Cruzeiros', nasce: 'nos Cruzeiros', curto: 'Cruzeiros' },
+  matas: { doReino: 'das Matas', ligada: 'às Matas', nasce: 'nas Matas', curto: 'Matas' },
+  cemiterio: { doReino: 'da Kalunga Pequena', ligada: 'à Kalunga Pequena', nasce: 'na Kalunga Pequena', curto: 'Kalunga Pequena' },
+  almas: { doReino: 'das Almas', ligada: 'às Almas', nasce: 'nas Almas', curto: 'Almas' },
+  lira: { doReino: 'da Lira', ligada: 'à Lira', nasce: 'na Lira', curto: 'Lira' },
+  praia: { doReino: 'da Praia', ligada: 'à Praia', nasce: 'na Praia', curto: 'Praia' },
+};
+
+/** De onde a entidade vem dentro do cruzamento, em linguagem simples. */
+export function describeEntityBridge(
+  ent: AncestralEntity,
+  primaryKey: KingdomId,
+  crossedKey: KingdomId
+): string {
+  const pKey = normalizeKingdomKey(primaryKey);
+  const cKey = normalizeKingdomKey(crossedKey);
+  const entP = normalizeKingdomKey(ent.primaryKingdom);
+  const entS = ent.secondaryKingdoms.map(normalizeKingdomKey);
+  const grupo = classifyEntityInCrossing(ent, pKey, cKey);
+
+  if (grupo === 'ponte-direta') {
+    const outro = entP === pKey ? cKey : pKey;
+    return `Ponte direta ${KINGDOM_ARTICLE[entP].curto} → ${KINGDOM_ARTICLE[outro].curto}`;
+  }
+  if (grupo === 'do-reino-origem') {
+    return pKey === cKey
+      ? `Do Reino ${KINGDOM_ARTICLE[pKey].doReino} (reino puro)`
+      : `Do Reino ${KINGDOM_ARTICLE[pKey].doReino} · origem`;
+  }
+  if (grupo === 'do-reino-direcao') {
+    return `Do Reino ${KINGDOM_ARTICLE[cKey].doReino} · direção`;
+  }
+  // Ligada pelo fundamento secundário: nasce em outro reino e tem
+  // ligação com a origem, com a direção, ou com as duas.
+  const ligacoes: string[] = [];
+  if (entS.includes(pKey)) ligacoes.push(KINGDOM_ARTICLE[pKey].ligada);
+  if (cKey !== pKey && entS.includes(cKey)) ligacoes.push(KINGDOM_ARTICLE[cKey].ligada);
+  if (ligacoes.length === 0) {
+    return `Nasce ${KINGDOM_ARTICLE[entP].nasce} (sem ligação com este cruzamento)`;
+  }
+  return `Ligada ${ligacoes.join(' e ')} · nasce ${KINGDOM_ARTICLE[entP].nasce}`;
+}
+
+/** Título discreto de cada grupo da lista de possibilidades. */
+export function describeCrossingGroup(
+  grupo: EntityCrossingGroup,
+  primaryKey: KingdomId,
+  crossedKey: KingdomId
+): string {
+  const pKey = normalizeKingdomKey(primaryKey);
+  const cKey = normalizeKingdomKey(crossedKey);
+  if (grupo === 'ponte-direta') {
+    return `Ponte direta ${KINGDOM_ARTICLE[pKey].curto} × ${KINGDOM_ARTICLE[cKey].curto}`;
+  }
+  if (grupo === 'do-reino-origem') {
+    return pKey === cKey
+      ? `Do Reino ${KINGDOM_ARTICLE[pKey].doReino} (reino puro)`
+      : `Do Reino ${KINGDOM_ARTICLE[pKey].doReino} · origem`;
+  }
+  if (grupo === 'do-reino-direcao') {
+    return `Do Reino ${KINGDOM_ARTICLE[cKey].doReino} · direção`;
+  }
+  return pKey === cKey
+    ? `Ligadas ao Reino ${KINGDOM_ARTICLE[pKey].doReino} pelo fundamento secundário`
+    : 'Ligadas ao cruzamento pelo fundamento secundário';
+}
+
 export function getEntitiesForKingdomCrossing(
   primaryKey: KingdomId,
   crossedKey: KingdomId
@@ -502,63 +638,32 @@ export function getEntitiesForKingdomCrossing(
 } {
   const pKey = normalizeKingdomKey(primaryKey);
   const cKey = normalizeKingdomKey(crossedKey);
+  const primaryOf = (ent: AncestralEntity) => normalizeKingdomKey(ent.primaryKingdom);
+  const secondaryOf = (ent: AncestralEntity) => ent.secondaryKingdoms.map(normalizeKingdomKey);
 
-  // 1. Direct bridges: entities whose primary is pKey and secondary has cKey, or vice versa
-  const directBridges = ancestralEntities.filter(ent => {
-    const entP = normalizeKingdomKey(ent.primaryKingdom);
-    const entS = ent.secondaryKingdoms.map(normalizeKingdomKey);
-    return (entP === pKey && entS.includes(cKey)) || (entP === cKey && entS.includes(pKey));
+  // Regra antiga exata, nesta ordem, dedupe por id.
+  const bridges = ancestralEntities.filter((ent) => isDirectBridgeEntity(ent, pKey, cKey));
+  const fromOrigin = ancestralEntities.filter((ent) => primaryOf(ent) === pKey);
+  const fromDirection =
+    pKey === cKey ? [] : ancestralEntities.filter((ent) => primaryOf(ent) === cKey);
+  const linkedBySecondary = ancestralEntities.filter((ent) => {
+    const sec = secondaryOf(ent);
+    return sec.includes(pKey) || sec.includes(cKey);
   });
 
-  // 2. Entities whose primary kingdom is pKey
-  const primaryEntities = ancestralEntities.filter(ent => {
-    const entP = normalizeKingdomKey(ent.primaryKingdom);
-    return entP === pKey;
-  });
-
-  // 3. Entities whose primary kingdom is cKey
-  const crossedEntities = ancestralEntities.filter(ent => {
-    const entP = normalizeKingdomKey(ent.primaryKingdom);
-    return entP === cKey;
-  });
-
-  // 4. Entities whose secondary kingdom includes pKey or cKey
-  const secondaryEntities = ancestralEntities.filter(ent => {
-    const entS = ent.secondaryKingdoms.map(normalizeKingdomKey);
-    return entS.includes(pKey) || entS.includes(cKey);
-  });
-
-  // Combine and deduplicate maintaining sacred order of relevance
-  const seenIds = new Set<string>();
-  const combined: AncestralEntity[] = [];
-
-  const addUnique = (list: AncestralEntity[]) => {
-    for (const item of list) {
-      if (!seenIds.has(item.id)) {
-        seenIds.add(item.id);
-        combined.push(item);
-      }
-    }
-  };
-
-  addUnique(directBridges);
-  addUnique(primaryEntities);
-  addUnique(crossedEntities);
-  addUnique(secondaryEntities);
-
-  // Fallback in case of sparse kingdom: add all matching primary
-  if (combined.length === 0) {
-    addUnique(ancestralEntities.filter(e => normalizeKingdomKey(e.primaryKingdom) === pKey));
+  const seen = new Set<string>();
+  const ordered: AncestralEntity[] = [];
+  for (const ent of [...bridges, ...fromOrigin, ...fromDirection, ...linkedBySecondary]) {
+    if (seen.has(ent.id)) continue;
+    seen.add(ent.id);
+    ordered.push(ent);
   }
 
-  const crossingExus = combined.filter(e => e.type === 'exu');
-  const crossingPombagiras = combined.filter(e => e.type === 'pombagira');
-
   return {
-    allCrossingEntities: combined,
-    crossingExus,
-    crossingPombagiras,
-    directBridgeEntities: directBridges
+    allCrossingEntities: ordered,
+    crossingExus: ordered.filter((e) => e.type === 'exu'),
+    crossingPombagiras: ordered.filter((e) => e.type === 'pombagira'),
+    directBridgeEntities: bridges
   };
 }
 
@@ -570,68 +675,46 @@ export function getEntitiesForCast(cast: CastResult): CaidaEntitiesResult {
   const cKey = normalizeKingdomKey(crossedKingdomObj.id);
   const polarity = cast.polarity;
 
-  const { allCrossingEntities, crossingExus, crossingPombagiras, directBridgeEntities } = 
+  const { allCrossingEntities, crossingExus, crossingPombagiras, directBridgeEntities } =
     getEntitiesForKingdomCrossing(pKey, cKey);
 
-  // Filter possibleEntities according to the cast's geometric polarity
-  const matchingPolarity = allCrossingEntities.filter(ent => ent.type === polarity);
-  let possibleEntities = matchingPolarity.length > 0 ? matchingPolarity : (polarity === 'exu' ? crossingExus : crossingPombagiras);
+  // Possíveis da polaridade do jogo: dentro das possibilidades do
+  // cruzamento pela regra antiga. Nunca entra entidade sem ligação
+  // primary/secondary com a origem ou com a direção.
+  const possibleEntities = allCrossingEntities.filter((ent) => ent.type === polarity);
 
-  if (possibleEntities.length === 0) {
-    possibleEntities = ancestralEntities.filter(ent => ent.type === polarity).slice(0, 4);
-  }
-
-  // Prioritized resolution for Exu Ancestral & Pombagira Ancestral:
-  // 1. If pure kingdom (pKey === cKey), prioritize the Sovereign Rulers or pure legionary chiefs modulated by witnesses
-  // 2. If crossed kingdoms (pKey !== cKey), prioritize Direct Bridges (primary === pKey && secondary includes cKey),
-  //    then Reverse Bridges (primary === cKey && secondary includes pKey), modulated by Maioral & Coin witnesses
+  // Exu/Pombagira ancestral sai de dentro das possibilidades do
+  // cruzamento (regra antiga), preferindo a ponte direta quando houver
+  // ponte desse tipo: primeiro quem nasce na origem e cruza para a
+  // direção; se não houver, quem nasce na direção e cruza de volta.
+  // Sem ponte desse tipo, vale a ordem das possibilidades: quem nasce
+  // na origem, depois quem nasce na direção, depois quem é ligado pelo
+  // secondary. Reino puro: primeiro quem nasce no reino. Maioral e
+  // moeda só escolhem qual das preferidas responde na frente. Sem
+  // possibilidade do tipo: null (ausência honesta).
   const witnessOffset = (cast.maioral === 'positive' ? 0 : 1) + (isCoinSpiritual(cast.coin) ? 0 : 1);
 
   const resolveGuardianByType = (type: 'exu' | 'pombagira'): AncestralEntity | null => {
     const pool = type === 'exu' ? crossingExus : crossingPombagiras;
-    if (pool.length === 0) {
-      return ancestralEntities.find(ent => ent.type === type) || null;
-    }
+    if (pool.length === 0) return null;
 
-    if (pKey === cKey) {
-      const purePrimary = pool.filter(ent => normalizeKingdomKey(ent.primaryKingdom) === pKey);
-      if (purePrimary.length > 0) {
-        return purePrimary[witnessOffset % purePrimary.length];
-      }
+    // Preferência: ponte direta desse tipo (reino puro: quem nasce no
+    // reino), com quem nasce na origem na frente. Sem ponte, a ordem
+    // antiga das possibilidades já põe origem, direção e ligadas.
+    const bridgesOfType = directBridgeEntities.filter((ent) => ent.type === type);
+    if (bridgesOfType.length > 0) {
+      const originBridges = bridgesOfType.filter(
+        (ent) => normalizeKingdomKey(ent.primaryKingdom) === pKey
+      );
+      const chosenPool = originBridges.length > 0 ? originBridges : bridgesOfType;
+      return chosenPool[witnessOffset % chosenPool.length];
     }
-
-    // 1. Direct bridge from Origin Kingdom (pKey) pointing to Trident Kingdom (cKey)
-    const originToTargetBridges = pool.filter(ent => {
-      const entP = normalizeKingdomKey(ent.primaryKingdom);
-      const entS = ent.secondaryKingdoms.map(normalizeKingdomKey);
-      return entP === pKey && entS.includes(cKey);
-    });
-    if (originToTargetBridges.length > 0) {
-      return originToTargetBridges[witnessOffset % originToTargetBridges.length];
-    }
-
-    // 2. Reverse bridge from Trident Kingdom (cKey) linked to Origin Kingdom (pKey)
-    const targetToOriginBridges = pool.filter(ent => {
-      const entP = normalizeKingdomKey(ent.primaryKingdom);
-      const entS = ent.secondaryKingdoms.map(normalizeKingdomKey);
-      return entP === cKey && entS.includes(pKey);
-    });
-    if (targetToOriginBridges.length > 0) {
-      return targetToOriginBridges[witnessOffset % targetToOriginBridges.length];
-    }
-
-    // 3. Fallback to primary kingdom entities modulated by Trident direction & witnesses
-    const primaryMatches = pool.filter(ent => normalizeKingdomKey(ent.primaryKingdom) === pKey);
-    if (primaryMatches.length > 0) {
-      const idx = (cast.tridentDirection + witnessOffset) % primaryMatches.length;
-      return primaryMatches[idx];
-    }
-
-    return pool[0];
+    const originFirst = pool.filter(
+      (ent) => normalizeKingdomKey(ent.primaryKingdom) === pKey
+    );
+    const chosenPool = originFirst.length > 0 ? originFirst : pool;
+    return chosenPool[witnessOffset % chosenPool.length];
   };
-
-  const exuAncestral = resolveGuardianByType('exu');
-  const pombagiraAncestral = resolveGuardianByType('pombagira');
 
   return {
     primaryKingdomName: primaryKingdomObj.name,
@@ -646,17 +729,1813 @@ export function getEntitiesForCast(cast: CastResult): CaidaEntitiesResult {
     crossingPombagiras,
     directBridgeEntities,
     ancestralEntities: {
-      exuAncestral,
-      pombagiraAncestral
+      exuAncestral: resolveGuardianByType('exu'),
+      pombagiraAncestral: resolveGuardianByType('pombagira')
     }
   };
+}
+
+
+/**
+ * Nome está nas possibilidades deste cruzamento pela regra antiga?
+ * (ponte direta, primary da origem/direção ou secondary ligado a um
+ * dos dois reinos; tipo opcional)
+ */
+export function isNameInCrossingPossibilities(
+  name: string | undefined | null,
+  primaryKey: KingdomId,
+  crossedKey: KingdomId,
+  type?: 'exu' | 'pombagira'
+): boolean {
+  const trimmed = (name || '').trim().toLowerCase();
+  if (!trimmed) return false;
+  const { allCrossingEntities } = getEntitiesForKingdomCrossing(primaryKey, crossedKey);
+  return allCrossingEntities.some(
+    (ent) => ent.name.toLowerCase() === trimmed && (!type || ent.type === type)
+  );
+}
+
+/**
+ * Nome antigo da função, mantido para os lugares que já chamam:
+ * hoje quer dizer "está nas possibilidades do cruzamento" (regra
+ * antiga), não só na ponte direta.
+ */
+export function isNameInBridge(
+  name: string | undefined | null,
+  primaryKey: KingdomId,
+  crossedKey: KingdomId,
+  type?: 'exu' | 'pombagira'
+): boolean {
+  return isNameInCrossingPossibilities(name, primaryKey, crossedKey, type);
+}
+
+export interface ResolvedChosenEntity {
+  entity: AncestralEntity | null;
+  name: string;
+  /** true só quando o nome veio de edição livre explicitamente marcada. */
+  isFreeEdit: boolean;
+  /** true quando um nome velho/fora das possibilidades foi descartado. */
+  discardedStaleName: boolean;
+}
+
+/**
+ * Quem responde na caída: nome escolhido só vale se estiver nas
+ * possibilidades do cruzamento atual (regra antiga), ou se for edição
+ * livre do Tata
+ * explicitamente marcada (freeEdit). Nome velho de outro cruzamento,
+ * sem a marca, é descartado e volta o sugerido das possibilidades.
+ */
+export function resolveChosenEntityForCast(
+  cast: CastResult,
+  chosenName?: string | null,
+  freeEdit = false
+): ResolvedChosenEntity {
+  const info = getEntitiesForCast(cast);
+  const fallback =
+    cast.polarity === 'exu'
+      ? info.ancestralEntities.exuAncestral
+      : info.ancestralEntities.pombagiraAncestral;
+  const trimmed = (chosenName || '').trim();
+  if (!trimmed) {
+    return { entity: fallback, name: fallback?.name || '', isFreeEdit: false, discardedStaleName: false };
+  }
+  // Vale qualquer entidade das possibilidades do cruzamento, Exu ou
+  // Pombagira (a lista mostra os dois grupos e o Tata pode fixar
+  // qualquer uma); o sugerido automático continua sendo o da
+  // polaridade do jogo.
+  const inPossibilities = info.allCrossingEntities.find(
+    (ent) => ent.name.toLowerCase() === trimmed.toLowerCase()
+  );
+  if (inPossibilities) {
+    return { entity: inPossibilities, name: inPossibilities.name, isFreeEdit: false, discardedStaleName: false };
+  }
+  if (freeEdit) {
+    const catalog = ancestralEntities.find(
+      (ent) => ent.name.toLowerCase() === trimmed.toLowerCase()
+    );
+    return { entity: catalog || null, name: trimmed, isFreeEdit: true, discardedStaleName: false };
+  }
+  return {
+    entity: fallback,
+    name: fallback?.name || '',
+    isFreeEdit: false,
+    discardedStaleName: true,
+  };
+}
+
+export interface RootGuardiansInput {
+  openCowries: number;
+  maioral: 'positive' | 'negative';
+  coinFace: 'cara' | 'coroa';
+  polarity: 'exu' | 'pombagira';
+  tridentDirection: number;
+  ancestralExuRulingKingdomKey?: string;
+  ancestralExuDirectionKey?: string;
+  ancestralPombagiraRulingKingdomKey?: string;
+  ancestralPombagiraDirectionKey?: string;
+  customAncestralExu?: string;
+  customAncestralPombagira?: string;
+  customAncestralExuFreeEdit?: boolean;
+  customAncestralPombagiraFreeEdit?: boolean;
+}
+
+/** Nome de edição livre vai ao cliente sempre com este rótulo. */
+export function nomeComRotuloEdicaoLivre(name: string, isFreeEdit?: boolean): string {
+  const trimmed = (name || '').trim();
+  if (!trimmed) return trimmed;
+  return isFreeEdit ? `${trimmed} (edição livre do Tata)` : trimmed;
+}
+
+export interface RootGuardiansResolution {
+  exu: AncestralEntity | null;
+  pombagira: AncestralEntity | null;
+  exuName: string;
+  pombagiraName: string;
+  exuSuggestedName: string;
+  pombagiraSuggestedName: string;
+  exuIsFreeEdit: boolean;
+  pombagiraIsFreeEdit: boolean;
+  /** true só quando o Tata escolheu/fixou o nome à mão (confirmado por ele). Automático das possibilidades não confirma ninguém. */
+  exuConfirmedByTata: boolean;
+  pombagiraConfirmedByTata: boolean;
+  exuEntities: AncestralEntity[];
+  pombagiraEntities: AncestralEntity[];
+  exuPrimaryKey: KingdomId;
+  exuCrossedKey: KingdomId;
+  pombagiraPrimaryKey: KingdomId;
+  pombagiraCrossedKey: KingdomId;
+  exuCrossingLabel: string;
+  pombagiraCrossingLabel: string;
+  /** Lado que faltou no seletor veio do cruzamento da 7ª caída. */
+  exuOriginFromSeventh: boolean;
+  exuDirectionFromSeventh: boolean;
+  pombagiraOriginFromSeventh: boolean;
+  pombagiraDirectionFromSeventh: boolean;
+}
+
+const KINGDOM_NUM_BY_KEY: Record<string, number> = {
+  encruzilhada: 1,
+  cruzeiro: 2,
+  matas: 3,
+  cemiterio: 4,
+  almas: 5,
+  lira: 6,
+  praia: 7,
+  kalunga_pequena: 4,
+  kalunga_grande: 7,
+};
+
+/**
+ * FONTE ÚNICA dos guardiões de raiz da 7ª caída (dois jogos):
+ * 1º jogo confirma o Exu ancestral, 2º jogo confirma a Pombagira
+ * ancestral. Sugestão, listas de possibilidades, revelação, síntese,
+ * WhatsApp e PDF leem todos daqui — nenhum outro lugar recalcula a
+ * raiz pelo cast único. Nome customizado só vale dentro das
+ * possibilidades do seu jogo (regra antiga), ou como edição livre
+ * explicitamente marcada; nome velho de outro cruzamento é descartado.
+ */
+export function resolveRootGuardians(input: RootGuardiansInput): RootGuardiansResolution {
+  const baseCast: CastResult = {
+    fallNumber: 7,
+    openCowries: input.openCowries,
+    maioral: input.maioral,
+    coin: input.coinFace === 'cara' ? 'espiritual' : 'material',
+    polarity: input.polarity,
+    tridentDirection: input.tridentDirection,
+  };
+  // Jogo parcial vale: só origem ou só direção no seletor completa o
+  // lado que falta com o cruzamento da 7ª caída (origem faltando =
+  // origem da 7ª; direção faltando = direção da 7ª). Nada cai no cast
+  // único ignorando o lado escolhido.
+  const seventhOriginNum = getOriginKingdomNumber(baseCast);
+  const gameInfo = (
+    rulingKey: string | undefined,
+    directionKey: string | undefined,
+    type: 'exu' | 'pombagira'
+  ): CaidaEntitiesResult => {
+    const r =
+      KINGDOM_NUM_BY_KEY[(rulingKey || '').toLowerCase()] || seventhOriginNum;
+    const d =
+      KINGDOM_NUM_BY_KEY[(directionKey || '').toLowerCase()] ||
+      input.tridentDirection;
+    return getEntitiesForCast({
+      fallNumber: 7,
+      openCowries: r,
+      maioral: input.maioral,
+      coin: baseCast.coin,
+      polarity: type,
+      tridentDirection: d,
+    });
+  };
+
+  const exuInfo = gameInfo(
+    input.ancestralExuRulingKingdomKey,
+    input.ancestralExuDirectionKey,
+    'exu'
+  );
+  const pombagiraInfo = gameInfo(
+    input.ancestralPombagiraRulingKingdomKey,
+    input.ancestralPombagiraDirectionKey,
+    'pombagira'
+  );
+
+  const resolveSide = (
+    customName: string | undefined,
+    freeEdit: boolean | undefined,
+    info: CaidaEntitiesResult,
+    type: 'exu' | 'pombagira'
+  ): { entity: AncestralEntity | null; name: string; suggestedName: string; isFreeEdit: boolean; confirmedByTata: boolean } => {
+    const suggested =
+      type === 'exu' ? info.ancestralEntities.exuAncestral : info.ancestralEntities.pombagiraAncestral;
+    const trimmed = (customName || '').trim();
+    if (trimmed) {
+      const pool = type === 'exu' ? info.crossingExus : info.crossingPombagiras;
+      const inPossibilities = pool.find((ent) => ent.name.toLowerCase() === trimmed.toLowerCase());
+      if (inPossibilities) {
+        return { entity: inPossibilities, name: inPossibilities.name, suggestedName: suggested?.name || '', isFreeEdit: false, confirmedByTata: true };
+      }
+      if (freeEdit) {
+        const catalog = ancestralEntities.find(
+          (ent) => ent.name.toLowerCase() === trimmed.toLowerCase()
+        );
+        return { entity: catalog || null, name: trimmed, suggestedName: suggested?.name || '', isFreeEdit: true, confirmedByTata: true };
+      }
+      // Nome velho fora das possibilidades do jogo atual, sem marca de edição
+      // livre: descarta e volta o sugerido das possibilidades.
+    }
+    return {
+      entity: suggested,
+      name: suggested?.name || (type === 'exu' ? 'Exu a confirmar no 1º jogo' : 'Pombagira a confirmar no 2º jogo'),
+      suggestedName: suggested?.name || '',
+      isFreeEdit: false,
+      confirmedByTata: false,
+    };
+  };
+
+  const exu = resolveSide(input.customAncestralExu, input.customAncestralExuFreeEdit, exuInfo, 'exu');
+  const pombagira = resolveSide(
+    input.customAncestralPombagira,
+    input.customAncestralPombagiraFreeEdit,
+    pombagiraInfo,
+    'pombagira'
+  );
+
+  return {
+    exu: exu.entity,
+    pombagira: pombagira.entity,
+    exuName: exu.name,
+    pombagiraName: pombagira.name,
+    exuSuggestedName: exu.suggestedName,
+    pombagiraSuggestedName: pombagira.suggestedName,
+    exuIsFreeEdit: exu.isFreeEdit,
+    pombagiraIsFreeEdit: pombagira.isFreeEdit,
+    exuConfirmedByTata: exu.confirmedByTata,
+    pombagiraConfirmedByTata: pombagira.confirmedByTata,
+    exuEntities: exuInfo.crossingExus,
+    pombagiraEntities: pombagiraInfo.crossingPombagiras,
+    exuPrimaryKey: exuInfo.primaryKingdomKey,
+    exuCrossedKey: exuInfo.crossedKingdomKey,
+    pombagiraPrimaryKey: pombagiraInfo.primaryKingdomKey,
+    pombagiraCrossedKey: pombagiraInfo.crossedKingdomKey,
+    exuCrossingLabel: `${exuInfo.primaryKingdomName} × ${exuInfo.crossedKingdomName}`,
+    pombagiraCrossingLabel: `${pombagiraInfo.primaryKingdomName} × ${pombagiraInfo.crossedKingdomName}`,
+    exuOriginFromSeventh: !KINGDOM_NUM_BY_KEY[(input.ancestralExuRulingKingdomKey || '').toLowerCase()],
+    exuDirectionFromSeventh: !KINGDOM_NUM_BY_KEY[(input.ancestralExuDirectionKey || '').toLowerCase()],
+    pombagiraOriginFromSeventh: !KINGDOM_NUM_BY_KEY[(input.ancestralPombagiraRulingKingdomKey || '').toLowerCase()],
+    pombagiraDirectionFromSeventh: !KINGDOM_NUM_BY_KEY[(input.ancestralPombagiraDirectionKey || '').toLowerCase()],
+  };
+}
+
+/**
+ * Leitura profunda de uma caída, montada só com dados reais do site:
+ * definição da caída, itens do reino de origem e do reino de direção
+ * naquela caída (oracleCaidas7), fundamento, domínios, listas de lado
+ * aberto/fechado, povos e territórios dos dois reinos (kingdoms.ts),
+ * tratado do cruzamento (kingdomCombinations28), Maioral, moeda e
+ * pontes diretas do cruzamento. Cada bloco tem corpo próprio e nenhum
+ * bloco repete frase de outro: situação mostra o fato, jeito mostra
+ * como a pessoa age nisso, tendência mostra para onde anda, os dois
+ * lados da previsão mostram a consequência de cada conduta, orientação
+ * diz o passo concreto e o fundamento explica os dois reinos por
+ * dentro, o cruzamento, a moeda e o Maioral.
+ *
+ * Sem receita: nada de padê, banho, erva, oferenda ou ato litúrgico na
+ * leitura do cliente. Prescrição ao cliente, quando o Maioral fecha,
+ * é só "trabalho de limpeza", feito pelo Tata.
+ */
+export type CaidaBlocoDestaque =
+  | 'normal'
+  | 'maioral'
+  | 'previsao-bom'
+  | 'previsao-ruim'
+  | 'fazer'
+  | 'nao-fazer'
+  | 'trabalho'
+  | 'fundamento';
+
+export interface CaidaBloco {
+  titulo: string;
+  texto: string;
+  destaque: CaidaBlocoDestaque;
+}
+
+/**
+ * Leitura de uma caída em blocos com títulos próprios do tema.
+ * Jeito/energia da pessoa é assunto só da 1ª caída; nas outras, cada
+ * bloco fala da sua área. O Maioral +/− é o eixo central de cada
+ * caída, com consequência prática nomeada. Tela e texto usam estes
+ * mesmos blocos, na mesma ordem e com os mesmos títulos.
+ */
+export interface CaidaReading {
+  fallNumber: number;
+  title: string;
+  theme: string;
+  originName: string;
+  directionName: string;
+  maioralLabel: string;
+  coinLabel: string;
+  isPositive: boolean;
+  blocos: CaidaBloco[];
+  /** As 7 perguntas clássicas do tema, respondidas por este cast. */
+  perguntasClassicas: { pergunta: string; resposta: string }[];
+  /** Entidades possíveis por proximidade, compactas. */
+  entidadesPossiveis: string;
+  fundamento: string;
+}
+
+/**
+ * Texto da fonte já vem limpo na origem (kingdoms.ts, entities.ts,
+ * oracle.ts). Aqui só se normaliza espaço e pontuação final: nenhuma
+ * frase é mascarada nem apagada na exibição, e a voz aprovada das
+ * entidades (oracleVoice) passa inteira.
+ */
+export function limparTextoDeLeitura(texto: string): string {
+  if (!texto) return '';
+  const limpo = texto.replace(/\s+/g, ' ').trim();
+  if (!limpo) return '';
+  return /[.!?…]["”']?$/.test(limpo) ? limpo : `${limpo}.`;
+}
+
+function itemBruto(
+  items: { key: string; value: string }[] | undefined,
+  chaves: string[]
+): string {
+  if (!items) return '';
+  for (const chave of chaves) {
+    const found = items.find((i) => i.key.trim().toLowerCase() === chave.toLowerCase());
+    if (found) return limparTextoDeLeitura(found.value);
+  }
+  return '';
+}
+
+function minusculaInicial(texto: string): string {
+  return texto ? texto.charAt(0).toLowerCase() + texto.slice(1) : texto;
+}
+
+function semPontoFinal(texto: string): string {
+  return texto.replace(/[.!?]+$/, '').trim();
+}
+
+/** Quebra em frases sem perder nenhuma palavra. */
+function frasesDe(texto: string): string[] {
+  return (texto || '')
+    .split(/(?<=[.!?])\s+/)
+    .map((f) => f.trim())
+    .filter(Boolean)
+    .map((f) => (/[.!?]$/.test(f) ? f : `${f}.`));
+}
+
+/** Escolhe itens distintos de uma lista, girando pelo cruzamento. */
+function girar(lista: string[], seed: number, quantos: number): string[] {
+  if (!lista.length) return [];
+  const saida: string[] = [];
+  for (let i = 0; i < Math.min(quantos, lista.length); i++) {
+    saida.push(lista[(seed + i * 2) % lista.length]);
+  }
+  return [...new Set(saida)];
+}
+
+function listarItens(itens: string[]): string {
+  const limpos = itens.map((i) => minusculaInicial(semPontoFinal(i))).filter(Boolean);
+  if (limpos.length <= 1) return limpos[0] || '';
+  return `${limpos.slice(0, -1).join('; ')}; e ${limpos[limpos.length - 1]}`;
+}
+
+/** Palavra que liga o povo de um reino ao reino do outro lado. */
+const POVO_PALAVRA: Record<KingdomId, string[]> = {
+  encruzilhada: ['Encruzilhada'],
+  cruzeiro: ['Cruzeiro'],
+  matas: ['Mata', 'Árvore', 'Campina', 'Serra', 'Mina', 'Montanha', 'Parque'],
+  cemiterio: ['Kalunga Pequena', 'Porteira', 'Tumba', 'Forno', 'Caveira', 'Mironga'],
+  almas: ['Almas', 'Lomba', 'Velório', 'Hospital'],
+  lira: ['Lira', 'Inferno', 'Cabaré', 'Malandro', 'Oriente', 'Ouro', 'Praça', 'Comércio'],
+  praia: ['Praia', 'Kalunga Grande', 'Rio', 'Cachoeira', 'Pedra', 'Marinheiro', 'Lodo', 'Mar', 'Vento'],
+};
+
+interface TemaCaida {
+  fazerAberto: string[];
+  fazerFechado: string[];
+  naoFazer: string[];
+  trabalhoMotivo: string;
+  resultadoAberto: string;
+  resultadoFechado: string;
+}
+
+const TEMA_CAIDA: Record<number, TemaCaida> = {
+  1: {
+    fazerAberto: [
+      'Sustente a clareza de cabeça e decida sem voltar atrás',
+      'Feche um rumo só, ponha prazo e cumpra o combinado na data',
+      'Fale pouco e entregue o prometido: nome firme vale mais que discurso',
+    ],
+    fazerFechado: [
+      'Segure a decisão grande até a cabeça clarear',
+      'Anote o que está pendente, escolha uma coisa só e conclua',
+      'Corrija promessa quebrada com atitude, não com outra promessa',
+    ],
+    naoFazer: [
+      'Não decida de cabeça quente',
+      'Não prometa o que não vai cumprir',
+      'Não abra frente nova enquanto a atual estiver pela metade',
+    ],
+    trabalhoMotivo:
+      'a trava está na cabeça e na guarda da coroa, e decisão tomada com esse peso sai errada e custa caro nas outras áreas',
+    resultadoAberto:
+      'Decisão firme vira nome respeitado, acordo fechado e cabeça livre para o próximo passo, sem retrabalho de promessa quebrada.',
+    resultadoFechado:
+      'Nome de quem promete e não entrega fecha porta no trabalho, esfria relação e faz dinheiro escapar em retrabalho.',
+  },
+  2: {
+    fazerAberto: [
+      'Sustente a relação com presença e acordo claro entre os dois',
+      'Fale o que quer construir e cobre atitude, não promessa',
+      'Cuide da rotina dos dois: tempo junto, palavra cumprida e respeito',
+    ],
+    fazerFechado: [
+      'Segure a cobrança e não force resposta do outro agora',
+      'Corrija a sua parte primeiro: presença, verdade e limite',
+      'Acerte o fato concreto que pesa — rotina, fidelidade ou dinheiro dividido',
+    ],
+    naoFazer: [
+      'Não cobre do outro o que o jogo não deu',
+      'Não insista onde o outro não quer',
+      'Não volte por saudade para relação que já mostrou que não sustenta',
+    ],
+    trabalhoMotivo:
+      'mágoa e peso sobre o casal travam conversa e desejo, e cobrar definição com esse peso só gera briga e afastamento',
+    resultadoAberto:
+      'A relação ganha base: desejo com acordo e rotina dos dois funcionando sem cobrança toda semana.',
+    resultadoFechado:
+      'O desgaste vira distância, a distância vira separação ou traição, e o sentimento sozinho não segura mais nada.',
+  },
+  3: {
+    fazerAberto: [
+      'Feche o acordo que está aberto e cobre preço certo sem vergonha',
+      'Receba e guarde parte de tudo que entrar, antes de gastar',
+      'Leia a condição por escrito e acompanhe prazo e pagamento até o fim',
+    ],
+    fazerFechado: [
+      'Segure gasto e compromisso novo até fechar a perda',
+      'Pague a conta vencida, renegocie a dívida e corte o que só dá prejuízo',
+      'Cobre quem deve com prazo fechado e pare de trabalhar para quem não paga',
+    ],
+    naoFazer: [
+      'Não gaste por conta do dinheiro que ainda não entrou',
+      'Não empreste nome nem assine sem ler o acordo inteiro',
+      'Não aceite intermediário que só come a margem e não entrega nada',
+    ],
+    trabalhoMotivo:
+      'caminho de dinheiro travado por demanda ou inveja faz esforço não virar renda, e a limpeza vem junto de fechar a perda no caixa',
+    resultadoAberto:
+      'Renda firmando, reserva guardada e nome na rua trazendo cliente que paga, sem depender de sorte.',
+    resultadoFechado:
+      'A dívida cresce, a conta vence, o cliente some e o esforço continua sem virar dinheiro na mão.',
+  },
+  4: {
+    fazerAberto: [
+      'Sustente o cuidado com o corpo e o ritmo que está funcionando',
+      'Mantenha sono, comida e horário certos, sem exagerar na noite',
+      'Siga exame e tratamento até o fim, mesmo se sentindo melhor',
+    ],
+    fazerFechado: [
+      'Pare de exigir do corpo o que ele não está entregando',
+      'Descanse, faça exame e trate o sintoma com médico',
+      'Corte o excesso que está comendo sua força: noite, trabalho ou preocupação sem pausa',
+    ],
+    naoFazer: [
+      'Não ignore sintoma que persiste',
+      'Não troque descanso por compromisso com os outros',
+      'Não abandone tratamento no meio porque melhorou um pouco',
+    ],
+    trabalhoMotivo:
+      'peso espiritual sobre o corpo come força e sono, e a limpeza vem junto do cuidado médico',
+    resultadoAberto:
+      'Rotina volta a caber no corpo: trabalho, casa e descanso sem tombar a cada esforço.',
+    resultadoFechado:
+      'Sintoma adiado vira tratamento maior, conta de remédio e dias parados à força.',
+  },
+  5: {
+    fazerAberto: [
+      'Sustente a guarda, mantenha sigilo e não exponha plano',
+      'Guarde prova, papel e conversa importante por escrito',
+      'Proteja nome e dinheiro: quem não precisa saber, não sabe',
+    ],
+    fazerFechado: [
+      'Não entre em disputa agora: proteja-se e junte prova primeiro',
+      'Corte acesso de quem já provou deslealdade',
+      'Cumpra lei e prazo com rigor para não dar brecha ao inimigo',
+    ],
+    naoFazer: [
+      'Não conte plano para quem não precisa saber',
+      'Não responda provocação na hora, de cabeça quente',
+      'Não confie em quem já traiu uma vez esperando lealdade nova',
+    ],
+    trabalhoMotivo:
+      'demanda e inveja acumuladas abrem brecha na guarda, e disputar exposto assim só entrega vitória ao inimigo',
+    resultadoAberto:
+      'Nome limpo na rua, cliente e dinheiro protegidos e inimigo sem acesso à sua casa, ao seu plano e ao seu bolso.',
+    resultadoFechado:
+      'Inimigo ganha acesso, processo e cobrança apertam e cada resposta de cabeça quente vira prova contra você.',
+  },
+  6: {
+    fazerAberto: [
+      'Siga o rumo que abriu, com passo concreto e prazo',
+      'Feche o compromisso que sustenta os próximos anos, lendo cada condição',
+      'Guarde reserva para a travessia não te pegar descoberto',
+    ],
+    fazerFechado: [
+      'Segure o passo novo e corrija a rota antes de avançar',
+      'Confira a condição real de contrato, mudança e parceria antes de assumir',
+      'Encerre o que ficou pendente no tempo velho antes de abrir o novo',
+    ],
+    naoFazer: [
+      'Não mude de rumo por ansiedade ou por conversa dos outros',
+      'Não assuma compromisso sem conferir a condição real',
+      'Não largue no meio a travessia que já começou',
+    ],
+    trabalhoMotivo:
+      'caminho travado por demanda ou cobrança antiga faz passo grande sair errado, e a limpeza vem antes da mudança de rumo',
+    resultadoAberto:
+      'Casa, trabalho e compromisso firmam no lugar novo e a vida para de voltar ao ponto de partida.',
+    resultadoFechado:
+      'Anos andando em círculo, compromisso errado amarrando a vida e preço alto para desfazer o que foi assinado no escuro.',
+  },
+  7: {
+    fazerAberto: [
+      'Honre a linhagem e sustente a coroa sem repetir a dor de quem veio antes',
+      'Firme casa, sustento e nome com o que a raiz te entregou de força',
+      'Confirme quem são os ancestrais jogando de novo: 1º jogo o Exu, 2º jogo a Pombagira',
+    ],
+    fazerFechado: [
+      'Cuide da raiz primeiro: reconheça a pendência da família e pare de repetir o padrão',
+      'Acerte o que ficou aberto com os mortos e com os vivos da família',
+      'Confirme quem são os ancestrais jogando de novo antes de cobrar resposta da coroa',
+    ],
+    naoFazer: [
+      'Não cobre resposta da coroa enquanto a pendência da família estiver aberta',
+      'Não repita o padrão antigo chamando de destino',
+      'Não crave nome de ancestral sem confirmar jogando',
+    ],
+    trabalhoMotivo:
+      'pendência da linhagem pesa sobre a coroa e repete a mesma queda na vida de hoje, e a limpeza vem junto do acerto com a família',
+    resultadoAberto:
+      'Nome da família volta a ser dito com respeito e o descendente colhe sem pagar a conta dos antigos.',
+    resultadoFechado:
+      'Filho e neto herdam a mesma briga, a mesma dívida e o mesmo silêncio se ninguém acertar agora.',
+  },
+};
+
+/** Consequência prática nomeada do Maioral, por tema. Eixo de cada caída. */
+const MAIORAL_CONSEQUENCIA: Record<number, { aberto: string; fechado: string }> = {
+  1: {
+    aberto: 'Na prática: decisão tomada e sustentada, palavra com peso e cabeça livre para o próximo passo.',
+    fechado: 'Na prática: decisão adiada ou tomada errada cobra em dinheiro, amor e trabalho ao mesmo tempo.',
+  },
+  2: {
+    aberto: 'Na prática: a conversa destrava, o acordo firma e os dois andam juntos no lugar novo da relação.',
+    fechado: 'Na prática: insistir do mesmo jeito aprofunda mágoa e distância, e o sentimento sozinho não segura a relação.',
+  },
+  3: {
+    aberto: 'Na prática: emprego firma, cliente paga, aumento ou contrato anda e sobra dinheiro para guardar.',
+    fechado: 'Na prática: passo novo sem fechar a perda aumenta dívida e prejuízo; primeiro estanca, depois ganha.',
+  },
+  4: {
+    aberto: 'Na prática: a força volta, o sono firma e o corpo aguenta a rotina sem tombar.',
+    fechado: 'Na prática: forçar o ritmo derruba a pessoa; cansaço ignorado vira doença e tratamento maior.',
+  },
+  5: {
+    aberto: 'Na prática: inimigo sem brecha, nome protegido e disputa vencida com prova e cabeça fria.',
+    fechado: 'Na prática: disputar exposto entrega a vitória ao inimigo — boato vira perda de cliente, de nome e de dinheiro.',
+  },
+  6: {
+    aberto: 'Na prática: rumo andando, compromisso cumprido e vida firmando no lugar novo.',
+    fechado: 'Na prática: avançar agora é assinar no escuro e pagar caro para desfazer depois.',
+  },
+  7: {
+    aberto: 'Na prática: o padrão antigo para de se repetir, casa e sustento firmam e a coroa fica sustentada.',
+    fechado: 'Na prática: a pendência da família repete a mesma queda no amor e no dinheiro até ser acertada.',
+  },
+};
+
+/** Onde a moeda faz a previsão andar, por tema e pelo Maioral.
+ * Aberto sustenta o que abriu; fechado cobra limpeza/correção.
+ * Moeda nunca contradiz o Maioral: nada de limpeza urgente em
+ * caída aberta nem de sustentação em caída fechada. */
+const MOEDA_CONSEQUENCIA: Record<
+  number,
+  { caraAberto: string; caraFechado: string; coroaAberto: string; coroaFechado: string }
+> = {
+  1: {
+    caraAberto: 'Moeda espiritual (Cara): guarda acordada sustenta a cabeça firme; sonho e intuição continuam avisando antes do fato.',
+    caraFechado: 'Moeda espiritual (Cara): a virada começa na guarda e na cabeça limpa; sem limpeza, a decisão volta a embaralhar.',
+    coroaAberto: 'Moeda material (Coroa): a virada se prova no fato — promessa cumprida, prazo fechado e palavra sustentada na rua.',
+    coroaFechado: 'Moeda material (Coroa): promessa quebrada e prazo furado são o fato que derruba a cabeça; acerta-se cumprindo o combinado na data.',
+  },
+  2: {
+    caraAberto: 'Moeda espiritual (Cara): guarda do casal firme sustenta desejo e acordo; conversa franca mantém o caminho do amor andando.',
+    caraFechado: 'Moeda espiritual (Cara): antes de cobrar definição, limpa o peso sobre o casal; conversa com demanda em cima só gera briga.',
+    coroaAberto: 'Moeda material (Coroa): o que decide é o acordo concreto — rotina, fidelidade, dinheiro dividido e presença dos dois.',
+    coroaFechado: 'Moeda material (Coroa): rotina, fidelidade e dinheiro dividido sem acerto são o fato que está fechando o amor; acerta-se no concreto, não na promessa.',
+  },
+  3: {
+    caraAberto: 'Moeda espiritual (Cara): caminho de dinheiro aberto se sustenta com guarda firme e nome circulando limpo na rua.',
+    caraFechado: 'Moeda espiritual (Cara): caminho de dinheiro se abre com limpeza junto de fechar a perda; esforço sem limpar continua não virando renda.',
+    coroaAberto: 'Moeda material (Coroa): papel lido, preço certo e cobrança feita fazem o dinheiro entrar e ficar na mão.',
+    coroaFechado: 'Moeda material (Coroa): gasto sem corte, papel sem ler e cobrança sem fazer são o fato que come o ganho; fecha-se a perda antes de ganhar de novo.',
+  },
+  4: {
+    caraAberto: 'Moeda espiritual (Cara): guarda do corpo firme sustenta o tratamento; manutenção de guarda mantém o peso longe do corpo.',
+    caraFechado: 'Moeda espiritual (Cara): limpeza junto do médico; peso no corpo não se trata só com remédio nem só com reza.',
+    coroaAberto: 'Moeda material (Coroa): sono, comida, exame e tratamento seguido decidem a melhora.',
+    coroaFechado: 'Moeda material (Coroa): sono quebrado, exame adiado e sintoma ignorado são o costume que adoece; corrige-se com cuidado concreto e médico.',
+  },
+  5: {
+    caraAberto: 'Moeda espiritual (Cara): guarda de pé faz a demanda bater e voltar; sigilo e limite fechado mantêm o inimigo sem brecha.',
+    caraFechado: 'Moeda espiritual (Cara): corte de demanda antes de qualquer revide; brigar com a guarda baixa só expõe.',
+    coroaAberto: 'Moeda material (Coroa): prova guardada, papel em ordem e prazo cumprido decidem a disputa.',
+    coroaFechado: 'Moeda material (Coroa): papel faltando, prazo correndo e plano exposto são a brecha concreta do inimigo; junta-se prova antes de disputar.',
+  },
+  6: {
+    caraAberto: 'Moeda espiritual (Cara): guarda da estrada sustenta o rumo aberto; passo dado com palavra cumprida firma o destino novo.',
+    caraFechado: 'Moeda espiritual (Cara): limpeza antes do passo grande; caminho travado por demanda faz a mudança sair errada.',
+    coroaAberto: 'Moeda material (Coroa): condição real de contrato, mudança e parceria conferida antes de assinar decide o rumo.',
+    coroaFechado: 'Moeda material (Coroa): contrato, mudança ou parceria sem condição conferida é o fato que trava o rumo; confere-se antes de assinar.',
+  },
+  7: {
+    caraAberto: 'Moeda espiritual (Cara): linhagem sustentando a coroa se honra com nome lembrado, pendência acertada e padrão antigo não repetido.',
+    caraFechado: 'Moeda espiritual (Cara): acerto com os mortos e com a promessa antiga destrava a coroa.',
+    coroaAberto: 'Moeda material (Coroa): bem, dívida, nome e casa da família acertados no papel e na prática firmam a raiz.',
+    coroaFechado: 'Moeda material (Coroa): bem, dívida, nome e casa da família sem acerto no papel são a pendência concreta que pesa na raiz.',
+  },
+};
+
+/** Amor: com alguém, sem ninguém ou presa — pelo reino e pelo Maioral. */
+const AMOR_ESTADO: Record<KingdomId, { aberto: string; fechado: string }> = {
+  encruzilhada: {
+    aberto:
+      'Se está com alguém, os dois estão numa escolha que precisa ser falada: assumir o rumo ou soltar. Se está sem ninguém, gente nova pode chegar por encontro e conversa, sem precisar forçar.',
+    fechado:
+      'Com alguém ou sem ninguém, a pessoa está presa na dúvida: nem assume, nem solta, nem abre espaço para gente nova entrar direito.',
+  },
+  cruzeiro: {
+    aberto:
+      'Se está com alguém, a relação muda de lugar: assume, mora junto e reconcilia de verdade. Se está sem ninguém, o tempo de suspensão está acabando e a pessoa volta a se abrir.',
+    fechado:
+      'A pessoa está presa no meio: relação que nem termina nem avança, ou coração ainda preso em ligação que não foi encerrada.',
+  },
+  matas: {
+    aberto:
+      'Se está com alguém, é relação de raiz e lealdade, construída devagar. Se está sem ninguém, não é solidão vazia: é tempo de firmar a própria base antes de abrir a porta.',
+    fechado:
+      'Presa em ciúme, segredo ou silêncio: com alguém, sufoca; sem ninguém, se fecha e não deixa ninguém chegar perto.',
+  },
+  cemiterio: {
+    aberto:
+      'Se está com alguém, o jeito velho da relação morre e nasce acordo limpo sobre base honesta. Se está sem ninguém, a limpeza do passado abre espaço de verdade para gente nova.',
+    fechado:
+      'Presa a relação que já acabou ou a ex que só existe na cabeça: o corpo está livre, a vida amorosa não.',
+  },
+  almas: {
+    aberto:
+      'Se está com alguém, a história dos dois sustenta: lealdade e mágoa antiga sendo acertada. Se está sem ninguém, o coração está se acertando com o passado para não repetir a mesma escolha.',
+    fechado:
+      'Presa a mágoa antiga, a ex ou ao jeito de amar aprendido em casa: escolhe sempre o mesmo tipo e colhe a mesma dor.',
+  },
+  lira: {
+    aberto:
+      'Se está com alguém, desejo e acordo andam juntos, sem ninguém se diminuindo para ser amado. Se está sem ninguém, a pessoa está visível e desejada: gente chega, e ela escolhe.',
+    fechado:
+      'Presa em relação de aparência, só cama ou só interesse — ou sem ninguém, procurando aplauso e aceitando migalha para não ficar só.',
+  },
+  praia: {
+    aberto:
+      'Se está com alguém, a relação se renova: viagem, aproximação de quem estava longe, mágoa lavada. Se está sem ninguém, gente de longe ou de fora do círculo pode chegar.',
+    fechado:
+      'Presa em saudade de quem está longe, em promessa que nunca chega ou em sentimento que sobe e desce sem virar compromisso.',
+  },
+};
+
+/** Amor: mentira, ilusão e traição, decididos pelo reino e pelo Maioral. */
+const AMOR_MENTIRA: Record<KingdomId, { aberto: string; fechado: string }> = {
+  encruzilhada: {
+    aberto:
+      'Não aparece traição consumada. O risco é conversa escondida e promessa contraditória virando veneno: falado de frente, destrava.',
+    fechado:
+      'Tem palavra que não bate e terceira pessoa metida na escolha do casal — amante, ex ou gente de fora opinando. Ilusão aqui é achar que a dúvida se resolve sozinha.',
+  },
+  cruzeiro: {
+    aberto:
+      'Não é mentira que manda: é prova e mudança de lugar. O que estava escondido aparece na travessia e pode ser acertado.',
+    fechado:
+      'A mentira mora na ligação anterior não encerrada e na promessa antiga cobrando: um dos dois ainda deve verdade sobre o passado.',
+  },
+  matas: {
+    aberto:
+      'Não tem traição no jogo: tem lealdade de instinto. O cuidado é não transformar proteção em ciúme.',
+    fechado:
+      'Tem segredo guardado e ciúme sufocando. Se há traição, ela nasce escondida no silêncio de um dos dois — e o segredo já está apodrecendo a confiança.',
+  },
+  cemiterio: {
+    aberto:
+      'A ilusão está morrendo: a pessoa enxerga a relação como ela é, sem enfeite. Verdade seca agora vale mais que promessa bonita.',
+    fechado:
+      'A maior mentira é fingir que a relação ainda vive. Frieza, desgaste e traição como sintoma aparecem quando ninguém enterra o que acabou.',
+  },
+  almas: {
+    aberto:
+      'Não é traição de hoje: é mágoa antiga pedindo acerto. Falado e limpo, o passado para de governar a cama e a conversa.',
+    fechado:
+      'O passado está sentado na mesa do casal: ex não encerrado, comparação e cobrança de conta que não é dessa relação. Ilusão é cobrar do outro o que outro fez.',
+  },
+  lira: {
+    aberto:
+      'Desejo com acordo claro: não aparece traição. O risco é só vaidade — querer ser visto mais do que querer estar junto.',
+    fechado:
+      'Tem infidelidade ou relação só por interesse no jogo: palavra bonita sem entrega, desejo dividido e acordo que um dos dois não respeita.',
+  },
+  praia: {
+    aberto:
+      'Não aparece mentira firme: aparece distância e saudade, que se resolvem com presença combinada e cumprida.',
+    fechado:
+      'Promessa de longe que nunca chega é a mentira deste jogo: saudade sem atitude, ciúme de quem está ausente e futuro sempre adiado.',
+  },
+};
+
+/** Dinheiro: onde trava, falsidade e dívida — pelo reino e pelo Maioral. */
+const DINHEIRO_TRAVA: Record<KingdomId, { aberto: string; fechado: string }> = {
+  encruzilhada: {
+    aberto:
+      'Falsidade aqui é intermediário que come a margem e não entrega nada; cortado ele, o ganho aparece. Dívida não manda: conta vencida se acerta com o que entra, guardando parte antes de gastar.',
+    fechado:
+      'Falsidade: intermediário desleal e sócio de palavra bonita comendo a margem. A dívida cresce em conta vencida e juro porque o ganho se espalha e nenhum caminho paga o que promete. Emprego e aumento travam na mesma indecisão: proposta boa passa enquanto a pessoa compara sem fechar.',
+  },
+  cruzeiro: {
+    aberto:
+      'A trava era papel, prova e autorização — e está vencendo. Falsidade é quem tenta barrar a subida por inveja; papel em ordem desarma.',
+    fechado:
+      'Trava em papelada retida, pagamento esperando assinatura e disputa de território no serviço. A pessoa carrega o peso e não recebe o lugar nem o dinheiro devido.',
+  },
+  matas: {
+    aberto:
+      'Não trava por falta de sustento: o ganho cresce devagar e firme. O risco é mostrar a fonte de renda para olho que quer tomar o chão.',
+    fechado:
+      'Trava em trabalho pesado em chão que come o lucro, material parado e demanda escondida contra o sustento. Dívida aqui é colheita cobrada antes da estação.',
+  },
+  cemiterio: {
+    aberto:
+      'A trava está sendo cortada: prejuízo encerrado, dívida renegociada, conta em ordem. O que apodrecia o caixa está saindo.',
+    fechado:
+      'Trava em estrutura morta mantida por medo de encerrar: prejuízo repetido, dívida crescendo e esforço pagando manutenção do que já acabou.',
+  },
+  almas: {
+    aberto:
+      'A trava antiga está soltando: herança, processo ou cliente de outro tempo destravando. O saber da família vira renda.',
+    fechado:
+      'Trava em dívida antiga, partilha disputada e repetição do jeito da família de perder. Falsidade aqui é parente manobrando papel e herança.',
+  },
+  lira: {
+    aberto:
+      'Não trava por falta de cliente: venda e nome girando. O risco é gastar para aparecer e transformar ganho em dívida de imagem.',
+    fechado:
+      'Trava em gasto por aparência, aposta arriscada e acordo pouco claro. Falsidade é sócio ou cliente que promete, usa o nome e não paga.',
+  },
+  praia: {
+    aberto:
+      'O dinheiro gira e vem de longe: outra praça, gente de fora, venda à distância. O risco é não guardar reserva na maré cheia.',
+    fechado:
+      'Trava em contrato incerto e dinheiro que entra e sai sem ficar: maré cheia sem reserva vira vazante com dívida.',
+  },
+};
+
+/** Títulos próprios de cada caída. Nada de molde igual nas sete. */
+function titulosDaCaida(fallNumber: number, isPositive: boolean) {
+  const maioral = (aberto: string, fechado: string) =>
+    isPositive ? `Maioral aberto (+): ${aberto}` : `Maioral fechado (−): ${fechado}`;
+  switch (fallNumber) {
+    case 1:
+      return {
+        abertura: 'Quem é essa pessoa',
+        situacao: 'Como ela está agora',
+        maioral: maioral('a força que responde nela', 'o peso que responde nela'),
+        ancestrais: 'O que os ancestrais falam dela',
+        previsao: 'Previsão: para onde essa cabeça tende',
+        bom: isPositive ? 'Se sustentar esse jeito' : 'Se corrigir o jeito, o que abre',
+        ruim: isPositive ? 'Se largar e voltar ao padrão antigo' : 'Se não corrigir, o que pesa',
+        naoFazer: 'O que não fazer com essa cabeça',
+      };
+    case 2:
+      return {
+        abertura: 'Como está a vida amorosa',
+        situacao: 'Mentira, ilusão e traição: o que o jogo mostra',
+        maioral: maioral('caminho do amor aberto', 'caminho do amor fechado'),
+        ancestrais: 'O que os ancestrais falam no amor',
+        previsao: 'Previsão no amor: o que tende a acontecer',
+        bom: isPositive ? 'Se sustentar o acordo dos dois' : 'Se corrigir, o que abre no amor',
+        ruim: isPositive ? 'Se largar o acordo, o que pesa' : 'Se não corrigir, o que pesa no amor',
+        naoFazer: 'O que não fazer no amor',
+      };
+    case 3:
+      return {
+        abertura: 'Como está trabalho e dinheiro',
+        situacao: 'Onde trava: falsidade, dívida e o que come o ganho',
+        maioral: maioral('porta de ganho aberta', 'porta de ganho travada'),
+        ancestrais: '',
+        previsao: 'Previsão do dinheiro: o que tende a acontecer',
+        bom: isPositive ? 'Se sustentar o ganho, o que firma' : 'Se corrigir, o que abre no dinheiro',
+        ruim: isPositive ? 'Se largar a disciplina, o que pesa' : 'Se não corrigir, o que pesa no bolso',
+        naoFazer: 'O que não fazer com o dinheiro',
+      };
+    case 4:
+      return {
+        abertura: 'Como está o corpo',
+        situacao: 'Onde o peso mora: guarda do corpo ou costume que adoece',
+        maioral: maioral('guarda firme e corpo respondendo', 'corpo cobrando e guarda baixa'),
+        ancestrais: '',
+        previsao: 'Previsão da saúde: o que tende a acontecer',
+        bom: isPositive ? 'Se sustentar o cuidado, o que firma' : 'Se corrigir, o que abre no corpo',
+        ruim: isPositive ? 'Se largar o cuidado, o que pesa' : 'Se não corrigir, o que pesa no corpo',
+        naoFazer: 'O que não fazer com o corpo',
+      };
+    case 5:
+      return {
+        abertura: 'A demanda que está na mesa',
+        situacao: 'Quem está contra e como ataca',
+        maioral: maioral('guarda de pé, inimigo sem brecha', 'pessoa exposta, oposição ganhando espaço'),
+        ancestrais: '',
+        previsao: 'Previsão da disputa: quem tende a vencer',
+        bom: isPositive ? 'Se sustentar a guarda, o que firma' : 'Se corrigir a exposição, o que abre',
+        ruim: isPositive ? 'Se baixar a guarda, o que pesa' : 'Se não corrigir, o que pesa na disputa',
+        naoFazer: 'O que não fazer na disputa',
+      };
+    case 6:
+      return {
+        abertura: 'Para onde a pessoa está caminhando',
+        situacao: 'O que esse caminho cobra',
+        maioral: maioral('rumo aberto, guarda na estrada', 'rumo travado, escolha cobrando preço'),
+        ancestrais: '',
+        previsao: 'Previsão do rumo: o que tende a acontecer',
+        bom: isPositive ? 'Se sustentar o rumo, o que firma' : 'Se corrigir a rota, o que abre',
+        ruim: isPositive ? 'Se largar o rumo no meio, o que pesa' : 'Se não corrigir, o que pesa no caminho',
+        naoFazer: 'O que não fazer no caminho',
+      };
+    default:
+      return {
+        abertura: 'A linhagem que responde nesta caída',
+        situacao: 'Confirmar jogando: 1º o Exu, 2º a Pombagira',
+        maioral: maioral('linhagem sustentando a coroa', 'linhagem cobrando acerto'),
+        ancestrais: '',
+        previsao: 'Previsão da raiz: o que tende a se repetir ou se firmar',
+        bom: isPositive ? 'Se sustentar a raiz, o que firma' : 'Se acertar a raiz, o que abre',
+        ruim: isPositive ? 'Se largar a raiz, o que pesa' : 'Se não acertar, o que pesa na linhagem',
+        naoFazer: 'O que não fazer com a raiz',
+      };
+  }
+}
+
+export function buildCaidaReading(cast: CastResult): CaidaReading {
+  const fallNumber = cast.fallNumber >= 1 && cast.fallNumber <= 7 ? cast.fallNumber : 1;
+  const definition = caidasDefinitions.find((c) => c.id === fallNumber) || caidasDefinitions[0];
+  const tema = TEMA_CAIDA[fallNumber];
+  const titulos = titulosDaCaida(fallNumber, cast.maioral === 'positive');
+  const origin = getOriginKingdom(cast);
+  const direction = oracleKingdoms[cast.tridentDirection] || oracleKingdoms[1];
+  const originKey = normalizeKingdomKey(origin.id);
+  const directionKey = normalizeKingdomKey(direction.id);
+  const isPositive = cast.maioral === 'positive';
+  const isSpiritual = isCoinSpiritual(cast.coin);
+  const isClosed = isAllCowriesClosed(cast);
+  const sameKingdom = originKey === directionKey;
+
+  const originCatalog = kingdoms.find((k) => k.id === originKey);
+  const directionCatalog = kingdoms.find((k) => k.id === directionKey);
+  const originItems = originCatalog?.oracleCaidas7.find((c) => c.caidaNumber === fallNumber)?.items;
+  const originHeadItems = originCatalog?.oracleCaidas7.find((c) => c.caidaNumber === 1)?.items;
+  const combo = getKingdomCombinationByKeys(originKey, directionKey);
+  const entitiesInfo = getEntitiesForCast(cast);
+
+  const ladoAtual = itemBruto(
+    originItems,
+    isPositive ? ['Positivo', 'Maioral +', 'Vitória'] : ['Negativo', 'Maioral −', 'Maioral -', 'Derrota']
+  );
+  const ladoOutro = itemBruto(
+    originItems,
+    isPositive ? ['Negativo', 'Maioral −', 'Maioral -', 'Derrota'] : ['Positivo', 'Maioral +', 'Vitória']
+  );
+  const nucleo = itemBruto(originHeadItems, ['Núcleo']);
+  const condutaReino = itemBruto(originHeadItems, ['Conduta do Reino']);
+  const moedaItem = itemBruto(originItems, [isSpiritual ? 'Cara' : 'Coroa']);
+  const inimigo = itemBruto(originItems, ['Inimigo típico']);
+  const pacto = itemBruto(originItems, ['Pacto de Raiz & Linhagem']);
+
+  const reinoOrigem = kingdomArcana[originKey];
+  const reinoDirecao = kingdomArcana[directionKey];
+  const temaOrigem = reinoOrigem?.temas[fallNumber];
+  const temaDirecao = sameKingdom ? undefined : reinoDirecao?.temas[fallNumber];
+
+  // Nenhuma frase se repete entre blocos da mesma caída — nem igual,
+  // nem quase igual dizendo a mesma coisa com outra roupa.
+  const palavrasConteudo = (frase: string): Set<string> =>
+    new Set(
+      frase
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .split(/\s+/)
+        .filter((palavra) => palavra.length > 3)
+    );
+  const frasesUsadas: Set<string>[] = [];
+  // forcar: bloco que nunca some (resultado bom/ruim, O QUE FAZER,
+  // trabalho de limpeza) entra mesmo se frase parecida já foi dita —
+  // título sem conteúdo e limpeza só com "nada para fazer em casa"
+  // são defeito, não economia de texto.
+  const bloco = (partes: string[], forcar = false): string => {
+    const saida: string[] = [];
+    for (const parte of partes) {
+      for (const frase of frasesDe(parte)) {
+        const palavras = palavrasConteudo(frase);
+        const repetida = !forcar && frasesUsadas.some((usada) => {
+          if (palavras.size < 5 || usada.size < 5) return false;
+          let comuns = 0;
+          palavras.forEach((palavra) => {
+            if (usada.has(palavra)) comuns++;
+          });
+          return comuns / Math.min(palavras.size, usada.size) > 0.5;
+        });
+        if (repetida) continue;
+        frasesUsadas.push(palavras);
+        saida.push(frase);
+      }
+    }
+    return saida.join(' ');
+  };
+
+  const moedaRotulo = isSpiritual ? 'Moeda espiritual (Cara)' : 'Moeda material (Coroa)';
+  const direcaoComoEsta = isClosed
+    ? ''
+    : sameKingdom
+      ? `Búzios e tridente no mesmo reino, o ${origin.name}: origem e direção falam do mesmo campo nesta área.`
+      : temaDirecao
+      ? `O tridente aponta para o ${direction.name}: ${minusculaInicial(temaDirecao.comoEsta)}`
+      : '';
+  const situacaoBase = isClosed
+    ? `Todos os búzios fechados: a leitura nasce no ${direction.name}, para onde o tridente aponta. ${frasesDe(limparTextoDeLeitura(getAllClosedCaidaMeaning(fallNumber, cast.maioral)))[0] || ''}`
+    : temaOrigem?.comoEsta || ladoAtual;
+
+  const blocos: CaidaBloco[] = [];
+  const por = (titulo: string, texto: string, destaque: CaidaBlocoDestaque = 'normal') => {
+    if (titulo && texto) blocos.push({ titulo, texto, destaque });
+  };
+
+  // Moeda Cara/Coroa dos reinos nas caídas 2–4 nomeia demanda/peso:
+  // com Maioral aberto ela contradiz a leitura, então só entra na
+  // caída fechada. Na 5ª o ataque nomeado convive com guarda de pé;
+  // em 1ª, 6ª e 7ª o item é de identidade/campo, não de trava.
+  const moedaSituacao =
+    moedaItem && (isPositive && fallNumber >= 2 && fallNumber <= 4 ? false : true)
+      ? moedaItem
+      : '';
+
+  // Abertura e situação: cada caída fala claro da sua área.
+  if (fallNumber === 1) {
+    por(
+      titulos.abertura,
+      bloco([nucleo, combo ? limparTextoDeLeitura(combo.personalityImpact || '') : '', condutaReino])
+    );
+    por(titulos.situacao, bloco([situacaoBase, direcaoComoEsta]));
+  } else if (fallNumber === 2) {
+    por(
+      titulos.abertura,
+      bloco([
+        situacaoBase,
+        isPositive ? AMOR_ESTADO[originKey].aberto : AMOR_ESTADO[originKey].fechado,
+        direcaoComoEsta,
+      ])
+    );
+    por(
+      titulos.situacao,
+      bloco([
+        isPositive ? AMOR_MENTIRA[originKey].aberto : AMOR_MENTIRA[originKey].fechado,
+        moedaSituacao ? `${moedaRotulo}, onde mora a questão: ${minusculaInicial(moedaSituacao)}` : '',
+      ])
+    );
+  } else if (fallNumber === 3) {
+    por(titulos.abertura, bloco([situacaoBase, direcaoComoEsta]));
+    por(
+      titulos.situacao,
+      bloco([
+        isPositive ? DINHEIRO_TRAVA[originKey].aberto : DINHEIRO_TRAVA[originKey].fechado,
+        moedaSituacao ? `${moedaRotulo}, onde mora a questão: ${minusculaInicial(moedaSituacao)}` : '',
+      ])
+    );
+  } else if (fallNumber === 4) {
+    por(titulos.abertura, bloco([situacaoBase, direcaoComoEsta]));
+    por(
+      titulos.situacao,
+      bloco([
+        isSpiritual
+          ? isPositive
+            ? 'Moeda espiritual (Cara): a guarda do corpo está firme e sustenta o tratamento. Peso de demanda não está mandando aqui; o cuidado é manter guarda e corpo em ordem.'
+            : 'Moeda espiritual (Cara): tem peso no corpo pedindo limpeza — demanda ou espírito encostado comendo força e sono, junto do que o exame mostrar. Limpeza e médico juntos, um não troca o outro.'
+          : isPositive
+            ? 'Moeda material (Coroa): o corpo responde ao costume certo — sono, comida, horário e tratamento seguido. É manter o que está funcionando.'
+            : 'Moeda material (Coroa): a raiz está no costume que adoece — sono quebrado, excesso, exame adiado e sintoma ignorado. Corrige-se com cuidado concreto, não com promessa.',
+        moedaSituacao ? `No ${origin.name}, isso aparece assim: ${minusculaInicial(moedaSituacao)}` : '',
+      ])
+    );
+  } else if (fallNumber === 5) {
+    por(titulos.abertura, bloco([situacaoBase, direcaoComoEsta]));
+    por(
+      titulos.situacao,
+      bloco([
+        inimigo ? `Quem está contra é assim: ${minusculaInicial(inimigo)}` : '',
+        moedaSituacao ? `${moedaRotulo}, onde mora a questão: ${minusculaInicial(moedaSituacao)}` : '',
+      ])
+    );
+  } else if (fallNumber === 6) {
+    por(titulos.abertura, bloco([situacaoBase, direcaoComoEsta]));
+    por(
+      titulos.situacao,
+      bloco([
+        (temaDirecao || temaOrigem)?.conselho
+          ? `O caminho cobra pelo ${direction.name}, e a cobrança é direta: ${minusculaInicial((temaDirecao || temaOrigem)!.conselho)}`
+          : '',
+        moedaSituacao ? `${moedaRotulo}, onde mora a questão: ${minusculaInicial(moedaSituacao)}` : '',
+      ])
+    );
+  } else {
+    por(titulos.abertura, bloco([situacaoBase, direcaoComoEsta, pacto]));
+    por(
+      titulos.situacao,
+      bloco([
+        'A 7ª caída mostra a linhagem e as possibilidades; nome de ancestral não se crava aqui. Joga-se de novo: 1º jogo confirma quem é o Exu, 2º jogo confirma quem é a Pombagira, a partir das entidades possíveis deste cruzamento.',
+        moedaSituacao ? `${moedaRotulo}, onde mora a questão: ${minusculaInicial(moedaSituacao)}` : '',
+      ])
+    );
+  }
+
+  // Maioral +/−: eixo central da caída, com consequência prática nomeada.
+  por(
+    titulos.maioral,
+    bloco([
+      ladoAtual,
+      isPositive ? MAIORAL_CONSEQUENCIA[fallNumber].aberto : MAIORAL_CONSEQUENCIA[fallNumber].fechado,
+      fallNumber === 1 && moedaItem
+        ? `${moedaRotulo}, onde mora a questão: ${minusculaInicial(moedaItem)}`
+        : '',
+    ]),
+    'maioral'
+  );
+
+  // O que os ancestrais falam (1ª e 2ª; na 7ª, o recado fecha a caída).
+  // Recado direto do tema no reino de direção — nada de guarda/cobra
+  // genérico do reino repetido igual em caídas diferentes.
+  if (titulos.ancestrais) {
+    const conselhoDirecao = (temaDirecao || temaOrigem)?.conselho || '';
+    por(
+      titulos.ancestrais,
+      bloco([
+        conselhoDirecao
+          ? fallNumber === 1
+            ? `O recado deles para essa cabeça, pelo ${direction.name}, é direto: ${minusculaInicial(conselhoDirecao)}`
+            : `O recado deles no amor, pelo ${direction.name}, é direto: ${minusculaInicial(conselhoDirecao)}`
+          : '',
+      ])
+    );
+  }
+
+  // Previsão direta: origem + direção + Maioral + moeda. Sem texto de
+  // cruzamento abstrato e sem jargão.
+  const previsaoOrigem = temaOrigem
+    ? isPositive
+      ? temaOrigem.previsaoAberta
+      : temaOrigem.previsaoFechada
+    : ladoAtual;
+  const previsaoDirecao = temaDirecao
+    ? frasesDe(isPositive ? temaDirecao.previsaoAberta : temaDirecao.previsaoFechada)
+        .map((f) => f.replace(/^Com o Maioral (aberto|fechado),\s*/i, ''))
+        .join(' ')
+    : '';
+  // Previsão da origem nunca some por dedup; direção/moeda entram se novas.
+  por(
+    titulos.previsao,
+    [
+      bloco([previsaoOrigem], true),
+      bloco([
+        previsaoDirecao && !sameKingdom
+          ? `Para onde isso vai, pelo ${direction.name}: ${minusculaInicial(previsaoDirecao)}`
+          : '',
+        isSpiritual
+          ? isPositive
+            ? MOEDA_CONSEQUENCIA[fallNumber].caraAberto
+            : MOEDA_CONSEQUENCIA[fallNumber].caraFechado
+          : isPositive
+            ? MOEDA_CONSEQUENCIA[fallNumber].coroaAberto
+            : MOEDA_CONSEQUENCIA[fallNumber].coroaFechado,
+      ]),
+    ]
+      .filter(Boolean)
+      .join('\n\n')
+  );
+  // Resultado nunca some; o lado outro entra só se ainda não foi dito.
+  const blocoBom = [
+    bloco([tema.resultadoAberto], true),
+    bloco([!isPositive && ladoOutro ? `O que abre, nomeado: ${minusculaInicial(ladoOutro)}` : '']),
+  ]
+    .filter(Boolean)
+    .join(' ');
+  const blocoRuim = [
+    bloco([tema.resultadoFechado], true),
+    bloco([isPositive && ladoOutro ? `O risco, nomeado: ${minusculaInicial(ladoOutro)}` : '']),
+  ]
+    .filter(Boolean)
+    .join(' ');
+  if (isPositive) {
+    por(titulos.bom, blocoBom, 'previsao-bom');
+    por(titulos.ruim, blocoRuim, 'previsao-ruim');
+  } else {
+    por(titulos.ruim, blocoRuim, 'previsao-ruim');
+    por(titulos.bom, blocoBom, 'previsao-bom');
+  }
+
+  // Conselho: O QUE FAZER destacado em todas as caídas.
+  // Itens do O QUE FAZER nunca somem; o conselho do reino entra só
+  // se ainda não foi dito (ancestrais/6ª já podem ter trazido ele).
+  const fazerItens = bloco(
+    (isPositive ? tema.fazerAberto : tema.fazerFechado).map((passo) => `${passo}.`),
+    true
+  );
+  const fazerConselho = bloco([temaOrigem?.conselho || '']);
+  por('O QUE FAZER', [fazerItens, fazerConselho].filter(Boolean).join(' '), 'fazer');
+  por(titulos.naoFazer, bloco(tema.naoFazer.map((proibicao) => `${proibicao}.`)), 'nao-fazer');
+  if (!isPositive) {
+    por(
+      'Trabalho de limpeza',
+      bloco(
+        [
+          `Trabalho de limpeza nesta caída, feito pelo Tata: ${tema.trabalhoMotivo}. Nada para fazer em casa.`,
+        ],
+        true
+      ),
+      'trabalho'
+    );
+  }
+
+  const povoDoCruzamento = (
+    catalogo: typeof originCatalog,
+    outroKey: KingdomId
+  ): string => {
+    if (!catalogo?.peoples49?.length) return '';
+    const palavras = POVO_PALAVRA[outroKey];
+    const nomesPontes = new Set(entitiesInfo.directBridgeEntities.map((ent) => ent.name));
+    const achado =
+      catalogo.peoples49.find((povo) =>
+        palavras.some((palavra) =>
+          new RegExp(`(^|[^a-zà-ÿ])${palavra.toLowerCase()}([^a-zà-ÿ]|$)`, 'i').test(
+            povo.name.toLowerCase()
+          )
+        )
+      ) ||
+      catalogo.peoples49.find((povo) =>
+        (povo.rulers || '').split(' e ').some((nome) => nomesPontes.has(nome.trim()))
+      );
+    if (!achado) return '';
+    return `${achado.name}${achado.rulers ? `, sob ${achado.rulers}` : ''}`;
+  };
+  const povoNome = povoDoCruzamento(originCatalog, directionKey);
+
+  const fundamento = [
+    combo ? `${origin.name} × ${direction.name} — ${combo.formula}.` : '',
+    povoNome ? `Povo que responde: ${povoNome}.` : '',
+    reinoOrigem
+      ? `${getKingdomShortName(origin.name)}: ${reinoOrigem.fundamento}.${sameKingdom || !reinoDirecao ? '' : ` ${getKingdomShortName(direction.name)}: ${reinoDirecao.fundamento}.`}`
+      : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+  por('Fundamento do cruzamento', fundamento, 'fundamento');
+
+  const grupoNomes = (grupo: EntityCrossingGroup, tipo: 'exu' | 'pombagira'): string =>
+    entitiesInfo.allCrossingEntities
+      .filter(
+        (ent) =>
+          ent.type === tipo && classifyEntityInCrossing(ent, originKey, directionKey) === grupo
+      )
+      .map((ent) => ent.name)
+      .join(', ');
+  const linhaGrupo = (rotulo: string, grupo: EntityCrossingGroup): string => {
+    const exus = grupoNomes(grupo, 'exu');
+    const pombagiras = grupoNomes(grupo, 'pombagira');
+    if (!exus && !pombagiras) return '';
+    return `${rotulo} — Exus: ${exus || 'nenhum'}. Pombagiras: ${pombagiras || 'nenhuma'}.`;
+  };
+  const entidadesPossiveis = [
+    linhaGrupo(sameKingdom ? 'Nascidos neste reino' : 'Ponte direta', 'ponte-direta'),
+    linhaGrupo(`Do ${origin.name}`, 'do-reino-origem'),
+    sameKingdom ? '' : linhaGrupo(`Do ${direction.name}`, 'do-reino-direcao'),
+    linhaGrupo('Ligados pelo fundamento secundário', 'ligada-secundario'),
+    fallNumber === 7
+      ? 'Quem é o Exu confirma no 1º jogo; quem é a Pombagira, no 2º jogo.'
+      : '',
+  ]
+    .filter(Boolean)
+    .join('\n');
+
+  // 7 perguntas clássicas decididas pelo cast: resposta do Maioral
+  // (+/−) + moeda concreta do tema. Nada de cláusula de molde no fim
+  // ("quem responde neste jogo é...", "é para esse campo que esta
+  // resposta anda", "resposta decidida por este jogo..."): isso é
+  // texto inútil repetido, não leitura. A frase da moeda é filtrada
+  // pelo polo — cláusula que afirma o lado contrário do Maioral
+  // (demanda pegada em caída aberta, caminho aberto em caída
+  // fechada) sai; fica só o que confirma a resposta dada.
+  const MARCADORES_LADO_FECHADO = [
+    'fechado aqui', 'fechado no espiritual', 'fechado na moeda',
+    'quando fecha', 'moeda espiritual fecha', 'moeda espiritual fechada',
+    'se a moeda cai', 'cuidado imediato', 'urgência se mede',
+    'cobra limpeza imediata', 'demanda pegada', 'saúde enfraquecida',
+    'melhora travada', 'cansaço de demanda', 'guarda baixa é',
+    'guarda baixa deixa', 'trabalho feito aparece como caminho fechado',
+    'trabalho feito se mostra', 'cobrança ancestral aparece',
+    'cobrança ancestral fecha', 'maioral negando', 'objetivo negado',
+    'travado ou voltado contra', 'fechado é estática', 'caminho fechando',
+    'se tudo fecha', 'trava por dentro costuma', 'o jogo mostra cobrança',
+    'traição aparece como', 'mentira se mostra em caminho de amor cortado',
+    'pessoa comprometida aparece', 'laço escondido se mostra',
+    'dívida que nunca acaba', 'caminho de dinheiro furado',
+    'dinheiro que não fica', 'guarda de dinheiro sem firmeza',
+    'inimigo de perto aparece', 'inimigo de perto tem presença',
+    'padrão repetido é', 'padrão da família pesa',
+    'espiritualidade também fecha', 'caminho fechado também é falta',
+    'espera boa é espera', 'se enfraqueceu', 'guarda dormindo',
+    'corpo sem descanso', 'demanda contra você aparece', 'peso que não nasceu no seu corpo',
+    'saudade sem fato nenhum', 'sem fato nenhum, não alimente',
+    'caminho fechado repetido não vira',
+    'demanda contra você se mostra', 'língua contra o nome é demanda',
+    'língua contra o nome gira', 'quando só um carrega',
+    'só desejo sem guarda', 'sociedade com demanda escondida',
+    'fechado, tem demanda', 'fechado, a casa atual', 'sem sinal nenhum',
+    'demanda também se alimenta', 'demanda de parente',
+    'padrão se repete em hábito', 'cobrança também mora em herança',
+    'bater de frente é briga', 'prometeu e falhou', 'guarda largada',
+    'se descansar não resolve', 'carga segurando o corpo trava',
+    'quem corta a raiz seca', 'sonho de preocupação',
+    'onde está a trava', 'travado, recolhimento',
+    'conta, briga e celular até de madrugada fecham',
+    'inimigo de perto se entrega',
+  ];
+  const MARCADORES_LADO_ABERTO = [
+    'volta de verdade aparece', 'volta se mostra em sonho',
+    'volta se prova no fato', 'caminho de amor aberto',
+    'caminho de amor respondendo', 'amor verdadeiro vem',
+    'ligação ainda acesa', 'pensamento forte aparece',
+    'encontro de verdade vem', 'relação com futuro tem',
+    'emprego aberto vem', 'aumento é lira girando a seu favor',
+    'negócio bom tem', 'canal aberto é', 'guarda firme é',
+    'guarda firme protege', 'guarda firme fecha', 'guarda firme faz',
+    'guarda de pé se mostra', 'demanda do outro lado sendo cortada',
+    'virada aparece primeiro', 'maioral a favor aqui',
+    'mudança boa vem', 'mudança confirmada vem', 'fase boa vem',
+    'objetivo confirmado vem', 'decisão certa é a que a guarda confirma',
+    'recado de ancestral vem com clareza', 'entidade firmada aparece em resultado',
+    'força firmada se mostra', 'quem guarda se mostra',
+    'força de exu abrindo caminho', 'o jogo abre a porta',
+    'caminho aberto também se faz', 'caminho aberto se sustenta',
+    'a firmeza vem da guarda acordada', 'guarda acordada firma',
+    'cabeça firme se faz', 'força se prova no sono',
+    'verdade falada de frente limpa', 'caminho livre se mostra',
+    'limpeza e firmeza fecham o ralo', 'firmeza de prosperidade faz',
+    'manutenção de guarda mantém', 'limpeza junto do tratamento destrava',
+    'a escuta se mostra', 'cabeça com silêncio escuta',
+    'inimigo de longe só', 'apontando para frente, avança',
+    'abrir caminho é contato', 'prometeu e cumpriu',
+    'quem cuida da raiz tem copa forte', 'cansaço de corpo melhora',
+    'recado verdadeiro não depende', 'pensamento se prova em fato',
+    'ação boa é ação preparada', 'porta que responde', 'virada se mostra em sonho',
+    'espera boa junta', 'guarda firme mantém caminho aberto',
+    'guarda firme sustenta a recuperação',
+    'aberto, o tridente aponta para frente',
+  ];
+  const moedaDecidida = (texto: string): string => {
+    const marcadores = isPositive ? MARCADORES_LADO_FECHADO : MARCADORES_LADO_ABERTO;
+    const saida: string[] = [];
+    for (const frase of frasesDe(texto)) {
+      const clausulas = frase
+        .replace(/[.!?]+$/, '')
+        .split('; ')
+        .map((c) => c.trim())
+        .filter(Boolean)
+        .filter((clausula) => {
+          const baixa = clausula.toLowerCase();
+          return !marcadores.some((m) => baixa.includes(m));
+        });
+      if (!clausulas.length) continue;
+      const junta = clausulas.join('; ');
+      saida.push(`${junta.charAt(0).toUpperCase()}${junta.slice(1)}.`);
+    }
+    const decidida = saida.join(' ');
+    if (!decidida || /^(no|na|fechado|com a moeda)/i.test(decidida)) return decidida;
+    return `${isSpiritual ? 'Na moeda espiritual' : 'Na moeda material'}, ${minusculaInicial(decidida)}`;
+  };
+  const perguntasClassicas = (caidaQuestions[fallNumber] || []).map((q) => {
+    const moedaBruta = limparTextoDeLeitura(isSpiritual ? q.moedaEspiritual : q.moedaMaterial);
+    const moedaSemCondicional = moedaBruta.replace(/^Se [^,.]{0,45},\s*/i, '');
+    const moedaComRotulo =
+      moedaSemCondicional !== moedaBruta && moedaSemCondicional
+        ? `${isSpiritual ? 'No espiritual' : 'No material'}, ${minusculaInicial(moedaSemCondicional)}`
+        : moedaSemCondicional;
+    return {
+      pergunta: q.pergunta,
+      resposta: [isPositive ? q.respostaAberta : q.respostaFechada, moedaDecidida(moedaComRotulo)]
+        .filter(Boolean)
+        .join(' '),
+    };
+  });
+
+  return {
+    fallNumber,
+    title: definition.title,
+    theme: definition.theme,
+    originName: origin.name,
+    directionName: direction.name,
+    maioralLabel: isPositive ? 'Maioral aberto (+)' : 'Maioral fechado (−)',
+    coinLabel: moedaRotulo,
+    isPositive,
+    blocos,
+    perguntasClassicas,
+    entidadesPossiveis,
+    fundamento,
+  };
+}
+
+/**
+ * Quebra um texto corrido em parágrafos curtos, por frase, sem mudar
+ * nenhuma palavra: junta frases até o limite e abre parágrafo novo.
+ * Frase muito longa com ponto e vírgula também abre respiro ali.
+ * É só organização de leitura — tela, WhatsApp e PDF usam a mesma quebra.
+ */
+export function quebrarTextoEmParagrafos(texto: string, limite = 240): string[] {
+  const limpo = (texto || '').replace(/\s+/g, ' ').trim();
+  if (!limpo) return [];
+  const frases = limpo
+    .split(/(?<=[.!?]["”']?)\s+(?=[A-ZÁÉÍÓÚÀÂÊÔÃÕÇ“"0-9])/)
+    .map((frase) => frase.trim())
+    .filter(Boolean)
+    .flatMap((frase) => {
+      if (frase.length <= 380 || !frase.includes('; ')) return [frase];
+      const partes = frase.split('; ');
+      return partes.map((parte, i) => (i < partes.length - 1 ? `${parte.trim()};` : parte.trim()));
+    });
+  const paragrafos: string[] = [];
+  let atual = '';
+  for (const frase of frases) {
+    if (!atual) {
+      atual = frase;
+    } else if (atual.length + 1 + frase.length <= limite) {
+      atual = `${atual} ${frase}`;
+    } else {
+      paragrafos.push(atual);
+      atual = frase;
+    }
+  }
+  if (atual) paragrafos.push(atual);
+  return paragrafos;
+}
+
+/**
+ * Um bloco de leitura em texto (WhatsApp/PDF): título próprio em
+ * negrito, sozinho na linha, e o texto em parágrafos curtos separados
+ * por linha em branco. Nada de título colado no meio do textão.
+ */
+export function formatarBlocoDeTexto(titulo: string, texto: string): string[] {
+  const paragrafos = quebrarTextoEmParagrafos(texto);
+  if (paragrafos.length === 0) return [];
+  const linhas: string[] = [`*${titulo}*`];
+  paragrafos.forEach((paragrafo, i) => {
+    if (i > 0) linhas.push('');
+    linhas.push(paragrafo);
+  });
+  return linhas;
+}
+
+/** Junta blocos de texto com uma linha em branco de respiro entre eles. */
+export function juntarBlocosDeTexto(blocos: string[][]): string[] {
+  const linhas: string[] = [];
+  for (const bloco of blocos) {
+    if (bloco.length === 0) continue;
+    if (linhas.length > 0) linhas.push('');
+    linhas.push(...bloco);
+  }
+  return linhas;
+}
+
+/** Linha divisória do bloco de maior destaque da leitura. */
+export const DIVISORIA_DESTAQUE = '━━━━━━━━━━━━━━━━━━━━━━━━━━━━';
+
+/**
+ * A mesma leitura em texto para WhatsApp/PDF, organizada para ler:
+ * os mesmos blocos e títulos próprios da tela, em negrito e caixa
+ * alta, parágrafos curtos e linha em branco separando os blocos.
+ * "O QUE FAZER" é o bloco de maior destaque, cercado por divisórias.
+ * Depois dos blocos: as 7 perguntas clássicas e as entidades
+ * possíveis por proximidade. O fundamento já é o último bloco da
+ * leitura, curto, sem repetir em outro lugar.
+ */
+export function formatCaidaReadingText(reading: CaidaReading): string[] {
+  const blocosTexto = reading.blocos.map((blocoLeitura) => {
+    const paragrafos = quebrarTextoEmParagrafos(blocoLeitura.texto);
+    if (paragrafos.length === 0) return [];
+    const corpo = paragrafos.flatMap((paragrafo, i) => (i > 0 ? ['', paragrafo] : [paragrafo]));
+    if (blocoLeitura.destaque === 'fazer') {
+      return [DIVISORIA_DESTAQUE, '*O QUE FAZER*', DIVISORIA_DESTAQUE, ...corpo];
+    }
+    return [`*${blocoLeitura.titulo.toUpperCase()}*`, ...corpo];
+  });
+  const perguntas = (reading.perguntasClassicas || []).map((q, i) =>
+    formatarBlocoDeTexto(`${i + 1}. ${q.pergunta.toUpperCase()}`, q.resposta)
+  );
+  const entidadesLinhas = (reading.entidadesPossiveis || '')
+    .split('\n')
+    .map((linha) => linha.trim())
+    .filter(Boolean);
+  return juntarBlocosDeTexto([
+    ...blocosTexto,
+    ...(perguntas.length
+      ? [[DIVISORIA_DESTAQUE, '*PERGUNTAS CLÁSSICAS DESTA CAÍDA*', DIVISORIA_DESTAQUE], ...perguntas]
+      : []),
+    entidadesLinhas.length
+      ? ['*ENTIDADES POSSÍVEIS, POR PROXIMIDADE*', ...entidadesLinhas]
+      : [],
+  ]);
+}
+
+/**
+ * 7ª CAÍDA — LINHAGEM, POSSIBILIDADES E RECADO DOS ANCESTRAIS.
+ *
+ * Palavra do Tata: a última caída fala da linhagem/ancestralidade, mas
+ * NÃO determina quem são os ancestrais. Joga-se de novo para cada um —
+ * uma vez quem é o Exu, depois quem é a Pombagira — aí vê e confirma.
+ * Por isso aqui não se crava "teu Exu é X, tua Pombagira é Y": mostra-se
+ * a linhagem (raiz, herança, padrão de família, o que cobra e o que
+ * sustenta, do cruzamento origem × direção, do Maioral, da moeda e do
+ * tratado existente), a lista de possibilidades pela regra antiga
+ * (pontes, origem, direção, ligadas; proximidade primeiro) com as
+ * pontes mais próximas destacadas como "mais próximas do cruzamento",
+ * e no final a resposta direta: o que os ancestrais querem dizer,
+ * montada dos recados (oracleVoice) do Exu e da Pombagira mais
+ * próximos do cruzamento — sem cravar que são os ancestrais da pessoa.
+ * Só a escolha manual do Tata no Estúdio vale como confirmada, e vai
+ * rotulada assim onde aparecer.
+ */
+export interface SeventhAncestryRecado {
+  entity: AncestralEntity;
+  /** Ex.: "Recado do Exu mais próximo do cruzamento" / "confirmado pelo Tata". */
+  rotulo: string;
+  /** De onde a entidade vem no cruzamento (ponte, reino, ligada) ou a confirmação. */
+  ponte: string;
+  /** oracleVoice limpa, na voz direta da entidade. */
+  recado: string;
+  confirmedByTata: boolean;
+}
+
+export interface SeventhCaidaAncestry {
+  crossingLabel: string;
+  exuCrossingLabel: string;
+  pombagiraCrossingLabel: string;
+  /** Como se confirma quem são os ancestrais (dois jogos, ou confirmação do Tata). */
+  confirmacao: string;
+  linhagem: {
+    raiz: string;
+    herancaEPadrao: string;
+    oQueCobra: string;
+    oQueSustenta: string;
+  };
+  possibilidades: {
+    exus: AncestralEntity[];
+    pombagiras: AncestralEntity[];
+    /** Resumo em texto: pontes nomeadas + contagem por grupo, proximidade primeiro. */
+    exusResumo: string;
+    pombagirasResumo: string;
+  };
+  /** Pontes mais próximas do cruzamento (ou o confirmado pelo Tata). Não é sentença. */
+  maisProximos: {
+    exu: AncestralEntity | null;
+    pombagira: AncestralEntity | null;
+  };
+  confirmados: { exu: boolean; pombagira: boolean };
+  /** Seção final da 7ª caída. */
+  oQueAncestraisQueremDizer: {
+    titulo: string;
+    intro: string;
+    recados: SeventhAncestryRecado[];
+  };
+}
+
+export interface SeventhCaidaAncestryOptions {
+  /** Pergunta/motivo da pessoa, quando o fluxo tem esse campo. */
+  question?: string;
+  /** Listas de possibilidades de cada jogo (Estúdio do Tata: 1º jogo Exu, 2º jogo Pombagira). */
+  exuEntities?: AncestralEntity[];
+  pombagiraEntities?: AncestralEntity[];
+  exuPrimaryKey?: KingdomId;
+  exuCrossedKey?: KingdomId;
+  pombagiraPrimaryKey?: KingdomId;
+  pombagiraCrossedKey?: KingdomId;
+  exuCrossingLabel?: string;
+  pombagiraCrossingLabel?: string;
+  /** Ponte mais próxima de cada lado (automático) ou nome fixado pelo Tata. */
+  closestExu?: AncestralEntity | null;
+  closestPombagira?: AncestralEntity | null;
+  /** true só na escolha manual do Tata: aí o nome vale como confirmado por ele. */
+  exuConfirmedByTata?: boolean;
+  pombagiraConfirmedByTata?: boolean;
+  exuConfirmedFreeEdit?: boolean;
+  pombagiraConfirmedFreeEdit?: boolean;
+}
+
+function resumoPossibilidades(
+  itens: AncestralEntity[],
+  primaryKey: KingdomId,
+  crossedKey: KingdomId,
+  tipo: 'exu' | 'pombagira'
+): string {
+  if (itens.length === 0) {
+    return tipo === 'exu'
+      ? 'Nenhum Exu com ligação neste cruzamento.'
+      : 'Nenhuma Pombagira com ligação neste cruzamento.';
+  }
+  const pontes = itens.filter(
+    (ent) => classifyEntityInCrossing(ent, primaryKey, crossedKey) === 'ponte-direta'
+  );
+  const contagem = (grupo: EntityCrossingGroup) =>
+    itens.filter((ent) => classifyEntityInCrossing(ent, primaryKey, crossedKey) === grupo).length;
+  const partes: string[] = [];
+  if (pontes.length > 0) {
+    partes.push(
+      `pontes diretas, mais próximas do cruzamento: ${pontes.map((ent) => ent.name).join(', ')}`
+    );
+  }
+  const origem = contagem('do-reino-origem');
+  const direcao = contagem('do-reino-direcao');
+  const ligadas = contagem('ligada-secundario');
+  const seguintes: string[] = [];
+  if (origem > 0) seguintes.push(`${origem} do reino de origem`);
+  if (direcao > 0) seguintes.push(`${direcao} do reino de direção`);
+  if (ligadas > 0) seguintes.push(`${ligadas} ligadas pelo fundamento secundário`);
+  if (seguintes.length > 0) {
+    partes.push(
+      pontes.length > 0
+        ? `depois das pontes, na ordem de proximidade: ${seguintes.join(', ')}`
+        : `na ordem de proximidade: ${seguintes.join(', ')}`
+    );
+  }
+  const rotulo = tipo === 'exu' ? 'Exus possíveis' : 'Pombagiras possíveis';
+  return `${rotulo} neste cruzamento: ${itens.length} — ${partes.join('; ')}.`;
+}
+
+export function buildSeventhCaidaAncestry(
+  cast: CastResult,
+  options: SeventhCaidaAncestryOptions = {}
+): SeventhCaidaAncestry {
+  const cast7: CastResult = { ...cast, fallNumber: 7 };
+  const info = getEntitiesForCast(cast7);
+  const origin = getOriginKingdom(cast7);
+  const direction = oracleKingdoms[cast7.tridentDirection] || oracleKingdoms[1];
+  const originKey = normalizeKingdomKey(origin.id);
+  const directionKey = normalizeKingdomKey(direction.id);
+  const combo = getKingdomCombinationByKeys(originKey, directionKey);
+  const isPositive = cast7.maioral === 'positive';
+  const isSpiritual = isCoinSpiritual(cast7.coin);
+
+  const exuEntities = options.exuEntities || info.crossingExus;
+  const pombagiraEntities = options.pombagiraEntities || info.crossingPombagiras;
+  const exuPrimaryKey = options.exuPrimaryKey || info.primaryKingdomKey;
+  const exuCrossedKey = options.exuCrossedKey || info.crossedKingdomKey;
+  const pombagiraPrimaryKey = options.pombagiraPrimaryKey || info.primaryKingdomKey;
+  const pombagiraCrossedKey = options.pombagiraCrossedKey || info.crossedKingdomKey;
+  const crossingLabel = `${origin.name} × ${direction.name}`;
+  const exuCrossingLabel = options.exuCrossingLabel || crossingLabel;
+  const pombagiraCrossingLabel = options.pombagiraCrossingLabel || crossingLabel;
+
+  const exuConfirmed = !!options.exuConfirmedByTata;
+  const pombagiraConfirmed = !!options.pombagiraConfirmedByTata;
+  const closestExu =
+    options.closestExu !== undefined ? options.closestExu : info.ancestralEntities.exuAncestral;
+  const closestPombagira =
+    options.closestPombagira !== undefined
+      ? options.closestPombagira
+      : info.ancestralEntities.pombagiraAncestral;
+
+  const confirmacao =
+    exuConfirmed && pombagiraConfirmed
+      ? 'Exu e Pombagira confirmados pelo Tata nos dois jogos.'
+      : exuConfirmed
+        ? 'Exu confirmado pelo Tata no 1º jogo. 2º jogo confirma quem é a Pombagira.'
+        : pombagiraConfirmed
+          ? '1º jogo confirma quem é o Exu. Pombagira confirmada pelo Tata no 2º jogo.'
+          : 'Quem são os ancestrais confirma jogando de novo: 1º jogo o Exu, 2º jogo a Pombagira.';
+
+  // Linhagem com corpo próprio, só com dado real: tratado do
+  // cruzamento, itens da 7ª caída nos dois reinos, fundamento dos
+  // reinos, Maioral e moeda. Não copia os blocos da leitura da 7ª
+  // caída, que já foram lidos acima dela.
+  const comboAncestral = combo ? limparTextoDeLeitura(combo.ancestralImpact || '') : '';
+  const itens7Origem = kingdoms
+    .find((k) => k.id === originKey)
+    ?.oracleCaidas7.find((c) => c.caidaNumber === 7)?.items;
+  const itens7Direcao =
+    originKey === directionKey
+      ? undefined
+      : kingdoms
+          .find((k) => k.id === directionKey)
+          ?.oracleCaidas7.find((c) => c.caidaNumber === 7)?.items;
+
+  const usadasLinhagem = new Set<string>();
+  const blocoLinhagem = (partes: string[]): string => {
+    const saida: string[] = [];
+    for (const parte of partes) {
+      for (const frase of frasesDe(parte)) {
+        const chave = frase.toLowerCase().replace(/\s+/g, ' ');
+        if (usadasLinhagem.has(chave)) continue;
+        usadasLinhagem.add(chave);
+        saida.push(frase);
+      }
+    }
+    return saida.join(' ');
+  };
+
+  const raiz = blocoLinhagem([
+    `A raiz responde no cruzamento ${crossingLabel}${combo ? ` (${combo.formula})` : ''}.`,
+    kingdomArcana[originKey]?.temas[7]?.comoEsta || '',
+    originKey === directionKey
+      ? 'Direção no mesmo reino da origem: a linhagem fala por um campo só.'
+      : kingdomArcana[directionKey]?.temas[7]?.comoEsta
+        ? `Pelo ${direction.name}: ${minusculaInicial(kingdomArcana[directionKey].temas[7].comoEsta)}`
+        : '',
+    isPositive
+      ? 'Com o Maioral aberto na raiz, a linhagem está sustentando: quem veio antes segura a pessoa por trás e abre força para firmar casa, sustento e nome.'
+      : 'Com o Maioral fechado na raiz, a linhagem está cobrando: pendência antiga pesa na vida de hoje e precisa de acerto antes de qualquer pedido novo à coroa.',
+  ]);
+  const herancaEPadrao = blocoLinhagem([
+    comboAncestral
+      ? `A herança que aparece na linhagem é esta: ${minusculaInicial(comboAncestral)}`
+      : 'A herança da linhagem aparece no padrão de família que esta caída mostrou.',
+    'Na vida concreta, padrão de família aparece no erro que se repete: mesmo tipo de relação que quebra, mesmo prejuízo no dinheiro, mesma culpa e mesmo silêncio aprendidos em casa. Enxergar a repetição é o primeiro acerto; parar de repetir é o segundo.',
+  ]);
+  const oQueCobra = blocoLinhagem([
+    isPositive
+      ? 'Com o Maioral aberto na raiz, a cobrança não é de pendência travando a vida: é de conduta — sustentar o que a linhagem abriu sem voltar ao padrão antigo, e honrar quem veio antes com casa e sustento firmados.'
+      : 'Com o Maioral fechado na raiz, pendência antiga da família pesa na vida de hoje e cobra acerto antes de qualquer pedido novo à coroa: reconhecer o padrão, acertar o que ficou aberto e parar de repetir.',
+    isSpiritual
+      ? 'Moeda espiritual (Cara) na raiz: a cobrança nasce na ancestralidade e na coroa — morto, promessa antiga ou padrão do sangue pedindo acerto.'
+      : 'Moeda material (Coroa) na raiz: a cobrança aparece na vida material — bem, dívida, nome, casa e jeito de ganhar e gastar aprendido em casa.',
+    isPositive
+      ? 'Se largar o que a linhagem abriu e voltar ao padrão antigo, a cobrança volta: mesma queda, mesmo prejuízo, mesma dor repetida.'
+      : 'Trabalho indicado nesta raiz: trabalho de limpeza, feito pelo Tata, junto do acerto concreto com a família. Nada para fazer em casa.',
+  ]);
+  const oQueSustenta = blocoLinhagem([
+    isPositive
+      ? 'Com o Maioral aberto, os ancestrais sustentam a coroa: a linhagem segura a pessoa por trás, e a força herdada empurra para firmar a vida.'
+      : 'Mesmo com o Maioral fechado, a linhagem não some: o que sustenta aparece depois da correção, do acerto e do trabalho de limpeza.',
+    'Quem são os ancestrais não se crava nesta caída: 1º jogo confirma quem é o Exu, 2º jogo confirma quem é a Pombagira. Até confirmar jogando, nome nenhum vale como sentença.',
+  ]);
+
+  const montarRecado = (
+    entity: AncestralEntity | null,
+    tipo: 'exu' | 'pombagira',
+    primaryKey: KingdomId,
+    crossedKey: KingdomId,
+    confirmed: boolean,
+    freeEdit: boolean | undefined
+  ): SeventhAncestryRecado | null => {
+    if (!entity) return null;
+    const recado = entity.oracleVoice ? limparTextoDeLeitura(entity.oracleVoice) : '';
+    if (!recado) return null;
+    return {
+      entity,
+      rotulo: confirmed
+        ? tipo === 'exu'
+          ? 'Recado do Exu confirmado pelo Tata'
+          : 'Recado da Pombagira confirmada pelo Tata'
+        : tipo === 'exu'
+          ? 'Recado do Exu mais próximo do cruzamento'
+          : 'Recado da Pombagira mais próxima do cruzamento',
+      ponte: confirmed
+        ? freeEdit
+          ? 'Confirmado pelo Tata (edição livre)'
+          : 'Confirmado pelo Tata'
+        : describeEntityBridge(entity, primaryKey, crossedKey),
+      recado,
+      confirmedByTata: confirmed,
+    };
+  };
+
+  const recados = [
+    montarRecado(closestExu, 'exu', exuPrimaryKey, exuCrossedKey, exuConfirmed, options.exuConfirmedFreeEdit),
+    montarRecado(
+      closestPombagira,
+      'pombagira',
+      pombagiraPrimaryKey,
+      pombagiraCrossedKey,
+      pombagiraConfirmed,
+      options.pombagiraConfirmedFreeEdit
+    ),
+  ].filter((r): r is SeventhAncestryRecado => !!r);
+
+  const pergunta = (options.question || '').trim();
+  const intro = blocoLinhagem([
+    pergunta
+      ? `Você perguntou: “${pergunta}” Perguntando aos mortos, aos ancestrais e às entidades o que eles querem dizer sobre isso, a resposta aparece aqui, no final da 7ª caída.`
+      : 'Perguntando aos mortos, aos ancestrais e às entidades o que eles querem dizer, a resposta aparece aqui, no final da 7ª caída.',
+    exuConfirmed && pombagiraConfirmed
+      ? 'O recado vem de quem o Tata confirmou nos dois jogos, junto da linhagem que esta caída mostrou.'
+      : exuConfirmed || pombagiraConfirmed
+        ? 'Um recado vem de quem o Tata confirmou no jogo; o outro, da ponte mais próxima do cruzamento, a confirmar jogando — junto da linhagem que esta caída mostrou.'
+        : 'O recado vem das pontes mais próximas deste cruzamento, junto da linhagem que esta caída mostrou — sem cravar que são os ancestrais da pessoa: quem são, confirma jogando de novo, um jogo para cada um.',
+    isPositive
+      ? 'A linhagem está sustentando: escute o recado como ordem de sustentação, não como pedido de socorro.'
+      : 'A linhagem está cobrando: escute o recado como ordem de correção, antes de pedir caminho novo.',
+  ]);
+
+  return {
+    crossingLabel,
+    exuCrossingLabel,
+    pombagiraCrossingLabel,
+    confirmacao,
+    linhagem: { raiz, herancaEPadrao, oQueCobra, oQueSustenta },
+    possibilidades: {
+      exus: exuEntities,
+      pombagiras: pombagiraEntities,
+      exusResumo: resumoPossibilidades(exuEntities, exuPrimaryKey, exuCrossedKey, 'exu'),
+      pombagirasResumo: resumoPossibilidades(
+        pombagiraEntities,
+        pombagiraPrimaryKey,
+        pombagiraCrossedKey,
+        'pombagira'
+      ),
+    },
+    maisProximos: { exu: closestExu, pombagira: closestPombagira },
+    confirmados: { exu: exuConfirmed, pombagira: pombagiraConfirmed },
+    oQueAncestraisQueremDizer: {
+      titulo: 'O que os ancestrais querem dizer',
+      intro,
+      recados,
+    },
+  };
+}
+
+/**
+ * A 7ª caída em texto para WhatsApp/PDF, organizada para ler:
+ * linhagem, possibilidades a confirmar e o recado final, cada parte
+ * com título próprio em negrito e caixa alta, parágrafos curtos e
+ * linha em branco entre os blocos. Sem cravar ancestral.
+ */
+export function formatSeventhCaidaAncestryText(ancestry: SeventhCaidaAncestry): string[] {
+  const recados = ancestry.oQueAncestraisQueremDizer.recados.map((r) => {
+    const paragrafos = quebrarTextoEmParagrafos(r.recado);
+    return [
+      `*${r.rotulo.toUpperCase()} — ${r.entity.name.toUpperCase()}*`,
+      ...paragrafos.flatMap((paragrafo, i) =>
+        i > 0 ? ['', `_"${paragrafo}"_`] : [`_"${paragrafo}"_`]
+      ),
+    ];
+  });
+
+  return juntarBlocosDeTexto([
+    [
+      DIVISORIA_DESTAQUE,
+      `*${ancestry.oQueAncestraisQueremDizer.titulo.toUpperCase()}*`,
+      DIVISORIA_DESTAQUE,
+    ],
+    ...recados,
+  ]);
 }
 
 export interface MacumbaFundamento {
   tipoOperacao: string;
   subtituloOperacao: string;
   localDeEntrega: string;
-  padeEAlquimiaMaterial: string;
+  padeEMaterial: string;
   complementoDoCruzamento: string;
   atoLiturgicoDaCaida: string;
   ervasRecommendadas: string[];
@@ -738,11 +2617,11 @@ const KINGDOM_MACUMBA_BASE: Record<
     positivePade:
       'Alguidar ou travessa de barro na Lomba ou Cruzeiro das Almas; padê de farinha de mandioca com mel de abelha e azeite doce (ou dendê); 7 ou 9 fatias de pão ou bolo de fubá sem sal; flores brancas e roxas (crisântemos ou rosas); 1 copo de água mineral cristalina (indispensável para refrigeração dos Bakulu) e 1 taça de vinho tinto ou cachaça; fumo de rolo ou charuto e vela branca, preta ou roxa.',
     negativeMacumba:
-      'Ebó de desligamento de cobrança ancestral, luto crônico e maldição familiar na Lomba/Almas: passar pelo corpo bolas de farinha branca fria e pipoca sem sal para recolher o peso e o choro dos mortos; padê de farinha, água e dendê; 7 ou 9 tiras de fita preta e branca medidas no peito do consulente e cortadas a ferro para romper laços de sofrimento hereditário; 3 ovos caipiras e defumação de mirra, benjoim e incenso ao pé da ladeira.',
+      'Ebó de desligamento de cobrança ancestral, luto crônico e maldição familiar na Lomba/Almas: passar pelo corpo bolas de farinha branca fria e pipoca sem sal para recolher o peso e o choro dos mortos; padê de farinha, água e dendê; 7 ou 9 tiras de fita preta e branca medidas no peito da pessoa e cortadas a ferro para romper laços de sofrimento hereditário; 3 ovos caipiras e defumação de mirra, benjoim e incenso ao pé da ladeira.',
     crossingTouchPositive:
       'Elevar o copo de água limpa e o vinho saudando a memória dos antepassados (Bakulu / Ypykuéra) antes de firmar no chão da Lomba, pedindo direção, intuição e firmeza aos antepassados.',
     crossingTouchNegative:
-      'Separar na mesa o que é luz e água de encaminhamento para as Almas perdidas do que é firmeza de guarda para o Exu e a Pombagira das Almas, desatando o vivo da dor do morto.',
+      'Separar na mesa o que é água e reza para as Almas perdidas do que é firmeza de guarda para o Exu e a Pombagira das Almas, desatando o vivo da dor do morto.',
     defaultHerbsPositive: ['Alfazema', 'Alecrim', 'Rosa Branca', 'Manjericão-Roxo'],
     defaultHerbsNegative: ['Arruda', 'Losna', 'Guiné', 'Pinhão-Roxo']
   },
@@ -754,7 +2633,7 @@ const KINGDOM_MACUMBA_BASE: Record<
     negativeMacumba:
       'Ebó de corte de amarração passional, traição, calúnia e trancamento comercial no Reino da Lira: padê de cachaça, azeite de dendê quente, pó de café amargo e pimenta malagueta; 7 rosas vermelhas com espinhos (para rasgar olho-gordo sobre o amor e o comércio); 1 cebola roxa aberta em 4 partes com sal grosso e dendê para estancar fofoca e língua de falsos sócios; 7 moedas lavadas na cachaça com sal para limpar quizila financeira; charuto/cigarrilha e vela preta e vermelha.',
     crossingTouchPositive:
-      'Perfumar a entrega com essência de rosas ou especiarias (canela/cravo), soprar a fumaça sobre as 7 moedas douradas e saudar o Trono da Lira para chamada de ouro, magnetismo e abertura de portas.',
+      'Perfumar a entrega com essência de rosas ou especiarias (canela/cravo), soprar a fumaça sobre as 7 moedas douradas e saudar o Trono da Lira para chamada de ouro, atração e abertura de portas.',
     crossingTouchNegative:
       'Posicionar os espinhos das rosas voltados para fora do alguidar para rechaçar inveja e parasitismo afetivo/comercial, deixando a carga cortada na encruzilhada comercial.',
     defaultHerbsPositive: ['Canela', 'Rosa Vermelha', 'Manjericão-Roxo', 'Alecrim'],
@@ -791,39 +2670,39 @@ export const CAIDA_RITUAL_SPECIFICS: Record<
     positiveMaterial:
       '1ª Caída (Cabeça e Personalidade) em Coroa (Material): toque as 7 moedas na testa e nas palmas das mãos antes de colocá-las no padê. Peça clareza para decidir, firmeza na palavra e segurança nas escolhas.',
     negativeSpiritual:
-      '1ª Caída (Cabeça e Personalidade) em Cara (Espiritual): alerta no campo espiritual. Leia esta caída junto das demais; sozinha, ela não confirma feitiço nem causa específica.',
+      '1ª Caída (Cabeça e Personalidade) em Cara (Espiritual): alerta de demanda ou guarda fraca. Leia esta caída junto das demais; sozinha, ela não confirma feitiço nem causa específica.',
     negativeMaterial:
-      '1ª Caída (Cabeça e Personalidade) em Coroa (Material): o alerta aparece no campo material, conforme o Reino que saiu. Corrija hábito ou conduta somente quando esta caída indicar o ponto concreto de correção.'
+      '1ª Caída (Cabeça e Personalidade) em Coroa (Material): o alerta aparece no fato concreto, conforme o reino que saiu. Corrija hábito ou conduta somente quando esta caída indicar o ponto concreto de correção.'
   },
   2: {
     positiveSpiritual:
-      '2ª Caída (Amor e Alianças) em Cara (Espiritual): mantenha rosas e mel na entrega e peça equilíbrio entre os dois, limpeza de mágoas antigas e proteção espiritual do vínculo.',
+      '2ª Caída (Amor e Alianças) em Cara (Espiritual): mantenha rosas e mel na entrega e peça equilíbrio entre os dois, limpeza de mágoas antigas e proteção espiritual da relação.',
     positiveMaterial:
       '2ª Caída (Amor e Alianças) em Coroa (Material): coloque duas velas lado a lado no mesmo alguidar (ou perfume o trabalho) e peça presença, lealdade, desejo dos dois lados e estabilidade na convivência.',
     negativeSpiritual:
-      '2ª Caída (Amor e Alianças) em Cara (Espiritual): tensão no campo espiritual do vínculo, mas não confirma amarração, inveja ou interferência de terceiros. Compare com as outras caídas e com as anotações do Tata.',
+      '2ª Caída (Amor e Alianças) em Cara (Espiritual): tensão de demanda ou mágoa antiga sobre a relação, mas não confirma amarração, inveja ou interferência de terceiros. Compare com as outras caídas e com as anotações do Tata.',
     negativeMaterial:
-      '2ª Caída (Amor e Alianças) em Coroa (Material): conflito ou desequilíbrio concreto na relação. Observe fatos, limites e reciprocidade antes de decidir o próximo passo.'
+      '2ª Caída (Amor e Alianças) em Coroa (Material): conflito concreto na relação. Observe fato, limite e se o outro também quer, antes de decidir o próximo passo.'
   },
   3: {
     positiveSpiritual:
-      '3ª Caída (Trabalho e Ouro) em Cara (Espiritual): sopre a fumaça do charuto/cigarrilha sobre as 7 moedas e peça que os guardiões abram oportunidades de negócio e atraiam clientes e parceiros antes da concorrência.',
+      '3ª Caída (Trabalho e Ouro) em Cara (Espiritual): sopre a fumaça do charuto/cigarrilha sobre as 7 moedas e peça que os guardiões abram caminho de negócio e tragam cliente e parceiro antes do concorrente.',
     positiveMaterial:
       '3ª Caída (Trabalho e Ouro) em Coroa (Material): depois que a vela queimar, retire 1 das 7 moedas consagradas no padê e guarde-a na carteira, no cofre ou na gaveta do comércio como firmeza para sustentar o faturamento contínuo.',
     negativeSpiritual:
-      '3ª Caída (Trabalho e Ouro) em Cara (Espiritual): alerta para obstáculos no campo espiritual ligados ao trabalho; não confirma inveja, feitiço ou praga sem confirmação nas demais caídas.',
+      '3ª Caída (Trabalho e Ouro) em Cara (Espiritual): alerta de caminho de dinheiro travado por demanda ou inveja; não confirma inveja, feitiço ou praga sem confirmação nas demais caídas.',
     negativeMaterial:
-      '3ª Caída (Trabalho e Ouro) em Coroa (Material): mostra dívida, prejuízo ou problema em acordos. Confira contas e contratos para localizar o ponto concreto da perda.'
+      '3ª Caída (Trabalho e Ouro) em Coroa (Material): mostra dívida, prejuízo ou problema em acordo. Confira contas e contratos para localizar o ponto concreto da perda.'
   },
   4: {
     positiveSpiritual:
-      '4ª Caída (Saúde e Vitalidade) em Cara (Espiritual): firmeza para proteger o corpo, ter sono reparador e fechar o corpo contra desgaste de energia.',
+      '4ª Caída (Saúde e Vitalidade) em Cara (Espiritual): firmeza para proteger o corpo, ter sono reparador e fechar o corpo contra desgaste e peso.',
     positiveMaterial:
       '4ª Caída (Saúde e Vitalidade) em Coroa (Material): peça sustentação do corpo e, junto da firmeza, mantenha cuidado médico e rotina de recuperação do vigor diário.',
     negativeSpiritual:
-      '4ª Caída (Saúde e Vitalidade) em Cara (Espiritual): alerta no campo espiritual ligado à saúde. A caída não define a causa dos sintomas nem substitui avaliação médica.',
+      '4ª Caída (Saúde e Vitalidade) em Cara (Espiritual): alerta de peso espiritual sobre o corpo. Peso espiritual sobre o corpo pede limpeza junto do cuidado com a saúde.',
     negativeMaterial:
-      '4ª Caída (Saúde e Vitalidade) em Coroa (Material): atenção à saúde física. Sintomas devem ser avaliados por um profissional de saúde; o jogo não é diagnóstico médico.'
+      '4ª Caída (Saúde e Vitalidade) em Coroa (Material): atenção à saúde do corpo. Cuide do corpo e procure médico se o sintoma continuar.'
   },
   5: {
     positiveSpiritual:
@@ -831,17 +2710,17 @@ export const CAIDA_RITUAL_SPECIFICS: Record<
     positiveMaterial:
       '5ª Caída (Vitória e Demanda) em Coroa (Material): vitória concreta em disputa judicial, comercial ou territorial. Firme o ponto com ordem e firmeza para confirmar sua posição sobre os concorrentes.',
     negativeSpiritual:
-      '5ª Caída (Vitória e Demanda) em Cara (Espiritual): alerta para conflito no campo espiritual, sem confirmar sozinho feitiço ou trabalho enviado. A leitura não autoriza retaliação nem devolução de carga contra alguém; confirmação e encaminhamento cabem ao Tata.',
+      '5ª Caída (Vitória e Demanda) em Cara (Espiritual): alerta de demanda ou inveja na oposição, sem confirmar sozinho feitiço ou trabalho enviado. A leitura não autoriza retaliação nem devolução de carga contra alguém; confirmação e decisão cabem ao Tata.',
     negativeMaterial:
-      '5ª Caída (Vitória e Demanda) em Coroa (Material): alerta para disputa ou oposição no campo material. Confirme os fatos e proteja seus direitos por meios adequados; não presuma perseguição ou traição.'
+      '5ª Caída (Vitória e Demanda) em Coroa (Material): alerta para disputa ou oposição concreta, de gente e de fato. Confirme os fatos e proteja seus direitos por meios adequados; não presuma perseguição ou traição.'
   },
   6: {
     positiveSpiritual:
-      '6ª Caída (Destino e Caminhos) em Cara (Espiritual): os caminhos estão abertos no campo espiritual. Entregue a firmeza agradecendo pela condução segura dos próximos passos.',
+      '6ª Caída (Destino e Caminhos) em Cara (Espiritual): os caminhos estão abertos na guarda da estrada. Entregue a firmeza agradecendo pela condução segura dos próximos passos.',
     positiveMaterial:
-      '6ª Caída (Destino e Caminhos) em Coroa (Material): caminho material aberto para mudança, viagem, contrato e expansão. Passe ao lado da firmeza pedindo passos firmes e bons resultados.',
+      '6ª Caída (Destino e Caminhos) em Coroa (Material): caminho material aberto para mudança, viagem, contrato e trabalho maior. Passe ao lado da firmeza pedindo passo firme e resultado bom.',
     negativeSpiritual:
-      '6ª Caída (Destino e Caminhos) em Cara (Espiritual): incerteza ou obstáculo nos caminhos, no campo espiritual. A caída não identifica a causa sozinha; confirme nas demais peças do jogo.',
+      '6ª Caída (Destino e Caminhos) em Cara (Espiritual): incerteza ou obstáculo nos caminhos, com raiz no fundamento. A caída não identifica a causa sozinha; confirme nas demais peças do jogo.',
     negativeMaterial:
       '6ª Caída (Destino e Caminhos) em Coroa (Material): cautela com decisões, mudanças e compromissos. Confira as condições concretas antes de assumir um caminho.'
   },
@@ -849,15 +2728,19 @@ export const CAIDA_RITUAL_SPECIFICS: Record<
     positiveSpiritual:
       '7ª Caída (Ancestralidade e Coroa) em Cara (Espiritual): ligação com os Bakulu/Ypykuéra e confirmação do Exu e da Pombagira de raiz. Apresente a firmeza saudando a coroa e a memória dos antepassados.',
     positiveMaterial:
-      '7ª Caída (Ancestralidade e Coroa) em Coroa (Material): a força ancestral sustenta casa, patrimônio e dignidade da família. Firme a oferenda aos guardiões de raiz para manter a linhagem protegida e estável.',
+      '7ª Caída (Ancestralidade e Coroa) em Coroa (Material): a força ancestral sustenta casa, bem guardado e dignidade da família. Firme a oferenda aos guardiões de raiz para manter a linhagem protegida e estável.',
     negativeSpiritual:
       '7ª Caída (Ancestralidade e Coroa) em Cara (Espiritual): atenção à ancestralidade e à raiz da questão. Não confirma cobrança, perturbação de morto ou afastamento dos guardiões sem confirmação no jogo.',
     negativeMaterial:
-      '7ª Caída (Ancestralidade e Coroa) em Coroa (Material): pode apontar padrões familiares que afetam a vida material. Observe a história e as condições atuais sem concluir que há maldição.'
+      '7ª Caída (Ancestralidade e Coroa) em Coroa (Material): pode apontar padrão de família que afeta casa, dinheiro e sustento. Observe a história e as condições atuais sem concluir que há maldição.'
   }
 };
 
-export function getMacumbaFundamentoForCast(cast: CastResult, chosenEntityName?: string): MacumbaFundamento {
+export function getMacumbaFundamentoForCast(
+  cast: CastResult,
+  chosenEntityName?: string,
+  chosenEntityFreeEdit = false
+): MacumbaFundamento {
   const originKingdom = getOriginKingdom(cast);
   const targetKingdom = oracleKingdoms[cast.tridentDirection] || oracleKingdoms[1];
   const originKey = normalizeKingdomKey(originKingdom.id);
@@ -873,27 +2756,12 @@ export function getMacumbaFundamentoForCast(cast: CastResult, chosenEntityName?:
   const combAuthentic = getKingdomCombinationByKeys(originKey, targetKey);
 
   const entitiesInfo = getEntitiesForCast(cast);
-  const fallbackByPolarity =
-    cast.polarity === 'exu'
-      ? entitiesInfo.ancestralEntities.exuAncestral
-      : entitiesInfo.ancestralEntities.pombagiraAncestral;
-  const nameMatches = chosenEntityName
-    ? entities.filter((e) => e.name.toLowerCase() === chosenEntityName.trim().toLowerCase())
-    : [];
-  const nameMatchScore = (e: (typeof nameMatches)[number]) => {
-    if (e.type !== cast.polarity) return -1;
-    const p = normalizeKingdomKey(e.primaryKingdom);
-    const sec = e.secondaryKingdoms.map(normalizeKingdomKey);
-    if (p === originKey && sec.includes(targetKey)) return 100;
-    if (p === originKey) return 80;
-    if (p === targetKey && sec.includes(originKey)) return 70;
-    if (p === targetKey) return 60;
-    if (sec.includes(originKey)) return 40;
-    if (sec.includes(targetKey)) return 30;
-    return 10;
-  };
-  const nameMatch = [...nameMatches].sort((a, b) => nameMatchScore(b) - nameMatchScore(a))[0];
-  const activeEntity = chosenEntityName ? nameMatch || fallbackByPolarity : fallbackByPolarity;
+  // Nome escolhido só entra se estiver nas possibilidades do
+  // cruzamento atual (regra antiga), ou se for edição livre do Tata
+  // explicitamente marcada.
+  // Nome velho de outro cruzamento, sem a marca, é descartado.
+  const resolvedChosen = resolveChosenEntityForCast(cast, chosenEntityName, chosenEntityFreeEdit);
+  const activeEntity = resolvedChosen.entity;
 
   const exuGuard = entitiesInfo.ancestralEntities.exuAncestral;
   const pombaGuard = entitiesInfo.ancestralEntities.pombagiraAncestral;
@@ -912,15 +2780,15 @@ export function getMacumbaFundamentoForCast(cast: CastResult, chosenEntityName?:
     : 'Trabalho de limpeza e descarrego (−)';
 
   const subtituloOperacao = isPositive
-    ? `Maioral positivo (+) • Moeda em ${isSpiritual ? 'Cara (campo espiritual)' : 'Coroa (campo material)'} — Firmeza para confirmar e sustentar em ${originKingdom.name}${activeEntity ? ` com ${activeEntity.name}` : ''}.`
-    : `Maioral negativo (−) • Moeda em ${isSpiritual ? 'Cara (campo espiritual)' : 'Coroa (campo material)'} — Limpeza, descarrego e virada do ponto em ${originKingdom.name}.`;
+    ? `Maioral positivo (+) • Moeda em ${isSpiritual ? 'Cara (raiz no fundamento)' : 'Coroa (raiz no fato concreto)'} — Firmeza para confirmar e sustentar em ${originKingdom.name}${activeEntity ? ` com ${activeEntity.name}` : ''}.`
+    : `Maioral negativo (−) • Moeda em ${isSpiritual ? 'Cara (raiz no fundamento)' : 'Coroa (raiz no fato concreto)'} — Limpeza, descarrego e virada do ponto em ${originKingdom.name}.`;
 
   const localDeEntrega =
     originKey === targetKey
       ? `${originBase.territorio} (Matriz Pura em ${originKingdom.name}).`
       : `Arriar em ${originBase.territorio} (${originKingdom.name}), direcionando a frente da entrega para ${targetKingdom.name}.`;
 
-  const padeEAlquimiaMaterial = isPositive ? originBase.positivePade : originBase.negativeMacumba;
+  const padeEMaterial = isPositive ? originBase.positivePade : originBase.negativeMacumba;
 
   const complementoDoCruzamento =
     originKey === targetKey
@@ -947,7 +2815,7 @@ export function getMacumbaFundamentoForCast(cast: CastResult, chosenEntityName?:
     tipoOperacao,
     subtituloOperacao,
     localDeEntrega,
-    padeEAlquimiaMaterial,
+    padeEMaterial,
     complementoDoCruzamento,
     atoLiturgicoDaCaida,
     ervasRecommendadas,
@@ -988,7 +2856,20 @@ export interface CrossedTableSynthesis {
 
 export function generateCrossedTableSynthesis(
   caidas: CastResult[],
-  customGuardians?: { exuAncestral?: string; pombagiraAncestral?: string }
+  customGuardians?: {
+    exuAncestral?: string;
+    pombagiraAncestral?: string;
+    /** Nomes já resolvidos pela fonte única da raiz (dois jogos). */
+    resolvedFromRootGames?: boolean;
+    exuFreeEdit?: boolean;
+    pombagiraFreeEdit?: boolean;
+    /** true só na escolha manual do Tata: nome vale como confirmado por ele. Sem isso, é só a ponte mais próxima a confirmar jogando. */
+    exuConfirmedByTata?: boolean;
+    pombagiraConfirmedByTata?: boolean;
+    /** Cruzamento efetivo de cada jogo da raiz (origem × direção). */
+    exuCrossingLabel?: string;
+    pombagiraCrossingLabel?: string;
+  }
 ): CrossedTableSynthesis | null {
   if (!caidas || caidas.length < 7) return null;
 
@@ -1021,13 +2902,13 @@ export function generateCrossedTableSynthesis(
   let overallVerdictSummary = '';
   if (posCount >= 5) {
     overallVerdictTitle = `Mesa favorável (${posCount}/7 positivas)`;
-    overallVerdictSummary = `Maioria positiva. ${posCount === 7 ? 'Todas as caídas responderam positivas.' : `Atenção apenas onde houve alerta (${negCount} caída(s)).`}`;
+    overallVerdictSummary = `Maioria positiva: a mesa abre caminho e o trabalho é sustentar a conduta que abriu, sem abrir frente que o jogo não mostrou. ${posCount === 7 ? 'Todas as caídas responderam positivas; nenhum trabalho de limpeza indicado nesta mesa.' : `Onde fechou (${negCount} caída(s)), trabalho de limpeza feito pelo Tata e correção do fato concreto antes de passo novo naquela área.`}`;
   } else if (posCount >= 3) {
     overallVerdictTitle = `Mesa em disputa (${posCount} positivas × ${negCount} negativas)`;
-    overallVerdictSummary = `Há abertura e trava ao mesmo tempo (${negCount} negativa(s)). Faça corte e limpeza antes de começar coisa nova.`;
+    overallVerdictSummary = `Há abertura e trava ao mesmo tempo (${negCount} negativa(s)): parte da vida anda e parte cobra correção. Ordem certa: trabalho de limpeza onde fechou, feito pelo Tata, junto de corrigir o fato concreto daquela área; só depois passo novo. Área aberta não se gasta tentando compensar área fechada.`;
   } else {
     overallVerdictTitle = `Mesa com bloqueios (${negCount}/7 negativas)`;
-    overallVerdictSummary = `Predominam os alertas. Primeiro: limpeza, corte e fechamento do corpo. Depois, qualquer outro passo.`;
+    overallVerdictSummary = `Predominam os alertas: a mesa manda parar, limpar e corrigir antes de qualquer passo novo. Primeiro trabalho de limpeza onde fechou, feito pelo Tata, e correção do fato concreto em cada área; pedir abertura agora, com a trava de pé, só aumenta o prejuízo.`;
   }
 
   // 2. Cruzamento 1ª Caída (Cabeça) × 5ª Caída (Demanda)
@@ -1039,16 +2920,16 @@ export function generateCrossedTableSynthesis(
 
   if (c1.maioral === 'negative' && c5.maioral === 'positive') {
     headVsDemandDiagnosis.badge = 'ALERTA NA 1ª CAÍDA';
-    headVsDemandDiagnosis.analysis = `A 1ª caída está negativa no ${k1.name}: ${c1NegativeReading || 'leia o Maioral (−) deste Reino junto da moeda.'} A 5ª está positiva no ${k5.name}. Esse contraste, sozinho, não define a causa. Compare as duas caídas e as moedas antes de concluir.`;
+    headVsDemandDiagnosis.analysis = `A 1ª caída está negativa no ${k1.name}: ${c1NegativeReading || 'leia o Maioral (−) deste Reino junto da moeda.'} A 5ª está positiva no ${k5.name}.`;
   } else if (c1.maioral === 'positive' && c5.maioral === 'negative') {
     headVsDemandDiagnosis.badge = 'ALERTA NA 5ª CAÍDA';
-    headVsDemandDiagnosis.analysis = `A cabeça está positiva no ${k1.name}, mas a 5ª caída está negativa no ${k5.name} (${isCoinSpiritual(c5.coin) ? 'campo espiritual' : 'campo material'}). É alerta de demanda/oposição nessa área; o cruzamento sozinho não confirma feitiço nem quem agiu. Faça o corte/limpeza indicado e leia com as demais caídas.`;
+    headVsDemandDiagnosis.analysis = `A cabeça está positiva no ${k1.name}, mas a 5ª caída está negativa no ${k5.name} (${isCoinSpiritual(c5.coin) ? 'raiz no fundamento: demanda ou inveja' : 'raiz no fato concreto: gente e disputa'}). É demanda/oposição nessa área, e pede trabalho de limpeza.`;
   } else if (c1.maioral === 'negative' && c5.maioral === 'negative') {
     headVsDemandDiagnosis.badge = 'ALERTA NA 1ª E NA 5ª';
-    headVsDemandDiagnosis.analysis = `Cabeça e demanda estão negativas. Comece pela limpeza da 5ª caída e depois cuide da 1ª; não avance com a proteção baixa.`;
+    headVsDemandDiagnosis.analysis = `Cabeça e demanda estão negativas (${k1.name} e ${k5.name}): a pessoa decide mal justamente onde está exposta, e o inimigo encontra brecha na própria conduta. Comece pela limpeza da 5ª caída, feita pelo Tata, corte acesso de quem já provou deslealdade e guarde prova; depois cuide da 1ª. Não avance nem responda provocação com a proteção baixa.`;
   } else {
     headVsDemandDiagnosis.badge = 'GUARDA FIRME';
-    headVsDemandDiagnosis.analysis = `Cabeça e defesa positivas no ${k1.name} e no ${k5.name}. Mantenha sigilo e firmeza.`;
+    headVsDemandDiagnosis.analysis = `Cabeça e defesa positivas no ${k1.name} e no ${k5.name}: a pessoa enxerga o passo do outro antes e a guarda segura a passagem. Mantenha sigilo sobre plano e ganho, sustente a palavra e não abra disputa à toa; guarda firme se perde por exposição, não por falta de força.`;
   }
 
   // 3. Cruzamento 4ª Caída (Saúde/Corpo) × 5ª Caída (Demanda)
@@ -1058,27 +2939,29 @@ export function generateCrossedTableSynthesis(
   };
 
   if (c4.maioral === 'negative' && c5.maioral === 'negative') {
-    bodyAndHealthDiagnosis.analysis = `A 4ª e a 5ª caídas estão negativas: o problema já aparece no corpo (${getOriginKingdom(c4).name}; ${isCoinSpiritual(c4.coin) ? 'cansaço, sono ruim ou sensação de peso' : 'desgaste físico e queda de energia'}). Faça limpeza/troca vital no fundamento e cuide da saúde com avaliação adequada.`;
+    bodyAndHealthDiagnosis.analysis = `A 4ª e a 5ª caídas estão fechadas: o problema já aparece no corpo (${getOriginKingdom(c4).name}; ${isCoinSpiritual(c4.coin) ? 'cansaço, sono ruim ou sensação de peso' : 'corpo gasto e força caindo'}). Trabalho de limpeza e cuidado com a saúde, com médico se o sintoma continuar.`;
   } else if (c4.maioral === 'negative') {
-    bodyAndHealthDiagnosis.analysis = `A 4ª caída está negativa no ${getOriginKingdom(c4).name} (${isCoinSpiritual(c4.coin) ? 'peso e cansaço' : 'desgaste físico'}). Banho de recomposição, descanso e cuidado com a saúde.`;
+    bodyAndHealthDiagnosis.analysis = `A 4ª caída está negativa no ${getOriginKingdom(c4).name} (${isCoinSpiritual(c4.coin) ? 'peso e cansaço' : 'desgaste físico'}). Descanso, cuidado com a saúde e trabalho de limpeza.`;
+  } else if (c5.maioral === 'negative') {
+    bodyAndHealthDiagnosis.analysis = `A 4ª caída está positiva no ${getOriginKingdom(c4).name}: o corpo responde ao cuidado e a força volta. Mas a 5ª está fechada no ${getOriginKingdom(c5).name}: demanda ativa cobra limpeza antes que o peso caia no corpo. Sustente sono, comida e horário certos, siga o tratamento e limpe a demanda.`;
   } else {
-    bodyAndHealthDiagnosis.analysis = `A 4ª caída está positiva no ${getOriginKingdom(c4).name}: o corpo responde bem, sem sinal de peso trazido pela 5ª caída.`;
+    bodyAndHealthDiagnosis.analysis = `A 4ª caída está positiva no ${getOriginKingdom(c4).name} e a 5ª também responde a favor no ${getOriginKingdom(c5).name}: corpo e guarda firmes. Sustente sono, comida e horário certos e siga exame e tratamento até o fim.`;
   }
 
   // 4. Cruzamento 2ª Caída (Amor) × 3ª Caída (Ouro/Trabalho)
   let loveAndGoldDiagnosis = {
-    title: 'Amor (2ª Caída) × Trabalho e dinheiro (3ª Caída)',
+    title: 'Amor (2ª Caída) × Dinheiro e trabalho (3ª Caída)',
     analysis: ''
   };
 
   if (c2.maioral === 'negative' && c3.maioral === 'negative') {
-    loveAndGoldDiagnosis.analysis = `Amor e finanças estão negativos (${getOriginKingdom(c2).name} e ${getOriginKingdom(c3).name}). O desgaste afetivo pode estar drenando o financeiro. Limpe os dois campos antes de decidir.`;
+    loveAndGoldDiagnosis.analysis = `Amor e dinheiro estão fechados (${getOriginKingdom(c2).name} e ${getOriginKingdom(c3).name}). Briga e mágoa em casa pesam no bolso: quem dorme mal e briga todo dia trabalha mal, gasta mal e decide mal. Limpe os dois lados antes de decidir.`;
   } else if (c2.maioral === 'negative' && c3.maioral === 'positive') {
-    loveAndGoldDiagnosis.analysis = `O dinheiro está aberto no ${getOriginKingdom(c3).name}, mas o amor está negativo no ${getOriginKingdom(c2).name}. Resolva o desgaste afetivo para não prejudicar o que está fluindo.`;
+    loveAndGoldDiagnosis.analysis = `O dinheiro está aberto no ${getOriginKingdom(c3).name}, mas o amor está fechado no ${getOriginKingdom(c2).name}. Não deixe briga de casal comer o que o trabalho está rendendo: acerte a conversa em casa e guarde o dinheiro que entrar.`;
   } else if (c2.maioral === 'positive' && c3.maioral === 'negative') {
-    loveAndGoldDiagnosis.analysis = `O amor está aberto no ${getOriginKingdom(c2).name} e pode apoiar você, mas o financeiro está negativo no ${getOriginKingdom(c3).name}. Destrave contas e acordos antes de novo passo.`;
+    loveAndGoldDiagnosis.analysis = `O amor está aberto no ${getOriginKingdom(c2).name} e sustenta a pessoa, mas o dinheiro está fechado no ${getOriginKingdom(c3).name}. Acerte conta, dívida e acordo com patrão ou cliente antes de passo novo.`;
   } else {
-    loveAndGoldDiagnosis.analysis = `Amor e finanças positivos (${getOriginKingdom(c2).name} e ${getOriginKingdom(c3).name}). Bom momento para alianças, acordos e decisões junto de quem está do seu lado.`;
+    loveAndGoldDiagnosis.analysis = `Amor e dinheiro abertos (${getOriginKingdom(c2).name} e ${getOriginKingdom(c3).name}). Hora boa para fechar acordo, cobrar o que devem e decidir junto de quem está do seu lado — sem gastar por conta.`;
   }
 
   // 5. Eco de Coroa: 7ª Caída (Raiz) × 1ª Caída (Cabeça) × 6ª Caída (Destino)
@@ -1094,24 +2977,77 @@ export function generateCrossedTableSynthesis(
     analysis: ''
   };
 
+  // Guardião customizado só vale se veio resolvido da fonte única da
+  // raiz (dois jogos), se estiver nas possibilidades da 7ª, ou se for edição
+  // livre explicitamente marcada. Nome velho sem marca é descartado.
+  const guardianNameValido = (
+    nome: string | undefined,
+    type: 'exu' | 'pombagira',
+    freeEdit: boolean | undefined
+  ): string => {
+    const trimmed = (nome || '').trim();
+    if (!trimmed) return '';
+    if (customGuardians?.resolvedFromRootGames || freeEdit) return trimmed;
+    return isNameInBridge(
+      trimmed,
+      c7Entities.primaryKingdomKey,
+      c7Entities.crossedKingdomKey,
+      type
+    )
+      ? trimmed
+      : '';
+  };
   const resolvedExuName =
-    customGuardians?.exuAncestral?.trim() ||
+    guardianNameValido(customGuardians?.exuAncestral, 'exu', customGuardians?.exuFreeEdit) ||
     c7Entities.ancestralEntities.exuAncestral?.name ||
-    'Exu de Raiz';
+    'Exu a confirmar no 1º jogo';
   const resolvedPombagiraName =
-    customGuardians?.pombagiraAncestral?.trim() ||
+    guardianNameValido(
+      customGuardians?.pombagiraAncestral,
+      'pombagira',
+      customGuardians?.pombagiraFreeEdit
+    ) ||
     c7Entities.ancestralEntities.pombagiraAncestral?.name ||
-    'Pombagira de Raiz';
-  const guardiansNames = `${resolvedExuName} e ${resolvedPombagiraName}`;
+    'Pombagira a confirmar no 2º jogo';
+  // Síntese não crava ancestral: nome automático é só a ponte mais
+  // próxima do cruzamento, a confirmar jogando; só a escolha manual
+  // do Tata entra como confirmada, rotulada assim.
+  const exuNomeRotulado = customGuardians?.exuConfirmedByTata
+    ? `${nomeComRotuloEdicaoLivre(resolvedExuName, customGuardians?.exuFreeEdit)} (Exu confirmado pelo Tata)`
+    : `${resolvedExuName} (Exu mais próximo do cruzamento, a confirmar no 1º jogo)`;
+  const pombagiraNomeRotulado = customGuardians?.pombagiraConfirmedByTata
+    ? `${nomeComRotuloEdicaoLivre(resolvedPombagiraName, customGuardians?.pombagiraFreeEdit)} (Pombagira confirmada pelo Tata)`
+    : `${resolvedPombagiraName} (Pombagira mais próxima do cruzamento, a confirmar no 2º jogo)`;
+  const guardiansNames = `${exuNomeRotulado} e ${pombagiraNomeRotulado}`;
+  // Nome vindo de jogo parcial se anuncia pelo cruzamento efetivo do
+  // seu jogo, nunca pelo cruzamento do cast da 7ª caída.
+  const rootGamesAnnouncement = [
+    customGuardians?.exuCrossingLabel?.trim()
+      ? `1º jogo (Exu): ${customGuardians.exuCrossingLabel.trim()}`
+      : '',
+    customGuardians?.pombagiraCrossingLabel?.trim()
+      ? `2º jogo (Pombagira): ${customGuardians.pombagiraCrossingLabel.trim()}`
+      : '',
+  ]
+    .filter(Boolean)
+    .join('; ');
 
   if (sameRootAsHead && sameRootAsDestiny) {
-    ancestralCrownEcho.analysis = `${guardiansNames} ligam a raiz à cabeça e ao destino. A 7ª caída em ${k7.name} para ${k7Target.name} repete o ${k1.name} da 1ª e o ${k6.name} da 6ª. ${c7.maioral === 'positive' ? 'Linhagem sustentando.' : 'Pendências para apaziguar.'}`;
+    ancestralCrownEcho.analysis = rootGamesAnnouncement
+      ? `A linhagem liga a raiz à cabeça e ao destino. Possibilidades mais próximas/confirmações: ${guardiansNames}. ${rootGamesAnnouncement}. A 7ª caída repete o ${k1.name} da 1ª e o ${k6.name} da 6ª. ${c7.maioral === 'positive' ? 'Linhagem sustentando a coroa.' : 'Pendência da família para acertar.'}`
+      : `A linhagem liga a raiz à cabeça e ao destino. Possibilidades mais próximas/confirmações: ${guardiansNames}. A 7ª caída em ${k7.name} para ${k7Target.name} repete o ${k1.name} da 1ª e o ${k6.name} da 6ª. ${c7.maioral === 'positive' ? 'Linhagem sustentando a coroa.' : 'Pendência da família para acertar.'}`;
   } else if (sameRootAsHead) {
-    ancestralCrownEcho.analysis = `A raiz repete o Reino da cabeça: ${guardiansNames} sustentam mente e decisões. 7ª em ${k7.name} para ${k7Target.name}; 1ª em ${k1.name}. ${c7.maioral === 'positive' ? 'Clareza sustentada.' : 'Limpe dores e padrões herdados.'}`;
+    ancestralCrownEcho.analysis = rootGamesAnnouncement
+      ? `A raiz repete o Reino da cabeça: a linhagem sustenta mente e decisões. Possibilidades mais próximas/confirmações: ${guardiansNames}. ${rootGamesAnnouncement}; 1ª em ${k1.name}. ${c7.maioral === 'positive' ? 'Cabeça clara sustentada pela linhagem.' : 'Limpe a dor e pare de repetir o padrão herdado.'}`
+      : `A raiz repete o Reino da cabeça: a linhagem sustenta mente e decisões. Possibilidades mais próximas/confirmações: ${guardiansNames}. 7ª em ${k7.name} para ${k7Target.name}; 1ª em ${k1.name}. ${c7.maioral === 'positive' ? 'Cabeça clara sustentada pela linhagem.' : 'Limpe a dor e pare de repetir o padrão herdado.'}`;
   } else if (sameRootAsDestiny) {
-    ancestralCrownEcho.analysis = `A raiz repete o Reino do destino: ${guardiansNames} acompanham os próximos passos. 7ª em ${k7.name} para ${k7Target.name}; 6ª em ${k6.name}. Ciclo de correção de rumo.`;
+    ancestralCrownEcho.analysis = rootGamesAnnouncement
+      ? `A raiz repete o Reino do destino: a linhagem acompanha os próximos passos. Possibilidades mais próximas/confirmações: ${guardiansNames}. ${rootGamesAnnouncement}; 6ª em ${k6.name}. Hora de corrigir o rumo.`
+      : `A raiz repete o Reino do destino: a linhagem acompanha os próximos passos. Possibilidades mais próximas/confirmações: ${guardiansNames}. 7ª em ${k7.name} para ${k7Target.name}; 6ª em ${k6.name}. Hora de corrigir o rumo.`;
   } else {
-    ancestralCrownEcho.analysis = `Raiz em ${k7.name} para ${k7Target.name}, sob ${guardiansNames}. ${c7.maioral === 'positive' ? 'Sustentação ancestral.' : 'Pendências familiares para resolver.'}`;
+    ancestralCrownEcho.analysis = rootGamesAnnouncement
+      ? `Linhagem pelos dois jogos — ${rootGamesAnnouncement}. Possibilidades mais próximas/confirmações: ${guardiansNames}. ${c7.maioral === 'positive' ? 'Ancestrais sustentando a coroa.' : 'Pendência de família para resolver.'}`
+      : `Linhagem em ${k7.name} para ${k7Target.name}. Possibilidades mais próximas/confirmações: ${guardiansNames}. ${c7.maioral === 'positive' ? 'Ancestrais sustentando a coroa.' : 'Pendência de família para resolver.'}`;
   }
 
   // 6. Ordem de Prioridade Litúrgica (3 Passos)
@@ -1121,13 +3057,13 @@ export function generateCrossedTableSynthesis(
     priorityOrder.push({
       step: 1,
       title: '1º passo — Limpeza (demanda/corpo)',
-      instruction: `Antes de pedir amor, dinheiro ou viagem, faça o trabalho de limpeza indicado na ${c5.maioral === 'negative' ? `5ª caída (${k5.name})` : `4ª caída (${getOriginKingdom(c4).name})`} e tome o banho do pescoço para baixo. Remova o peso e feche o corpo.`
+      instruction: `Antes de pedir amor, dinheiro ou viagem, trabalho de limpeza na ${c5.maioral === 'negative' ? `5ª caída (${k5.name})` : `4ª caída (${getOriginKingdom(c4).name})`}, feito pelo Tata. Primeiro tira o peso, depois avança.`
     });
   } else {
     priorityOrder.push({
       step: 1,
-      title: '1º passo — Saudar a guarda e firmar a tronqueira',
-      instruction: `Com a 5ª caída positiva no ${k5.name}, comece saudando a guarda com marafo, vela e charuto/cigarrilha. Mantenha os caminhos limpos e não exponha seus planos.`
+      title: '1º passo — Sustentar a guarda',
+      instruction: `Com a 5ª caída positiva no ${k5.name}, a guarda está de pé: mantenha sigilo, não exponha planos e sustente o que abriu.`
     });
   }
 
@@ -1135,13 +3071,15 @@ export function generateCrossedTableSynthesis(
     priorityOrder.push({
       step: 2,
       title: '2º passo — Cuidar da raiz ancestral (7ª Caída)',
-      instruction: `A 7ª caída respondeu negativa no ${k7.name}. Acenda luz e água para os antepassados (Bakulu), firme a oferenda de ${guardiansNames}, reconheça as falhas e peça equilíbrio e alinhamento da coroa.`
+      instruction: `A 7ª caída respondeu negativa no ${k7.name}: cuidar da linhagem com trabalho de limpeza feito pelo Tata, reconhecer a pendência da família e parar de repetir o padrão. Quem são os ancestrais se confirma jogando de novo: 1º jogo confirma quem é o Exu. 2º jogo confirma quem é a Pombagira.`
     });
   } else {
     priorityOrder.push({
       step: 2,
-      title: '2º passo — Confirmar os guardiões de raiz (7ª Caída)',
-      instruction: `Faça a firmeza e o padê de confirmação para ${guardiansNames} no cruzamento ${k7.name} para ${k7Target.name}, sustentando sua coroa.`
+      title: '2º passo — Confirmar quem são os ancestrais (7ª Caída — dois jogos)',
+      instruction: rootGamesAnnouncement
+        ? `Linhagem sustentando — ${rootGamesAnnouncement}: honrar a linhagem e sustentar a coroa sem repetir a dor de quem veio antes, firmando casa, sustento e nome. 1º jogo confirma quem é o Exu. 2º jogo confirma quem é a Pombagira.`
+        : `Linhagem sustentando no cruzamento ${k7.name} para ${k7Target.name}: honrar a linhagem e sustentar a coroa sem repetir a dor de quem veio antes, firmando casa, sustento e nome. 1º jogo confirma quem é o Exu. 2º jogo confirma quem é a Pombagira.`
     });
   }
 
@@ -1155,8 +3093,8 @@ export function generateCrossedTableSynthesis(
     title: `3º passo — Agir na área (${targetCaidaNum}ª Caída — ${targetCaidaKingdom.name})`,
     instruction:
       materialOrLoveNeg.maioral === 'negative'
-        ? `Com o corpo limpo e a coroa firmada, faça o trabalho específico da ${targetCaidaNum}ª caída no ${targetCaidaKingdom.name} para destravar ${targetArea}.`
-        : `Termine com a firmeza de abertura da ${targetCaidaNum}ª caída no ${targetCaidaKingdom.name} para movimentar ${targetArea} e confirmar o resultado.`
+        ? `Com a limpeza feita, agir na ${targetCaidaNum}ª caída (${targetCaidaKingdom.name}) para destravar ${targetArea}: corrigir o fato concreto que o jogo apontou.`
+        : `Agir na ${targetCaidaNum}ª caída (${targetCaidaKingdom.name}) para movimentar ${targetArea} e confirmar o resultado com passo concreto.`
   });
 
   // 7. Consolidado de Ervas da Mesa
@@ -1219,4 +3157,136 @@ export function generateReading(): CastResult[] {
     ...generateCast(),
     fallNumber: num
   }));
+}
+
+/**
+ * Consulta inteira em texto (WhatsApp/PDF), na ordem do Tata
+ * (2026-12-29): abre praticamente na 1ª caída — personalidade, quem a
+ * pessoa é e como está. Nada de veredito, método ou sinal explicado
+ * antes da leitura: uma linha de cabeçalho do jogo e direto na caída.
+ * Síntese curta só no fim, depois das 7 caídas e do recado dos
+ * ancestrais. Cada informação aparece uma vez, no lugar dela.
+ */
+export function formatSinteseFinalText(
+  synthesis: CrossedTableSynthesis,
+  casts: CastResult[] = []
+): string[] {
+  const fechadas = casts.filter((c) => c.maioral === 'negative');
+  const abertas = casts.filter((c) => c.maioral === 'positive');
+  const nomeCaida = (c: CastResult) =>
+    caidasDefinitions.find((d) => d.id === c.fallNumber)?.theme || `${c.fallNumber}ª caída`;
+  const passos: string[] = [];
+  if (fechadas.length)
+    passos.push(
+      `1º — Trabalho de limpeza, feito pelo Tata, e correção do fato concreto em: ${fechadas.map(nomeCaida).join('; ')}.`
+    );
+  if (abertas.length)
+    passos.push(
+      `${passos.length + 1}º — Sustentar o que abriu em: ${abertas.map(nomeCaida).join('; ')}, sem gastar área aberta tentando compensar área fechada.`
+    );
+  passos.push(
+    `${passos.length + 1}º — Confirmar quem são os ancestrais jogando de novo: 1º jogo o Exu, 2º jogo a Pombagira.`
+  );
+  return juntarBlocosDeTexto([
+    [DIVISORIA_DESTAQUE, '*SÍNTESE DA MESA*', DIVISORIA_DESTAQUE],
+    formatarBlocoDeTexto(
+      synthesis.overallVerdictTitle.toUpperCase(),
+      synthesis.overallVerdictSummary
+    ),
+    ['*ORDEM DOS PRÓXIMOS PASSOS*', ...passos],
+  ]);
+}
+
+export function formatFullConsultationText(
+  casts: CastResult[],
+  options: { titulo?: string; ancestry?: SeventhCaidaAncestry | null; guardioes?: Record<number, string> } = {}
+): string[] {
+  const ordenados = [...casts].sort((a, b) => a.fallNumber - b.fallNumber);
+  const linhas: string[] = [
+    `*${options.titulo || 'CONSULTA DAS 7 CAÍDAS — ORÁCULO DE QUIMBANDA'}*`,
+    `*Tata Quimbanda Andyrá — Família Ka'auna*`,
+  ];
+  const cruzamentosVistos = new Map<string, number>();
+  for (const cast of ordenados) {
+    const definition =
+      caidasDefinitions.find((c) => c.id === cast.fallNumber) || caidasDefinitions[0];
+    const reading = buildCaidaReading(cast);
+    const castLinha = isAllCowriesClosed(cast)
+      ? `Todos os búzios fechados, tridente ${reading.directionName}, ${reading.maioralLabel.toLowerCase()}, ${reading.coinLabel.toLowerCase()}`
+      : `${cast.openCowries} búzio(s) ${reading.originName}, tridente ${reading.directionName}, ${reading.maioralLabel.toLowerCase()}, ${reading.coinLabel.toLowerCase()}`;
+    const chaveCruzamento = `${reading.originName}→${reading.directionName}`;
+    const caidaAnterior = cruzamentosVistos.get(chaveCruzamento);
+    let linhasLeitura = formatCaidaReadingText(reading);
+    if (caidaAnterior) {
+      // Mesmo cruzamento de caída anterior: fundamento e entidades
+      // viram referência curta, sem apagar perguntas nem leitura.
+      const idxFund = linhasLeitura.findIndex((l) => l.startsWith('*FUNDAMENTO'));
+      if (idxFund >= 0) {
+        // Bloco inteiro, incluindo o parágrafo do reino de direção:
+        // referência curta não deixa fundamento repetido para trás.
+        let fimFund = idxFund + 1;
+        while (
+          fimFund < linhasLeitura.length &&
+          !linhasLeitura[fimFund].startsWith('*PERGUNTAS') &&
+          linhasLeitura[fimFund] !== DIVISORIA_DESTAQUE
+        ) {
+          fimFund++;
+        }
+        linhasLeitura = [
+          ...linhasLeitura.slice(0, idxFund),
+          `*FUNDAMENTO DO CRUZAMENTO:* o mesmo da ${caidaAnterior}ª caída, mesmo cruzamento.`,
+          '',
+          ...linhasLeitura.slice(fimFund),
+        ];
+      }
+      const idxEntidades = linhasLeitura.findIndex((l) =>
+        l.startsWith('*ENTIDADES POSSÍVEIS')
+      );
+      if (idxEntidades >= 0) {
+        linhasLeitura = [
+          ...linhasLeitura.slice(0, idxEntidades),
+          `*ENTIDADES POSSÍVEIS:* as mesmas da ${caidaAnterior}ª caída, mesmo cruzamento ${chaveCruzamento}.`,
+        ];
+      }
+    } else {
+      cruzamentosVistos.set(chaveCruzamento, cast.fallNumber);
+    }
+    linhas.push(
+      '',
+      DIVISORIA_DESTAQUE,
+      `*${definition.title.toUpperCase()}*`,
+      `*${castLinha}*`,
+      DIVISORIA_DESTAQUE,
+      '',
+      ...linhasLeitura,
+      ...(options.guardioes?.[cast.fallNumber]
+        ? ['', `*Guardião escolhido nesta caída:* ${options.guardioes[cast.fallNumber]}`]
+        : [])
+    );
+    if (cast.fallNumber === 7) {
+      const ancestry = options.ancestry || buildSeventhCaidaAncestry(cast);
+      linhas.push('', ...formatSeventhCaidaAncestryText(ancestry));
+    }
+  }
+  if (ordenados.length >= 7) {
+    const synthesis = generateCrossedTableSynthesis(ordenados);
+    if (synthesis) linhas.push('', ...formatSinteseFinalText(synthesis, ordenados));
+  }
+  // Importante uma vez só: frase longa já dita numa caída não volta
+  // em outra (fundamento, previsão, confirmação repetidos saem).
+  const frasesVistas = new Set<string>();
+  return linhas
+    .map((linha) => {
+      if (!linha || linha.startsWith('*') || linha.startsWith('━') || linha.includes(' — Exus:'))
+        return linha;
+      const frases = linha.split(/(?<=[.!?])\s+/).filter((frase) => {
+        const chave = frase.trim().toLowerCase();
+        if (chave.length < 60) return true;
+        if (frasesVistas.has(chave)) return false;
+        frasesVistas.add(chave);
+        return true;
+      });
+      return frases.join(' ');
+    })
+    .filter((linha, i, arr) => linha !== '' || arr[i - 1] !== '');
 }

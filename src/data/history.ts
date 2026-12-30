@@ -552,13 +552,13 @@ Com o fogo aceso eu firmo a guarda da minha coroa;
 Com o marafo na tronqueira eu desperto os senhores e as senhoras da travessia!
 
 Que se abram as Sete Portas desta Estrela:
-• Na 1ª Porta (Encruzilhada): Que Exu Rei e Rainha das 7 Encruzilhadas destranquem a escolha e o caminho;
-• Na 2ª Porta (Cruzeiro): Que Exu Rei e Rainha dos 7 Cruzeiros guardem a ponte e a passagem;
-• Na 3ª Porta (Matas / Ka'auna): Que Exu Pantera Negra, que governa as Matas, e a Rainha das Matas tragam a força da folha, da raiz, da cura e do veneno; Exu Rei das Matas responde como entidade das Matas, sem governo do Reino;
-• Na 4ª Porta (Kalunga Pequena): Que Exu Rei e Rainha do Cemitério revelem o que precisa morrer e ser enterrado;
-• Na 5ª Porta (Almas / Lomba): Que Exu Rei e Rainha das Almas tragam a voz dos antigos e o registro do sangue;
-• Na 6ª Porta (Lira): Que Exu Lucifér e Maria Padilha da Lira governem o ouro, o desejo, a palavra e a praça;
-• Na 7ª Porta (Kalunga Grande / Praia): Que os Reis da Praia movam a maré do destino!
+• Na 1ª Porta (Encruzilhada): Que Exu Rei das Sete Encruzilhadas e Rainha das Sete Encruzilhadas destranquem a escolha e o caminho;
+• Na 2ª Porta (Cruzeiro): Que Exu Rei dos Cruzeiros e Pombagira Rainha dos Cruzeiros guardem a ponte e a passagem;
+• Na 3ª Porta (Matas / Ka'auna): Que Exu Pantera Negra, que governa as Matas, e a Pombagira Rainha das Matas tragam a força da folha, da raiz, da cura e do veneno; Exu Rei das Matas responde como entidade das Matas, sem governo do Reino;
+• Na 4ª Porta (Kalunga Pequena): Que Exu Rei / Omulu e Pombagira Rainha do Cemitério revelem o que precisa morrer e ser enterrado;
+• Na 5ª Porta (Almas / Lomba): Que Exu Rei das Almas e Pombagira Rainha das Almas tragam a voz dos antigos e o registro do sangue;
+• Na 6ª Porta (Lira): Que Exu Lucifér / Rei da Lira e Maria Padilha Rainha da Lira governem o ouro, o desejo, a palavra e a praça;
+• Na 7ª Porta (Kalunga Grande / Praia): Que Exu Rei das Praias e Pombagira Rainha das Praias movam a maré do destino!
 
 Que os 7 Búzios apontem a Origem sem mentira;
 Que o Tridente crave o Destino sem desvio;

@@ -81,7 +81,7 @@ export const herbsPart11: Herb[] = [
     usosEspirituais: "Suas sementes vermelhas e pretas agem como condensadoras e fixadoras absolutas de axé e energia de proteção, repelindo ataques mentais de inveja concentrada.",
     usosMagicos: "Utilizadas em contas de guia, amuletos de bolso (patuás) ou enterradas sob a porteira da chácara para impedir a passagem de demandas pesadas.",
     usosMedicinaisTridicionais: "Não consumido por via oral devido ao elevado risco de toxicidade biológica de suas alcaloides nativas secas.",
-    usosAfroBrasileiros: "A semente rústica de maior fundamento ritual nos terreiros de Quimbanda sob corrente espiritual de Exu, Pomba Gira protetores.",
+    usosAfroBrasileiros: "A semente rústica de maior fundamento ritual nos terreiros de Quimbanda sob corrente espiritual de Exu, Pombagira protetores.",
     associacoes: {
       reinos: ["Reino das Encruzilhadas", "Reino das Encruzilhadas"],
     }
@@ -102,7 +102,7 @@ export const herbsPart11: Herb[] = [
     usosEspirituais: "Expande as forças de atração e prosperidade financeira rápida, iluminando e purificando carências emocionais ou mentais com calor solar.",
     usosMagicos: "A queima ritual de sua casca em brasa atrai fartura de negócios para a casa, trazendo paz doméstica.",
     usosMedicinaisTridicionais: "Analgésico estomacal excelente, estimulador gástrico, termogênico natural que ativa a circulação e febrífugo brando tradicional.",
-    usosAfroBrasileiros: "Excelente erva para as falanges de Pomba Giras de Cabaré e Ciganos mercadores, atraindo moedas e bem-querer por atração perfumada.",
+    usosAfroBrasileiros: "Excelente erva para as falanges de Pombagiras de Cabaré e Ciganos mercadores, atraindo moedas e bem-querer por atração perfumada.",
     associacoes: {
       reinos: ["Reino da Lira", "Reino das Encruzilhadas"],
     }
@@ -186,7 +186,7 @@ export const herbsPart11: Herb[] = [
     usosEspirituais: "Efeito drenador mental e corte de fios espirituais que ligam o indivíduo a traumas antigos ou pessoas manipuladoras do passado.",
     usosMagicos: "Registro popular de compressas de folhas amassadas, do pescoço para baixo, para limpar mágoas acumuladas nos músculos dorsais. Não aplicar na pele sem orientação da casa.",
     usosMedicinaisTridicionais: "Utilizada popularmente como hemostático local tópico de cortes, cicatrizante dérmico e adstringente de dentes moles.",
-    usosAfroBrasileiros: "Associada ao guerreamento de Exu Gira Mundo e guerreiros das matas para cortes de intrusões de corrente espiritual opressoras.",
+    usosAfroBrasileiros: "Associada ao guerreamento de Exu Giramundo e guerreiros das matas para cortes de intrusões de corrente espiritual opressoras.",
     associacoes: {
       reinos: ["Reino das Encruzilhadas", "Reino das Matas"],
     }
@@ -396,7 +396,7 @@ export const herbsPart11: Herb[] = [
     usosEspirituais: "Estimula o crescimento e autorrespeito no amor em corações machucados por desilusões, atraindo boas amizades e paz doméstica.",
     usosMagicos: "Espalhado fresco em rituais e banhos, atrai doçura e afasta a frieza dos pensamentos de pobreza.",
     usosMedicinaisTridicionais: "Utilizada popularmente como analgésico de picadas de insetos através de folhas amassadas no local tópico, diurético e cicatrizante.",
-    usosAfroBrasileiros: "Pertence ao e falanges ricas de Pomba Giras de Cabaré de carinhos merecidos da quimbanda de liras.",
+    usosAfroBrasileiros: "Pertence ao e falanges ricas de Pombagiras de Cabaré de carinhos merecidos da quimbanda de liras.",
     associacoes: {
       reinos: ["Reino da Lira", "Reino da Praia (Kalunga Grande)"],
     }

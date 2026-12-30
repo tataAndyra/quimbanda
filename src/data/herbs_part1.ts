@@ -512,7 +512,7 @@ export const herbsPart1: Herb[] = [
  associacoes: {
  reinos: ["Reino das Encruzilhadas", "Reino das Encruzilhadas"],
  falanges: ["Falange das Pombagiras da Estrada", "Falange dos Exus Guerreiros"],
- entidades: ["Pomba Gira Maria Padilha", "Pomba Gira Sete Saias", "Exu do Ouro"],
+ entidades: ["Maria Padilha", "Pombagira Sete Saias", "Exu do Ouro"],
  explicacao: "",
  },
  magiaPositiva: {
@@ -591,7 +591,7 @@ export const herbsPart1: Herb[] = [
  associacoes: {
  reinos: ["Reino das Encruzilhadas", "Reino das Encruzilhadas"],
  falanges: ["Falange dos Exus de Tronqueira", "Falange dos Exus do Ouro"],
- entidades: ["Exu do Ouro", "Exu Veludo", "Pomba Gira Maria Padilha"],
+ entidades: ["Exu do Ouro", "Exu Veludo da Lira", "Maria Padilha"],
  explicacao: "",
  },
  magiaPositiva: {
@@ -670,7 +670,7 @@ export const herbsPart1: Herb[] = [
  associacoes: {
  reinos: ["Reino das Encruzilhadas", "Reino das Encruzilhadas"],
  falanges: ["Falange das Pombagiras da Estrada", "Falange dos Exus do Ouro"],
- entidades: ["Pomba Gira Cigana", "Exu do Ouro", "Pomba Gira Menina"],
+ entidades: ["Pombagira Cigana", "Exu do Ouro", "Pombagira Menina da Praia"],
  explicacao: "",
  },
  magiaPositiva: {

@@ -15,10 +15,11 @@ import {
   getMacumbaFundamentoForCast,
   getOriginKingdom,
   isAllCowriesClosed,
-  getAllClosedCaidaMeaning
+  getAllClosedCaidaMeaning,
+  resolveChosenEntityForCast,
+  nomeComRotuloEdicaoLivre
 } from './oracle';
 import { kingdoms } from './kingdoms';
-import { entities } from './entities';
 import { herbsData } from './herbs';
 import { sacredSymbols22, SacredSymbol22 } from './symbology';
 import { lunarPhasesCatalog, sevenPlanetaryDays } from './lunar_astro';
@@ -53,6 +54,10 @@ export interface CaidaTotalExamination {
   ordemSacerdotalTata: string;
   activeGuardian: {
     name: string;
+    /** Nome veio de edição livre do Tata (fora das possibilidades). */
+    isFreeEdit: boolean;
+    /** Nome livre que não está no catálogo de entidades. */
+    outsideCatalog: boolean;
     type: 'exu' | 'pombagira';
     meaning: string;
     oracleVoice: string;
@@ -122,7 +127,7 @@ export const YPYKUERA_INTELLIGENCE_CODEX: {
         "2. O TRIDENTE ÚNICO (1 a 7 = DESTINO & POLARIDADE): O Tridente é um só na tábua. Ele aponta para qual Reino a energia caminha (Matriz Pura se Origem = Destino, ou um dos 21 cruzamentos entre Reinos, que com os 7 Reinos puros fecham 28 matrizes) e define automaticamente a Polaridade pela sua posição geométrica no tabuleiro: ESQUERDA E ABAIXO (Cruzeiros, Matas, Cemitério) = Polaridade Feminina (Pombagira) • DIREITA E ACIMA (Encruzilhada, Almas, Lira, Praia) = Polaridade Masculina (Exu).",
         "3. O BÚZIO NEGRO (MAIORAL + ou − = SENTENÇA): Aberto (+) decreta caminho aberto, confirmação e Firmeza de Sustentação de Ngunzo. Fechado (−) decreta trancamento, demanda, cobrança e Ebó/Macumba de Corte, Sacudimento e Troca Vital.",
         "4. A MOEDA DE TESTEMUNHO (CARA vs COROA = DE ONDE VEM A QUESTÃO): Cara aponta Ku-Mpemba (Espiritual: feitiço, olho-gordo, espírito encostado, intuição ou ancestralidade). Coroa aponta Ku-Nseke (Material: conduta, dinheiro, corpo físico, acordo humano ou erro prático).",
-        "5. O SELO YPYKUÉRA & GUARDIÃO REGENTE: Cada cruzamento convoca o Exu e a Pombagira daquela ponte, suas ervas, seu dia/lua e o Grafismo de Poder Ypykuéra (dos 22 Símbolos) que assina o trabalho no chão."
+        "5. O SELO YPYKUÉRA & GUARDIÃO REGENTE: Cada cruzamento convoca o Exu e a Pombagira daquelas possibilidades, suas ervas, seu dia/lua e o Grafismo de Poder Ypykuéra (dos 22 Símbolos) que assina o trabalho no chão."
       ],
       operationalDirective:
         "Qualquer caída (1ª a 7ª) ou pergunta avulsa feita ao tabuleiro é lida pela combinação exata dessas 5 chaves, gerando os 4 casos do jogo (+Cara, +Coroa, -Cara, -Coroa)."
@@ -238,7 +243,8 @@ function findSealById(id: string): SacredSymbol22 {
 // ============================================================================
 export function generateCompleteCaidaExamination(
   cast: CastResult,
-  chosenEntityName?: string
+  chosenEntityName?: string,
+  chosenEntityFreeEdit = false
 ): CaidaTotalExamination {
   const stepNum = cast.fallNumber >= 1 && cast.fallNumber <= 7 ? cast.fallNumber : 1;
   const def = caidasDefinitions.find((c) => c.id === stepNum) || caidasDefinitions[0];
@@ -291,31 +297,13 @@ export function generateCompleteCaidaExamination(
     kingdomCaida?.items?.find((i) => i.key.includes('Conselho') || i.key.includes('Como vencer'))?.value || '';
   const vereditoDireto = isPos ? 'SIM' : 'NÃO';
 
-  // Entities for this cast
-  const entitiesInfo = getEntitiesForCast(cast);
-  const explicitMatches = chosenEntityName
-    ? entities.filter((e) => e.name.toLowerCase() === chosenEntityName.trim().toLowerCase())
-    : [];
-  const explicitMatchScore = (e: (typeof explicitMatches)[number]) => {
-    if (e.type !== cast.polarity) return -1;
-    const p = normalizeKingdomKey(e.primaryKingdom);
-    const sec = e.secondaryKingdoms.map(normalizeKingdomKey);
-    if (p === originKey && sec.includes(targetKey)) return 100;
-    if (p === originKey) return 80;
-    if (p === targetKey && sec.includes(originKey)) return 70;
-    if (p === targetKey) return 60;
-    if (sec.includes(originKey)) return 40;
-    if (sec.includes(targetKey)) return 30;
-    return 10;
-  };
-  const explicitEntity = [...explicitMatches].sort(
-    (a, b) => explicitMatchScore(b) - explicitMatchScore(a)
-  )[0];
-  const fallbackEntity =
-    cast.polarity === 'exu'
-      ? entitiesInfo.ancestralEntities.exuAncestral
-      : entitiesInfo.ancestralEntities.pombagiraAncestral;
-  const activeEntity = explicitEntity || fallbackEntity || entities[0];
+  // Entities for this cast: nome escolhido só vale nas possibilidades
+  // do cruzamento atual (regra antiga), ou como edição livre
+  // explicitamente marcada.
+  // Nome velho de outro cruzamento, sem a marca, é descartado e volta
+  // o sugerido das possibilidades (ou a ausência honesta).
+  const resolvedChosen = resolveChosenEntityForCast(cast, chosenEntityName, chosenEntityFreeEdit);
+  const activeEntity = resolvedChosen.entity;
 
   // Polaridade Geométrica do Tridente Único no Tabuleiro (< Esquerda e Abaixo = Feminino/Pombagira | Direita e Acima = Masculino/Exu >)
   const tridentGeometry =
@@ -341,7 +329,7 @@ export function generateCompleteCaidaExamination(
   const secondarySeal = findSealById(secondarySealId);
 
   // Macumba & Prescription
-  const macumba = getMacumbaFundamentoForCast(cast, activeEntity.name);
+  const macumba = getMacumbaFundamentoForCast(cast, resolvedChosen.name, resolvedChosen.isFreeEdit);
   const prescription = getTataPrescriptionForCaida(
     stepNum,
     def.title,
@@ -353,14 +341,16 @@ export function generateCompleteCaidaExamination(
       directionKingdomKey: targetKingdom.id,
       directionKingdomName: targetKingdom.name,
       coinFace: isCara ? 'cara' : 'coroa',
-      chosenEntityName: activeEntity.name,
-      chosenEntityDetails: {
-        name: activeEntity.name,
-        offerings: activeEntity.offerings,
-        beverage: activeEntity.beverage,
-        smoke: activeEntity.smoke,
-        herbs: activeEntity.herbs
-      },
+      chosenEntityName: resolvedChosen.name || '',
+      chosenEntityDetails: activeEntity
+        ? {
+            name: activeEntity.name,
+            offerings: activeEntity.offerings,
+            beverage: activeEntity.beverage,
+            smoke: activeEntity.smoke,
+            herbs: activeEntity.herbs
+          }
+        : undefined,
       macumbaFundamento: macumba
     }
   );
@@ -399,7 +389,11 @@ export function generateCompleteCaidaExamination(
       : `Limpe primeiro, corte o que pesa e só depois avance do ${originKingdom.name} para o ${targetKingdom.name}.`
   }`;
 
-  const ordemSacerdotalTata = `${prescription.atoLiturgico} Desenhe o ponto Ypykuéra do selo ${ypykueraSeal.name} (${ypykueraSeal.subtitle}) junto do selo ${secondarySeal.name}, sob a regência de ${activeEntity.name}.`;
+  const guardianDisplayName = resolvedChosen.name
+    ? nomeComRotuloEdicaoLivre(resolvedChosen.name, resolvedChosen.isFreeEdit) +
+      (resolvedChosen.isFreeEdit && !activeEntity ? ' — fora do catálogo' : '')
+    : '';
+  const ordemSacerdotalTata = `${prescription.atoLiturgico} Desenhe o ponto Ypykuéra do selo ${ypykueraSeal.name} (${ypykueraSeal.subtitle}) junto do selo ${secondarySeal.name}, sob a regência de ${guardianDisplayName || 'nenhuma entidade possível neste cruzamento'}.`;
 
   return {
     caidaNumber: stepNum,
@@ -413,17 +407,26 @@ export function generateCompleteCaidaExamination(
     diretrizPraticaConsulente,
     ordemSacerdotalTata,
     activeGuardian: {
-      name: activeEntity.name,
-      type: (activeEntity.type === 'pombagira' ? 'pombagira' : 'exu'),
-      meaning: activeEntity.meaning,
-      oracleVoice: activeEntity.oracleVoice || '',
+      // Nome livre fora do catálogo não some em silêncio: aparece com
+      // rótulo e a ausência de ficha dita.
+      name: guardianDisplayName,
+      isFreeEdit: resolvedChosen.isFreeEdit,
+      outsideCatalog: !!resolvedChosen.name && !activeEntity,
+      type: activeEntity?.type === 'pombagira' ? 'pombagira' : cast.polarity,
+      meaning:
+        activeEntity?.meaning ||
+        (resolvedChosen.name
+          ? 'Nome de edição livre do Tata, fora do catálogo de entidades: sem descrição catalogada.'
+          : 'Nenhuma entidade possível neste cruzamento.'),
+      oracleVoice: activeEntity?.oracleVoice || '',
       archetypeOrRoot:
-        (stepNum === 7 ? activeEntity.ancestralRootRole : activeEntity.personalityArchetype) ||
-        activeEntity.description,
-      offerings: activeEntity.offerings,
-      beverage: activeEntity.beverage,
-      smoke: activeEntity.smoke,
-      herbs: activeEntity.herbs
+        (stepNum === 7 ? activeEntity?.ancestralRootRole : activeEntity?.personalityArchetype) ||
+        activeEntity?.description ||
+        '',
+      offerings: activeEntity?.offerings || '',
+      beverage: activeEntity?.beverage || '',
+      smoke: activeEntity?.smoke || '',
+      herbs: activeEntity?.herbs || []
     },
     tridentGeometry,
     ypykueraSeal,

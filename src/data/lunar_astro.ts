@@ -491,7 +491,7 @@ export const lunarPhasesCatalog: LunarPhaseInfo[] = [
     feminineFace: "A Senhora do Segredo, da Cova e do Casulo Escuro",
     pombagiraRegency: [
       "Pombagira Dama da Noite",
-      "Pombagira Rosa Caveira",
+      "Rosa Caveira",
       "Pombagira Rainha das Almas",
       "Pombagira Maria Mulambo da Kalunga"
     ],
@@ -501,7 +501,7 @@ export const lunarPhasesCatalog: LunarPhaseInfo[] = [
       "Exu Marabô",
       "Exu Caveira",
       "Exu das Sete Sombras",
-      "Exu Veludo"
+      "Exu Veludo da Lira"
     ],
     elementalTide:
       "Na Lua Nova o céu fica sem luz da Lua. É fase de recolhimento: trabalho de ocultamento e fechamento, conforme o fundamento da casa.",
@@ -529,7 +529,7 @@ export const lunarPhasesCatalog: LunarPhaseInfo[] = [
     archetype: "A Guerreira das Estradas, a Caçadora e a Força de Expansão",
     feminineFace: "A Amazona Livre, Conquistadora e Abridora de Caminhos",
     pombagiraRegency: [
-      "Pombagira Rainha das Sete Encruzilhadas",
+      "Rainha das Sete Encruzilhadas",
       "Pombagira Cigana da Estrada",
       "Pombagira Maria Quitéria",
       "Pombagira das Matas"
@@ -568,8 +568,8 @@ export const lunarPhasesCatalog: LunarPhaseInfo[] = [
     archetype: "A Senhora do Sangue, do Fascínio e do Cabaré",
     feminineFace: "A Rainha Coroada do Desejo, do Ouro e do Magnetismo Absoluto",
     pombagiraRegency: [
-      "Pombagira Maria Padilha Rainha da Lira",
-      "Pombagira Rainha do Cabaré",
+      "Maria Padilha Rainha da Lira",
+      "Rainha dos Cabarés",
       "Pombagira Sete Saias",
       "Pombagira da Praia",
       "Pombagira Rosa Vermelha",
@@ -610,10 +610,10 @@ export const lunarPhasesCatalog: LunarPhaseInfo[] = [
     feminineFace: "A Sábia Implacável que Varre a Demanda e Seca o Veneno",
     pombagiraRegency: [
       "Pombagira Maria Mulambo",
-      "Pombagira Rosa Caveira",
+      "Rosa Caveira",
       "Pombagira da Figueira",
       "Pombagira do Lodo",
-      "Pombagira Sete Catacumbas"
+      "Rainha das Sete Catacumbas"
     ],
     exuRegency: [
       "Exu Caveira",
@@ -622,7 +622,7 @@ export const lunarPhasesCatalog: LunarPhaseInfo[] = [
       "Exu do Lodo",
       "Exu Curador (Posanongara)",
       "Exu Brasa",
-      "Exu Omulu"
+      "Exu Rei / Omulu"
     ],
     elementalTide:
       "A luz diminui a cada madrugada; as marés recuam e a energia vital retrai-se da superfície para o interior. Tudo o que é cortado na Lua Minguante seca, míngua e perde a força de brotar novamente.",
@@ -755,7 +755,7 @@ export const sevenPlanetaryDays: PlanetaryDayInfo[] = [
       "Prosperidade de grande porte, causas judiciais, autoridade sacerdotal, confirmação de coroa e alianças com pessoas de poder.",
     kingdomsAligned: ["Reino das Matas", "Reino dos Cruzeiros", "Reino da Lira"],
     rulingEntities:
-      "Exu Pantera Negra (governa as Matas), Pombagira Rainha das Matas, Exu Rei das Matas (entidade das Matas), Exu Rei das Sete Encruzilhadas, Exu Rei dos Cruzeiros, Exu Veludo, Exu do Ouro.",
+      "Exu Pantera Negra (governa as Matas), Pombagira Rainha das Matas, Exu Rei das Matas (entidade das Matas), Exu Rei das Sete Encruzilhadas, Exu Rei dos Cruzeiros, Exu Veludo da Lira, Exu do Ouro.",
     idealWorks: [
       "Trabalhos de prosperidade sólida, expansão de empresas e abertura de cofres (Caramenguá)",
       "Pedidos de justiça, vitória em causas judiciais e prestígio",
@@ -785,7 +785,7 @@ export const sevenPlanetaryDays: PlanetaryDayInfo[] = [
       "Trabalho de desejo, amarração e adoçamento na força de Pombagira, encanto e comando afetivo.",
     kingdomsAligned: ["Reino da Praia (Kalunga Grande)", "Reino da Lira", "Reino das Encruzilhadas"],
     rulingEntities:
-      "Pombagira da Praia, Exu Marechal da Praia, Pombagira Maria Padilha, Rainha das Sete Encruzilhadas, Rainha do Cabaré, Sete Saias, Dama da Noite, Cigana, Rosa Vermelha, Exu Sete da Lira.",
+      "Pombagira da Praia, Exu Marechal da Praia, Maria Padilha, Rainha das Sete Encruzilhadas, Rainha dos Cabarés, Sete Saias, Dama da Noite, Cigana, Rosa Vermelha, Exu Sete da Lira.",
     idealWorks: [
       "Trabalhos de atração amorosa, sedução, união, domínio passional e fascínio",
       "Banhos de rosas, canela, hibisco e perfumes imantados para autoestima e magnetismo",
@@ -815,7 +815,7 @@ export const sevenPlanetaryDays: PlanetaryDayInfo[] = [
       "Trancamento, banimento de demanda mortal, troca vital na Kalunga, proteção pelos mortos e perenidade de assentamentos.",
     kingdomsAligned: ["Reino da Kalunga Pequena (Cemitério)", "Reino das Almas", "Reino dos Cruzeiros"],
     rulingEntities:
-      "Exu Rei / Omulu, Exu Caveira, Tatá Caveira, João Caveira, Exu Sete Catacumbas, Exu do Lodo, Pombagira Rosa Caveira, Maria Mulambo.",
+      "Exu Rei / Omulu, Exu Caveira, Tatá Caveira, João Caveira, Exu Sete Catacumbas, Exu do Lodo, Rosa Caveira, Maria Mulambo.",
     idealWorks: [
       "Trabalhos pesados de cemitério (Kalunga Pequena), descarrego pesado e troca vital",
       "Corte definitivo de demandas mortais, feitiços enterrados e perseguições",

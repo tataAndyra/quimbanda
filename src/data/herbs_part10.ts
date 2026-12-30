@@ -721,7 +721,7 @@ export const herbsPart10: Herb[] = [
     usosEspirituais: "Movimenta com força e corta invejas pesadas e pragas de falas de vizinhos, com ventos quentes de proteção.",
     usosMagicos: "Fatiada na água fria para banhos rituais às quartas-feiras.",
     usosMedicinaisTridicionais: "Nenhum uso clínico conhecido, toxicidade moderada em mucosas bucais de crianças.",
-    usosAfroBrasileiros: "O exponencial absoluto e Pomba Gira das Sete Encruzilhadas, rebatendo maldades.",
+    usosAfroBrasileiros: "O exponencial absoluto e Rainha das Sete Encruzilhadas, rebatendo maldades.",
     associacoes: {
       reinos: ["Reino das Encruzilhadas", "Reino das Encruzilhadas"],
     }

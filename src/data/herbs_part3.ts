@@ -199,7 +199,7 @@ export const herbsPart3: Herb[] = [
  associacoes: {
  reinos: ["Reino das Matas", "Reino das Encruzilhadas"],
  falanges: ["Falange dos Exus do Ouro"],
- entidades: ["Exu do Ouro", "Pomba Gira Cigana"],
+ entidades: ["Exu do Ouro", "Pombagira Cigana"],
  explicacao: "",
  },
  magiaPositiva: {

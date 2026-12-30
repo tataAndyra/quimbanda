@@ -54,9 +54,9 @@ export const OracleHistoryModal: React.FC<OracleHistoryModalProps> = ({
     ];
     if (reading.ancestralExu || reading.ancestralPombagira) {
       lines.push(
-        `\nGUARDIÕES DE RAIZ (7ª CAÍDA):`,
-        `Exu de Raiz: ${reading.ancestralExu || "—"}`,
-        `Pombagira de Raiz: ${reading.ancestralPombagira || "—"}`
+        `\nLINHAGEM (7ª CAÍDA) — possibilidades mais próximas registradas, a confirmar jogando (1º jogo Exu, 2º jogo Pombagira):`,
+        `Exu mais próximo do cruzamento: ${reading.ancestralExu || "—"}`,
+        `Pombagira mais próxima do cruzamento: ${reading.ancestralPombagira || "—"}`
       );
     }
     if (reading.caidasSummary && reading.caidasSummary.length > 0) {
@@ -369,18 +369,18 @@ export const OracleHistoryModal: React.FC<OracleHistoryModalProps> = ({
                   <div className="bg-gradient-to-r from-red-950/70 via-black to-purple-950/70 p-4 md:p-5 rounded-2xl border border-amber-500/50 space-y-3">
                     <div className="flex items-center gap-2 text-xs font-serif font-bold text-amber-300">
                       <FlamingSevenStar size={16} showBorder={false} />
-                      <span>Guardiões Revelados na 7ª Caída (Ancestralidade & Raiz)</span>
+                      <span>Linhagem da 7ª Caída — possibilidades mais próximas registradas, a confirmar jogando</span>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                       {selectedReading.ancestralExu && (
                         <div className="bg-black/80 p-3 rounded-xl border border-red-800/60">
-                          <span className="text-[10px] font-mono uppercase text-red-400 block font-bold">Exu de Raiz</span>
+                          <span className="text-[10px] font-mono uppercase text-red-400 block font-bold">Exu mais próximo do cruzamento (a confirmar no 1º jogo)</span>
                           <span className="text-base font-serif text-amber-200 font-bold">{selectedReading.ancestralExu}</span>
                         </div>
                       )}
                       {selectedReading.ancestralPombagira && (
                         <div className="bg-black/80 p-3 rounded-xl border border-purple-800/60">
-                          <span className="text-[10px] font-mono uppercase text-purple-400 block font-bold">Pombagira de Raiz</span>
+                          <span className="text-[10px] font-mono uppercase text-purple-400 block font-bold">Pombagira mais próxima do cruzamento (a confirmar no 2º jogo)</span>
                           <span className="text-base font-serif text-amber-200 font-bold">{selectedReading.ancestralPombagira}</span>
                         </div>
                       )}
@@ -544,7 +544,7 @@ export const OracleHistoryModal: React.FC<OracleHistoryModalProps> = ({
                         <div className="text-xs text-amber-300/90 font-serif flex items-center gap-1 bg-amber-950/30 px-2.5 py-1 rounded-lg border border-amber-900/40">
                           <FlamingSevenStar size={12} showBorder={false} className="shrink-0" />
                           <span className="truncate">
-                            Raiz: {reading.ancestralExu || ""} {reading.ancestralPombagira ? `& ${reading.ancestralPombagira}` : ""}
+                            Possibilidades mais próximas (a confirmar): {reading.ancestralExu || ""} {reading.ancestralPombagira ? `& ${reading.ancestralPombagira}` : ""}
                           </span>
                         </div>
                       )}

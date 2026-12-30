@@ -13,3 +13,22 @@ coverage/
 !.env.example
 novo-projeto/
 .vercel
+Pokemon-new/
+_material-do-tata/
+_backup-*/
+fix_*.cjs
+fix-*.cjs
+fix_*.js
+update_*.cjs
+*.mp4
+*.mp3
+# Scripts velhos e sobras da raiz (nao sao o site)
+/*.cjs
+/backup.js
+/_tmp_*.js
+/king.txt
+/metadata.json
+/ACAO_PENDENTE.txt
+/bun.lock
+/assets/
+/sync-data.json

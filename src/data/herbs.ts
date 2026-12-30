@@ -140,7 +140,7 @@ const baseHerbs: Herb[] = [
  associacoes: {
  reinos: ["Reino das Almas", "Reino das Almas"],
  falanges: ["Falange dos Exus das Almas"],
- entidades: ["Exu Curador", "Pomba Gira das Almas"],
+ entidades: ["Exu Curador", "Pombagira das Almas"],
  explicacao: "",
  },
  magiaPositiva: {
@@ -211,7 +211,7 @@ const baseHerbs: Herb[] = [
  usosMagicos: "Indispensável na confecção de pós de proteção usados para espalhar ao redor de terreiros durante rituais pesados. Seu banho de descarrego das pernas elimina cargas de inveja crônica acumuladas por andar em locais nocivos como hospitais ou prisões.",
  usosMedicinaisTridicionais: "Uso popular atribuído à planta, sem fonte específica no acervo; não usar como orientação de tratamento.",
  usosIndigenas: "Utilizado há séculos por tribos tupi-guaranis para estancar febres florestais prolongadas, febre amarela nativa e dores articulares crônicas degenerativas provocadas pela humidade excessiva das matas fechadas.",
- usosAfroBrasileiros: "Indispensável nos fundamentos de Exu de Matas (Exu Onça, Exu Pantera). Atua no desfazimento de magias de amarração forçada e feitiçarias enterradas nas encruzilhadas rústicas sob copas exuberantes.",
+ usosAfroBrasileiros: "Indispensável nos fundamentos de Exu de Matas (Exu Onça, Exu Pantera Negra). Atua no desfazimento de magias de amarração forçada e feitiçarias enterradas nas encruzilhadas rústicas sob copas exuberantes.",
  usosPopulares: "Colocado de molho em pinga com mel para ser servido como 'garrafada de proteção contra todo mal do corpo' no sertão profundo brasileiro.",
  classificacaoEnergia: "Planta Quente",
  elementos: ["Terra", "Ar"],
@@ -298,7 +298,7 @@ const baseHerbs: Herb[] = [
  associacoes: {
  reinos: ["Reino da Lira", "Reino das Matas"],
  falanges: ["Falange dos Exus do Comércio", "Falange dos Exus do Ouro"],
- entidades: ["Exu Chama Dinheiro", "Exu Sete Moedas", "Exu do Ouro", "Pomba Gira do Ouro"],
+ entidades: ["Exu Chama Dinheiro", "Exu Sete Moedas", "Exu do Ouro", "Pombagira do Ouro"],
  explicacao: "",
  },
  magiaPositiva: {
@@ -377,7 +377,7 @@ const baseHerbs: Herb[] = [
  associacoes: {
  reinos: ["Reino das Encruzilhadas", "Reino das Encruzilhadas"],
  falanges: ["Falange dos Exus de Guarda", "Falange dos Exus Guerreiros"],
- entidades: ["Exu Tiriri", "Exu Tranca Ruas", "Exu Porteira Sete Chaves"],
+ entidades: ["Exu Tiriri", "Exu Tranca Ruas", "Exu Porteira das Sete Chaves"],
  explicacao: "",
  },
  magiaPositiva: {
@@ -851,7 +851,7 @@ const baseHerbs: Herb[] = [
  associacoes: {
  reinos: ["Reino das Encruzilhadas", "Reino do Cemitério (Kalunga Pequena)"],
  falanges: ["Falange dos Exus Guerreiros", "Falange dos Exus de Tronqueira"],
- entidades: ["Exu Porteira Sete Chaves", "Exu Sete Troncos", "Exu Tiriri"],
+ entidades: ["Exu Porteira das Sete Chaves", "Exu Sete Troncos", "Exu Tiriri"],
  explicacao: "",
  },
  magiaPositiva: {
@@ -1088,7 +1088,7 @@ const baseHerbs: Herb[] = [
  associacoes: {
  reinos: ["Reino das Matas", "Reino das Encruzilhadas"],
  falanges: [],
- entidades: ["Pomba Gira Menina da Praia", "Exu do Ouro"],
+ entidades: ["Pombagira Menina da Praia", "Exu do Ouro"],
  explicacao: "",
  },
  magiaPositiva: {
@@ -1561,8 +1561,8 @@ const baseHerbs: Herb[] = [
  planetaRegente: "Vênus",
  associacoes: {
  reinos: ["Reino das Matas", "Reino da Praia (Kalunga Grande)"],
- falanges: ["Falange das Pomba Giras do Sol"],
- entidades: ["Pomba Gira Menina da Praia", "Pomba Gira Rosa Vermelha"],
+ falanges: ["Falange das Pombagiras do Sol"],
+ entidades: ["Pombagira Menina da Praia", "Pombagira Rosa Vermelha"],
  explicacao: "",
  },
  magiaPositiva: {
@@ -2380,9 +2380,9 @@ function preparo(texto: string, ausencia: string): string {
 }
 
 const FALANGE_INVALIDA =
-  /Preto|Cosme|Ondina|Cabocl|Pomba Giras? do Sol|Guardiões das Matas|Exus da Saúde|Exus Atraentes|Almas Sábias|Oxalá|Oxum|Iemanjá|Iansã|Ogum|Xangô|Nanã|Obaluaê|Oxóssi|Umbanda|Candomblé/i;
+  /Preto|Cosme|Ondina|Cabocl|Pombagiras? do Sol|Guardiões das Matas|Exus da Saúde|Exus Atraentes|Almas Sábias|Oxalá|Oxum|Iemanjá|Iansã|Ogum|Xangô|Nanã|Obaluaê|Oxóssi|Umbanda|Candomblé/i;
 const ENTIDADE_INVALIDA =
-  /Preto Velho|Vovó|Pai Joaquim|Pai Tomás|Bonifácio|Cabocl|Orixá|Pomba Gira do Sol|Pomba Gira Das Dores|Exu Manco|Mestre Juremeiro|Oxalá|Oxum|Iemanjá|Iansã|Ogum|Xangô|Nanã|Obaluaê|Oxóssi|Umbanda|Candomblé/i;
+  /Preto Velho|Vovó|Pai Joaquim|Pai Tomás|Bonifácio|Cabocl|Orixá|Pombagira do Sol|Pombagira Das Dores|Exu Manco|Mestre Juremeiro|Oxalá|Oxum|Iemanjá|Iansã|Ogum|Xangô|Nanã|Obaluaê|Oxóssi|Umbanda|Candomblé/i;
 
 /** Campo curto (família, origem, altura...): limpa sem virar frase. */
 function campoCurto(texto: string): string {

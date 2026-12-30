@@ -1041,7 +1041,7 @@ export const tridentTypologies: TridentTypology[] = [
     identificationKey:
       "Identifica imediatamente uma força masculina de Exu — especialmente Chefes de Falange, Guardiões de Tronqueira, Comandantes de Encruzilhada, Cruzeiro e Kalunga. Indica espírito de palavra reta, proteção pesada, cobrança justa e realização concreta no mundo físico.",
     associatedLineages:
-      "Exu Marabô, Exu Tranca Ruas, Exu Sete Encruzilhadas, Exu Tiriri, Exu Veludo, Exu Caveira, Exu Meia-Noite, Exu Rei dos Sete Cruzeiros.",
+      "Exu Marabô, Exu Tranca Ruas, Exu Sete Encruzilhadas, Exu Tiriri, Exu Veludo da Lira, Exu Caveira, Exu Meia-Noite, Exu dos Sete Cruzeiros.",
     svgPaths: [
       "M 32 58 L 32 10",
       "M 14 34 L 50 34",
@@ -1065,7 +1065,7 @@ export const tridentTypologies: TridentTypology[] = [
     identificationKey:
       "Firma clássica das Pombagiras em todos os 7 Reinos. Quando aparece no ponto de um Exu masculino, revela que aquele Exu trabalha com forte regência lunar, magia da mente e do invisível, encantamento, riqueza/boemia (Lira), águas (Praia) ou em par direto com uma Pombagira.",
     associatedLineages:
-      "Pombagira Rainha das Sete Encruzilhadas, Maria Padilha, Maria Mulambo, Pombagira Cigana, Rosa Caveira, Dama da Noite, Sete Saias, e Exus de fundamento lunar ou da Lira.",
+      "Rainha das Sete Encruzilhadas, Maria Padilha, Maria Mulambo, Pombagira Cigana, Rosa Caveira, Dama da Noite, Sete Saias, e Exus de fundamento lunar ou da Lira.",
     svgPaths: [
       "M 32 58 L 32 10",
       "M 14 16 C 14 40, 50 40, 50 16",
@@ -1108,9 +1108,9 @@ export const tridentTypologies: TridentTypology[] = [
     esotericMeaning:
       "Expressa a lei da casa: o que está em cima responde ao que está embaixo. O tridente superior comanda a corrente do alto; o inferior crava a ordem no chão e na Kalunga. Tridente quadrado e redondo na mesma haste firmam Exu e Pombagira juntos.",
     identificationKey:
-      "Sinal de alta patente espiritual. Identifica Reis de Reino, Chefes de Legião e mestres da alta magia — muito característico das firmas de Exu Marabô, Exu Maioral, Exu Rei das Sete Encruzilhadas e Exu Omulu.",
+      "Sinal de alta patente espiritual. Identifica Reis de Reino, Chefes de Legião e mestres da alta magia — muito característico das firmas de Exu Marabô, Exu Maioral, Exu Rei das Sete Encruzilhadas e Exu Rei / Omulu.",
     associatedLineages:
-      "Exu Marabô, Exu Maioral, Exu Rei das Sete Encruzilhadas, Exu Rei da Kalunga, Exu Omulu, Casais Reais de Exu e Pombagira.",
+      "Exu Marabô, Exu Maioral, Exu Rei das Sete Encruzilhadas, Exu Rei / Omulu, Casais Reais de Exu e Pombagira.",
     svgPaths: [
       "M 32 8 L 32 56",
       "M 16 24 L 48 24",
@@ -1191,7 +1191,7 @@ export const tridentTypologies: TridentTypology[] = [
     identificationKey:
       "Firma exclusiva de Chefes de Cabeça, Reis dos 7 Reinos, Pombagiras Rainhas Coroadas e pontos de alta hierarquia ligados ao Maioral.",
     associatedLineages:
-      "Exu Maioral, Exu Lucifér, Exu Rei das 7 Encruzilhadas, Exu Marabô, Exu Rei da Kalunga, Pombagira Rainha das 7 Encruzilhadas, Rainha das Almas.",
+      "Exu Maioral, Exu Lucifér, Exu Rei das Sete Encruzilhadas, Exu Marabô, Exu Rei / Omulu, Rainha das Sete Encruzilhadas, Rainha das Almas.",
     svgPaths: [
       "M 32 58 L 32 8",
       "M 12 36 L 52 36",
@@ -1276,7 +1276,7 @@ export const pontoRiscadoElements: PontoRiscadoElement[] = [
     howToIdentify:
       "Quando aparece na base ou no centro de um ponto, indica que a atuação da entidade visa resultados materiais concretos (bens, casa, comércio, dinheiro firmado) ou o trancamento pesado de um inimigo/demanda nas 'quatro paredes'.",
     kingdomsAndEntities:
-      "Reino das Encruzilhadas (firmeza material), Reino da Lira (cofre/Caramenguá) e Reino da Kalunga Pequena (catacumba/tumba, como em Exu Sete Catacumbas e Exu da Meia-Noite).",
+      "Reino das Encruzilhadas (firmeza material), Reino da Lira (cofre/Caramenguá) e Reino da Kalunga Pequena (catacumba/tumba, como em Exu Sete Catacumbas e Exu Meia-Noite).",
     svgPaths: [
       "M 12 12 L 52 12 L 52 52 L 12 52 Z",
       "M 20 20 L 44 20 L 44 44 L 20 44 Z",
@@ -1316,7 +1316,7 @@ export const pontoRiscadoElements: PontoRiscadoElement[] = [
     howToIdentify:
       "Quase todo Ponto Riscado nasce de um eixo em '+' ou em 'X'. Quando as extremidades dessa cruz terminam em tridentes ou setas, o espírito domina os quatro caminhos da vida do consulente.",
     kingdomsAndEntities:
-      "Reino das Encruzilhadas (Exu Rei das 7 Encruzilhadas, Exu Marabô, Exu Tranca Ruas, Exu Tiriri, Pombagira Rainha das 7 Encruzilhadas).",
+      "Reino das Encruzilhadas (Exu Rei das Sete Encruzilhadas, Exu Marabô, Exu Tranca Ruas, Exu Tiriri, Rainha das Sete Encruzilhadas).",
     svgPaths: [
       "M 32 8 L 32 56",
       "M 8 32 L 56 32",
@@ -1338,7 +1338,7 @@ export const pontoRiscadoElements: PontoRiscadoElement[] = [
     howToIdentify:
       "Uma ou mais cruzes verticais no ponto riscado indicam imediatamente que a entidade opera sob o Reino dos Cruzeiros, o Reino das Almas ou o Reino da Kalunga Pequena (Cemitério).",
     kingdomsAndEntities:
-      "Exu Rei dos Cruzeiros, Exu Rei das Almas, Exu Tranca Ruas das Almas, Exu Meia-Noite, Exu Caveira, Exu Omulu, Pombagira Rainha das Almas, Rosa Caveira, Maria Mulambo da Kalunga.",
+      "Exu Rei dos Cruzeiros, Exu Rei das Almas, Exu Tranca Ruas das Almas, Exu Meia-Noite, Exu Caveira, Exu Rei / Omulu, Pombagira Rainha das Almas, Rosa Caveira, Maria Mulambo da Kalunga.",
     svgPaths: [
       "M 32 8 L 32 44",
       "M 18 20 L 46 20",
@@ -1362,7 +1362,7 @@ export const pontoRiscadoElements: PontoRiscadoElement[] = [
     howToIdentify:
       "Estrela preenchida (preta/cheia) indica força da terra, oculta ou noturna; estrela vazada (branca/aberta) indica irradiação no invisível, clareza e orientação.",
     kingdomsAndEntities:
-      "Coroas de Exu Rei, Exu Marabô, Exu Sete Estrelas, Exu Meia-Noite, Pombagira Cigana e Pombagira Rainha.",
+      "Coroas de Exu Rei, Exu Marabô, Exu Sete Estrelas, Exu Meia-Noite, Pombagira Cigana e Pombagiras Rainhas.",
     svgPaths: [
       "M 32 6 L 43 52 L 10 21 L 54 21 L 21 52 L 32 6 Z",
       "M 6 32 A 26 26 0 1 0 58 32 A 26 26 0 1 0 6 32 Z"
@@ -1378,7 +1378,7 @@ export const pontoRiscadoElements: PontoRiscadoElement[] = [
     howToIdentify:
       "Identificada pelo anel circular/oval numa ponta e pelos dentes retangulares (palhetão) na outra, muitas vezes fundida ao próprio corpo do tridente.",
     kingdomsAndEntities:
-      "Firma clássica de Exu Tranca Ruas, Exu Sete Chaves, Exu Marabô, Exu Porteira, Exu Veludo e Guardiões de Tronqueira.",
+      "Firma clássica de Exu Tranca Ruas, Exu Sete Chaves, Exu Marabô, Exu Porteira, Exu Veludo da Lira e Guardiões de Tronqueira.",
     svgPaths: [
       "M 10 30 A 9 9 0 1 0 28 30 A 9 9 0 1 0 10 30 Z",
       "M 15 30 L 23 30",
@@ -1400,7 +1400,7 @@ export const pontoRiscadoElements: PontoRiscadoElement[] = [
     howToIdentify:
       "Quando o punhal atravessa um coração, indica domínio passional ou corte de sofrimento amoroso; quando cruza com um tridente, indica guarda armada e ponto de combate.",
     kingdomsAndEntities:
-      "Exu Marabô, Exu Tranca Ruas, Exu Tiriri, Exu Sete Facadas, Exu Sete Espadas, Exu Quebra Galho, Pombagira Maria Padilha, Maria Quitéria e Rosa Caveira.",
+      "Exu Marabô, Exu Tranca Ruas, Exu Tiriri, Exu Sete Facadas, Exu Sete Espadas, Exu Quebra Galho, Maria Padilha, Maria Quitéria e Rosa Caveira.",
     svgPaths: [
       "M 32 6 L 37 38 L 27 38 Z",
       "M 32 12 L 32 36",
@@ -1420,7 +1420,7 @@ export const pontoRiscadoElements: PontoRiscadoElement[] = [
     howToIdentify:
       "Sinal imediato da Linha das Caveiras e do Reino da Kalunga Pequena (Cemitério). Nunca deve ser riscado sem respeito e firmeza absoluta.",
     kingdomsAndEntities:
-      "Exu Caveira, Tatá Caveira, João Caveira, Exu Quebra Osso, Exu Sete Catacumbas, Exu Brasa, Exu Omulu, Pombagira Rosa Caveira e Maria Mulambo da Kalunga.",
+      "Exu Caveira, Tatá Caveira, João Caveira, Exu Quebra Ossos, Exu Sete Catacumbas, Exu Brasa, Exu Rei / Omulu, Rosa Caveira e Maria Mulambo da Kalunga.",
     svgPaths: [
       "M 20 24 C 20 12, 44 12, 44 24 C 44 30, 40 32, 38 36 L 26 36 C 24 32, 20 30, 20 24 Z",
       "M 25 23 A 2.5 2.5 0 1 0 30 23 A 2.5 2.5 0 1 0 25 23 Z",
@@ -1442,7 +1442,7 @@ export const pontoRiscadoElements: PontoRiscadoElement[] = [
     howToIdentify:
       "Indicam pontos de Pombagira ou Exus da Lira voltados para magnetismo pessoal, sedução, união, domínio afetivo, autoestima real ou cura de feridas da alma.",
     kingdomsAndEntities:
-      "Todas as Pombagiras (Maria Padilha, Rainha das 7 Encruzilhadas, Dama da Noite, Sete Saias, Cigana, Rosa Vermelha, Rosa Caveira) e Exus do Cabaré/Lira.",
+      "Todas as Pombagiras (Maria Padilha, Rainha das Sete Encruzilhadas, Dama da Noite, Sete Saias, Cigana, Rosa Vermelha, Rosa Caveira) e Exus do Cabaré/Lira.",
     svgPaths: [
       "M 32 42 C 32 42, 14 30, 14 19 C 14 12, 23 10, 32 19 C 41 10, 50 12, 50 19 C 50 30, 32 42, 32 42 Z",
       "M 32 42 L 32 56",
@@ -1504,7 +1504,7 @@ export const pontoRiscadoElements: PontoRiscadoElement[] = [
     howToIdentify:
       "Quando Sol e Lua aparecem juntos no mesmo Ponto Riscado, indicam que a entidade governa as 24 horas do dia (a luz e a escuridão) e possui visão total sobre o visível e o invisível.",
     kingdomsAndEntities:
-      "Exu Meia-Noite, Exu Marabô, Exu Lucifér, Exu Veludo, Exu das Sete Sombras, Pombagira Dama da Noite, Rainha das 7 Encruzilhadas e Pombagira Cigana.",
+      "Exu Meia-Noite, Exu Marabô, Exu Lucifér, Exu Veludo da Lira, Exu das Sete Sombras, Pombagira Dama da Noite, Rainha das Sete Encruzilhadas e Pombagira Cigana.",
     svgPaths: [
       "M 28 14 C 14 14, 10 30, 18 42 C 22 48, 30 50, 34 48 C 22 44, 20 22, 28 14 Z",
       "M 38 24 A 7 7 0 1 0 52 24 A 7 7 0 1 0 38 24 Z",
@@ -1542,7 +1542,7 @@ export const pontoRiscadoElements: PontoRiscadoElement[] = [
     howToIdentify:
       "Duas linhas paralelas verticais ou inclinadas unidas por degraus retos, quase sempre ao lado da Cruz do Cruzeiro ou na haste central do tridente.",
     kingdomsAndEntities:
-      "Reino das Almas e Reino dos Cruzeiros: Exu Rei das Almas, Exu Sete Cruzeiros, Exu Omulu, Exu Tranca Ruas das Almas, Pombagira Rainha das Almas.",
+      "Reino das Almas e Reino dos Cruzeiros: Exu Rei das Almas, Exu dos Sete Cruzeiros, Exu Rei / Omulu, Exu Tranca Ruas das Almas, Pombagira Rainha das Almas.",
     svgPaths: [
       "M 24 20 L 24 56",
       "M 40 20 L 40 56",
@@ -1569,7 +1569,7 @@ export const pontoRiscadoElements: PontoRiscadoElement[] = [
     howToIdentify:
       "Haste vertical com anel superior, braço horizontal e base em meia-lua terminada em setas (semelhante a um tridente de Pombagira fundido a uma cruz).",
     kingdomsAndEntities:
-      "Reino da Praia (Kalunga Grande): Exu Marechal da Praia, Exu Marinheiro/Maré, Exu Sete Ventanias, Pombagira Rainha da Praia, Pombagira Sete Ondas.",
+      "Reino da Praia (Kalunga Grande): Exu Marechal da Praia, Exu Marinheiro/Maré, Exu Sete Ventanias, Pombagira Rainha das Praias, Pombagira Sete Ondas.",
     svgPaths: [
       "M 28 11 A 4 4 0 1 0 36 11 A 4 4 0 1 0 28 11 Z",
       "M 32 15 L 32 52",
@@ -1590,7 +1590,7 @@ export const pontoRiscadoElements: PontoRiscadoElement[] = [
     howToIdentify:
       "Série de anéis ovais interligados cercando o ponto ou cadeado retangular/oval preso à base do tridente.",
     kingdomsAndEntities:
-      "Exu Tranca Ruas, Exu Sete Cadeados, Exu Caveira, Exu Marabô, Pombagira Maria Padilha e Rainha das Sete Encruzilhadas.",
+      "Exu Tranca Ruas, Exu Sete Cadeados, Exu Caveira, Exu Marabô, Maria Padilha e Rainha das Sete Encruzilhadas.",
     svgPaths: [
       "M 10 18 L 22 18 L 22 24 L 10 24 Z",
       "M 18 20 L 30 20 L 30 26 L 18 26 Z",
@@ -1612,7 +1612,7 @@ export const pontoRiscadoElements: PontoRiscadoElement[] = [
     howToIdentify:
       "Fornilho curvo ou cilindro fumegante com três linhas sinuosas ascendentes saindo da ponta.",
     kingdomsAndEntities:
-      "Reino das Matas, Reino das Almas e Reino da Lira: Exu das Matas, Exu Arranca Toco, Zé Pelintra, Exu Veludo, Exu Tatá Caveira.",
+      "Reino das Matas, Reino das Almas e Reino da Lira: Exu das Matas, Exu Arranca Toco, Zé Pelintra, Exu Veludo da Lira, Exu Tatá Caveira.",
     svgPaths: [
       "M 12 46 L 36 46 L 36 32 L 50 32 L 50 48 C 50 54, 36 54, 36 46",
       "M 12 42 L 36 42",
@@ -1632,7 +1632,7 @@ export const pontoRiscadoElements: PontoRiscadoElement[] = [
     howToIdentify:
       "Base horizontal com aro e pontas triangulares erguidas no topo da firma ou envolvendo a cabeça do tridente central.",
     kingdomsAndEntities:
-      "Exu Maioral, Exu Rei das 7 Encruzilhadas, Exu Rei dos Cruzeiros, Exu Pantera Negra (governa as Matas, com Exu Rei das Matas como entidade), Exu Rei da Kalunga, Exu Rei das Almas, Exu Lucifér Rei da Lira, Exu Rei das Praias e todas as Pombagiras Rainhas.",
+      "Exu Maioral, Exu Rei das Sete Encruzilhadas, Exu Rei dos Cruzeiros, Exu Pantera Negra (governa as Matas, com Exu Rei das Matas como entidade), Exu Rei / Omulu, Exu Rei das Almas, Exu Lucifér / Rei da Lira, Exu Rei das Praias e todas as Pombagiras Rainhas.",
     svgPaths: [
       "M 12 48 L 52 48 L 52 42 L 12 42 Z",
       "M 12 42 L 10 22 L 22 32 L 32 16 L 42 32 L 54 22 L 52 42",
@@ -1652,7 +1652,7 @@ export const pontoRiscadoElements: PontoRiscadoElement[] = [
     howToIdentify:
       "Arco duplo amendoado com pupila central radiante, isolado no topo do ponto ou dentro de um triângulo.",
     kingdomsAndEntities:
-      "Exu Maioral, Exu Lucifér, Exu Marabô, Exu Meia-Noite, Exu Sete Sombras, Pombagira Rainha e Oráculo das 7 Caídas.",
+      "Exu Maioral, Exu Lucifér, Exu Marabô, Exu Meia-Noite, Exu das Sete Sombras, Pombagiras Rainhas e Oráculo das 7 Caídas.",
     svgPaths: [
       "M 32 8 L 56 50 L 8 50 Z",
       "M 16 36 C 24 26, 40 26, 48 36 C 40 46, 24 46, 16 36 Z",
@@ -1673,7 +1673,7 @@ export const pontoRiscadoElements: PontoRiscadoElement[] = [
     howToIdentify:
       "Cálice de base curva com linha sinuosa de cabeça triangular contornando a haste e mirando a borda da taça.",
     kingdomsAndEntities:
-      "Cruzamento Lira + Matas + Kalunga: Pombagira Rainha, Maria Padilha, Pombagira das Matas, Rosa Caveira, Exu Curador, Exu Cobra e Exu Veludo.",
+      "Cruzamento Lira + Matas + Kalunga: Maria Padilha Rainha da Lira, Pombagira Rainha das Matas, Rosa Caveira, Exu Curador, Exu Cobra e Exu Veludo da Lira.",
     svgPaths: [
       "M 18 18 L 46 18 C 46 34, 18 34, 18 18 Z",
       "M 32 30 L 32 52",
@@ -1708,8 +1708,8 @@ export const kingdomSignatureArchetypes7: KingdomSignatureArchetype[] = [
     kingdomId: "encruzilhada",
     kingdomName: "1. Reino das Encruzilhadas",
     signatureTitle: "Ponto Real de Domínio dos Quatro Caminhos e Tronqueira",
-    subtitle: "Matriz gráfica de Exu Rei das Sete Encruzilhadas e Pombagira Rainha das Sete Encruzilhadas, com Exu Marabô e Tranca Ruas",
-    rulingPair: "Exu Rei das Sete Encruzilhadas & Pombagira Rainha das Sete Encruzilhadas",
+    subtitle: "Matriz gráfica de Exu Rei das Sete Encruzilhadas e Rainha das Sete Encruzilhadas, com Exu Marabô e Tranca Ruas",
+    rulingPair: "Exu Rei das Sete Encruzilhadas & Rainha das Sete Encruzilhadas",
     geometryBreakdown: [
       "Eixo Central em 'X' e '+' sobrepostos: comanda a Encruzilhada Macho (cardinal/lei) e a Encruzilhada Fêmea (oblíqua/feitiço).",
       "Tridente Quadrado Central com Tridente Redondo na Base: A união da força da terra de Exu com o encanto de Pombagira.",
