@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { createHmac, timingSafeEqual } from 'crypto';
-import { get, list, put } from '@vercel/blob';
+import { get, list, put } from './_blobStub';
 
 // Autenticacao no servidor: senha mestra, salt e segredo de sessao NUNCA vao pro bundle publico.
 const MASTER_PASSWORD = process.env.MASTER_PASSWORD || '';

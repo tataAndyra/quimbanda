@@ -1506,7 +1506,9 @@ export const AdminBookPdfModal: React.FC<AdminBookPdfModalProps> = ({
           .filter(Boolean)
           .join(' • ');
         writeHeading(
-          `${hIdx + 1}. ${herb.nomePopular} (${herb.nomeCientifico})`,
+          herb.nomeCientifico?.trim()
+            ? `${hIdx + 1}. ${herb.nomePopular} (${herb.nomeCientifico})`
+            : `${hIdx + 1}. ${herb.nomePopular}`,
           herb.outrosNomes?.length
             ? `Outros nomes: ${herb.outrosNomes.join(', ')}`
             : herb.familiaBotanica || undefined,

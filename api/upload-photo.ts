@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { put } from '@vercel/blob';
+import { put } from './_blobStub';
 import { verifyAdminRequest } from './_adminAuth';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {

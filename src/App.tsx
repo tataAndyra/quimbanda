@@ -26,6 +26,7 @@ import { entities as ancestralEntities } from "./data/entities";
 import { sacredSymbols22 } from "./data/symbology";
 import { verifySubscriptionSignature, getPlanPermissions, PRINCIPAL_KINGDOM_ENTITY_IDS } from "./utils/licenseManager";
 import { applyDynamicSeoForTab } from "./utils/seoEngine";
+import type { DictionaryEntry } from "./types";
 
 import { renderKingdomDataSymbol } from "./lib/renderSymbol";
 export { renderKingdomDataSymbol };
@@ -87,7 +88,7 @@ function SecHeader({ eyebrow, title, sub }: { eyebrow: string; title: string; su
 }
 
 const ALFABETO_ERVAS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
-const semAcento = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "");
+const semAcento = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
 function ErvasView() {
   const [q, setQ] = useState("");
@@ -100,12 +101,22 @@ function ErvasView() {
     []
   );
   const filtradas = useMemo(() => {
-    const query = q.toLowerCase().trim();
+    const query = semAcento(q.toLowerCase().trim());
     return herbsData.filter((h) => {
       if (energia !== "all" && h.classificacaoEnergia !== energia) return false;
       if (letra !== "all" && semAcento(h.nomePopular.trim().charAt(0)).toUpperCase() !== letra) return false;
       if (!query) return true;
-      return h.nomePopular.toLowerCase().includes(query) || (h.usosEspirituais || "").toLowerCase().includes(query);
+      const textoBusca = semAcento(
+        [
+          h.nomePopular,
+          ...(h.outrosNomes || []),
+          h.nomeCientifico,
+          h.usosEspirituais || "",
+        ]
+          .join(" ")
+          .toLowerCase()
+      );
+      return textoBusca.includes(query);
     });
   }, [q, energia, letra]);
 
@@ -121,6 +132,7 @@ function ErvasView() {
     /não registrad[oa] nesta ficha|ainda não registradas|sem regência registrada/i.test(v);
   const selDetalhes: [string, string][] = sel
     ? ([
+        ["Outros nomes", (sel.outrosNomes || []).join(", ")],
         ["Família botânica", sel.familiaBotanica],
         ["Origem", sel.origem],
         ["Regiões", (sel.regioes || []).join(", ")],
@@ -271,78 +283,495 @@ function ErvasView() {
   );
 }
 
+type DicionarioTronco =
+  | "all"
+  | "Tupi Antigo"
+  | "Tupi-Guarani"
+  | "Bantu Congo-Angola"
+  | "Yorùbá"
+  | "Mandinka"
+  | "Brasil & Terreiro";
+
+const BANTU_SUBLINGUAS = new Set(["Kikongo", "Kimbundu", "Umbundu"]);
+const BRASIL_CATEGORIAS = new Set([
+  "Vocabulário Ritual",
+  "Dicionário Quimbandeiro",
+  "Palavras Brasileiras Indígenas",
+  "Palavras Brasileiras Africanas",
+]);
+
+const DIC_TRONCO_META: Record<DicionarioTronco, { label: string; sub: string }> = {
+  all: {
+    label: "Todos os troncos",
+    sub: "Acervo completo integrando as cinco raízes linguísticas e o léxico histórico brasileiro de terreiro.",
+  },
+  "Tupi Antigo": {
+    label: "Tupi Antigo",
+    sub: "Língua clássica da costa atlântica quinhentista e matriz dos 22 selos da Quimbanda Ypykuéra.",
+  },
+  "Tupi-Guarani": {
+    label: "Tupi-Guarani",
+    sub: "Família continental viva no Nheengatu amazônico e nas variedades Guarani (Mbyá, Ñandeva e Kaiowá).",
+  },
+  "Bantu Congo-Angola": {
+    label: "Bantu Congo-Angola",
+    sub: "Kikongo, Kimbundu e Umbundu — línguas centro-africanas estruturantes do português brasileiro e da Quimbanda.",
+  },
+  Yorùbá: {
+    label: "Yorùbá",
+    sub: "Língua tonal da África Ocidental formadora do Candomblé Ketu/Nagô e Ifá, aqui distinguida da matriz bantu-tupi da casa.",
+  },
+  Mandinka: {
+    label: "Mandinka",
+    sub: "Língua do grupo Mandé (Gâmbia, Senegal, Guiné-Bissau e Mali) ligada às bolsas de mandinga, safen, patuás, alufás e malês no Brasil.",
+  },
+  "Brasil & Terreiro": {
+    label: "Brasil & Terreiro",
+    sub: "Vocabulário ritual de chão brasileiro e empréstimos indígenas e africanos consolidados no português.",
+  },
+};
+
+function pertenceAoTronco(entry: DictionaryEntry, tronco: DicionarioTronco, subBantu: string): boolean {
+  if (tronco === "all") return true;
+  if (tronco === "Tupi Antigo") return entry.originLanguage === "Tupi Antigo";
+  if (tronco === "Tupi-Guarani") return entry.originLanguage === "Tupi-Guarani";
+  if (tronco === "Yorùbá") return entry.originLanguage === "Yorùbá";
+  if (tronco === "Mandinka") return entry.originLanguage === "Mandinka";
+  if (tronco === "Brasil & Terreiro") return BRASIL_CATEGORIAS.has(entry.originLanguage);
+  if (tronco === "Bantu Congo-Angola") {
+    if (!BANTU_SUBLINGUAS.has(entry.originLanguage)) return false;
+    if (subBantu !== "all" && entry.originLanguage !== subBantu) return false;
+    return true;
+  }
+  return true;
+}
+
+const primeiraLetraDic = (w: string) =>
+  semAcento(w.trim()).replace(/^[^A-Za-z]+/, "").charAt(0).toUpperCase();
+
 function DicionarioView() {
+  const entries = dictionaryData as DictionaryEntry[];
   const [q, setQ] = useState("");
-  const entries = dictionaryData as unknown as Array<Record<string, string>>;
-  const [sel, setSel] = useState<Record<string, string> | null>(null);
-  const filtradas = entries.filter((d) => {
-    const w = d.word || d.w || d.term || "";
-    const m = d.literalMeaning || d.meaning || d.m || "";
-    return !q || w.toLowerCase().includes(q.toLowerCase()) || m.toLowerCase().includes(q.toLowerCase());
+  const [tronco, setTronco] = useState<DicionarioTronco>("all");
+  const [subBantu, setSubBantu] = useState<string>("all");
+  const [letra, setLetra] = useState<string>("all");
+  const [sel, setSel] = useState<DictionaryEntry>(() => {
+    return entries.find((d) => d.id === "ypykuera") || entries[0];
   });
+  const detalheRef = useRef<HTMLDivElement>(null);
+
+  const contagensTronco = useMemo(() => {
+    const counts: Record<DicionarioTronco, number> = {
+      all: entries.length,
+      "Tupi Antigo": 0,
+      "Tupi-Guarani": 0,
+      "Bantu Congo-Angola": 0,
+      Yorùbá: 0,
+      Mandinka: 0,
+      "Brasil & Terreiro": 0,
+    };
+    for (const e of entries) {
+      if (e.originLanguage === "Tupi Antigo") counts["Tupi Antigo"] += 1;
+      else if (e.originLanguage === "Tupi-Guarani") counts["Tupi-Guarani"] += 1;
+      else if (BANTU_SUBLINGUAS.has(e.originLanguage)) counts["Bantu Congo-Angola"] += 1;
+      else if (e.originLanguage === "Yorùbá") counts.Yorùbá += 1;
+      else if (e.originLanguage === "Mandinka") counts.Mandinka += 1;
+      else if (BRASIL_CATEGORIAS.has(e.originLanguage)) counts["Brasil & Terreiro"] += 1;
+    }
+    return counts;
+  }, [entries]);
+
+  const entradasDoTronco = useMemo(
+    () => entries.filter((d) => pertenceAoTronco(d, tronco, subBantu)),
+    [entries, tronco, subBantu]
+  );
+
+  const letrasDisponiveis = useMemo(
+    () => new Set(entradasDoTronco.map((d) => primeiraLetraDic(d.word))),
+    [entradasDoTronco]
+  );
+
+  const filtradas = useMemo(() => {
+    const needle = semAcento(q.toLowerCase().trim());
+    return entradasDoTronco.filter((d) => {
+      if (letra !== "all" && primeiraLetraDic(d.word) !== letra) return false;
+      if (!needle) return true;
+      const hay = semAcento(
+        [
+          d.word,
+          d.originalWriting,
+          ...(d.variations || []),
+          d.literalMeaning,
+          d.culturalMeaning,
+          d.spiritualMeaning,
+          d.originLanguage,
+          d.currentUsageInBrazil,
+          ...(d.relatedWords || []),
+        ]
+          .join(" ")
+          .toLowerCase()
+      );
+      return hay.includes(needle);
+    });
+  }, [entradasDoTronco, letra, q]);
+
+  const selecionarVerbete = (item: DictionaryEntry, scrollMobile = true) => {
+    setSel(item);
+    if (scrollMobile && typeof window !== "undefined" && window.innerWidth < 1024) {
+      requestAnimationFrame(() => detalheRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    }
+  };
+
+  const abrirPalavraRelacionada = (termo: string) => {
+    const termoNorm = semAcento(termo.replace(/\s*\([^)]*\)/g, "").toLowerCase().trim());
+    const alvoExato =
+      entries.find((d) => semAcento(d.word.toLowerCase()) === termoNorm) ||
+      entries.find((d) => semAcento(d.word.toLowerCase()).split("/").some((p) => p.trim() === termoNorm)) ||
+      entries.find((d) => semAcento(d.word.toLowerCase()).includes(termoNorm));
+    if (alvoExato) {
+      if (!pertenceAoTronco(alvoExato, tronco, subBantu)) {
+        setTronco("all");
+        setSubBantu("all");
+      }
+      setLetra("all");
+      setQ("");
+      setSel(alvoExato);
+      requestAnimationFrame(() => detalheRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    } else {
+      setTronco("all");
+      setSubBantu("all");
+      setLetra("all");
+      setQ(termo.replace(/\s*\([^)]*\)/g, "").trim());
+    }
+  };
+
+  const temUsoDireto = (txt?: string) =>
+    Boolean(
+      txt &&
+        txt.trim().length > 0 &&
+        !/^Sem uso ritual direto/i.test(txt.trim()) &&
+        !/sem uso ritual direto registrado na casa/i.test(txt.trim())
+    );
+
+  const troncosOrdenados: DicionarioTronco[] = [
+    "all",
+    "Tupi Antigo",
+    "Tupi-Guarani",
+    "Bantu Congo-Angola",
+    "Yorùbá",
+    "Mandinka",
+    "Brasil & Terreiro",
+  ];
+
   return (
     <div className="space-y-6">
-      <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar palavra ou significado..." className="w-full rounded-full border border-red-500/50 bg-[#120504] px-5 py-3 text-[15px] text-stone-100 outline-none focus:border-red-400" />
-      <p className="text-sm italic text-stone-400">{filtradas.length} palavras no dicionário</p>
-      <div className="max-h-[520px] space-y-1 overflow-y-auto pr-2">
-        {filtradas.map((d, i) => {
-          const w = d.word || d.w || d.term || "";
-          const m = d.literalMeaning || d.meaning || d.m || "";
-          const ativo = sel === d;
-          return (
-            <button key={i} onClick={() => setSel(d)} className={`flex w-full items-baseline justify-between gap-4 border-b border-dotted border-red-500/30 px-2 py-2.5 text-left text-base transition ${ativo ? "bg-gradient-to-r from-red-800/80 to-red-950/40 text-white" : "text-stone-100 hover:text-white"}`}>
-              <span className="font-semibold">{w}</span>
-              <span className="max-w-[58%] text-right text-sm italic text-stone-400 line-clamp-2">{m}</span>
-            </button>
-          );
-        })}
-        {filtradas.length === 0 && <p className="py-8 text-center text-base italic text-stone-400">Nenhuma palavra encontrada para essa busca.</p>}
-      </div>
-      {sel && (
-        <div className="rounded-xl border border-red-500/45 bg-black/80 p-6 shadow-2xl md:p-8">
-          <p className="text-[11px] font-semibold uppercase tracking-[.45em] text-red-400">Palavra selecionada</p>
-          <h3 className="mt-3 font-serif text-2xl font-bold text-white">{sel.word || sel.w || sel.term}</h3>
-          <p className="mt-3 whitespace-pre-line text-base leading-relaxed text-stone-200">
-            {sel.literalMeaning || sel.meaning || sel.m || ""}
-            {(sel.originLanguage || sel.language || sel.l) ? ` (${sel.originLanguage || sel.language || sel.l})` : ""}
-          </p>
-          {(() => {
-            // Verbete completo: pronúncia, sentido espiritual e relação com a
-            // tradição, quando há registro. Ausência declarada não aparece.
-            const pronuncia = sel.pronunciation || "";
-            const simulacao =
-              (sel as unknown as { phoneticGuide?: { pronunciationSimulation?: string } })
-                .phoneticGuide?.pronunciationSimulation || "";
-            const espiritual =
-              sel.spiritualMeaning && !/^Sem uso ritual direto/i.test(sel.spiritualMeaning)
-                ? sel.spiritualMeaning
-                : "";
-            const relacao =
-              sel.relevanceToTradition &&
-              !/sem uso ritual direto registrado na casa/i.test(sel.relevanceToTradition)
-                ? sel.relevanceToTradition
-                : "";
-            const campos: [string, string][] = (
-              [
-                ["Pronúncia", [pronuncia, simulacao].filter(Boolean).join(" — ")],
-                ["Sentido espiritual", espiritual],
-                ["Relação com a tradição", relacao],
-              ] as [string, string][]
-            ).filter(([, v]) => v.trim().length > 0);
-            if (campos.length === 0) return null;
-            return (
-              <dl className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {campos.map(([rotulo, valor]) => (
-                  <div key={rotulo} className="rounded-xl border border-red-900/50 bg-black/60 p-4">
-                    <dt className="text-[11px] font-bold uppercase tracking-[.2em] text-red-400">{rotulo}</dt>
-                    <dd className="mt-1 text-sm leading-relaxed text-stone-200">{valor}</dd>
-                  </div>
-                ))}
-              </dl>
-            );
-          })()}
+      <div className="space-y-3">
+        <div className="relative">
+          <Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-500" />
+          <input
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="Buscar palavra, grafia original, significado ou língua (ex.: mandinga, dikenga, ypykuéra, Ọ̀run, tekoha)..."
+            className="w-full rounded-full border border-red-500/50 bg-[#120504] py-3.5 pl-11 pr-5 text-[15px] text-stone-100 outline-none focus:border-red-400"
+          />
         </div>
-      )}
+
+        <div className="flex flex-wrap gap-2">
+          {troncosOrdenados.map((t) => {
+            const ativo = tronco === t;
+            return (
+              <button
+                key={t}
+                type="button"
+                onClick={() => {
+                  setTronco(t);
+                  setSubBantu("all");
+                  setLetra("all");
+                  if (!pertenceAoTronco(sel, t, "all")) {
+                    const first = entries.find((d) => pertenceAoTronco(d, t, "all"));
+                    if (first) setSel(first);
+                  }
+                }}
+                className={`rounded-lg border px-3.5 py-2 text-xs font-semibold uppercase tracking-[.12em] transition ${
+                  ativo
+                    ? "border-red-400 bg-gradient-to-b from-red-700 to-red-950 text-white shadow-[0_0_14px_rgba(220,38,38,.35)]"
+                    : "border-red-900/60 bg-black/70 text-stone-300 hover:border-red-500 hover:text-white"
+                }`}
+              >
+                {DIC_TRONCO_META[t].label} <span className="ml-1 text-red-300/80">({contagensTronco[t]})</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {tronco === "Bantu Congo-Angola" && (
+          <div className="flex flex-wrap items-center gap-2 rounded-xl border border-red-900/40 bg-black/50 px-4 py-2.5">
+            <span className="text-[11px] font-bold uppercase tracking-[.2em] text-red-400">Subtronco Bantu:</span>
+            {["all", "Kikongo", "Kimbundu", "Umbundu"].map((sub) => (
+              <button
+                key={sub}
+                type="button"
+                onClick={() => {
+                  setSubBantu(sub);
+                  setLetra("all");
+                  if (!pertenceAoTronco(sel, "Bantu Congo-Angola", sub)) {
+                    const first = entries.find((d) => pertenceAoTronco(d, "Bantu Congo-Angola", sub));
+                    if (first) setSel(first);
+                  }
+                }}
+                className={`rounded-md border px-2.5 py-1 text-xs transition ${
+                  subBantu === sub
+                    ? "border-amber-400/70 bg-amber-950/60 text-amber-200"
+                    : "border-red-950/60 bg-black/60 text-stone-400 hover:text-white"
+                }`}
+              >
+                {sub === "all" ? "Todas (Congo-Angola)" : sub}
+              </button>
+            ))}
+          </div>
+        )}
+
+        <p className="border-l-2 border-red-600/70 pl-3 text-sm italic text-stone-300">
+          {DIC_TRONCO_META[tronco].sub}
+        </p>
+      </div>
+
+      <div className="rounded-2xl border border-red-900/50 bg-black/70 p-3 shadow-xl">
+        <p className="mb-2 text-center font-mono text-[10px] font-bold uppercase tracking-[.3em] text-stone-500">
+          Índice alfabético ({DIC_TRONCO_META[tronco].label})
+        </p>
+        <div className="flex flex-wrap items-center justify-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setLetra("all")}
+            className={`h-8 shrink-0 rounded-lg border px-3.5 font-serif text-xs font-bold transition ${
+              letra === "all"
+                ? "border-red-400 bg-gradient-to-b from-red-700 to-red-900 text-white"
+                : "border-red-900/60 bg-black/60 text-stone-300 hover:border-red-400 hover:text-white"
+            }`}
+          >
+            Todas
+          </button>
+          {ALFABETO_ERVAS.map((L) => {
+            const tem = letrasDisponiveis.has(L);
+            const ativo = letra === L;
+            return (
+              <button
+                key={L}
+                type="button"
+                disabled={!tem}
+                onClick={() => {
+                  setLetra(L);
+                  const first = entradasDoTronco.find((d) => primeiraLetraDic(d.word) === L);
+                  if (first) setSel(first);
+                }}
+                className={`flex h-8 w-8 items-center justify-center rounded-lg border font-serif text-xs font-bold transition ${
+                  ativo
+                    ? "border-red-400 bg-gradient-to-b from-red-700 to-red-900 text-white"
+                    : tem
+                      ? "border-red-900/60 bg-black/60 text-stone-300 hover:border-red-400 hover:text-white"
+                      : "cursor-not-allowed border-red-950/40 bg-black/40 text-stone-600 opacity-40"
+                }`}
+              >
+                {L}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <p className="text-sm italic text-stone-400">
+        {filtradas.length} {filtradas.length === 1 ? "verbete encontrado" : "verbetes encontrados"}
+        {letra !== "all" ? ` · letra ${letra}` : ""}
+      </p>
+
+      <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
+        <div className="max-h-[680px] space-y-1 overflow-y-auto rounded-2xl border border-red-900/50 bg-black/65 p-3 pr-2 lg:col-span-5">
+          {filtradas.map((d) => {
+            const ativo = sel?.id === d.id;
+            return (
+              <button
+                key={d.id}
+                type="button"
+                onClick={() => selecionarVerbete(d, true)}
+                className={`block w-full rounded-lg border-b border-dotted border-red-500/25 px-3 py-2.5 text-left transition ${
+                  ativo
+                    ? "bg-gradient-to-r from-red-800/80 to-red-950/50 text-white ring-1 ring-red-400/50"
+                    : "text-stone-100 hover:bg-red-950/35 hover:text-white"
+                }`}
+              >
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className="font-serif text-base font-bold text-white">{d.word}</span>
+                  <span className="shrink-0 font-mono text-[10px] uppercase tracking-[.14em] text-red-300/90">
+                    {d.originLanguage}
+                  </span>
+                </div>
+                <p className="mt-0.5 text-xs italic text-stone-400 line-clamp-2">{d.literalMeaning}</p>
+              </button>
+            );
+          })}
+          {filtradas.length === 0 && (
+            <p className="py-10 text-center text-sm italic text-stone-400">
+              Nenhuma palavra encontrada para essa combinação de filtro e busca.
+            </p>
+          )}
+        </div>
+
+        {sel && (
+          <article
+            ref={detalheRef}
+            className="scroll-mt-24 space-y-6 rounded-2xl border border-red-500/45 bg-black/85 p-6 shadow-2xl md:p-8 lg:sticky lg:top-24 lg:col-span-7"
+          >
+            <header className="border-b border-red-900/50 pb-5">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[.28em] text-red-400">
+                {sel.originLanguage} · Dossiê Filológico
+              </p>
+              <h3 className="mt-2 font-serif text-3xl font-bold text-white">{sel.word}</h3>
+              <p className="mt-1.5 text-sm text-stone-300">
+                Grafia histórica: <span className="italic text-amber-200">{sel.originalWriting}</span>
+                {sel.pronunciation ? ` · Pronúncia: ${sel.pronunciation}` : ""}
+              </p>
+              {sel.variations && sel.variations.length > 0 && (
+                <p className="mt-2 text-xs text-stone-400">
+                  <span className="uppercase tracking-[.15em] text-stone-500">Variantes: </span>
+                  {sel.variations.join(" · ")}
+                </p>
+              )}
+            </header>
+
+            <section className="rounded-xl border border-red-900/50 bg-[#120605]/80 p-4">
+              <p className="text-[11px] font-bold uppercase tracking-[.22em] text-amber-300/90">
+                Guia Fonético & Articulação
+              </p>
+              <dl className="mt-3 grid gap-3 sm:grid-cols-2">
+                {sel.phoneticGuide?.syllabicSeparation && (
+                  <div>
+                    <dt className="text-[10px] font-semibold uppercase tracking-[.18em] text-stone-500">
+                      Separação silábica
+                    </dt>
+                    <dd className="mt-0.5 font-mono text-sm text-stone-100">{sel.phoneticGuide.syllabicSeparation}</dd>
+                  </div>
+                )}
+                {sel.phoneticGuide?.audioSimulatedText && (
+                  <div>
+                    <dt className="text-[10px] font-semibold uppercase tracking-[.18em] text-stone-500">
+                      Ênfase tônica
+                    </dt>
+                    <dd className="mt-0.5 font-mono text-sm text-amber-200">{sel.phoneticGuide.audioSimulatedText}</dd>
+                  </div>
+                )}
+                {sel.phoneticGuide?.pronunciationSimulation && (
+                  <div>
+                    <dt className="text-[10px] font-semibold uppercase tracking-[.18em] text-stone-500">
+                      Leitura falada
+                    </dt>
+                    <dd className="mt-0.5 text-sm text-stone-200">{sel.phoneticGuide.pronunciationSimulation}</dd>
+                  </div>
+                )}
+                {sel.phoneticGuide?.portugueseComparison && (
+                  <div>
+                    <dt className="text-[10px] font-semibold uppercase tracking-[.18em] text-stone-500">
+                      Comparação em português
+                    </dt>
+                    <dd className="mt-0.5 text-sm text-stone-200">{sel.phoneticGuide.portugueseComparison}</dd>
+                  </div>
+                )}
+              </dl>
+              {sel.phoneticGuide?.soundExplanation && sel.phoneticGuide.soundExplanation.trim() !== "" && (
+                <p className="mt-3 border-t border-red-950/60 pt-2.5 text-xs italic leading-relaxed text-stone-400">
+                  {sel.phoneticGuide.soundExplanation}
+                </p>
+              )}
+            </section>
+
+            <section className="space-y-4">
+              <div>
+                <h4 className="text-[11px] font-bold uppercase tracking-[.22em] text-red-400">
+                  Significado literal (etimologia)
+                </h4>
+                <p className="mt-1 text-base leading-relaxed text-stone-100">{sel.literalMeaning}</p>
+              </div>
+              <div>
+                <h4 className="text-[11px] font-bold uppercase tracking-[.22em] text-red-400">
+                  Sentido cultural e histórico
+                </h4>
+                <p className="mt-1 text-base leading-relaxed text-stone-200">{sel.culturalMeaning}</p>
+              </div>
+              {temUsoDireto(sel.spiritualMeaning) && (
+                <div>
+                  <h4 className="text-[11px] font-bold uppercase tracking-[.22em] text-red-400">
+                    Leitura espiritual & fronteira tradicional
+                  </h4>
+                  <p className="mt-1 text-base leading-relaxed text-stone-200">{sel.spiritualMeaning}</p>
+                </div>
+              )}
+              {temUsoDireto(sel.relevanceToTradition) && (
+                <div>
+                  <h4 className="text-[11px] font-bold uppercase tracking-[.22em] text-red-400">
+                    Relevância na tradição da casa
+                  </h4>
+                  <p className="mt-1 text-sm leading-relaxed text-stone-300">{sel.relevanceToTradition}</p>
+                </div>
+              )}
+            </section>
+
+            <dl className="grid gap-4 border-t border-red-900/40 pt-5 sm:grid-cols-2">
+              <div className="rounded-xl border border-red-950/70 bg-black/55 p-4">
+                <dt className="text-[10px] font-bold uppercase tracking-[.2em] text-red-400">Contexto histórico</dt>
+                <dd className="mt-1 text-sm leading-relaxed text-stone-300">{sel.historicalContext}</dd>
+              </div>
+              <div className="rounded-xl border border-red-950/70 bg-black/55 p-4">
+                <dt className="text-[10px] font-bold uppercase tracking-[.2em] text-red-400">Evolução da palavra</dt>
+                <dd className="mt-1 text-sm leading-relaxed text-stone-300">{sel.wordEvolution}</dd>
+              </div>
+              <div className="rounded-xl border border-red-950/70 bg-black/55 p-4 sm:col-span-2">
+                <dt className="text-[10px] font-bold uppercase tracking-[.2em] text-red-400">Uso contemporâneo</dt>
+                <dd className="mt-1 text-sm leading-relaxed text-stone-300">{sel.currentUsageInBrazil}</dd>
+              </div>
+            </dl>
+
+            {sel.examplesOfUse && sel.examplesOfUse.length > 0 && (
+              <section className="space-y-2 border-t border-red-900/40 pt-4">
+                <h4 className="text-[11px] font-bold uppercase tracking-[.22em] text-red-400">Exemplos e ocorrências</h4>
+                <ul className="space-y-2">
+                  {sel.examplesOfUse.map((ex, idx) => (
+                    <li
+                      key={idx}
+                      className="border-l-2 border-amber-500/40 pl-3 font-serif text-sm italic leading-relaxed text-stone-200"
+                    >
+                      “{ex}”
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            {sel.relatedWords && sel.relatedWords.length > 0 && (
+              <section className="border-t border-red-900/40 pt-4">
+                <h4 className="text-[11px] font-bold uppercase tracking-[.22em] text-stone-400">
+                  Vocábulos relacionados (clique para navegar)
+                </h4>
+                <div className="mt-2.5 flex flex-wrap gap-2">
+                  {sel.relatedWords.map((rw) => (
+                    <button
+                      key={rw}
+                      type="button"
+                      onClick={() => abrirPalavraRelacionada(rw)}
+                      className="rounded-md border border-red-900/60 bg-black/60 px-3 py-1 text-xs text-stone-200 transition hover:border-red-400 hover:bg-red-950/40 hover:text-white"
+                    >
+                      {rw}
+                    </button>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            <footer className="border-t border-red-950/70 pt-3 text-xs italic text-stone-500">
+              Fonte bibliográfica / acervo: {sel.historicalSource}
+            </footer>
+          </article>
+        )}
+      </div>
     </div>
   );
 }
@@ -905,10 +1334,9 @@ const DEPOIMENTOS = [
   { src: "/depoimentos/dep-02.ogg", rotulo: "Depoimento 2" },
   { src: "/depoimentos/dep-03.ogg", rotulo: "Depoimento 3" },
   { src: "/depoimentos/dep-04.ogg", rotulo: "Depoimento 4" },
-  { src: "/depoimentos/dep-05.ogg", rotulo: "Depoimento 5" },
-  { src: "/depoimentos/dep-06.ogg", rotulo: "Depoimento 6" },
-  { src: "/depoimentos/dep-07.ogg", rotulo: "Depoimento 7" },
-  { src: "/depoimentos/dep-08.ogg", rotulo: "Depoimento 8" },
+  { src: "/depoimentos/dep-06.ogg", rotulo: "Depoimento 5" },
+  { src: "/depoimentos/dep-07.ogg", rotulo: "Depoimento 6" },
+  { src: "/depoimentos/dep-08.ogg", rotulo: "Depoimento 7" },
 ];
 
 function FeedbackConsultaAudio() {
@@ -1176,9 +1604,9 @@ export default function App() {
   const activeKingdom = kingdomsData.find((k) => k.id === kingdomId) || kingdomsData[0];
   const activeCombo = kingdomCombinations28.find((c) => (c.k1 === comboK1 && c.k2 === comboK2) || (c.k1 === comboK2 && c.k2 === comboK1)) || kingdomCombinations28[0];
   const filteredCombinations = kingdomCombinations28.filter((c) => {
-    if (!comboFilter) return true;
-    const q = comboFilter.toLowerCase();
-    return (c.title + " " + c.formula + " " + c.summary + " " + c.love + " " + c.financial + " " + c.spiritual).toLowerCase().includes(q);
+    if (!comboFilter.trim()) return true;
+    const q = semAcento(comboFilter.toLowerCase().trim());
+    return semAcento((c.title + " " + c.formula + " " + c.summary + " " + c.love + " " + c.financial + " " + c.spiritual).toLowerCase()).includes(q);
   });
   const activeChapter = historyChapters[chapterIdx] || historyChapters[0];
   const chapterLocked = false; // Tratado livre e gratuito para todos
@@ -1708,7 +2136,7 @@ export default function App() {
 
         {view === "dicionario" && (
           <div>
-            <SecHeader eyebrow="Língua da casa · Linguística & Vocabulário Sacro" title="Dicionário Ritual" sub="Tupi antigo, kimbundu e kikongo: a palavra com fundamento." />
+            <SecHeader eyebrow="Filologia & Memória · Cinco Troncos" title="Dicionário Etimológico e Ritual" sub="Tupi Antigo, Tupi-Guarani, Bantu Congo-Angola (Kikongo, Kimbundu, Umbundu), Yorùbá e Mandinka — grafia, fonética e história." />
             <DicionarioView />
           </div>
         )}

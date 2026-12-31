@@ -4,6 +4,14 @@ import { kingdomCombinations28, KingdomCombination, kingdoms } from './kingdoms'
 import { herbsData } from './herbs';
 import { kingdomArcana } from './kingdomArcana';
 import { caidaQuestions } from './caidaQuestions';
+import {
+  REINO_ORACULAR_NUCLEO,
+  composeOracularSentence,
+  getDirectionalCrossing,
+  getGoldenRuleReminder,
+  type DirectionalCrossing,
+} from './oracleGrammar';
+import { buildOraclePrevisao } from './oraclePredictions';
 
 export type KingdomId = 'encruzilhada' | 'cruzeiro' | 'matas' | 'cemiterio' | 'almas' | 'lira' | 'praia';
 
@@ -317,6 +325,35 @@ export const caidasDefinitions: CaidaDefinition[] = [
   }
 ];
 
+export const extraAncestralCaidasDefinitions: CaidaDefinition[] = [
+  {
+    id: 8,
+    title: '8ª Caída Extra: Exu Ancestral',
+    theme: 'Exu Ancestral (Entidade que Acompanha)',
+    essentialQuestion: 'Qual é o Exu ancestral que acompanha a pessoa e como ele se apresenta na mesa?',
+    description: 'Caída extra exclusiva da mesa do Tata para descobrir e confirmar o Exu ancestral que acompanha a pessoa, sua ponte de Reino e o que ele pede.',
+    spiritualFocus: 'Identificação e confirmação do Exu de frente/ancestralidade que guarda os caminhos e a coroa.',
+    materialFocus: 'Postura na rua, palavra cumprida, ofício e conduta concreta exigida pelo Exu que acompanha.'
+  },
+  {
+    id: 9,
+    title: '9ª Caída Extra: Pombagira Ancestral',
+    theme: 'Pombagira Ancestral (Entidade que Acompanha)',
+    essentialQuestion: 'Qual é a Pombagira ancestral que acompanha a pessoa e como ela se apresenta na mesa?',
+    description: 'Caída extra exclusiva da mesa do Tata para descobrir e confirmar a Pombagira ancestral que acompanha a pessoa, sua ponte de Reino e o que ela pede.',
+    spiritualFocus: 'Identificação e confirmação da Pombagira de frente/ancestralidade que guarda a defesa, o brilho e os vínculos.',
+    materialFocus: 'Limites claros, valor próprio, discernimento afetivo e defesa prática exigida pela Pombagira que acompanha.'
+  }
+];
+
+export function getCaidaDefinition(fallNumber: number): CaidaDefinition {
+  return (
+    caidasDefinitions.find((c) => c.id === fallNumber) ||
+    extraAncestralCaidasDefinitions.find((c) => c.id === fallNumber) ||
+    caidasDefinitions[0]
+  );
+}
+
 export type CoinFace = 'espiritual' | 'material' | 'cara' | 'coroa';
 
 export function isCoinSpiritual(coin: CoinFace | string): boolean {
@@ -417,6 +454,18 @@ export const ALL_CLOSED_CAIDA_MEANINGS: Record<
       'Raiz sem búzios abertos, mas Maioral aberto: os ancestrais não abrem caminho novo nesta caída; sustentam pelo reino do tridente. Honre a linhagem, sustente a coroa e não cobre porta nova de quem já está segurando por trás.',
     negative:
       'Raiz fechada nas duas leituras: pendência da família pesa e o Maioral não alivia. Primeiro acerte a raiz e faça a limpeza; não cobre resposta da coroa enquanto o padrão antigo estiver aberto.'
+  },
+  8: {
+    positive:
+      'Todos os búzios brancos fecharam nesta 8ª caída extra e o Maioral abriu (+): o Exu Ancestral responde direto pelo Reino apontado pelo tridente, segurando a porteira sem cruzamento paralelo.',
+    negative:
+      'Todos os búzios brancos fecharam nesta 8ª caída extra e o Maioral fechou (−): o Exu Ancestral cobra limpeza e firmeza no Reino do tridente antes de liberar frente de caminho.'
+  },
+  9: {
+    positive:
+      'Todos os búzios brancos fecharam nesta 9ª caída extra e o Maioral abriu (+): a Pombagira Ancestral responde direto pelo Reino apontado pelo tridente, firmando a guarda e o brilho.',
+    negative:
+      'Todos os búzios brancos fecharam nesta 9ª caída extra e o Maioral fechou (−): a Pombagira Ancestral cobra limpeza e corte de ilusão no Reino do tridente antes de responder à frente.'
   }
 };
 
@@ -462,8 +511,8 @@ export function getConsolidatedCaidaInsight(
 ) {
   const originKingdom = kingdoms.find((k) => k.id === originKingdomId);
   const targetKingdom = kingdoms.find((k) => k.id === targetKingdomId);
-  const definition = caidasDefinitions.find((c) => c.id === caidaStep);
-  const caidaInsight = originKingdom?.oracleCaidas7.find((c) => c.caidaNumber === caidaStep);
+  const definition = getCaidaDefinition(caidaStep);
+  const caidaInsight = originKingdom?.oracleCaidas7.find((c) => c.caidaNumber === (caidaStep >= 8 ? 7 : caidaStep));
   const crossingTreaty = getKingdomCombinationByKeys(originKingdomId as KingdomId, targetKingdomId as KingdomId);
 
   return {
@@ -791,19 +840,27 @@ export function resolveChosenEntityForCast(
   freeEdit = false
 ): ResolvedChosenEntity {
   const info = getEntitiesForCast(cast);
+  const targetType: 'exu' | 'pombagira' | undefined =
+    cast.fallNumber === 8 ? 'exu' : cast.fallNumber === 9 ? 'pombagira' : undefined;
   const fallback =
-    cast.polarity === 'exu'
+    targetType === 'exu'
       ? info.ancestralEntities.exuAncestral
-      : info.ancestralEntities.pombagiraAncestral;
+      : targetType === 'pombagira'
+        ? info.ancestralEntities.pombagiraAncestral
+        : cast.polarity === 'exu'
+          ? info.ancestralEntities.exuAncestral
+          : info.ancestralEntities.pombagiraAncestral;
   const trimmed = (chosenName || '').trim();
   if (!trimmed) {
     return { entity: fallback, name: fallback?.name || '', isFreeEdit: false, discardedStaleName: false };
   }
-  // Vale qualquer entidade das possibilidades do cruzamento, Exu ou
-  // Pombagira (a lista mostra os dois grupos e o Tata pode fixar
-  // qualquer uma); o sugerido automático continua sendo o da
-  // polaridade do jogo.
-  const inPossibilities = info.allCrossingEntities.find(
+  const searchPool =
+    targetType === 'exu'
+      ? info.crossingExus
+      : targetType === 'pombagira'
+        ? info.crossingPombagiras
+        : info.allCrossingEntities;
+  const inPossibilities = searchPool.find(
     (ent) => ent.name.toLowerCase() === trimmed.toLowerCase()
   );
   if (inPossibilities) {
@@ -811,7 +868,9 @@ export function resolveChosenEntityForCast(
   }
   if (freeEdit) {
     const catalog = ancestralEntities.find(
-      (ent) => ent.name.toLowerCase() === trimmed.toLowerCase()
+      (ent) =>
+        ent.name.toLowerCase() === trimmed.toLowerCase() &&
+        (!targetType || ent.type === targetType)
     );
     return { entity: catalog || null, name: trimmed, isFreeEdit: true, discardedStaleName: false };
   }
@@ -846,6 +905,17 @@ export function nomeComRotuloEdicaoLivre(name: string, isFreeEdit?: boolean): st
   return isFreeEdit ? `${trimmed} (edição livre do Tata)` : trimmed;
 }
 
+export interface RootExtraCaidaInput {
+  openCowries: number;
+  maioral: 'positive' | 'negative';
+  coinFace: 'cara' | 'coroa';
+  polarity: 'exu' | 'pombagira';
+  tridentDirection: number;
+  chosenEntity?: string;
+  chosenEntityFreeEdit?: boolean;
+  entityConfirmedByTata?: boolean;
+}
+
 export interface RootGuardiansResolution {
   exu: AncestralEntity | null;
   pombagira: AncestralEntity | null;
@@ -871,6 +941,8 @@ export interface RootGuardiansResolution {
   exuDirectionFromSeventh: boolean;
   pombagiraOriginFromSeventh: boolean;
   pombagiraDirectionFromSeventh: boolean;
+  /** true quando Exu veio da 8ª caída extra e Pombagira veio da 9ª caída extra. */
+  fromExtraCaidas?: boolean;
 }
 
 const KINGDOM_NUM_BY_KEY: Record<string, number> = {
@@ -886,15 +958,18 @@ const KINGDOM_NUM_BY_KEY: Record<string, number> = {
 };
 
 /**
- * FONTE ÚNICA dos guardiões de raiz da 7ª caída (dois jogos):
- * 1º jogo confirma o Exu ancestral, 2º jogo confirma a Pombagira
- * ancestral. Sugestão, listas de possibilidades, revelação, síntese,
- * WhatsApp e PDF leem todos daqui — nenhum outro lugar recalcula a
- * raiz pelo cast único. Nome customizado só vale dentro das
- * possibilidades do seu jogo (regra antiga), ou como edição livre
- * explicitamente marcada; nome velho de outro cruzamento é descartado.
+ * FONTE ÚNICA dos guardiões de raiz:
+ * Quando extraCasts (8ª Caída Exu Ancestral / 9ª Caída Pombagira Ancestral)
+ * são informados, cada entidade nasce diretamente da sua própria caída extra.
+ * Sem extraCasts, mantém compatibilidade com os dois jogos ligados à 7ª caída.
  */
-export function resolveRootGuardians(input: RootGuardiansInput): RootGuardiansResolution {
+export function resolveRootGuardians(
+  input: RootGuardiansInput,
+  extraCasts?: {
+    caida8?: RootExtraCaidaInput;
+    caida9?: RootExtraCaidaInput;
+  }
+): RootGuardiansResolution {
   const baseCast: CastResult = {
     fallNumber: 7,
     openCowries: input.openCowries,
@@ -903,10 +978,6 @@ export function resolveRootGuardians(input: RootGuardiansInput): RootGuardiansRe
     polarity: input.polarity,
     tridentDirection: input.tridentDirection,
   };
-  // Jogo parcial vale: só origem ou só direção no seletor completa o
-  // lado que falta com o cruzamento da 7ª caída (origem faltando =
-  // origem da 7ª; direção faltando = direção da 7ª). Nada cai no cast
-  // único ignorando o lado escolhido.
   const seventhOriginNum = getOriginKingdomNumber(baseCast);
   const gameInfo = (
     rulingKey: string | undefined,
@@ -928,27 +999,52 @@ export function resolveRootGuardians(input: RootGuardiansInput): RootGuardiansRe
     });
   };
 
-  const exuInfo = gameInfo(
-    input.ancestralExuRulingKingdomKey,
-    input.ancestralExuDirectionKey,
-    'exu'
-  );
-  const pombagiraInfo = gameInfo(
-    input.ancestralPombagiraRulingKingdomKey,
-    input.ancestralPombagiraDirectionKey,
-    'pombagira'
-  );
+  const usesExtraCaida8 = Boolean(extraCasts?.caida8);
+  const usesExtraCaida9 = Boolean(extraCasts?.caida9);
+
+  const exuInfo = extraCasts?.caida8
+    ? getEntitiesForCast({
+        fallNumber: 8,
+        openCowries: extraCasts.caida8.openCowries,
+        maioral: extraCasts.caida8.maioral,
+        coin: extraCasts.caida8.coinFace === 'cara' ? 'espiritual' : 'material',
+        polarity: 'exu',
+        tridentDirection: extraCasts.caida8.tridentDirection,
+      })
+    : gameInfo(
+        input.ancestralExuRulingKingdomKey,
+        input.ancestralExuDirectionKey,
+        'exu'
+      );
+
+  const pombagiraInfo = extraCasts?.caida9
+    ? getEntitiesForCast({
+        fallNumber: 9,
+        openCowries: extraCasts.caida9.openCowries,
+        maioral: extraCasts.caida9.maioral,
+        coin: extraCasts.caida9.coinFace === 'cara' ? 'espiritual' : 'material',
+        polarity: 'pombagira',
+        tridentDirection: extraCasts.caida9.tridentDirection,
+      })
+    : gameInfo(
+        input.ancestralPombagiraRulingKingdomKey,
+        input.ancestralPombagiraDirectionKey,
+        'pombagira'
+      );
 
   const resolveSide = (
     customName: string | undefined,
     freeEdit: boolean | undefined,
     info: CaidaEntitiesResult,
-    type: 'exu' | 'pombagira'
+    type: 'exu' | 'pombagira',
+    fromExtra: boolean,
+    explicitConfirmed?: boolean
   ): { entity: AncestralEntity | null; name: string; suggestedName: string; isFreeEdit: boolean; confirmedByTata: boolean } => {
     const suggested =
       type === 'exu' ? info.ancestralEntities.exuAncestral : info.ancestralEntities.pombagiraAncestral;
     const trimmed = (customName || '').trim();
-    if (trimmed) {
+    const shouldTreatAsConfirmed = fromExtra ? Boolean(explicitConfirmed && trimmed) : Boolean(trimmed);
+    if (trimmed && shouldTreatAsConfirmed) {
       const pool = type === 'exu' ? info.crossingExus : info.crossingPombagiras;
       const inPossibilities = pool.find((ent) => ent.name.toLowerCase() === trimmed.toLowerCase());
       if (inPossibilities) {
@@ -960,24 +1056,59 @@ export function resolveRootGuardians(input: RootGuardiansInput): RootGuardiansRe
         );
         return { entity: catalog || null, name: trimmed, suggestedName: suggested?.name || '', isFreeEdit: true, confirmedByTata: true };
       }
-      // Nome velho fora das possibilidades do jogo atual, sem marca de edição
-      // livre: descarta e volta o sugerido das possibilidades.
     }
     return {
       entity: suggested,
-      name: suggested?.name || (type === 'exu' ? 'Exu a confirmar no 1º jogo' : 'Pombagira a confirmar no 2º jogo'),
+      name:
+        suggested?.name ||
+        (type === 'exu'
+          ? fromExtra
+            ? 'Exu a confirmar na 8ª caída'
+            : 'Exu a confirmar no 1º jogo'
+          : fromExtra
+            ? 'Pombagira a confirmar na 9ª caída'
+            : 'Pombagira a confirmar no 2º jogo'),
       suggestedName: suggested?.name || '',
       isFreeEdit: false,
       confirmedByTata: false,
     };
   };
 
-  const exu = resolveSide(input.customAncestralExu, input.customAncestralExuFreeEdit, exuInfo, 'exu');
+  const exuCustomName = usesExtraCaida8
+    ? extraCasts!.caida8!.chosenEntity || input.customAncestralExu
+    : input.customAncestralExu;
+  const exuFreeEdit = usesExtraCaida8
+    ? extraCasts!.caida8!.chosenEntityFreeEdit ?? input.customAncestralExuFreeEdit
+    : input.customAncestralExuFreeEdit;
+  const exuExplicitConfirmed = usesExtraCaida8
+    ? extraCasts!.caida8!.entityConfirmedByTata ?? Boolean(input.customAncestralExu?.trim())
+    : undefined;
+
+  const pombagiraCustomName = usesExtraCaida9
+    ? extraCasts!.caida9!.chosenEntity || input.customAncestralPombagira
+    : input.customAncestralPombagira;
+  const pombagiraFreeEdit = usesExtraCaida9
+    ? extraCasts!.caida9!.chosenEntityFreeEdit ?? input.customAncestralPombagiraFreeEdit
+    : input.customAncestralPombagiraFreeEdit;
+  const pombagiraExplicitConfirmed = usesExtraCaida9
+    ? extraCasts!.caida9!.entityConfirmedByTata ?? Boolean(input.customAncestralPombagira?.trim())
+    : undefined;
+
+  const exu = resolveSide(
+    exuCustomName,
+    exuFreeEdit,
+    exuInfo,
+    'exu',
+    usesExtraCaida8,
+    exuExplicitConfirmed
+  );
   const pombagira = resolveSide(
-    input.customAncestralPombagira,
-    input.customAncestralPombagiraFreeEdit,
+    pombagiraCustomName,
+    pombagiraFreeEdit,
     pombagiraInfo,
-    'pombagira'
+    'pombagira',
+    usesExtraCaida9,
+    pombagiraExplicitConfirmed
   );
 
   return {
@@ -999,10 +1130,11 @@ export function resolveRootGuardians(input: RootGuardiansInput): RootGuardiansRe
     pombagiraCrossedKey: pombagiraInfo.crossedKingdomKey,
     exuCrossingLabel: `${exuInfo.primaryKingdomName} × ${exuInfo.crossedKingdomName}`,
     pombagiraCrossingLabel: `${pombagiraInfo.primaryKingdomName} × ${pombagiraInfo.crossedKingdomName}`,
-    exuOriginFromSeventh: !KINGDOM_NUM_BY_KEY[(input.ancestralExuRulingKingdomKey || '').toLowerCase()],
-    exuDirectionFromSeventh: !KINGDOM_NUM_BY_KEY[(input.ancestralExuDirectionKey || '').toLowerCase()],
-    pombagiraOriginFromSeventh: !KINGDOM_NUM_BY_KEY[(input.ancestralPombagiraRulingKingdomKey || '').toLowerCase()],
-    pombagiraDirectionFromSeventh: !KINGDOM_NUM_BY_KEY[(input.ancestralPombagiraDirectionKey || '').toLowerCase()],
+    exuOriginFromSeventh: usesExtraCaida8 ? false : !KINGDOM_NUM_BY_KEY[(input.ancestralExuRulingKingdomKey || '').toLowerCase()],
+    exuDirectionFromSeventh: usesExtraCaida8 ? false : !KINGDOM_NUM_BY_KEY[(input.ancestralExuDirectionKey || '').toLowerCase()],
+    pombagiraOriginFromSeventh: usesExtraCaida9 ? false : !KINGDOM_NUM_BY_KEY[(input.ancestralPombagiraRulingKingdomKey || '').toLowerCase()],
+    pombagiraDirectionFromSeventh: usesExtraCaida9 ? false : !KINGDOM_NUM_BY_KEY[(input.ancestralPombagiraDirectionKey || '').toLowerCase()],
+    fromExtraCaidas: usesExtraCaida8 || usesExtraCaida9,
   };
 }
 
@@ -1026,6 +1158,7 @@ export function resolveRootGuardians(input: RootGuardiansInput): RootGuardiansRe
 export type CaidaBlocoDestaque =
   | 'normal'
   | 'maioral'
+  | 'visao'
   | 'previsao-bom'
   | 'previsao-ruim'
   | 'fazer'
@@ -1303,6 +1436,52 @@ const TEMA_CAIDA: Record<number, TemaCaida> = {
     resultadoFechado:
       'Filho e neto herdam a mesma briga, a mesma dívida e o mesmo silêncio se ninguém acertar agora.',
   },
+  8: {
+    fazerAberto: [
+      'Confirme o Exu na lista de possibilidades desta 8ª caída e mantenha a palavra cumprida',
+      'Firme a guarda com respeito ao Reino onde o Exu respondeu, sem exagero nem promessa vazia',
+      'Sustente a postura firme na rua, no trabalho e na defesa dos seus',
+    ],
+    fazerFechado: [
+      'Antes de pedir avanço grande ao Exu, faça a limpeza e corrija a pendência que ele cobrou',
+      'Confirme entre os Exus possíveis deste cruzamento qual deles está à frente e exige acerto',
+      'Pare de prometer sem entregar e limpe a casa e a cabeça antes de cobrar abertura',
+    ],
+    naoFazer: [
+      'Não chame Exu para cobrir acordo desonesto ou promessa que você não pretende cumprir',
+      'Não misture o fundamento deste Exu com receita genérica fora do Reino em que ele respondeu',
+      'Não deixe a firmeza para depois quando a mesa já mostrou cobrança na porta',
+    ],
+    trabalhoMotivo:
+      'o Exu ancestral que acompanha acusa trava na porta ou falta de firmeza na coroa, pedindo limpeza feita pelo Tata antes de abrir frente',
+    resultadoAberto:
+      'Exu firmado caminha na frente, abre estrada limpa na rua e fecha brecha contra demanda e falsidade.',
+    resultadoFechado:
+      'Sem acerto nem firmeza, a porta fica pesada, a disputa cansa e a própria palavra perde força diante de quem tenta atravessar.',
+  },
+  9: {
+    fazerAberto: [
+      'Confirme a Pombagira na lista de possibilidades desta 9ª caída e sustente respeito próprio',
+      'Preserve o sigilo sobre planos, dinheiro e vida íntima, escolhendo bem quem entra',
+      'Zele pela própria palavra e firme a guarda desta Pombagira no fundamento do Reino dela',
+    ],
+    fazerFechado: [
+      'Corte ilusão, conversa atravessada e vínculo que drena sua força antes de pedir abertura',
+      'Confirme entre as Pombagiras possíveis deste cruzamento qual delas está à frente da coroa',
+      'Faça a limpeza indicada pelo Tata para tirar olho grande, inveja e mágoa grudada',
+    ],
+    naoFazer: [
+      'Não aceite migalha afetiva nem acordo escondido para não ficar só',
+      'Não exponha sua intimidade nem conquistas para quem já mostrou inveja',
+      'Não ignore o aviso da Pombagira sobre falsidade por carência ou vaidade',
+    ],
+    trabalhoMotivo:
+      'a Pombagira ancestral aponta inveja, ilusão ou desgaste afetivo pesando sobre o magnetismo e exige limpeza feita pelo Tata',
+    resultadoAberto:
+      'Pombagira firmada levanta o brilho pessoal, afasta falsidade na hora e sustenta escolhas afetivas e materiais maduras.',
+    resultadoFechado:
+      'Sem corte nem postura, o desgaste afetivo e o olho grande voltam a drenar autoestima, calma e dinheiro.',
+  },
 };
 
 /** Consequência prática nomeada do Maioral, por tema. Eixo de cada caída. */
@@ -1334,6 +1513,14 @@ const MAIORAL_CONSEQUENCIA: Record<number, { aberto: string; fechado: string }> 
   7: {
     aberto: 'Na prática: o padrão antigo para de se repetir, casa e sustento firmam e a coroa fica sustentada.',
     fechado: 'Na prática: a pendência da família repete a mesma queda no amor e no dinheiro até ser acertada.',
+  },
+  8: {
+    aberto: 'Na prática: o Exu Ancestral confirmado sustenta o passo na rua, protege os acordos e mantém o caminho destravado.',
+    fechado: 'Na prática: o Exu Ancestral cobra limpeza e palavra cumprida antes de responder com abertura plena.',
+  },
+  9: {
+    aberto: 'Na prática: a Pombagira Ancestral confirmada guarda o magnetismo, corta falsidade e sustenta escolhas maduras.',
+    fechado: 'Na prática: a Pombagira Ancestral cobra limpeza de olho grande e fim de ilusão antes de firmar novo vínculo ou brilho.',
   },
 };
 
@@ -1386,6 +1573,18 @@ const MOEDA_CONSEQUENCIA: Record<
     caraFechado: 'Moeda espiritual (Cara): acerto com os mortos e com a promessa antiga destrava a coroa.',
     coroaAberto: 'Moeda material (Coroa): bem, dívida, nome e casa da família acertados no papel e na prática firmam a raiz.',
     coroaFechado: 'Moeda material (Coroa): bem, dívida, nome e casa da família sem acerto no papel são a pendência concreta que pesa na raiz.',
+  },
+  8: {
+    caraAberto: 'Moeda espiritual (Cara): o Exu Ancestral acompanha na guarda direta, avisa em sonho e segura a estrada contra demanda.',
+    caraFechado: 'Moeda espiritual (Cara): limpeza na porteira e firmeza de coroa recolocam o Exu na frente antes de novos embates.',
+    coroaAberto: 'Moeda material (Coroa): o Exu confirma a força na prática — negócio destravado, palavra respeitada e postura firme.',
+    coroaFechado: 'Moeda material (Coroa): promessa solta e falta de disciplina prática enfraquecem a aliança com o Exu na vida concreta.',
+  },
+  9: {
+    caraAberto: 'Moeda espiritual (Cara): a Pombagira Ancestral guarda a intuição, corta olho grande na raiz e protege o campo afetivo.',
+    caraFechado: 'Moeda espiritual (Cara): limpeza de inveja e corte de encanto devolvem lucidez e tranquilidade à guarda da Pombagira.',
+    coroaAberto: 'Moeda material (Coroa): a Pombagira confirma na postura — valor próprio sustentado, escolha madura e dinheiro protegido.',
+    coroaFechado: 'Moeda material (Coroa): exposição excessiva, apego e acordo desequilibrado são o fato concreto que a Pombagira manda encerrar.',
   },
 };
 
@@ -1538,7 +1737,7 @@ function titulosDaCaida(fallNumber: number, isPositive: boolean) {
         situacao: 'Como ela está agora',
         maioral: maioral('a força que responde nela', 'o peso que responde nela'),
         ancestrais: 'O que os ancestrais falam dela',
-        previsao: 'Previsão: para onde essa cabeça tende',
+        previsao: 'Previsão: o que o jogo vê chegando',
         bom: isPositive ? 'Se sustentar esse jeito' : 'Se corrigir o jeito, o que abre',
         ruim: isPositive ? 'Se largar e voltar ao padrão antigo' : 'Se não corrigir, o que pesa',
         naoFazer: 'O que não fazer com essa cabeça',
@@ -1598,10 +1797,10 @@ function titulosDaCaida(fallNumber: number, isPositive: boolean) {
         ruim: isPositive ? 'Se largar o rumo no meio, o que pesa' : 'Se não corrigir, o que pesa no caminho',
         naoFazer: 'O que não fazer no caminho',
       };
-    default:
+    case 7:
       return {
         abertura: 'A linhagem que responde nesta caída',
-        situacao: 'Confirmar jogando: 1º o Exu, 2º a Pombagira',
+        situacao: 'O que esta raiz pede',
         maioral: maioral('linhagem sustentando a coroa', 'linhagem cobrando acerto'),
         ancestrais: '',
         previsao: 'Previsão da raiz: o que tende a se repetir ou se firmar',
@@ -1609,13 +1808,36 @@ function titulosDaCaida(fallNumber: number, isPositive: boolean) {
         ruim: isPositive ? 'Se largar a raiz, o que pesa' : 'Se não acertar, o que pesa na linhagem',
         naoFazer: 'O que não fazer com a raiz',
       };
+    case 8:
+      return {
+        abertura: 'Quem é o Exu Ancestral que acompanha',
+        situacao: 'Como o Exu responde e atua neste cruzamento',
+        maioral: maioral('Exu respondendo firme e abrindo o caminho', 'Exu cobrando acerto e firmeza antes de abrir'),
+        ancestrais: 'Palavra de direção do Exu Ancestral',
+        previsao: 'Previsão com o Exu confirmado',
+        bom: isPositive ? 'Se firmar e andar com este Exu' : 'Se acertar a firmeza com este Exu',
+        ruim: isPositive ? 'Se largar a disciplina do Exu' : 'Se ignorar a cobrança do Exu',
+        naoFazer: 'O que não fazer diante deste Exu',
+      };
+    default:
+      return {
+        abertura: 'Quem é a Pombagira Ancestral que acompanha',
+        situacao: 'Como a Pombagira responde e atua neste cruzamento',
+        maioral: maioral('Pombagira respondendo firme e sustentando a coroa', 'Pombagira cobrando limite, corte ou acerto'),
+        ancestrais: 'Palavra de direção da Pombagira Ancestral',
+        previsao: 'Previsão com a Pombagira confirmada',
+        bom: isPositive ? 'Se firmar e honrar esta Pombagira' : 'Se acertar a firmeza com esta Pombagira',
+        ruim: isPositive ? 'Se largar o zelo e a palavra' : 'Se ignorar o aviso da Pombagira',
+        naoFazer: 'O que não fazer diante desta Pombagira',
+      };
   }
 }
 
 export function buildCaidaReading(cast: CastResult): CaidaReading {
-  const fallNumber = cast.fallNumber >= 1 && cast.fallNumber <= 7 ? cast.fallNumber : 1;
-  const definition = caidasDefinitions.find((c) => c.id === fallNumber) || caidasDefinitions[0];
-  const tema = TEMA_CAIDA[fallNumber];
+  const fallNumber = cast.fallNumber >= 1 && cast.fallNumber <= 9 ? cast.fallNumber : 1;
+  const arcanaFallNumber = fallNumber >= 8 ? 7 : fallNumber;
+  const definition = getCaidaDefinition(fallNumber);
+  const tema = TEMA_CAIDA[fallNumber] || TEMA_CAIDA[7];
   const titulos = titulosDaCaida(fallNumber, cast.maioral === 'positive');
   const origin = getOriginKingdom(cast);
   const direction = oracleKingdoms[cast.tridentDirection] || oracleKingdoms[1];
@@ -1628,7 +1850,7 @@ export function buildCaidaReading(cast: CastResult): CaidaReading {
 
   const originCatalog = kingdoms.find((k) => k.id === originKey);
   const directionCatalog = kingdoms.find((k) => k.id === directionKey);
-  const originItems = originCatalog?.oracleCaidas7.find((c) => c.caidaNumber === fallNumber)?.items;
+  const originItems = originCatalog?.oracleCaidas7.find((c) => c.caidaNumber === arcanaFallNumber)?.items;
   const originHeadItems = originCatalog?.oracleCaidas7.find((c) => c.caidaNumber === 1)?.items;
   const combo = getKingdomCombinationByKeys(originKey, directionKey);
   const entitiesInfo = getEntitiesForCast(cast);
@@ -1649,8 +1871,8 @@ export function buildCaidaReading(cast: CastResult): CaidaReading {
 
   const reinoOrigem = kingdomArcana[originKey];
   const reinoDirecao = kingdomArcana[directionKey];
-  const temaOrigem = reinoOrigem?.temas[fallNumber];
-  const temaDirecao = sameKingdom ? undefined : reinoDirecao?.temas[fallNumber];
+  const temaOrigem = reinoOrigem?.temas[arcanaFallNumber];
+  const temaDirecao = sameKingdom ? undefined : reinoDirecao?.temas[arcanaFallNumber];
 
   // Nenhuma frase se repete entre blocos da mesma caída — nem igual,
   // nem quase igual dizendo a mesma coisa com outra roupa.
@@ -1690,17 +1912,53 @@ export function buildCaidaReading(cast: CastResult): CaidaReading {
     return saida.join(' ');
   };
 
+  const directionalTextForFall = (
+    crossing: DirectionalCrossing,
+    fall: number,
+    positive: boolean
+  ): string => {
+    switch (fall) {
+      case 1:
+        return positive ? crossing.c1Pos : crossing.c1Neg;
+      case 2:
+        return positive ? crossing.c2Pos : crossing.c2Neg;
+      case 3:
+        return positive ? crossing.c3Pos : crossing.c3Neg;
+      case 4:
+        return positive ? crossing.c4Pos : crossing.c4Neg;
+      case 5:
+        return positive ? crossing.c5Pos : crossing.c5Neg;
+      case 6:
+        return positive ? crossing.c6Pos : crossing.c6Neg;
+      default:
+        return positive ? crossing.c7Pos : crossing.c7Neg;
+    }
+  };
+
+  const regenteKey = isClosed ? directionKey : originKey;
+  const directional = getDirectionalCrossing(regenteKey, directionKey);
+  const nucleoOracular = REINO_ORACULAR_NUCLEO[regenteKey];
+  const direcaoOracular = REINO_ORACULAR_NUCLEO[directionKey];
+  const oracularSentence = composeOracularSentence({
+    fallNumber,
+    originKey,
+    directionKey,
+    isPositive,
+    isSpiritual,
+    isClosed,
+  });
+  const directionalFallInsight = directionalTextForFall(directional, fallNumber, isPositive);
+  const goldenRuleReminder = getGoldenRuleReminder(regenteKey, directionKey, isPositive, fallNumber);
+
   const moedaRotulo = isSpiritual ? 'Moeda espiritual (Cara)' : 'Moeda material (Coroa)';
-  const direcaoComoEsta = isClosed
-    ? ''
-    : sameKingdom
-      ? `Búzios e tridente no mesmo reino, o ${origin.name}: origem e direção falam do mesmo campo nesta área.`
-      : temaDirecao
-      ? `O tridente aponta para o ${direction.name}: ${minusculaInicial(temaDirecao.comoEsta)}`
+  const closedLead = isClosed
+    ? frasesDe(limparTextoDeLeitura(getAllClosedCaidaMeaning(fallNumber, cast.maioral)))[0] || ''
+    : '';
+  const direcaoComoEsta =
+    !isClosed && !sameKingdom && temaDirecao
+      ? `No campo de ${direcaoOracular.shortName}: ${minusculaInicial(temaDirecao.comoEsta)}`
       : '';
-  const situacaoBase = isClosed
-    ? `Todos os búzios fechados: a leitura nasce no ${direction.name}, para onde o tridente aponta. ${frasesDe(limparTextoDeLeitura(getAllClosedCaidaMeaning(fallNumber, cast.maioral)))[0] || ''}`
-    : temaOrigem?.comoEsta || ladoAtual;
+  const situacaoBase = isClosed ? closedLead : temaOrigem?.comoEsta || ladoAtual;
 
   const blocos: CaidaBloco[] = [];
   const por = (titulo: string, texto: string, destaque: CaidaBlocoDestaque = 'normal') => {
@@ -1716,40 +1974,70 @@ export function buildCaidaReading(cast: CastResult): CaidaReading {
       ? moedaItem
       : '';
 
-  // Abertura e situação: cada caída fala claro da sua área.
+  // Abertura e situação: cada caída fala claro da sua área com gramática direcional (Origem → Direção).
   if (fallNumber === 1) {
     por(
       titulos.abertura,
-      bloco([nucleo, combo ? limparTextoDeLeitura(combo.personalityImpact || '') : '', condutaReino])
+      bloco([
+        oracularSentence,
+        directionalFallInsight,
+        nucleoOracular.caida1Profile.coreStyle,
+        nucleoOracular.caida1Profile.strength,
+        nucleo,
+        condutaReino,
+      ])
     );
-    por(titulos.situacao, bloco([situacaoBase, direcaoComoEsta]));
+    por(
+      titulos.situacao,
+      bloco([
+        isPositive
+          ? nucleoOracular.caida1Profile.underPressurePos
+          : nucleoOracular.caida1Profile.underPressureNeg,
+        `Ponto cego desta cabeça: ${minusculaInicial(nucleoOracular.caida1Profile.blindSpot)}`,
+        isSpiritual
+          ? nucleoOracular.caida1Profile.caraAnchor
+          : nucleoOracular.caida1Profile.coroaAnchor,
+        closedLead,
+        !isClosed && combo ? limparTextoDeLeitura(combo.personalityImpact || '') : '',
+      ])
+    );
   } else if (fallNumber === 2) {
     por(
       titulos.abertura,
       bloco([
+        oracularSentence,
+        directionalFallInsight,
+        isPositive ? AMOR_ESTADO[regenteKey].aberto : AMOR_ESTADO[regenteKey].fechado,
         situacaoBase,
-        isPositive ? AMOR_ESTADO[originKey].aberto : AMOR_ESTADO[originKey].fechado,
         direcaoComoEsta,
       ])
     );
     por(
       titulos.situacao,
       bloco([
-        isPositive ? AMOR_MENTIRA[originKey].aberto : AMOR_MENTIRA[originKey].fechado,
+        isPositive ? AMOR_MENTIRA[regenteKey].aberto : AMOR_MENTIRA[regenteKey].fechado,
         moedaSituacao ? `${moedaRotulo}, onde mora a questão: ${minusculaInicial(moedaSituacao)}` : '',
+        goldenRuleReminder,
       ])
     );
   } else if (fallNumber === 3) {
-    por(titulos.abertura, bloco([situacaoBase, direcaoComoEsta]));
+    por(
+      titulos.abertura,
+      bloco([oracularSentence, directionalFallInsight, situacaoBase, direcaoComoEsta])
+    );
     por(
       titulos.situacao,
       bloco([
-        isPositive ? DINHEIRO_TRAVA[originKey].aberto : DINHEIRO_TRAVA[originKey].fechado,
+        isPositive ? DINHEIRO_TRAVA[regenteKey].aberto : DINHEIRO_TRAVA[regenteKey].fechado,
         moedaSituacao ? `${moedaRotulo}, onde mora a questão: ${minusculaInicial(moedaSituacao)}` : '',
+        goldenRuleReminder,
       ])
     );
   } else if (fallNumber === 4) {
-    por(titulos.abertura, bloco([situacaoBase, direcaoComoEsta]));
+    por(
+      titulos.abertura,
+      bloco([oracularSentence, directionalFallInsight, situacaoBase, direcaoComoEsta])
+    );
     por(
       titulos.situacao,
       bloco([
@@ -1760,46 +2048,98 @@ export function buildCaidaReading(cast: CastResult): CaidaReading {
           : isPositive
             ? 'Moeda material (Coroa): o corpo responde ao costume certo — sono, comida, horário e tratamento seguido. É manter o que está funcionando.'
             : 'Moeda material (Coroa): a raiz está no costume que adoece — sono quebrado, excesso, exame adiado e sintoma ignorado. Corrige-se com cuidado concreto, não com promessa.',
-        moedaSituacao ? `No ${origin.name}, isso aparece assim: ${minusculaInicial(moedaSituacao)}` : '',
+        moedaSituacao ? `Em ${nucleoOracular.shortName}, isso aparece assim: ${minusculaInicial(moedaSituacao)}` : '',
+        goldenRuleReminder,
       ])
     );
   } else if (fallNumber === 5) {
-    por(titulos.abertura, bloco([situacaoBase, direcaoComoEsta]));
+    por(
+      titulos.abertura,
+      bloco([oracularSentence, directionalFallInsight, situacaoBase, direcaoComoEsta])
+    );
     por(
       titulos.situacao,
       bloco([
-        inimigo ? `Quem está contra é assim: ${minusculaInicial(inimigo)}` : '',
+        inimigo ? `Quem está contra atua assim: ${minusculaInicial(inimigo)}` : '',
         moedaSituacao ? `${moedaRotulo}, onde mora a questão: ${minusculaInicial(moedaSituacao)}` : '',
+        goldenRuleReminder,
       ])
     );
   } else if (fallNumber === 6) {
-    por(titulos.abertura, bloco([situacaoBase, direcaoComoEsta]));
+    por(
+      titulos.abertura,
+      bloco([oracularSentence, directionalFallInsight, situacaoBase, direcaoComoEsta])
+    );
     por(
       titulos.situacao,
       bloco([
         (temaDirecao || temaOrigem)?.conselho
-          ? `O caminho cobra pelo ${direction.name}, e a cobrança é direta: ${minusculaInicial((temaDirecao || temaOrigem)!.conselho)}`
+          ? `O caminho cobra pelo ${direction.name}, e a exigência é clara: ${minusculaInicial((temaDirecao || temaOrigem)!.conselho)}`
           : '',
         moedaSituacao ? `${moedaRotulo}, onde mora a questão: ${minusculaInicial(moedaSituacao)}` : '',
+        goldenRuleReminder,
       ])
     );
-  } else {
-    por(titulos.abertura, bloco([situacaoBase, direcaoComoEsta, pacto]));
+  } else if (fallNumber === 8) {
+    const closestExu = entitiesInfo.ancestralEntities.exuAncestral;
+    por(
+      titulos.abertura,
+      bloco([
+        oracularSentence,
+        directionalFallInsight,
+        closestExu
+          ? `Ponte mais próxima neste cruzamento para Exu Ancestral: ${closestExu.name} (${limparTextoDeLeitura(closestExu.meaning)}).`
+          : '',
+        situacaoBase,
+        direcaoComoEsta,
+      ])
+    );
     por(
       titulos.situacao,
       bloco([
-        'A 7ª caída mostra a linhagem e as possibilidades; nome de ancestral não se crava aqui. Joga-se de novo: 1º jogo confirma quem é o Exu, 2º jogo confirma quem é a Pombagira, a partir das entidades possíveis deste cruzamento.',
-        moedaSituacao ? `${moedaRotulo}, onde mora a questão: ${minusculaInicial(moedaSituacao)}` : '',
+        closestExu?.ancestralRootRole ? limparTextoDeLeitura(closestExu.ancestralRootRole) : '',
+        goldenRuleReminder,
       ])
+    );
+  } else if (fallNumber === 9) {
+    const closestPombagira = entitiesInfo.ancestralEntities.pombagiraAncestral;
+    por(
+      titulos.abertura,
+      bloco([
+        oracularSentence,
+        directionalFallInsight,
+        closestPombagira
+          ? `Ponte mais próxima neste cruzamento para Pombagira Ancestral: ${closestPombagira.name} (${limparTextoDeLeitura(closestPombagira.meaning)}).`
+          : '',
+        situacaoBase,
+        direcaoComoEsta,
+      ])
+    );
+    por(
+      titulos.situacao,
+      bloco([
+        closestPombagira?.ancestralRootRole ? limparTextoDeLeitura(closestPombagira.ancestralRootRole) : '',
+        goldenRuleReminder,
+      ])
+    );
+  } else {
+    por(
+      titulos.abertura,
+      bloco([oracularSentence, directionalFallInsight, situacaoBase, direcaoComoEsta, pacto])
+    );
+    por(
+      titulos.situacao,
+      bloco([goldenRuleReminder])
     );
   }
 
-  // Maioral +/−: eixo central da caída, com consequência prática nomeada.
+  // Maioral +/−: eixo central da caída, com consequência prática nomeada e regra de ouro quando aplicável.
   por(
     titulos.maioral,
     bloco([
       ladoAtual,
       isPositive ? MAIORAL_CONSEQUENCIA[fallNumber].aberto : MAIORAL_CONSEQUENCIA[fallNumber].fechado,
+      goldenRuleReminder,
       fallNumber === 1 && moedaItem
         ? `${moedaRotulo}, onde mora a questão: ${minusculaInicial(moedaItem)}`
         : '',
@@ -1807,55 +2147,49 @@ export function buildCaidaReading(cast: CastResult): CaidaReading {
     'maioral'
   );
 
-  // O que os ancestrais falam (1ª e 2ª; na 7ª, o recado fecha a caída).
-  // Recado direto do tema no reino de direção — nada de guarda/cobra
-  // genérico do reino repetido igual em caídas diferentes.
+  // O que os ancestrais falam (1ª, 2ª, 8ª e 9ª).
   if (titulos.ancestrais) {
     const conselhoDirecao = (temaDirecao || temaOrigem)?.conselho || '';
+    const closest8 = entitiesInfo.ancestralEntities.exuAncestral;
+    const closest9 = entitiesInfo.ancestralEntities.pombagiraAncestral;
     por(
       titulos.ancestrais,
       bloco([
+        fallNumber === 8 && closest8?.oracleVoice
+          ? `Voz do Exu mais próximo (${closest8.name}): “${limparTextoDeLeitura(closest8.oracleVoice)}”`
+          : fallNumber === 9 && closest9?.oracleVoice
+            ? `Voz da Pombagira mais próxima (${closest9.name}): “${limparTextoDeLeitura(closest9.oracleVoice)}”`
+            : '',
         conselhoDirecao
           ? fallNumber === 1
-            ? `O recado deles para essa cabeça, pelo ${direction.name}, é direto: ${minusculaInicial(conselhoDirecao)}`
-            : `O recado deles no amor, pelo ${direction.name}, é direto: ${minusculaInicial(conselhoDirecao)}`
+            ? `O recado deles para essa cabeça, em ${direcaoOracular.shortName}, é direto: ${minusculaInicial(conselhoDirecao)}`
+            : fallNumber === 2
+              ? `O recado deles no amor, em ${direcaoOracular.shortName}, é direto: ${minusculaInicial(conselhoDirecao)}`
+              : `Direção prática em ${direcaoOracular.shortName}: ${minusculaInicial(conselhoDirecao)}`
           : '',
       ])
     );
   }
 
-  // Previsão direta: origem + direção + Maioral + moeda. Sem texto de
-  // cruzamento abstrato e sem jargão.
-  const previsaoOrigem = temaOrigem
-    ? isPositive
-      ? temaOrigem.previsaoAberta
-      : temaOrigem.previsaoFechada
-    : ladoAtual;
-  const previsaoDirecao = temaDirecao
-    ? frasesDe(isPositive ? temaDirecao.previsaoAberta : temaDirecao.previsaoFechada)
-        .map((f) => f.replace(/^Com o Maioral (aberto|fechado),\s*/i, ''))
-        .join(' ')
-    : '';
-  // Previsão da origem nunca some por dedup; direção/moeda entram se novas.
+  // Previsão oracular concreta: visão do que vem + cruzamento Origem → Direção + sinal na moeda + ritmo.
+  const forecast = buildOraclePrevisao({
+    fallNumber,
+    regenteKey,
+    directionKey,
+    isPositive,
+    isSpiritual,
+  });
   por(
     titulos.previsao,
     [
-      bloco([previsaoOrigem], true),
-      bloco([
-        previsaoDirecao && !sameKingdom
-          ? `Para onde isso vai, pelo ${direction.name}: ${minusculaInicial(previsaoDirecao)}`
-          : '',
-        isSpiritual
-          ? isPositive
-            ? MOEDA_CONSEQUENCIA[fallNumber].caraAberto
-            : MOEDA_CONSEQUENCIA[fallNumber].caraFechado
-          : isPositive
-            ? MOEDA_CONSEQUENCIA[fallNumber].coroaAberto
-            : MOEDA_CONSEQUENCIA[fallNumber].coroaFechado,
-      ]),
+      forecast.visaoPrincipal,
+      forecast.cruzamentoHorizonte,
+      forecast.manifestacaoMoeda,
+      forecast.ritmo,
     ]
       .filter(Boolean)
-      .join('\n\n')
+      .join('\n\n'),
+    'visao'
   );
   // Resultado nunca some; o lado outro entra só se ainda não foi dito.
   const blocoBom = [
@@ -1878,16 +2212,19 @@ export function buildCaidaReading(cast: CastResult): CaidaReading {
     por(titulos.bom, blocoBom, 'previsao-bom');
   }
 
-  // Conselho: O QUE FAZER destacado em todas as caídas.
-  // Itens do O QUE FAZER nunca somem; o conselho do reino entra só
-  // se ainda não foi dito (ancestrais/6ª já podem ter trazido ele).
+  // Conselho: O QUE FAZER destacado em todas as caídas (sem receita caseira de ritual).
   const fazerItens = bloco(
     (isPositive ? tema.fazerAberto : tema.fazerFechado).map((passo) => `${passo}.`),
     true
   );
-  const fazerConselho = bloco([temaOrigem?.conselho || '']);
+  const directionalFazer = isPositive ? directional.fazerPos : directional.fazerNeg;
+  const fazerConselho = bloco([directionalFazer, temaOrigem?.conselho || '']);
   por('O QUE FAZER', [fazerItens, fazerConselho].filter(Boolean).join(' '), 'fazer');
-  por(titulos.naoFazer, bloco(tema.naoFazer.map((proibicao) => `${proibicao}.`)), 'nao-fazer');
+  por(
+    titulos.naoFazer,
+    bloco([...tema.naoFazer.map((proibicao) => `${proibicao}.`), directional.evitar]),
+    'nao-fazer'
+  );
   if (!isPositive) {
     por(
       'Trabalho de limpeza',
@@ -1926,6 +2263,9 @@ export function buildCaidaReading(cast: CastResult): CaidaReading {
 
   const fundamento = [
     combo ? `${origin.name} × ${direction.name} — ${combo.formula}.` : '',
+    !sameKingdom && !isClosed
+      ? `Direção do jogo: ${nucleoOracular.shortName} (${nucleoOracular.keyword}) → ${direcaoOracular.shortName} (${direcaoOracular.keyword}). ${directional.inverseHint}`
+      : `Palavra-chave regente: ${nucleoOracular.shortName} (${nucleoOracular.keyword}) — "${nucleoOracular.phraseKey}"`,
     povoNome ? `Povo que responde: ${povoNome}.` : '',
     reinoOrigem
       ? `${getKingdomShortName(origin.name)}: ${reinoOrigem.fundamento}.${sameKingdom || !reinoDirecao ? '' : ` ${getKingdomShortName(direction.name)}: ${reinoDirecao.fundamento}.`}`
@@ -1944,9 +2284,11 @@ export function buildCaidaReading(cast: CastResult): CaidaReading {
       .map((ent) => ent.name)
       .join(', ');
   const linhaGrupo = (rotulo: string, grupo: EntityCrossingGroup): string => {
-    const exus = grupoNomes(grupo, 'exu');
-    const pombagiras = grupoNomes(grupo, 'pombagira');
+    const exus = fallNumber === 9 ? '' : grupoNomes(grupo, 'exu');
+    const pombagiras = fallNumber === 8 ? '' : grupoNomes(grupo, 'pombagira');
     if (!exus && !pombagiras) return '';
+    if (fallNumber === 8) return `${rotulo} — Exus: ${exus}.`;
+    if (fallNumber === 9) return `${rotulo} — Pombagiras: ${pombagiras}.`;
     return `${rotulo} — Exus: ${exus || 'nenhum'}. Pombagiras: ${pombagiras || 'nenhuma'}.`;
   };
   const entidadesPossiveis = [
@@ -1955,7 +2297,7 @@ export function buildCaidaReading(cast: CastResult): CaidaReading {
     sameKingdom ? '' : linhaGrupo(`Do ${direction.name}`, 'do-reino-direcao'),
     linhaGrupo('Ligados pelo fundamento secundário', 'ligada-secundario'),
     fallNumber === 7
-      ? 'Quem é o Exu confirma no 1º jogo; quem é a Pombagira, no 2º jogo.'
+      ? 'Quem é o Exu confirma na 8ª caída extra; quem é a Pombagira, na 9ª caída extra.'
       : '',
   ]
     .filter(Boolean)
@@ -2222,7 +2564,8 @@ export interface SeventhCaidaAncestry {
   crossingLabel: string;
   exuCrossingLabel: string;
   pombagiraCrossingLabel: string;
-  /** Como se confirma quem são os ancestrais (dois jogos, ou confirmação do Tata). */
+  fromExtraCaidas?: boolean;
+  /** Como se confirma quem são os ancestrais (8ª e 9ª caídas extras ou dois jogos). */
   confirmacao: string;
   linhagem: {
     raiz: string;
@@ -2271,6 +2614,7 @@ export interface SeventhCaidaAncestryOptions {
   pombagiraConfirmedByTata?: boolean;
   exuConfirmedFreeEdit?: boolean;
   pombagiraConfirmedFreeEdit?: boolean;
+  fromExtraCaidas?: boolean;
 }
 
 function resumoPossibilidades(
@@ -2339,6 +2683,7 @@ export function buildSeventhCaidaAncestry(
 
   const exuConfirmed = !!options.exuConfirmedByTata;
   const pombagiraConfirmed = !!options.pombagiraConfirmedByTata;
+  const fromExtra = !!options.fromExtraCaidas;
   const closestExu =
     options.closestExu !== undefined ? options.closestExu : info.ancestralEntities.exuAncestral;
   const closestPombagira =
@@ -2348,12 +2693,20 @@ export function buildSeventhCaidaAncestry(
 
   const confirmacao =
     exuConfirmed && pombagiraConfirmed
-      ? 'Exu e Pombagira confirmados pelo Tata nos dois jogos.'
+      ? fromExtra
+        ? 'Exu Ancestral (8ª Caída Extra) e Pombagira Ancestral (9ª Caída Extra) confirmados pelo Tata.'
+        : 'Exu e Pombagira confirmados pelo Tata nos dois jogos.'
       : exuConfirmed
-        ? 'Exu confirmado pelo Tata no 1º jogo. 2º jogo confirma quem é a Pombagira.'
+        ? fromExtra
+          ? 'Exu Ancestral confirmado pelo Tata na 8ª Caída Extra. A 9ª Caída Extra descobre e confirma a Pombagira.'
+          : 'Exu confirmado pelo Tata no 1º jogo. 2º jogo confirma quem é a Pombagira.'
         : pombagiraConfirmed
-          ? '1º jogo confirma quem é o Exu. Pombagira confirmada pelo Tata no 2º jogo.'
-          : 'Quem são os ancestrais confirma jogando de novo: 1º jogo o Exu, 2º jogo a Pombagira.';
+          ? fromExtra
+            ? 'A 8ª Caída Extra descobre e confirma o Exu. Pombagira Ancestral confirmada pelo Tata na 9ª Caída Extra.'
+            : '1º jogo confirma quem é o Exu. Pombagira confirmada pelo Tata no 2º jogo.'
+          : fromExtra
+            ? 'A descoberta das entidades ancestrais que acompanham a pessoa é feita na 8ª Caída Extra (Exu Ancestral) e na 9ª Caída Extra (Pombagira Ancestral).'
+            : 'Quem são os ancestrais confirma jogando de novo: 1º jogo o Exu, 2º jogo a Pombagira.';
 
   // Linhagem com corpo próprio, só com dado real: tratado do
   // cruzamento, itens da 7ª caída nos dois reinos, fundamento dos
@@ -2417,7 +2770,6 @@ export function buildSeventhCaidaAncestry(
     isPositive
       ? 'Com o Maioral aberto, os ancestrais sustentam a coroa: a linhagem segura a pessoa por trás, e a força herdada empurra para firmar a vida.'
       : 'Mesmo com o Maioral fechado, a linhagem não some: o que sustenta aparece depois da correção, do acerto e do trabalho de limpeza.',
-    'Quem são os ancestrais não se crava nesta caída: 1º jogo confirma quem é o Exu, 2º jogo confirma quem é a Pombagira. Até confirmar jogando, nome nenhum vale como sentença.',
   ]);
 
   const montarRecado = (
@@ -2468,10 +2820,16 @@ export function buildSeventhCaidaAncestry(
       ? `Você perguntou: “${pergunta}” Perguntando aos mortos, aos ancestrais e às entidades o que eles querem dizer sobre isso, a resposta aparece aqui, no final da 7ª caída.`
       : 'Perguntando aos mortos, aos ancestrais e às entidades o que eles querem dizer, a resposta aparece aqui, no final da 7ª caída.',
     exuConfirmed && pombagiraConfirmed
-      ? 'O recado vem de quem o Tata confirmou nos dois jogos, junto da linhagem que esta caída mostrou.'
+      ? fromExtra
+        ? 'O recado vem do Exu confirmado pelo Tata na 8ª caída extra e da Pombagira confirmada na 9ª caída extra, junto da linhagem que esta caída mostrou.'
+        : 'O recado vem de quem o Tata confirmou nos dois jogos, junto da linhagem que esta caída mostrou.'
       : exuConfirmed || pombagiraConfirmed
-        ? 'Um recado vem de quem o Tata confirmou no jogo; o outro, da ponte mais próxima do cruzamento, a confirmar jogando — junto da linhagem que esta caída mostrou.'
-        : 'O recado vem das pontes mais próximas deste cruzamento, junto da linhagem que esta caída mostrou — sem cravar que são os ancestrais da pessoa: quem são, confirma jogando de novo, um jogo para cada um.',
+        ? fromExtra
+          ? 'Um recado vem de quem o Tata confirmou nas caídas extras (8ª/9ª); o outro vem da sugestão mais próxima do cruzamento, a confirmar.'
+          : 'Um recado vem de quem o Tata confirmou no jogo; o outro, da ponte mais próxima do cruzamento, a confirmar jogando — junto da linhagem que esta caída mostrou.'
+        : fromExtra
+          ? 'O recado vem das pontes mais próximas sugeridas no momento — para confirmar exatamente qual Exu e qual Pombagira acompanham a pessoa, jogue e confirme na 8ª e na 9ª caídas extras.'
+          : 'O recado vem das pontes mais próximas deste cruzamento, junto da linhagem que esta caída mostrou — sem cravar que são os ancestrais da pessoa: quem são, confirma jogando de novo, um jogo para cada um.',
     isPositive
       ? 'A linhagem está sustentando: escute o recado como ordem de sustentação, não como pedido de socorro.'
       : 'A linhagem está cobrando: escute o recado como ordem de correção, antes de pedir caminho novo.',
@@ -2481,6 +2839,7 @@ export function buildSeventhCaidaAncestry(
     crossingLabel,
     exuCrossingLabel,
     pombagiraCrossingLabel,
+    fromExtraCaidas: fromExtra,
     confirmacao,
     linhagem: { raiz, herancaEPadrao, oQueCobra, oQueSustenta },
     possibilidades: {
@@ -2733,6 +3092,26 @@ export const CAIDA_RITUAL_SPECIFICS: Record<
       '7ª Caída (Ancestralidade e Coroa) em Cara (Espiritual): atenção à ancestralidade e à raiz da questão. Não confirma cobrança, perturbação de morto ou afastamento dos guardiões sem confirmação no jogo.',
     negativeMaterial:
       '7ª Caída (Ancestralidade e Coroa) em Coroa (Material): pode apontar padrão de família que afeta casa, dinheiro e sustento. Observe a história e as condições atuais sem concluir que há maldição.'
+  },
+  8: {
+    positiveSpiritual:
+      '8ª Caída Extra (Exu Ancestral) em Cara (Espiritual): o Exu ancestral que acompanha a pessoa responde aberto na guarda espiritual. Confirme o nome dele na lista deste cruzamento e firme sua tronqueira com respeito e palavra.',
+    positiveMaterial:
+      '8ª Caída Extra (Exu Ancestral) em Coroa (Material): o Exu ancestral caminha aberto na vida prática, sustentando negócios, acordos e estrada. Confirme o Exu neste cruzamento e cumpra o que prometeu.',
+    negativeSpiritual:
+      '8ª Caída Extra (Exu Ancestral) em Cara (Espiritual): o Exu ancestral acusa demanda ou falta de firmeza na porta antes de liberar passagem. Confirme qual Exu está à frente e faça a limpeza conduzida pelo Tata.',
+    negativeMaterial:
+      '8ª Caída Extra (Exu Ancestral) em Coroa (Material): trava material, acordo quebrado ou palavra em aberto cobrada pelo Exu que acompanha a pessoa. Confirme o Exu deste cruzamento e corrija o fato concreto.'
+  },
+  9: {
+    positiveSpiritual:
+      '9ª Caída Extra (Pombagira Ancestral) em Cara (Espiritual): a Pombagira ancestral que acompanha a pessoa responde firme na guarda afetiva e energética. Confirme o nome dela na lista deste cruzamento e sustente postura.',
+    positiveMaterial:
+      '9ª Caída Extra (Pombagira Ancestral) em Coroa (Material): a Pombagira ancestral abre brilho pessoal, atração madura e sustentação material. Confirme a Pombagira neste cruzamento e guarde sigilo sobre conquistas.',
+    negativeSpiritual:
+      '9ª Caída Extra (Pombagira Ancestral) em Cara (Espiritual): a Pombagira ancestral acusa inveja, olho grande ou desgaste de laço afetivo sobre a coroa. Confirme qual Pombagira está à frente e faça a limpeza indicada pelo Tata.',
+    negativeMaterial:
+      '9ª Caída Extra (Pombagira Ancestral) em Coroa (Material): vínculo desgastado, ilusão ou exposição desnecessária cobrada pela Pombagira que acompanha a pessoa. Confirme a Pombagira e corte o que drena sua força.'
   }
 };
 
@@ -2769,8 +3148,8 @@ export function getMacumbaFundamentoForCast(
   // Combine herbs from the matched entity + kingdom authentic correspondences
   const herbSet = new Set<string>();
   if (activeEntity?.herbs) activeEntity.herbs.forEach(h => herbSet.add(h));
-  if (exuGuard?.herbs) exuGuard.herbs.forEach(h => herbSet.add(h));
-  if (pombaGuard?.herbs) pombaGuard.herbs.forEach(h => herbSet.add(h));
+  if (cast.fallNumber !== 9 && exuGuard?.herbs) exuGuard.herbs.forEach(h => herbSet.add(h));
+  if (cast.fallNumber !== 8 && pombaGuard?.herbs) pombaGuard.herbs.forEach(h => herbSet.add(h));
   const fallbackHerbs = isPositive ? originBase.defaultHerbsPositive : originBase.defaultHerbsNegative;
   fallbackHerbs.forEach(h => herbSet.add(h));
   const ervasRecommendadas = Array.from(herbSet).slice(0, 6);
@@ -2869,19 +3248,23 @@ export function generateCrossedTableSynthesis(
     /** Cruzamento efetivo de cada jogo da raiz (origem × direção). */
     exuCrossingLabel?: string;
     pombagiraCrossingLabel?: string;
+    fromExtraCaidas?: boolean;
   }
 ): CrossedTableSynthesis | null {
-  if (!caidas || caidas.length < 7) return null;
+  const main7 = [...(caidas || [])]
+    .filter((c) => c.fallNumber >= 1 && c.fallNumber <= 7)
+    .sort((a, b) => a.fallNumber - b.fallNumber);
+  if (main7.length < 7) return null;
 
-  const c1 = caidas[0]; // 1ª Personalidade / Cabeça
-  const c2 = caidas[1]; // 2ª Amor
-  const c3 = caidas[2]; // 3ª Trabalho / Ouro
-  const c4 = caidas[3]; // 4ª Saúde / Corpo
-  const c5 = caidas[4]; // 5ª Demandas / Guerra
-  const c6 = caidas[5]; // 6ª Futuro / Destino
-  const c7 = caidas[6]; // 7ª Ancestralidade / Raiz
+  const c1 = main7[0]; // 1ª Personalidade / Cabeça
+  const c2 = main7[1]; // 2ª Amor
+  const c3 = main7[2]; // 3ª Trabalho / Ouro
+  const c4 = main7[3]; // 4ª Saúde / Corpo
+  const c5 = main7[4]; // 5ª Demandas / Guerra
+  const c6 = main7[5]; // 6ª Futuro / Destino
+  const c7 = main7[6]; // 7ª Ancestralidade / Raiz
 
-  const posCount = caidas.filter(c => c.maioral === 'positive').length;
+  const posCount = main7.filter(c => c.maioral === 'positive').length;
   const negCount = 7 - posCount;
 
   const k1 = getOriginKingdom(c1);
@@ -2918,18 +3301,23 @@ export function generateCrossedTableSynthesis(
     analysis: ''
   };
 
+  const k1Dir = oracleKingdoms[c1.tridentDirection] || k1;
+  const k5Dir = oracleKingdoms[c5.tridentDirection] || k5;
+  const k1DirLabel = k1.id === k1Dir.id ? k1.name : `${k1.name} → ${k1Dir.name}`;
+  const k5DirLabel = k5.id === k5Dir.id ? k5.name : `${k5.name} → ${k5Dir.name}`;
+
   if (c1.maioral === 'negative' && c5.maioral === 'positive') {
     headVsDemandDiagnosis.badge = 'ALERTA NA 1ª CAÍDA';
-    headVsDemandDiagnosis.analysis = `A 1ª caída está negativa no ${k1.name}: ${c1NegativeReading || 'leia o Maioral (−) deste Reino junto da moeda.'} A 5ª está positiva no ${k5.name}.`;
+    headVsDemandDiagnosis.analysis = `A 1ª caída está negativa (${k1DirLabel}): ${c1NegativeReading || 'leia o Maioral (−) deste cruzamento junto da moeda.'} A 5ª está positiva (${k5DirLabel}).`;
   } else if (c1.maioral === 'positive' && c5.maioral === 'negative') {
     headVsDemandDiagnosis.badge = 'ALERTA NA 5ª CAÍDA';
-    headVsDemandDiagnosis.analysis = `A cabeça está positiva no ${k1.name}, mas a 5ª caída está negativa no ${k5.name} (${isCoinSpiritual(c5.coin) ? 'raiz no fundamento: demanda ou inveja' : 'raiz no fato concreto: gente e disputa'}). É demanda/oposição nessa área, e pede trabalho de limpeza.`;
+    headVsDemandDiagnosis.analysis = `A cabeça está positiva (${k1DirLabel}), mas a 5ª caída está negativa (${k5DirLabel}) (${isCoinSpiritual(c5.coin) ? 'raiz no fundamento: demanda ou inveja' : 'raiz no fato concreto: gente e disputa'}). É demanda/oposição nessa área, e pede trabalho de limpeza.`;
   } else if (c1.maioral === 'negative' && c5.maioral === 'negative') {
     headVsDemandDiagnosis.badge = 'ALERTA NA 1ª E NA 5ª';
-    headVsDemandDiagnosis.analysis = `Cabeça e demanda estão negativas (${k1.name} e ${k5.name}): a pessoa decide mal justamente onde está exposta, e o inimigo encontra brecha na própria conduta. Comece pela limpeza da 5ª caída, feita pelo Tata, corte acesso de quem já provou deslealdade e guarde prova; depois cuide da 1ª. Não avance nem responda provocação com a proteção baixa.`;
+    headVsDemandDiagnosis.analysis = `Cabeça e demanda estão negativas (${k1DirLabel} e ${k5DirLabel}): a pessoa decide mal justamente onde está exposta, e o inimigo encontra brecha na própria conduta. Comece pela limpeza da 5ª caída, feita pelo Tata, corte acesso de quem já provou deslealdade e guarde prova; depois cuide da 1ª. Não avance nem responda provocação com a proteção baixa.`;
   } else {
     headVsDemandDiagnosis.badge = 'GUARDA FIRME';
-    headVsDemandDiagnosis.analysis = `Cabeça e defesa positivas no ${k1.name} e no ${k5.name}: a pessoa enxerga o passo do outro antes e a guarda segura a passagem. Mantenha sigilo sobre plano e ganho, sustente a palavra e não abra disputa à toa; guarda firme se perde por exposição, não por falta de força.`;
+    headVsDemandDiagnosis.analysis = `Cabeça e defesa positivas (${k1DirLabel} e ${k5DirLabel}): a pessoa enxerga o passo do outro antes e a guarda segura a passagem. Mantenha sigilo sobre plano e ganho, sustente a palavra e não abra disputa à toa; guarda firme se perde por exposição, não por falta de força.`;
   }
 
   // 3. Cruzamento 4ª Caída (Saúde/Corpo) × 5ª Caída (Demanda)
@@ -2997,10 +3385,14 @@ export function generateCrossedTableSynthesis(
       ? trimmed
       : '';
   };
+  const usesExtra = Boolean(
+    customGuardians?.fromExtraCaidas ||
+      caidas.some((c) => c.fallNumber === 8 || c.fallNumber === 9)
+  );
   const resolvedExuName =
     guardianNameValido(customGuardians?.exuAncestral, 'exu', customGuardians?.exuFreeEdit) ||
     c7Entities.ancestralEntities.exuAncestral?.name ||
-    'Exu a confirmar no 1º jogo';
+    (usesExtra ? 'Exu a confirmar na 8ª caída' : 'Exu a confirmar no 1º jogo');
   const resolvedPombagiraName =
     guardianNameValido(
       customGuardians?.pombagiraAncestral,
@@ -3008,25 +3400,20 @@ export function generateCrossedTableSynthesis(
       customGuardians?.pombagiraFreeEdit
     ) ||
     c7Entities.ancestralEntities.pombagiraAncestral?.name ||
-    'Pombagira a confirmar no 2º jogo';
-  // Síntese não crava ancestral: nome automático é só a ponte mais
-  // próxima do cruzamento, a confirmar jogando; só a escolha manual
-  // do Tata entra como confirmada, rotulada assim.
+    (usesExtra ? 'Pombagira a confirmar na 9ª caída' : 'Pombagira a confirmar no 2º jogo');
   const exuNomeRotulado = customGuardians?.exuConfirmedByTata
     ? `${nomeComRotuloEdicaoLivre(resolvedExuName, customGuardians?.exuFreeEdit)} (Exu confirmado pelo Tata)`
-    : `${resolvedExuName} (Exu mais próximo do cruzamento, a confirmar no 1º jogo)`;
+    : `${resolvedExuName} (${usesExtra ? 'Exu sugerido na 8ª caída, a confirmar pelo Tata' : 'Exu mais próximo do cruzamento, a confirmar no 1º jogo'})`;
   const pombagiraNomeRotulado = customGuardians?.pombagiraConfirmedByTata
     ? `${nomeComRotuloEdicaoLivre(resolvedPombagiraName, customGuardians?.pombagiraFreeEdit)} (Pombagira confirmada pelo Tata)`
-    : `${resolvedPombagiraName} (Pombagira mais próxima do cruzamento, a confirmar no 2º jogo)`;
+    : `${resolvedPombagiraName} (${usesExtra ? 'Pombagira sugerida na 9ª caída, a confirmar pelo Tata' : 'Pombagira mais próxima do cruzamento, a confirmar no 2º jogo'})`;
   const guardiansNames = `${exuNomeRotulado} e ${pombagiraNomeRotulado}`;
-  // Nome vindo de jogo parcial se anuncia pelo cruzamento efetivo do
-  // seu jogo, nunca pelo cruzamento do cast da 7ª caída.
   const rootGamesAnnouncement = [
     customGuardians?.exuCrossingLabel?.trim()
-      ? `1º jogo (Exu): ${customGuardians.exuCrossingLabel.trim()}`
+      ? `${usesExtra ? '8ª Caída (Exu)' : '1º jogo (Exu)'}: ${customGuardians.exuCrossingLabel.trim()}`
       : '',
     customGuardians?.pombagiraCrossingLabel?.trim()
-      ? `2º jogo (Pombagira): ${customGuardians.pombagiraCrossingLabel.trim()}`
+      ? `${usesExtra ? '9ª Caída (Pombagira)' : '2º jogo (Pombagira)'}: ${customGuardians.pombagiraCrossingLabel.trim()}`
       : '',
   ]
     .filter(Boolean)
@@ -3046,7 +3433,7 @@ export function generateCrossedTableSynthesis(
       : `A raiz repete o Reino do destino: a linhagem acompanha os próximos passos. Possibilidades mais próximas/confirmações: ${guardiansNames}. 7ª em ${k7.name} para ${k7Target.name}; 6ª em ${k6.name}. Hora de corrigir o rumo.`;
   } else {
     ancestralCrownEcho.analysis = rootGamesAnnouncement
-      ? `Linhagem pelos dois jogos — ${rootGamesAnnouncement}. Possibilidades mais próximas/confirmações: ${guardiansNames}. ${c7.maioral === 'positive' ? 'Ancestrais sustentando a coroa.' : 'Pendência de família para resolver.'}`
+      ? `${usesExtra ? 'Entidades ancestrais pelas caídas extras' : 'Linhagem pelos dois jogos'} — ${rootGamesAnnouncement}. Possibilidades mais próximas/confirmações: ${guardiansNames}. ${c7.maioral === 'positive' ? 'Ancestrais sustentando a coroa.' : 'Pendência de família para resolver.'}`
       : `Linhagem em ${k7.name} para ${k7Target.name}. Possibilidades mais próximas/confirmações: ${guardiansNames}. ${c7.maioral === 'positive' ? 'Ancestrais sustentando a coroa.' : 'Pendência de família para resolver.'}`;
   }
 
@@ -3071,21 +3458,23 @@ export function generateCrossedTableSynthesis(
     priorityOrder.push({
       step: 2,
       title: '2º passo — Cuidar da raiz ancestral (7ª Caída)',
-      instruction: `A 7ª caída respondeu negativa no ${k7.name}: cuidar da linhagem com trabalho de limpeza feito pelo Tata, reconhecer a pendência da família e parar de repetir o padrão. Quem são os ancestrais se confirma jogando de novo: 1º jogo confirma quem é o Exu. 2º jogo confirma quem é a Pombagira.`
+      instruction: `A 7ª caída respondeu negativa no ${k7.name}: cuidar da linhagem com trabalho de limpeza feito pelo Tata, reconhecer a pendência da família e parar de repetir o padrão. ${usesExtra ? 'A descoberta das entidades se confirma na 8ª caída (Exu Ancestral) e na 9ª caída (Pombagira Ancestral).' : 'Quem são os ancestrais se confirma jogando de novo: 1º jogo confirma quem é o Exu. 2º jogo confirma quem é a Pombagira.'}`
     });
   } else {
     priorityOrder.push({
       step: 2,
-      title: '2º passo — Confirmar quem são os ancestrais (7ª Caída — dois jogos)',
+      title: usesExtra
+        ? '2º passo — Confirmar entidades ancestrais (8ª e 9ª Caídas)'
+        : '2º passo — Confirmar quem são os ancestrais (7ª Caída — dois jogos)',
       instruction: rootGamesAnnouncement
-        ? `Linhagem sustentando — ${rootGamesAnnouncement}: honrar a linhagem e sustentar a coroa sem repetir a dor de quem veio antes, firmando casa, sustento e nome. 1º jogo confirma quem é o Exu. 2º jogo confirma quem é a Pombagira.`
-        : `Linhagem sustentando no cruzamento ${k7.name} para ${k7Target.name}: honrar a linhagem e sustentar a coroa sem repetir a dor de quem veio antes, firmando casa, sustento e nome. 1º jogo confirma quem é o Exu. 2º jogo confirma quem é a Pombagira.`
+        ? `Linhagem sustentando — ${rootGamesAnnouncement}: honrar a linhagem e sustentar a coroa sem repetir a dor de quem veio antes, firmando casa, sustento e nome. ${usesExtra ? '8ª caída aponta o Exu e 9ª caída aponta a Pombagira.' : '1º jogo confirma quem é o Exu. 2º jogo confirma quem é a Pombagira.'}`
+        : `Linhagem sustentando no cruzamento ${k7.name} para ${k7Target.name}: honrar a linhagem e sustentar a coroa sem repetir a dor de quem veio antes, firmando casa, sustento e nome.`
     });
   }
 
   const materialOrLoveNeg = c3.maioral === 'negative' ? c3 : c2.maioral === 'negative' ? c2 : c6;
   const targetCaidaNum = materialOrLoveNeg.fallNumber;
-  const targetArea = caidasDefinitions.find((d) => d.id === targetCaidaNum)?.theme || 'área da caída';
+  const targetArea = getCaidaDefinition(targetCaidaNum).theme || 'área da caída';
   const targetCaidaKingdom = getOriginKingdom(materialOrLoveNeg);
 
   priorityOrder.push({
@@ -3173,8 +3562,8 @@ export function formatSinteseFinalText(
 ): string[] {
   const fechadas = casts.filter((c) => c.maioral === 'negative');
   const abertas = casts.filter((c) => c.maioral === 'positive');
-  const nomeCaida = (c: CastResult) =>
-    caidasDefinitions.find((d) => d.id === c.fallNumber)?.theme || `${c.fallNumber}ª caída`;
+  const nomeCaida = (c: CastResult) => getCaidaDefinition(c.fallNumber).theme || `${c.fallNumber}ª caída`;
+  const hasExtras = casts.some((c) => c.fallNumber >= 8);
   const passos: string[] = [];
   if (fechadas.length)
     passos.push(
@@ -3185,7 +3574,9 @@ export function formatSinteseFinalText(
       `${passos.length + 1}º — Sustentar o que abriu em: ${abertas.map(nomeCaida).join('; ')}, sem gastar área aberta tentando compensar área fechada.`
     );
   passos.push(
-    `${passos.length + 1}º — Confirmar quem são os ancestrais jogando de novo: 1º jogo o Exu, 2º jogo a Pombagira.`
+    hasExtras
+      ? `${passos.length + 1}º — Firmar e zelar pelos ancestrais descobertos na 8ª caída (Exu) e na 9ª caída (Pombagira).`
+      : `${passos.length + 1}º — Confirmar quem são os ancestrais jogando de novo: 1º jogo o Exu, 2º jogo a Pombagira.`
   );
   return juntarBlocosDeTexto([
     [DIVISORIA_DESTAQUE, '*SÍNTESE DA MESA*', DIVISORIA_DESTAQUE],
@@ -3202,28 +3593,26 @@ export function formatFullConsultationText(
   options: { titulo?: string; ancestry?: SeventhCaidaAncestry | null; guardioes?: Record<number, string> } = {}
 ): string[] {
   const ordenados = [...casts].sort((a, b) => a.fallNumber - b.fallNumber);
+  const hasExtras = ordenados.some((c) => c.fallNumber >= 8);
   const linhas: string[] = [
-    `*${options.titulo || 'CONSULTA DAS 7 CAÍDAS — ORÁCULO DE QUIMBANDA'}*`,
+    `*${options.titulo || (hasExtras ? 'CONSULTA DAS 7 CAÍDAS + ENTIDADES ANCESTRAIS (8ª E 9ª CAÍDAS)' : 'CONSULTA DAS 7 CAÍDAS — ORÁCULO DE QUIMBANDA')}*`,
     `*Tata Quimbanda Andyrá — Família Ka'auna*`,
   ];
   const cruzamentosVistos = new Map<string, number>();
   for (const cast of ordenados) {
-    const definition =
-      caidasDefinitions.find((c) => c.id === cast.fallNumber) || caidasDefinitions[0];
+    const definition = getCaidaDefinition(cast.fallNumber);
     const reading = buildCaidaReading(cast);
     const castLinha = isAllCowriesClosed(cast)
       ? `Todos os búzios fechados, tridente ${reading.directionName}, ${reading.maioralLabel.toLowerCase()}, ${reading.coinLabel.toLowerCase()}`
       : `${cast.openCowries} búzio(s) ${reading.originName}, tridente ${reading.directionName}, ${reading.maioralLabel.toLowerCase()}, ${reading.coinLabel.toLowerCase()}`;
     const chaveCruzamento = `${reading.originName}→${reading.directionName}`;
-    const caidaAnterior = cruzamentosVistos.get(chaveCruzamento);
+    const caidaAnterior = cast.fallNumber <= 7 ? cruzamentosVistos.get(chaveCruzamento) : undefined;
     let linhasLeitura = formatCaidaReadingText(reading);
     if (caidaAnterior) {
       // Mesmo cruzamento de caída anterior: fundamento e entidades
       // viram referência curta, sem apagar perguntas nem leitura.
       const idxFund = linhasLeitura.findIndex((l) => l.startsWith('*FUNDAMENTO'));
       if (idxFund >= 0) {
-        // Bloco inteiro, incluindo o parágrafo do reino de direção:
-        // referência curta não deixa fundamento repetido para trás.
         let fimFund = idxFund + 1;
         while (
           fimFund < linhasLeitura.length &&
@@ -3248,7 +3637,7 @@ export function formatFullConsultationText(
           `*ENTIDADES POSSÍVEIS:* as mesmas da ${caidaAnterior}ª caída, mesmo cruzamento ${chaveCruzamento}.`,
         ];
       }
-    } else {
+    } else if (cast.fallNumber <= 7) {
       cruzamentosVistos.set(chaveCruzamento, cast.fallNumber);
     }
     linhas.push(
@@ -3260,7 +3649,10 @@ export function formatFullConsultationText(
       '',
       ...linhasLeitura,
       ...(options.guardioes?.[cast.fallNumber]
-        ? ['', `*Guardião escolhido nesta caída:* ${options.guardioes[cast.fallNumber]}`]
+        ? [
+            '',
+            `*${cast.fallNumber === 8 ? 'Exu Ancestral identificado nesta caída' : cast.fallNumber === 9 ? 'Pombagira Ancestral identificada nesta caída' : 'Guardião escolhido nesta caída'}:* ${options.guardioes[cast.fallNumber]}`,
+          ]
         : [])
     );
     if (cast.fallNumber === 7) {

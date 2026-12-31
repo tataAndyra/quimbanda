@@ -579,4 +579,78 @@ export const caidaQuestions: Record<number, CaidaQuestion[]> = {
         'Na moeda material, cuidar da ancestralidade também é cuidar dos vivos da família, guardar foto, história e documento, e não deixar briga de herança apodrecer a linhagem.',
     },
   ],
+
+  // 8 — Caída Extra: Descoberta e confirmação do Exu Ancestral
+  8: [
+    {
+      pergunta: 'Este Exu já anda na frente da pessoa e responde nesta caída?',
+      respostaAberta:
+        'Responde e sustenta a passagem: o Exu deste cruzamento abre caminho, firma a guarda na rua e já atua na vida da pessoa quando chamado com respeito e palavra cumprida.',
+      respostaFechada:
+        'O Exu responde cobrando postura, limpeza ou firmeza antes de abrir frente: não falta força na raiz, mas há pendência, cabeça dispersa ou falta de cuidado afastando a presença.',
+      moedaEspiritual:
+        'Na moeda espiritual, a atuação deste Exu se mostra em aviso rápido, sonho de guarda e corte de demanda no momento exato.',
+      moedaMaterial:
+        'Na moeda material, a presença deste Exu se prova na rua: negociação que destrava, nome sustentado e limite imposto sem recuar.',
+    },
+    {
+      pergunta: 'Como este Exu pede para ser firmado e tratado no dia a dia?',
+      respostaAberta:
+        'Pede firmeza limpa no fundamento do Reino dele, constância sem exagero e conduta reta: palavra cumprida e sigilo valem tanto quanto padê arriado.',
+      respostaFechada:
+        'Antes de firmar pedido grande, pede limpeza feita pelo Tata e correção da promessa quebrada: não se cobra vitória de Exu com a casa e a palavra em desordem.',
+      moedaEspiritual:
+        'Na moeda espiritual, a firmeza começa pela cabeça limpa, vela e respeito ao cruzamento onde ele respondeu.',
+      moedaMaterial:
+        'Na moeda material, o trato se confirma no trabalho diário, no dinheiro guardado e na firmeza de não entrar em acordo errado.',
+    },
+    {
+      pergunta: 'Este cruzamento já confirma o nome ou pede confirmação na mão do Tata?',
+      respostaAberta:
+        'As possibilidades deste cruzamento mostram a falange e a ponte direta que se apresentou; cabe ao Tata confirmar na mão qual dos Exus da lista ou do fundamento responde pelo nome.',
+      respostaFechada:
+        'O cruzamento fechou apontando o campo onde a cobrança mora; o Tata confere na mão entre os Exus do cruzamento qual deles está à frente e exige acerto primeiro.',
+      moedaEspiritual:
+        'Na moeda espiritual, a confirmação aparece quando a fala, o arrepio e o jogo seguinte batem no mesmo Reino.',
+      moedaMaterial:
+        'Na moeda material, a confirmação vem do jeito prático da pessoa que espelha o temperamento e o ofício desse Exu.',
+    },
+  ],
+
+  // 9 — Caída Extra: Descoberta e confirmação da Pombagira Ancestral
+  9: [
+    {
+      pergunta: 'Esta Pombagira já acompanha a pessoa e sustenta a coroa nesta caída?',
+      respostaAberta:
+        'Acompanha e responde firme: a Pombagira deste cruzamento sustenta magnetismo, discernimento afetivo, defesa contra falsidade e proteção da dignidade.',
+      respostaFechada:
+        'Ela acompanha cobrando limite, corte de ilusão ou limpeza de mágoa: o poder está ali, mas está travado por exposição, vaidade ferida ou vínculo que suga força.',
+      moedaEspiritual:
+        'Na moeda espiritual, esta Pombagira se mostra na percepção fina das intenções alheias, no corte de encanto e no aviso sobre gente falsa.',
+      moedaMaterial:
+        'Na moeda material, a presença dela se prova na postura, no valor cobrado pelo próprio trabalho, na escolha afetiva madura e na independência financeira.',
+    },
+    {
+      pergunta: 'O que esta Pombagira exige de conduta para caminhar junto?',
+      respostaAberta:
+        'Exige altivez sem soberba, verdade nos vínculos, zelo pela própria imagem e palavra sustentada — quando respeitada, vira muralha na porta.',
+      respostaFechada:
+        'Exige parar de aceitar migalha, cortar conversa escondida e limpar o peso emocional antes de cobrar resultado no amor ou no brilho pessoal.',
+      moedaEspiritual:
+        'Na moeda espiritual, pede limpeza de inveja, olho grande e amarração de sentimento passado, feita com o fundamento certo pelo Tata.',
+      moedaMaterial:
+        'Na moeda material, pede cuidado concreto com corpo, casa, dinheiro próprio e seleção firme de quem entra na intimidade.',
+    },
+    {
+      pergunta: 'Este cruzamento já confirma o nome ou pede confirmação na mão do Tata?',
+      respostaAberta:
+        'As possibilidades deste cruzamento mostram a falange e a ponte direta que se apresentou; cabe ao Tata confirmar na mão qual Pombagira responde pelo nome.',
+      respostaFechada:
+        'O cruzamento fechou mostrando onde ela está cobrando ajuste; o Tata confere entre as Pombagiras possíveis qual delas responde à frente da pessoa.',
+      moedaEspiritual:
+        'Na moeda espiritual, o reconhecimento vem pelo sinal vivo na mesa e pelo conforto firme que fica após acertar o ponto.',
+      moedaMaterial:
+        'Na moeda material, o reconhecimento aparece na postura da pessoa diante do amor, do dinheiro e do respeito próprio.',
+    },
+  ],
 };

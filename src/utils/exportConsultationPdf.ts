@@ -140,7 +140,7 @@ export function exportConsultationPdf(
   doc.setFontSize(8.5);
   doc.setTextColor(...colors.goldLight);
   doc.text(
-    "QUIMBANDA YPYKUÉRA  •  FAMÍLIA KA'AUNA  •  TATA ANDYRÁ",
+    "QUIMBANDA YPYKUÉRA  |  FAMÍLIA KA'AUNA  |  TATA ANDYRÁ",
     pageW / 2,
     19.5,
     { align: 'center' }
@@ -160,7 +160,7 @@ export function exportConsultationPdf(
   doc.setTextColor(225, 218, 205);
   doc.text(
     meta.mode === 'client'
-      ? 'Leitura das 7 Caidas, linhagem da 7a caida e orientacoes'
+      ? 'Leitura das 7 Caidas + Entidades Ancestrais (8a e 9a Caidas) e orientacoes'
       : 'Ficha Tecnica Interna do Tata: Leitura, Locais de Arriada, Pades, Ervas e Ordem de Execucao',
     pageW / 2,
     33,
@@ -177,7 +177,7 @@ export function exportConsultationPdf(
   doc.setFontSize(9.5);
   const rotuloW = Math.max(
     doc.getTextWidth('PESSOA CONSULTADA:'),
-    doc.getTextWidth('LINHAGEM (7ª CAIDA):'),
+    doc.getTextWidth('ENTIDADES ANCESTRAIS:'),
     doc.getTextWidth('PLACAR DAS 7 CAIDAS:'),
     doc.getTextWidth('MOTIVO DA CONSULTA:')
   );
@@ -229,11 +229,10 @@ export function exportConsultationPdf(
 
   infoY += 6;
 
-  // Row 2: Linhagem da 7ª Caída — possibilidades a confirmar jogando
-  // (ou confirmado pelo Tata, quando ele escolheu à mão). Nunca cravado.
+  // Row 2: Entidades Ancestrais (8ª Exu Ancestral / 9ª Pombagira Ancestral)
   doc.setFont('helvetica', 'bold');
   doc.setTextColor(...colors.crimson);
-  doc.text('LINHAGEM (7ª CAIDA):', innerX, infoY);
+  doc.text('ENTIDADES ANCESTRAIS:', innerX, infoY);
   doc.setFont('helvetica', 'normal');
   doc.setTextColor(...colors.textMain);
   doc.text(exuRaizLines, valorX, infoY);
@@ -311,11 +310,11 @@ export function exportConsultationPdf(
     }
 
     // -----------------------------------------------------------------------
-    // A. CAÍDA BANNER (`*1ª CAÍDA ...*`)
+    // A. CAÍDA BANNER (`*1ª CAÍDA ...*` até `*9ª CAÍDA EXTRA ...*`)
     // -----------------------------------------------------------------------
     if (
       !trimmed.startsWith('•') &&
-      /^\*?[1-7]ª CA[ÍI]DA/i.test(trimmed.replace(/^[^\w*]+/, ''))
+      /^\*?[1-9]ª CA[ÍI]DA/i.test(trimmed.replace(/^[^\w*]+/, ''))
     ) {
       // Look ahead up to 10 lines to see if this Caída is Positive [+] or Negative [−]
       let isNegativeCaida = trimmed.includes('NEGATIVO') || trimmed.includes('[−]');
@@ -917,7 +916,7 @@ export function exportConsultationPdf(
     doc.setFontSize(7.5);
     doc.setTextColor(...colors.crimson);
     doc.text(
-      "Tata Quimbanda Andyrá  •  Quimbanda Ypykuéra (Família Ka'auna)  •  Ngunzo! Laroyê Exu! Mojubá Pombagira!",
+      "Tata Quimbanda Andyrá  |  Quimbanda Ypykuéra (Família Ka'auna)  |  Ngunzo! Laroyê Exu! Mojubá Pombagira!",
       marginX,
       285.5
     );

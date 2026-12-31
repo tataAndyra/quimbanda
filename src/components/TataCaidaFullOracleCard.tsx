@@ -3,7 +3,7 @@ import { Edit3, RotateCw } from 'lucide-react';
 import { FlamingSevenStar } from './FlamingSevenStar';
 import {
   oracleKingdoms,
-  caidasDefinitions,
+  getCaidaDefinition,
   CastResult,
   getEntitiesForCast,
   isCoinSpiritual,
@@ -43,6 +43,9 @@ export interface TataCaidaFullOracleCardProps {
   customAncestralPombagiraFreeEdit?: boolean;
   /** Motivo/pergunta da pessoa: liga a resposta final dos ancestrais à pergunta. */
   consultationQuestion?: string;
+  /** Permite pular direto da 7ª caída para a 8ª (Exu) ou 9ª (Pombagira) caída extra. */
+  onJumpToStep?: (step: number) => void;
+  entityConfirmedByTata?: boolean;
 }
 
 export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = ({
@@ -69,10 +72,11 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
   customAncestralExuFreeEdit,
   customAncestralPombagiraFreeEdit,
   consultationQuestion,
+  onJumpToStep,
+  entityConfirmedByTata,
 }) => {
 
-  const idx = Math.max(0, Math.min(6, stepNumber - 1));
-  const definition = caidasDefinitions[idx] || caidasDefinitions[0];
+  const definition = getCaidaDefinition(stepNumber);
   const rulingKingdom = getOriginKingdom(cast);
   const directionKingdom = oracleKingdoms[cast.tridentDirection] || oracleKingdoms[1];
   const normalizedCast: CastResult = {
@@ -81,6 +85,8 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
   };
   const entityResult = getEntitiesForCast(normalizedCast);
   const isStep7 = definition.id === 7;
+  const isStep8 = definition.id === 8;
+  const isStep9 = definition.id === 9;
   const isPositive = cast.maioral === 'positive';
   const isSpiritual = isCoinSpiritual(cast.coin);
   const allCowriesClosed = isAllCowriesClosed(cast);
@@ -221,6 +227,7 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
         pombagiraConfirmedByTata,
         exuConfirmedFreeEdit: customAncestralExuFreeEdit,
         pombagiraConfirmedFreeEdit: customAncestralPombagiraFreeEdit,
+        fromExtraCaidas: rootGuardians?.fromExtraCaidas,
       })
     : null;
 
@@ -237,12 +244,49 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
     <div className="bg-zinc-950/90 border border-amber-500/40 rounded-3xl p-5 md:p-8 shadow-[0_0_25px_rgba(0,0,0,0.5)] space-y-8">
       {/* Header - Caída Num & Title */}
       <div className="space-y-2.5 border-b-2 border-amber-800/60 pb-5">
-        <span className="inline-block text-[11px] font-mono uppercase tracking-[0.18em] bg-amber-950 text-amber-300 px-3 py-1 rounded border border-amber-700/70 font-bold">
-          Caída {definition.id} de 7
-        </span>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="inline-block text-[11px] font-mono uppercase tracking-[0.18em] bg-amber-950 text-amber-300 px-3 py-1 rounded border border-amber-700/70 font-bold">
+            {definition.id <= 7
+              ? `Caída ${definition.id} de 7`
+              : `Caída Extra ${definition.id} • ${definition.id === 8 ? 'Exu Ancestral' : 'Pombagira Ancestral'}`}
+          </span>
+          {(isStep8 || isStep9) && (
+            <span
+              className={`text-[10px] font-mono uppercase px-2.5 py-1 rounded border font-bold ${
+                entityConfirmedByTata
+                  ? 'bg-emerald-950 text-emerald-200 border-emerald-600/70'
+                  : 'bg-zinc-900 text-amber-200 border-amber-600/50'
+              }`}
+            >
+              {entityConfirmedByTata
+                ? isStep8
+                  ? 'Exu Ancestral confirmado pelo Tata'
+                  : 'Pombagira Ancestral confirmada pelo Tata'
+                : 'Sugerido pelo cruzamento — clique abaixo para confirmar'}
+            </span>
+          )}
+        </div>
         <h3 className="text-2xl md:text-[30px] font-bold font-serif leading-tight text-transparent bg-clip-text bg-gradient-to-r from-amber-100 via-amber-300 to-amber-500">
           {definition.title}
         </h3>
+        {isStep7 && onJumpToStep && (
+          <div className="flex flex-wrap items-center gap-2 pt-1">
+            <button
+              type="button"
+              onClick={() => onJumpToStep(8)}
+              className="px-2.5 py-1 rounded-lg bg-red-950/70 hover:bg-red-900/70 border border-red-700/60 text-red-200 text-[11px] font-mono font-bold cursor-pointer"
+            >
+              Ir para 8ª Caída (Exu Ancestral)
+            </button>
+            <button
+              type="button"
+              onClick={() => onJumpToStep(9)}
+              className="px-2.5 py-1 rounded-lg bg-purple-950/70 hover:bg-purple-900/70 border border-purple-700/60 text-purple-200 text-[11px] font-mono font-bold cursor-pointer"
+            >
+              Ir para 9ª Caída (Pombagira Ancestral)
+            </button>
+          </div>
+        )}
       </div>
 
       <div className="space-y-6">
@@ -271,29 +315,61 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
 
       <PossibleEntitiesBlock
         title={
-          isStep7
-            ? `Entidades possíveis — 1º jogo (Exu): ${exuCrossingLabel} · 2º jogo (Pombagira): ${pombagiraCrossingLabel}`
-            : `Entidades possíveis: ${castCrossingLabel}`
+          isStep8
+            ? `Exus possíveis para Exu Ancestral: ${castCrossingLabel}`
+            : isStep9
+              ? `Pombagiras possíveis para Pombagira Ancestral: ${castCrossingLabel}`
+              : isStep7
+                ? `Entidades possíveis — 8ª Caída (Exu): ${exuCrossingLabel} · 9ª Caída (Pombagira): ${pombagiraCrossingLabel}`
+                : `Entidades possíveis: ${castCrossingLabel}`
         }
         subtitle={
-          isStep7
-            ? `Possibilidades de cada jogo pela regra antiga — ponte direta, quem nasce em cada reino e quem é ligado pelo fundamento secundário. 1º jogo (Exu): ${exuCrossingLabel} · 2º jogo (Pombagira): ${pombagiraCrossingLabel}. A 7ª caída mostra a linhagem e as possibilidades, mas não determina quem são os ancestrais: 1º jogo confirma quem é o Exu. 2º jogo confirma quem é a Pombagira.`
-            : `Quem tem ligação com os dois fundamentos desta caída: ponte direta, quem nasce em cada reino e quem é ligado a um deles pelo fundamento secundário. É desta lista que sai quem responde na ${definition.title}.`
+          isStep8
+            ? `${castCrossingLabel}`
+            : isStep9
+              ? `${castCrossingLabel}`
+              : isStep7
+                ? `8ª (Exu): ${exuCrossingLabel} · 9ª (Pombagira): ${pombagiraCrossingLabel}`
+                : `${castCrossingLabel}`
         }
         exus={crossingExus}
         pombagiras={crossingPombagiras}
+        hideExus={isStep9}
+        hidePombagiras={isStep8}
         exuPrimaryKey={exuPrimaryKey}
         exuCrossedKey={exuDirectionKey}
         pombagiraPrimaryKey={pombaPrimaryKey}
         pombagiraCrossedKey={pombaDirectionKey}
-        exuGroupTitle={isStep7 ? 'Exus possíveis — 1º jogo (confirmar quem é o Exu)' : 'Exus possíveis'}
+        exuGroupTitle={
+          isStep8
+            ? 'Exus possíveis — escolha qual é o Exu Ancestral'
+            : isStep7
+              ? 'Exus possíveis (8ª Caída — Exu Ancestral)'
+              : 'Exus possíveis'
+        }
         pombagiraGroupTitle={
-          isStep7 ? 'Pombagiras possíveis — 2º jogo (confirmar quem é a Pombagira)' : 'Pombagiras possíveis'
+          isStep9
+            ? 'Pombagiras possíveis — escolha qual é a Pombagira Ancestral'
+            : isStep7
+              ? 'Pombagiras possíveis (9ª Caída — Pombagira Ancestral)'
+              : 'Pombagiras possíveis'
         }
         chosenName={chosenEntityName || null}
         onChoose={onSelectGuardian ? handleChoosePossible : undefined}
-        chooseLabel="Fixar nesta caída"
-        chosenLabel="Fixado nesta caída"
+        chooseLabel={
+          isStep8
+            ? 'Confirmar Exu Ancestral'
+            : isStep9
+              ? 'Confirmar Pombagira Ancestral'
+              : 'Fixar nesta caída'
+        }
+        chosenLabel={
+          isStep8
+            ? 'Exu Ancestral confirmado'
+            : isStep9
+              ? 'Pombagira Ancestral confirmada'
+              : 'Fixado nesta caída'
+        }
       />
 
       {(onSelectGuardian || onUpdateAncestralExu || onUpdateAncestralPombagira) && (
@@ -307,7 +383,11 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
             {onSelectGuardian && (
               <div className="space-y-1">
                 <label className="text-[10px] font-mono text-amber-300 uppercase block font-bold">
-                  Guardião principal na {definition.id}ª caída (edição livre{chosenEntityFreeEdit ? ' marcada' : ''}):
+                  {isStep8
+                    ? `Exu Ancestral na 8ª caída (edição livre${chosenEntityFreeEdit ? ' marcada' : ''}):`
+                    : isStep9
+                      ? `Pombagira Ancestral na 9ª caída (edição livre${chosenEntityFreeEdit ? ' marcada' : ''}):`
+                      : `Guardião principal na ${definition.id}ª caída (edição livre${chosenEntityFreeEdit ? ' marcada' : ''}):`}
                 </label>
                 <select
                   value={chosenEntityName || ''}
@@ -320,26 +400,30 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
                 >
                   <option value="">Automático das possibilidades</option>
                   <optgroup label="Possíveis deste cruzamento">
-                    {[...crossingExus, ...crossingPombagiras].map((e) => (
+                    {[...(isStep9 ? [] : crossingExus), ...(isStep8 ? [] : crossingPombagiras)].map((e) => (
                       <option key={`poss-${e.id}`} value={e.name}>
                         {e.type === 'exu' ? 'Exu' : 'Pombagira'}: {e.name}
                       </option>
                     ))}
                   </optgroup>
-                  <optgroup label="Catálogo completo — edição livre do Tata (Exus)">
-                    {allCatalogExus.map((e) => (
-                      <option key={e.id} value={e.name}>
-                        {e.name} ({e.primaryKingdom})
-                      </option>
-                    ))}
-                  </optgroup>
-                  <optgroup label="Catálogo completo — edição livre do Tata (Pombagiras)">
-                    {allCatalogPombagiras.map((e) => (
-                      <option key={e.id} value={e.name}>
-                        {e.name} ({e.primaryKingdom})
-                      </option>
-                    ))}
-                  </optgroup>
+                  {!isStep9 && (
+                    <optgroup label="Catálogo completo — edição livre do Tata (Exus)">
+                      {allCatalogExus.map((e) => (
+                        <option key={e.id} value={e.name}>
+                          {e.name} ({e.primaryKingdom})
+                        </option>
+                      ))}
+                    </optgroup>
+                  )}
+                  {!isStep8 && (
+                    <optgroup label="Catálogo completo — edição livre do Tata (Pombagiras)">
+                      {allCatalogPombagiras.map((e) => (
+                        <option key={e.id} value={e.name}>
+                          {e.name} ({e.primaryKingdom})
+                        </option>
+                      ))}
+                    </optgroup>
+                  )}
                 </select>
                 <input
                   type="text"
@@ -350,12 +434,12 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
                 />
               </div>
             )}
-            {onUpdateAncestralExu && (
+            {isStep7 && onUpdateAncestralExu && (
               <div className="space-y-1">
                 <label className="text-[10px] font-mono text-red-400 uppercase block font-bold">
-                  Exu confirmado pelo Tata (edição livre{customAncestralExuFreeEdit ? ' marcada' : ''}):{' '}
+                  Exu Ancestral confirmado (8ª caída{customAncestralExuFreeEdit ? ' · edição livre' : ''}):{' '}
                   {customAncestralExu?.trim() ||
-                    `nenhum confirmado — ponte mais próxima: ${step7ExuSuggestedName || exuRegente?.name || '—'} (a confirmar no 1º jogo)`}
+                    `nenhum confirmado — sugerido na 8ª: ${step7ExuSuggestedName || exuRegente?.name || '—'}`}
                 </label>
                 <select
                   value={customAncestralExu || ''}
@@ -363,10 +447,10 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
                   className="w-full bg-zinc-900 border border-red-900/60 rounded-xl px-2.5 py-1.5 text-xs text-red-200 focus:border-red-500 outline-none"
                 >
                   <option value="">
-                    Automático — ponte mais próxima, a confirmar jogando (
+                    Automático — sugerido na 8ª caída (
                     {step7ExuSuggestedName || entityResult.ancestralEntities.exuAncestral?.name || '—'})
                   </option>
-                  <optgroup label="Exus possíveis deste cruzamento">
+                  <optgroup label="Exus possíveis na 8ª caída">
                     {crossingExus.map((e) => (
                       <option key={`poss-exu-${e.id}`} value={e.name}>
                         {e.name}
@@ -390,12 +474,12 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
                 />
               </div>
             )}
-            {onUpdateAncestralPombagira && (
+            {isStep7 && onUpdateAncestralPombagira && (
               <div className="space-y-1">
                 <label className="text-[10px] font-mono text-purple-300 uppercase block font-bold">
-                  Pombagira confirmada pelo Tata (edição livre{customAncestralPombagiraFreeEdit ? ' marcada' : ''}):{' '}
+                  Pombagira Ancestral confirmada (9ª caída{customAncestralPombagiraFreeEdit ? ' · edição livre' : ''}):{' '}
                   {customAncestralPombagira?.trim() ||
-                    `nenhuma confirmada — ponte mais próxima: ${step7PombagiraSuggestedName || pombagiraRegente?.name || '—'} (a confirmar no 2º jogo)`}
+                    `nenhuma confirmada — sugerida na 9ª: ${step7PombagiraSuggestedName || pombagiraRegente?.name || '—'}`}
                 </label>
                 <select
                   value={customAncestralPombagira || ''}
@@ -403,12 +487,12 @@ export const TataCaidaFullOracleCard: React.FC<TataCaidaFullOracleCardProps> = (
                   className="w-full bg-zinc-900 border border-purple-900/60 rounded-xl px-2.5 py-1.5 text-xs text-purple-200 focus:border-purple-500 outline-none"
                 >
                   <option value="">
-                    Automático — ponte mais próxima, a confirmar jogando (
+                    Automático — sugerida na 9ª caída (
                     {step7PombagiraSuggestedName ||
                       entityResult.ancestralEntities.pombagiraAncestral?.name ||
                       '—'})
                   </option>
-                  <optgroup label="Pombagiras possíveis deste cruzamento">
+                  <optgroup label="Pombagiras possíveis na 9ª caída">
                     {crossingPombagiras.map((e) => (
                       <option key={`poss-pg-${e.id}`} value={e.name}>
                         {e.name}

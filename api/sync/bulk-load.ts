@@ -1,7 +1,7 @@
-﻿import type { VercelRequest, VercelResponse } from '@vercel/node';
+import type { VercelRequest, VercelResponse } from '@vercel/node';
 import fs from 'fs';
 import path from 'path';
-import { get, list } from '@vercel/blob';
+import { get, list } from '../_blobStub';
 import { verifyAdminRequest } from '../_adminAuth';
 
 const STORE_FILE = path.resolve('/tmp', 'qmb_priesthood_sync.json');

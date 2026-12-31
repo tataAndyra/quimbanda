@@ -563,7 +563,11 @@ export const QuimbandaBoardGame: React.FC<QuimbandaBoardGameProps> = ({
         <div className="flex items-center gap-2.5">
           <span className="w-2.5 h-2.5 rounded-full bg-red-600 animate-pulse" />
           <span className="font-mono text-stone-200 font-semibold tracking-wider uppercase">
-            {stepNumber ? `Caída ${stepNumber} de 7 — Tabuleiro Dikenga` : 'Tabuleiro Oracular da Quimbanda'}
+            {stepNumber
+              ? stepNumber <= 7
+                ? `Caída ${stepNumber} de 7 — Tabuleiro Dikenga`
+                : `Caída Extra ${stepNumber} (${stepNumber === 8 ? 'Exu Ancestral' : 'Pombagira Ancestral'}) — Tabuleiro Dikenga`
+              : 'Tabuleiro Oracular da Quimbanda'}
           </span>
         </div>
 

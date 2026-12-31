@@ -14,6 +14,11 @@ import {
   getKingdomCombinationByKeys
 } from "../data/oracle";
 import { kingdomCombinations28 } from "../data/kingdoms";
+import {
+  REINO_ORACULAR_NUCLEO,
+  getDirectionalCrossing,
+  type OracleKingdomKey,
+} from "../data/oracleGrammar";
 
 interface OracleStudyGuideProps {
   initialCaida?: number | null;
@@ -40,6 +45,12 @@ export const OracleStudyGuide: React.FC<OracleStudyGuideProps> = ({
     caidasDefinitions[0];
 
   const activeCombo = getKingdomCombinationByKeys(studyK1, studyK2);
+  const originNucleo = REINO_ORACULAR_NUCLEO[(studyK1 as OracleKingdomKey) || "encruzilhada"];
+  const dirNucleo = REINO_ORACULAR_NUCLEO[(studyK2 as OracleKingdomKey) || "lira"];
+  const activeDirectional = getDirectionalCrossing(
+    (studyK1 as OracleKingdomKey) || "encruzilhada",
+    (studyK2 as OracleKingdomKey) || "lira"
+  );
 
   const filteredCombos = kingdomCombinations28.filter((c) => {
     if (!searchTerm.trim()) return true;
@@ -173,15 +184,38 @@ export const OracleStudyGuide: React.FC<OracleStudyGuideProps> = ({
       <>
       {/* Part 2: Interactive Crossings Simulator */}
       <div className="space-y-4 pt-4 border-t border-zinc-800">
-        <div className="text-xs font-mono uppercase tracking-wider text-amber-400 font-bold flex items-center gap-2">
-          <Compass className="w-4 h-4" />
-          <span>2. Cruzamento: reino dos búzios × reino do tridente</span>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="text-xs font-mono uppercase tracking-wider text-amber-400 font-bold flex items-center gap-2">
+            <Compass className="w-4 h-4" />
+            <span>2. Cruzamento Direcional: Búzios (Origem) → Tridente (Direção)</span>
+          </div>
+          {studyK1 !== studyK2 && (
+            <button
+              onClick={() => {
+                setStudyK1(studyK2);
+                setStudyK2(studyK1);
+              }}
+              className="text-[11px] font-mono uppercase px-3 py-1.5 rounded-lg bg-zinc-900 border border-amber-500/40 text-amber-300 hover:bg-amber-500/10 cursor-pointer"
+            >
+              Inverter sentido ({dirNucleo.shortName} → {originNucleo.shortName})
+            </button>
+          )}
+        </div>
+
+        {/* Gramática Oracular em 4 passos */}
+        <div className="bg-zinc-950/90 border border-zinc-800 rounded-2xl p-4 text-xs font-serif text-stone-300 space-y-1.5">
+          <span className="text-[10px] font-mono uppercase tracking-wider text-amber-400 font-bold block">
+            Gramática da Mesa (A → B é diferente de B → A)
+          </span>
+          <p className="leading-relaxed">
+            <strong>1. Búzios (Origem)</strong> = o assunto principal • <strong>2. Maioral (+ / −)</strong> = força aberta ou trava/alerta • <strong>3. Tridente (Direção)</strong> = para onde o movimento vai ou onde se manifesta • <strong>4. Moeda</strong> = Cara (Espiritual / Ku-Mpemba) ou Coroa (Material / Ku-Nseke).
+          </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-1.5">
             <label className="text-xs font-mono text-stone-400 uppercase block">
-              Reino dos búzios:
+              Reino dos búzios (Origem — {originNucleo.keyword}):
             </label>
             <select
               value={studyK1}
@@ -194,11 +228,14 @@ export const OracleStudyGuide: React.FC<OracleStudyGuideProps> = ({
                 </option>
               ))}
             </select>
+            <p className="text-[11px] font-serif text-amber-300/90 italic">
+              “{originNucleo.phraseKey}”
+            </p>
           </div>
 
           <div className="space-y-1.5">
             <label className="text-xs font-mono text-stone-400 uppercase block">
-              Reino do tridente:
+              Reino do tridente (Direção — {dirNucleo.keyword}):
             </label>
             <select
               value={studyK2}
@@ -211,7 +248,43 @@ export const OracleStudyGuide: React.FC<OracleStudyGuideProps> = ({
                 </option>
               ))}
             </select>
+            <p className="text-[11px] font-serif text-amber-300/90 italic">
+              “{dirNucleo.phraseKey}”
+            </p>
           </div>
+        </div>
+
+        {/* Leitura Direcional exata A -> B */}
+        <div className="bg-zinc-900/70 border border-amber-500/40 rounded-2xl p-5 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 pb-2.5">
+            <div>
+              <span className="text-[10px] font-mono uppercase tracking-wider text-amber-400 block">
+                Leitura Direcional: {originNucleo.shortName} → {dirNucleo.shortName}
+              </span>
+              <h4 className="text-lg font-serif font-bold text-stone-100">
+                {activeDirectional.formula}
+              </h4>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-serif">
+            <div className="bg-emerald-950/20 border border-emerald-800/40 rounded-xl p-3.5 space-y-1">
+              <strong className="text-emerald-400 font-mono uppercase block">Maioral Aberto (+):</strong>
+              <p className="text-stone-200 leading-relaxed">{activeDirectional.summaryPos}</p>
+            </div>
+            <div className="bg-rose-950/20 border border-rose-800/40 rounded-xl p-3.5 space-y-1">
+              <strong className="text-rose-400 font-mono uppercase block">Maioral Fechado (−):</strong>
+              <p className="text-stone-200 leading-relaxed">{activeDirectional.summaryNeg}</p>
+            </div>
+          </div>
+          {activeDirectional.inverseHint && (
+            <p className="text-xs font-serif text-amber-200/90 leading-relaxed">
+              {activeDirectional.inverseHint}
+            </p>
+          )}
+          <p className="text-[11px] font-serif text-stone-400 leading-relaxed border-t border-zinc-800 pt-2.5">
+            <strong className="text-amber-400 font-mono uppercase">Regra de Ouro: </strong>
+            {originNucleo.goldenRule}
+          </p>
         </div>
 
         {activeCombo && (

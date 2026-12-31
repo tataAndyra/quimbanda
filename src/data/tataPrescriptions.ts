@@ -594,7 +594,8 @@ export function getTataPrescriptionForCaida(
     'Não indicado automaticamente. Se o Maioral pedir, a confirmação é feita em jogo separado de quatro búzios.';
 
   // 9. Leitura específica do Reino naquela Caída (oracleCaidas7 de kingdoms.ts) + Voz da Entidade (entities.ts)
-  const kingdomCaidaObj = originCatalogKingdom?.oracleCaidas7?.find((c) => c.caidaNumber === caidaNumero);
+  const oracleCaidaLookup = caidaNumero >= 8 ? 7 : caidaNumero;
+  const kingdomCaidaObj = originCatalogKingdom?.oracleCaidas7?.find((c) => c.caidaNumber === oracleCaidaLookup);
   const activeCaidaItem = kingdomCaidaObj?.items?.find((it) =>
     isPos ? it.key.includes('Positivo') || it.key.includes('Maioral +') : it.key.includes('Negativo') || it.key.includes('Maioral −')
   );

@@ -71,15 +71,23 @@ export async function gerarParecerGemini(body: any): Promise<{ status: number; j
      - Se o Búzio Negro respondeu (+) POSITIVO, interprete a polaridade como caminho aberto, firmeza de Ngunzo ou sustentação, conforme os demais dados da caída.
      - Se respondeu (−) NEGATIVO, interprete como alerta, bloqueio ou necessidade de corte, conforme os demais dados da caída. Não transforme a polaridade, sozinha, em diagnóstico de demanda nem em prescrição ritual.
      - Se os búzios brancos caíram TODOS FECHADOS (0 abertos), nenhuma origem se abre pelos búzios: o Reino regente é o apontado pelo tridente, sem cruzamento. Maioral (+) continua possível e significa abertura/sustentação no Reino do tridente; Maioral (−) significa trava/corte. Use a leitura de "todos os búzios fechados" enviada nos dados e não invente origem nem cruzamento.
-  3. OS 7 REINOS:
-     - 1. Encruzilhadas (Exu Rei das Sete Encruzilhadas & Pombagira Rainha das Sete Encruzilhadas): Caminhos, escolhas, destravamento.
-     - 2. Cruzeiros (Exu Rei dos Cruzeiros & Pombagira Rainha dos Cruzeiros): Pontes, passagens, comunicação entre mundos.
-     - 3. Matas (Exu Pantera Negra & Pombagira Rainha das Matas): Folhas, cura, veneno, defesa da mata, povos e entidades das Matas.
-     - 4. Kalunga Pequena / Cemitério (Exu Rei / Omulu & Pombagira Rainha do Cemitério): Morte do mal, cortes definitivos, desmanches profundos, ossadas.
-     - 5. Almas / Lomba (Exu Rei das Almas & Pombagira Rainha das Almas): Ancestrais, memória do sangue, espíritos antigos.
-     - 6. Lira (Exu Lucifér / Rei da Lira & Maria Padilha Rainha da Lira): Ouro, cabaré, sedução, poder da palavra, negócios, brilho.
-     - 7. Kalunga Grande / Praia (Exu Rei das Praias & Pombagira Rainha das Praias): Marés do destino, transmutação, lavagem profunda.
-  4. CURADORIA DE MATERIAIS E FUNDAMENTOS:
+  3. OS 7 REINOS (PALAVRA-CHAVE E GRAMÁTICA DIRECIONAL A → B ≠ B → A):
+     - Ordem da leitura: 1º Reino (Búzios = Origem/Assunto Principal) + Polaridade do Maioral (+ / −) → 2º Reino (Tridente = Direção/Onde se manifesta) + Moeda (Cara = Ku-Mpemba Espiritual / Coroa = Ku-Nseke Material).
+     - ATENÇÃO À DIREÇÃO: A → B NÃO é igual a B → A. Exemplo: Encruzilhadas → Lira = uma decisão leva a conversa, venda ou atração; Lira → Encruzilhadas = uma relação, venda ou desejo chega a um ponto de decisão.
+     - 1. Encruzilhadas — DIREÇÃO ("Existe um caminho a escolher."): opções, escolha, negociação, destravamento. Sozinha não significa separação nem feitiço.
+     - 2. Cruzeiros — TRAVESSIA ("Existe uma travessia a vencer."): passagem, prova, limites, resistência. Há saída, mas exige atravessar a barreira.
+     - 3. Matas — CRESCIMENTO ("Existe algo crescendo, sendo curado ou sendo trabalhado."): raiz, ofício, cura, segredo.
+     - 4. Kalunga Pequena / Cemitério — ENCERRAMENTO ("Existe algo que precisa terminar ou se transformar."): corte definitivo, limpeza de peso e fim de fase.
+     - 5. Almas — MEMÓRIA ("Existe uma emoção, memória ou questão antiga atuando."): passado, sentimento guardado, saudade, experiência e ancestralidade.
+     - 6. Lira — MAGNETISMO ("Existe comunicação, magnetismo, negociação ou desejo em movimento."): comércio, brilho, prazer, palavra que convence ou ilude.
+     - 7. Kalunga Grande / Praia — FLUXO ("Existe fluxo, mudança, expansão e circulação."): movimento, viagem, lavagem, maré cheia (+) ou instabilidade (−).
+  4. REGRAS DE OURO ANTI-CLICHÊ:
+     - Matas (−) NÃO significa automaticamente feitiço feito (folha e raiz servem para cura ou feitiçaria; demanda só existe se sustentada pela caída inteira).
+     - Kalunga Pequena (Cemitério) raramente significa morte física; quase sempre aponta encerramento de ciclo, apego ou limpeza profunda.
+     - Kalunga Pequena + Almas não significa automaticamente espírito obsessor; geralmente mostra apego ao passado, memória ou luto não encerrado.
+     - Matas + Kalunga Pequena não significa demanda mortal automática; mostra algo oculto, cansado ou doente pedindo corte pela raiz e cura.
+     - Lira forte no amor indica desejo e atração, sem garantir compromisso automático sem sustento do Maioral e da Moeda.
+  5. CURADORIA DE MATERIAIS E FUNDAMENTOS:
      - Trate listas, pesquisas e receitas trazidas pelo Tata como materiais para cotejo, não como doutrina automaticamente confirmada nem como conteúdo a descartar em bloco.
      - Magia, oferenda ou sacrifício ritual não são, por si sós, prova de erro ou falta de fundamento. Não os classifique assim por um filtro externo.
      - Diferencie o que está registrado no acervo da Família Ka'auna, o que uma fonte histórica documenta em lugar e época específicos e o que permanece como hipótese, atribuição local ou alegação sem confirmação.
@@ -93,12 +101,12 @@ export async function gerarParecerGemini(body: any): Promise<{ status: number; j
   • Dias planetários: Segunda (Lua), Terça (Marte), Quarta (Mercúrio), Quinta (Júpiter), Sexta (Vênus), Sábado (Saturno), Domingo (Sol) — cada um com ervas, velas e resinas.
   • Luas: Crescente, Cheia, Minguante, Nova — cada uma com conceito banto e segredo ritual.
   • Ervas do guia (exemplos, nome exato do guia; exemplo não é receita — só cite erva que esteja nos dados da consulta): Arruda, Guiné, Espada-de-São-Jorge, Pinhão-Roxo, Manjericão-Roxo, Abre-Caminho, Gengibre, Jurema-Preta, Quebra-Demanda, Comigo-Ninguém-Pode, Losna, Fedegoso, Erva-Moura, Cipó-Chumbo, Picão-Preto, Erva-Tostão, Cipó-Mil-Homens, Hortelã-Pimenta, Levante, Dente-de-Leão, Cipó-Caboclo, Bambu.
-  • Reinos: 1 Encruzilhada (Interseção/Escolha), 2 Cruzeiro (Travessia/Mediação), 3 Matas (Vitalidade/Cura), 4 Kalunga Pequena/Cemitério (Encerramento/Transformação), 5 Almas (Continuidade/Memória), 6 Lira (Circulação/Desejo/Ouro), 7 Kalunga Grande/Praia (Fluxo/Destino).
-  • Caídas: 1 Personalidade/Estado Atual, 2 Vida Amorosa/Sentimental, 3 Vida Material/Trabalho/Finanças, 4 Saúde/Espiritualidade, 5 Vitória/Demanda, 6 Destino/Caminhos, 7 Ancestralidade/Raiz de Coroa.
+  • Reinos (Palavras-chave): 1 Encruzilhadas (DIREÇÃO), 2 Cruzeiros (TRAVESSIA), 3 Matas (CRESCIMENTO), 4 Kalunga Pequena/Cemitério (ENCERRAMENTO), 5 Almas (MEMÓRIA), 6 Lira (MAGNETISMO), 7 Kalunga Grande/Praia (FLUXO).
+  • Caídas: 1 Personalidade/Estado Atual, 2 Vida Amorosa/Sentimental, 3 Vida Material/Trabalho/Finanças, 4 Saúde/Espiritualidade, 5 Vitória/Demanda, 6 Destino/Caminhos, 7 Ancestralidade/Raiz de Coroa, 8 Caída Extra — Exu Ancestral que acompanha a pessoa, 9 Caída Extra — Pombagira Ancestral que acompanha a pessoa.
   • Moeda: Cara = Ku-Mpemba (Espiritual: feitiço, olho-gordo, espírito sem rumo, ancestralidade); Coroa = Ku-Nseke (Material: conduta, dinheiro, corpo físico, acordo humano, erro prático).
   • Maioral: + (aberto/firmeza) ou − (fechado/corte).
   • Búzios brancos: 1 a 7 abertos = Reino de origem; 0 abertos (todos fechados) = nenhuma origem abre, o Reino regente passa a ser o do tridente. O Maioral (+) ou (−) decide a sentença também nessa configuração.
-  • Tridente: aponta o 2º Reino (destino do cruzamento); polaridade Exu (direita/acima) ou Pombagira (esquerda/abaixo).
+  • Tridente: aponta o 2º Reino (direção para onde vai o cruzamento); polaridade Exu (direita/acima) ou Pombagira (esquerda/abaixo).
 
   REGRAS DE LINGUAGEM:
   - Frase curta. Veredito primeiro: a primeira frase diz o que o jogo aponta, sem rodeio.

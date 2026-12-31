@@ -32,6 +32,8 @@ import { tokenSessaoAtual } from '../utils/licenseManager';
 import {
   oracleKingdoms,
   caidasDefinitions,
+  extraAncestralCaidasDefinitions,
+  getCaidaDefinition,
   generateCast,
   CastResult,
   getEntitiesForCast,
@@ -97,19 +99,26 @@ function conciseDossierText(text: string, maxLength = 180): string {
 }
 
 /**
- * Nome da 7ª caída nunca vai cravado: automático é a ponte mais
- * próxima do cruzamento, a confirmar jogando; só a escolha manual do
- * Tata vai como confirmada por ele.
+ * Nome ancestral: quando vem das caídas extras (8ª Exu / 9ª Pombagira),
+ * mostra se foi sugerido pelo cruzamento da caída extra ou confirmado pelo Tata.
  */
 function nomeAncestralRotulado(
   name: string,
   tipo: 'exu' | 'pombagira',
   confirmedByTata: boolean | undefined,
-  freeEdit: boolean | undefined
+  freeEdit: boolean | undefined,
+  fromExtra?: boolean
 ): string {
   if (confirmedByTata) {
     return `${nomeComRotuloEdicaoLivre(name, freeEdit)} (${
       tipo === 'exu' ? 'Exu confirmado pelo Tata' : 'Pombagira confirmada pelo Tata'
+    })`;
+  }
+  if (fromExtra) {
+    return `${name} (${
+      tipo === 'exu'
+        ? 'Exu sugerido na 8ª caída, a confirmar pelo Tata'
+        : 'Pombagira sugerida na 9ª caída, a confirmar pelo Tata'
     })`;
   }
   return `${name} (${
@@ -146,6 +155,17 @@ function sanitizeCaidaEntry(c: TataCaidaEntry): TataCaidaEntry {
   if (chosen.discardedStaleName) {
     entry.chosenEntity = '';
     entry.chosenEntityFreeEdit = false;
+    if (entry.stepNumber === 8 || entry.stepNumber === 9) {
+      entry.entityConfirmedByTata = false;
+    }
+  }
+  if ((entry.stepNumber === 8 || entry.stepNumber === 9) && entry.chosenEntity?.trim() && !entry.chosenEntityFreeEdit) {
+    const info = getEntitiesForCast(cast);
+    const poolType = entry.stepNumber === 8 ? 'exu' : 'pombagira';
+    if (!isNameInBridge(entry.chosenEntity, info.primaryKingdomKey, info.crossedKingdomKey, poolType)) {
+      entry.chosenEntity = '';
+      entry.entityConfirmedByTata = false;
+    }
   }
   if (entry.stepNumber === 7) {
     const root = resolveRootGuardians(entry);
@@ -207,11 +227,19 @@ function freeEditFlagFor(
     return !pool.some((e) => e.name.toLowerCase() === trimmed.toLowerCase());
   }
   const info = getEntitiesForCast(castOfEntry(entry));
+  const resolvedField =
+    field === 'chosen'
+      ? entry.stepNumber === 8
+        ? 'exu'
+        : entry.stepNumber === 9
+          ? 'pombagira'
+          : undefined
+      : field;
   return !isNameInBridge(
     trimmed,
     info.primaryKingdomKey,
     info.crossedKingdomKey,
-    field === 'chosen' ? undefined : field
+    resolvedField
   );
 }
 
@@ -224,14 +252,24 @@ function computeUnifiedPrescription(rawEntry: TataCaidaEntry): TataPrescriptionI
   const entitiesInfo = getEntitiesForCast(cast);
   const chosenResolved = resolveChosenEntityForCast(cast, c.chosenEntity, c.chosenEntityFreeEdit);
   const customPolEntityName =
-    c.polarity === 'exu' ? c.customAncestralExu?.trim() : c.customAncestralPombagira?.trim();
+    c.stepNumber === 8
+      ? c.customAncestralExu?.trim()
+      : c.stepNumber === 9
+        ? c.customAncestralPombagira?.trim()
+        : c.polarity === 'exu'
+          ? c.customAncestralExu?.trim()
+          : c.customAncestralPombagira?.trim();
   const customPolEntity = customPolEntityName
     ? ancestralEntities.find((e) => e.name.toLowerCase() === customPolEntityName.toLowerCase()) || null
     : null;
   const suggestedEntity =
-    c.polarity === 'exu'
+    c.stepNumber === 8
       ? entitiesInfo.ancestralEntities.exuAncestral
-      : entitiesInfo.ancestralEntities.pombagiraAncestral;
+      : c.stepNumber === 9
+        ? entitiesInfo.ancestralEntities.pombagiraAncestral
+        : c.polarity === 'exu'
+          ? entitiesInfo.ancestralEntities.exuAncestral
+          : entitiesInfo.ancestralEntities.pombagiraAncestral;
   const activeEntity = c.chosenEntity?.trim()
     ? chosenResolved.entity
     : customPolEntity || suggestedEntity || null;
@@ -268,14 +306,16 @@ function computeUnifiedPrescription(rawEntry: TataCaidaEntry): TataPrescriptionI
 }
 
 function createInitialCaidas(): TataCaidaEntry[] {
-  return caidasDefinitions.map((def) => {
-    const defaultRuling = def.id <= 7 ? def.id : 1;
-    const defaultDirection = def.id <= 7 ? def.id : 1;
+  const allDefs = [...caidasDefinitions, ...extraAncestralCaidasDefinitions];
+  return allDefs.map((def) => {
+    const defaultRuling = def.id <= 7 ? def.id : def.id === 8 ? 1 : 6;
+    const defaultDirection = def.id <= 7 ? def.id : def.id === 8 ? 1 : 6;
     const rulingKey = oracleKingdoms[defaultRuling]?.id || 'encruzilhada';
     const directionKey = oracleKingdoms[defaultDirection]?.id || 'encruzilhada';
     const rulingName = oracleKingdoms[defaultRuling]?.name || 'Reino';
     const directionName = oracleKingdoms[defaultDirection]?.name || 'Direção';
-    const initialPolarity = getGeometricPolarity(defaultDirection);
+    const initialPolarity =
+      def.id === 8 ? 'exu' : def.id === 9 ? 'pombagira' : getGeometricPolarity(defaultDirection);
 
     const entry: TataCaidaEntry = {
       stepNumber: def.id,
@@ -293,6 +333,7 @@ function createInitialCaidas(): TataCaidaEntry[] {
       polarity: initialPolarity,
       chosenEntity: '',
       chosenEntityFreeEdit: false,
+      entityConfirmedByTata: false,
       customAncestralExu: '',
       customAncestralExuFreeEdit: false,
       customAncestralPombagira: '',
@@ -321,6 +362,97 @@ function createInitialCaidas(): TataCaidaEntry[] {
   });
 }
 
+function ensureNineCaidas(rawList?: TataCaidaEntry[]): TataCaidaEntry[] {
+  const defaults = createInitialCaidas();
+  if (!rawList || rawList.length === 0) return defaults;
+
+  const byStep = new Map<number, TataCaidaEntry>();
+  rawList.forEach((item) => {
+    byStep.set(item.stepNumber, sanitizeCaidaEntry(item));
+  });
+
+  const c7 = byStep.get(7);
+
+  return defaults.map((defEntry) => {
+    const existing = byStep.get(defEntry.stepNumber);
+    if (existing) {
+      return {
+        ...existing,
+        title: existing.title || defEntry.title,
+        theme: existing.theme || defEntry.theme,
+      };
+    }
+
+    if (defEntry.stepNumber === 8 && c7) {
+      const legacyExuName = c7.customAncestralExu?.trim() || '';
+      const rKey = c7.ancestralExuRulingKingdomKey || c7.rulingKingdomKey;
+      const dKey = c7.ancestralExuDirectionKey || c7.directionKingdomKey;
+      const rNum =
+        Object.values(oracleKingdoms).find((k) => k.id === rKey)?.number || c7.openCowries;
+      const dNum =
+        Object.values(oracleKingdoms).find((k) => k.id === dKey)?.number || c7.tridentDirection;
+      const kR = oracleKingdoms[rNum || 1] || oracleKingdoms[1];
+      const kD = oracleKingdoms[dNum || 1] || oracleKingdoms[1];
+      const migrated8: TataCaidaEntry = {
+        ...defEntry,
+        openCowries: rNum,
+        rulingKingdomKey: kR.id,
+        rulingKingdomName: kR.name,
+        tridentDirection: dNum,
+        directionKingdomKey: kD.id,
+        directionKingdomName: kD.name,
+        maioral: c7.maioral,
+        coinFace: c7.coinFace,
+        polarity: 'exu',
+        chosenEntity: legacyExuName || '',
+        chosenEntityFreeEdit: Boolean(c7.customAncestralExuFreeEdit),
+        entityConfirmedByTata: Boolean(legacyExuName),
+      };
+      const sanitized8 = sanitizeCaidaEntry(migrated8);
+      const p8 = computeUnifiedPrescription(sanitized8);
+      return {
+        ...sanitized8,
+        chosenEntity: sanitized8.chosenEntity || p8.chosenEntityName || '',
+      };
+    }
+
+    if (defEntry.stepNumber === 9 && c7) {
+      const legacyPgName = c7.customAncestralPombagira?.trim() || '';
+      const rKey = c7.ancestralPombagiraRulingKingdomKey || c7.rulingKingdomKey;
+      const dKey = c7.ancestralPombagiraDirectionKey || c7.directionKingdomKey;
+      const rNum =
+        Object.values(oracleKingdoms).find((k) => k.id === rKey)?.number || c7.openCowries;
+      const dNum =
+        Object.values(oracleKingdoms).find((k) => k.id === dKey)?.number || c7.tridentDirection;
+      const kR = oracleKingdoms[rNum || 1] || oracleKingdoms[1];
+      const kD = oracleKingdoms[dNum || 1] || oracleKingdoms[1];
+      const migrated9: TataCaidaEntry = {
+        ...defEntry,
+        openCowries: rNum,
+        rulingKingdomKey: kR.id,
+        rulingKingdomName: kR.name,
+        tridentDirection: dNum,
+        directionKingdomKey: kD.id,
+        directionKingdomName: kD.name,
+        maioral: c7.maioral,
+        coinFace: c7.coinFace,
+        polarity: 'pombagira',
+        chosenEntity: legacyPgName || '',
+        chosenEntityFreeEdit: Boolean(c7.customAncestralPombagiraFreeEdit),
+        entityConfirmedByTata: Boolean(legacyPgName),
+      };
+      const sanitized9 = sanitizeCaidaEntry(migrated9);
+      const p9 = computeUnifiedPrescription(sanitized9);
+      return {
+        ...sanitized9,
+        chosenEntity: sanitized9.chosenEntity || p9.chosenEntityName || '',
+      };
+    }
+
+    return defEntry;
+  });
+}
+
 export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
   onOpenAdminModal,
 }) => {
@@ -333,7 +465,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
   const [generalNotes, setGeneralNotes] = useState<string>('');
   const [status, setStatus] = useState<TataConsultationRecord['status']>('em_andamento');
 
-  // 2. As 7 Caídas da Consulta
+  // 2. As 7 Caídas da Consulta + 2 Caídas Extras (8ª Exu Ancestral e 9ª Pombagira Ancestral)
   const [caidas, setCaidas] = useState<TataCaidaEntry[]>(() => createInitialCaidas());
   const [activeStep, setActiveStep] = useState<number>(1);
   const [isBoardThrowing, setIsBoardThrowing] = useState<boolean>(false);
@@ -375,7 +507,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
         const parsed = JSON.parse(stored);
         if (Array.isArray(parsed)) {
           const cleanedRecords: TataConsultationRecord[] = parsed.map((rec: TataConsultationRecord) => {
-            const updatedCaidas = (rec.caidas || []).map((rawC) => {
+            const updatedCaidas = ensureNineCaidas(rec.caidas).map((rawC) => {
               const c = sanitizeCaidaEntry(rawC);
               const p = computeUnifiedPrescription(c);
               return {
@@ -424,7 +556,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
     return () => window.removeEventListener("ka-auna-sync-complete", loadAndCleanConsultations);
   }, []);
 
-  // Caída atualmente selecionada (1 a 7)
+  // Caída atualmente selecionada (1 a 7 + 8 e 9 extras)
   const activeCaida = useMemo(() => {
     return caidas.find((c) => c.stepNumber === activeStep) || caidas[0];
   }, [caidas, activeStep]);
@@ -476,6 +608,9 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
           if (changes.chosenEntity === undefined && !c.chosenEntityFreeEdit) {
             updated.chosenEntity = '';
             updated.chosenEntityFreeEdit = false;
+            if (activeStep === 8 || activeStep === 9) {
+              updated.entityConfirmedByTata = false;
+            }
           }
           if (changes.customAncestralExu === undefined && !c.customAncestralExuFreeEdit) {
             updated.customAncestralExu = '';
@@ -564,9 +699,13 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
       const kDirection = oracleKingdoms[cast.tridentDirection];
       const entitiesInfo = getEntitiesForCast(cast);
       const chosenGuardian =
-        cast.polarity === 'exu'
+        activeStep === 8
           ? entitiesInfo.ancestralEntities.exuAncestral?.name || ''
-          : entitiesInfo.ancestralEntities.pombagiraAncestral?.name || '';
+          : activeStep === 9
+            ? entitiesInfo.ancestralEntities.pombagiraAncestral?.name || ''
+            : cast.polarity === 'exu'
+              ? entitiesInfo.ancestralEntities.exuAncestral?.name || ''
+              : entitiesInfo.ancestralEntities.pombagiraAncestral?.name || '';
 
       updateActiveCaida({
         openCowries: cast.openCowries,
@@ -580,6 +719,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
         polarity: cast.polarity,
         chosenEntity: chosenGuardian,
         chosenEntityFreeEdit: false,
+        entityConfirmedByTata: false,
         customAncestralExu: '',
         customAncestralExuFreeEdit: false,
         customAncestralPombagira: '',
@@ -598,7 +738,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
     }, 400);
   };
 
-  // Sortear todas as 7 Caídas de uma vez (mesa completa, para estudo)
+  // Sortear todas as 9 Caídas de uma vez (7 principais + 8ª Exu Ancestral + 9ª Pombagira Ancestral)
   const handleRollAll7Caidas = () => {
     setIsBoardThrowing(true);
     setTimeout(() => {
@@ -609,9 +749,13 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
         const kDirection = oracleKingdoms[cast.tridentDirection];
         const entitiesInfo = getEntitiesForCast(cast);
         const chosenGuardian =
-          cast.polarity === 'exu'
+          c.stepNumber === 8
             ? entitiesInfo.ancestralEntities.exuAncestral?.name || ''
-            : entitiesInfo.ancestralEntities.pombagiraAncestral?.name || '';
+            : c.stepNumber === 9
+              ? entitiesInfo.ancestralEntities.pombagiraAncestral?.name || ''
+              : cast.polarity === 'exu'
+                ? entitiesInfo.ancestralEntities.exuAncestral?.name || ''
+                : entitiesInfo.ancestralEntities.pombagiraAncestral?.name || '';
 
         const updatedEntry: TataCaidaEntry = {
           ...c,
@@ -627,6 +771,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
           polarity: cast.polarity,
           chosenEntity: chosenGuardian,
           chosenEntityFreeEdit: false,
+          entityConfirmedByTata: false,
           customAncestralExu: '',
           customAncestralExuFreeEdit: false,
           customAncestralPombagira: '',
@@ -660,7 +805,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
       })
     );
     setIsBoardThrowing(false);
-    showToast('Mesa completa sorteada: as 7 Caídas foram lançadas para estudo!');
+    showToast('Mesa completa sorteada: 7 Caídas + 8ª (Exu) e 9ª (Pombagira) lançadas!');
     }, 450);
   };
 
@@ -692,9 +837,13 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
     const kDirection = oracleKingdoms[newCast.tridentDirection] || oracleKingdoms[1];
     const entitiesInfo = getEntitiesForCast(newCast);
     const autoGuardian =
-      newCast.polarity === 'exu'
+      activeStep === 8
         ? entitiesInfo.ancestralEntities.exuAncestral?.name || ''
-        : entitiesInfo.ancestralEntities.pombagiraAncestral?.name || '';
+        : activeStep === 9
+          ? entitiesInfo.ancestralEntities.pombagiraAncestral?.name || ''
+          : newCast.polarity === 'exu'
+            ? entitiesInfo.ancestralEntities.exuAncestral?.name || ''
+            : entitiesInfo.ancestralEntities.pombagiraAncestral?.name || '';
 
     updateActiveCaida({
       openCowries: newCast.openCowries,
@@ -708,6 +857,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
       polarity: newCast.polarity,
       chosenEntity: autoGuardian,
       chosenEntityFreeEdit: false,
+      entityConfirmedByTata: false,
       customAncestralExu: '',
       customAncestralExuFreeEdit: false,
       customAncestralPombagira: '',
@@ -724,16 +874,24 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
   };
 
   const handleSelectGuardianForStep = (stepNum: number, entityName: string, _entity?: AncestralEntity) => {
+    const trimmed = entityName.trim();
+    const isExtraStep = stepNum === 8 || stepNum === 9;
     setCaidas((prev) =>
       prev.map((c) => {
         if (c.stepNumber !== stepNum) return c;
         const nextEntry: TataCaidaEntry = {
           ...c,
           isMounted: true,
-          chosenEntity: entityName,
+          chosenEntity: trimmed,
+          entityConfirmedByTata: isExtraStep ? Boolean(trimmed) : c.entityConfirmedByTata,
         };
-        nextEntry.chosenEntityFreeEdit = freeEditFlagFor(nextEntry, 'chosen', entityName);
+        nextEntry.chosenEntityFreeEdit = freeEditFlagFor(nextEntry, 'chosen', trimmed);
         const presc = computeUnifiedPrescription(nextEntry);
+        if (!trimmed && isExtraStep) {
+          nextEntry.chosenEntity = presc.chosenEntityName || '';
+          nextEntry.chosenEntityFreeEdit = false;
+          nextEntry.entityConfirmedByTata = false;
+        }
         nextEntry.prescription = {
           operationType: presc.maioral === 'positive' ? 'Firmeza de Ngunzo' : 'Ebó de Corte',
           deliveryLocation: presc.localDeEntrega,
@@ -750,22 +908,36 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
         return nextEntry;
       })
     );
-    showToast(`Guardião "${entityName}" fixado na ${stepNum}ª Caída!`);
+    if (!trimmed && isExtraStep) {
+      showToast(
+        stepNum === 8
+          ? 'Confirmação do Exu removida: voltou à sugestão do cruzamento da 8ª Caída.'
+          : 'Confirmação da Pombagira removida: voltou à sugestão do cruzamento da 9ª Caída.'
+      );
+    } else if (stepNum === 8) {
+      showToast(`Exu Ancestral "${trimmed}" confirmado na 8ª Caída!`);
+    } else if (stepNum === 9) {
+      showToast(`Pombagira Ancestral "${trimmed}" confirmada na 9ª Caída!`);
+    } else {
+      showToast(`Guardião "${trimmed}" fixado na ${stepNum}ª Caída!`);
+    }
   };
 
   // ============================================================================
   // Resumo prático da mesa, sem repetir o tratado completo de cada caída.
   // ============================================================================
   const liveDossier = useMemo(() => {
-    const posCount = caidas.filter((c) => c.maioral === 'positive').length;
-    const negCount = caidas.filter((c) => c.maioral === 'negative').length;
-    const all7Prescriptions = caidas.map((c) => computeUnifiedPrescription(c));
-    const caidaSummaries = all7Prescriptions.map((prescription) => {
+    const main7Caidas = caidas.filter((c) => c.stepNumber <= 7);
+    const posCount = main7Caidas.filter((c) => c.maioral === 'positive').length;
+    const negCount = main7Caidas.filter((c) => c.maioral === 'negative').length;
+    const allPrescriptions = caidas.map((c) => computeUnifiedPrescription(c));
+    const caidaSummaries = allPrescriptions.map((prescription) => {
       const entry = caidas.find((c) => c.stepNumber === prescription.caidaNumero);
       const originKey = normalizeKingdomKey(entry?.rulingKingdomKey || prescription.reinoKey);
       const originCatalog = catalogKingdoms.find((kingdom) => kingdom.id === originKey);
+      const caidaLookupNum = prescription.caidaNumero >= 8 ? 7 : prescription.caidaNumero;
       const caidaData = originCatalog?.oracleCaidas7?.find(
-        (caida) => caida.caidaNumber === prescription.caidaNumero
+        (caida) => caida.caidaNumber === caidaLookupNum
       );
       const getItem = (key: string) =>
         caidaData?.items.find((item) => item.key.toLowerCase().includes(key.toLowerCase()))?.value ||
@@ -900,7 +1072,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
     setConsultationReason(rec.consultationReason || '');
     setGeneralNotes(rec.generalNotes || '');
     setStatus(rec.status || 'em_andamento');
-    setCaidas((rec.caidas || createInitialCaidas()).map(sanitizeCaidaEntry));
+    setCaidas(ensureNineCaidas(rec.caidas).map(sanitizeCaidaEntry));
     setAiResultText(rec.aiAnalysis?.rawText || '');
     setIsHistoryDrawerOpen(false);
     setActiveStep(1);
@@ -956,12 +1128,13 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
     const targetDate = targetRecord
       ? new Date(targetRecord.timestamp).toLocaleDateString('pt-BR')
       : new Date().toLocaleDateString('pt-BR');
-    const targetCaidas = (targetRecord ? targetRecord.caidas : caidas).map(sanitizeCaidaEntry);
+    const targetCaidas = ensureNineCaidas(targetRecord ? targetRecord.caidas : caidas).map(sanitizeCaidaEntry);
     const targetAiText = targetRecord ? targetRecord.aiAnalysis?.rawText || '' : aiResultText;
 
     const targetPrescriptions = targetCaidas.map((c) => computeUnifiedPrescription(c));
-    const posCount = targetCaidas.filter((c) => c.maioral === 'positive').length;
-    const negCount = targetCaidas.filter((c) => c.maioral === 'negative').length;
+    const main7Caidas = targetCaidas.filter((c) => c.stepNumber <= 7);
+    const posCount = main7Caidas.filter((c) => c.maioral === 'positive').length;
+    const negCount = main7Caidas.filter((c) => c.maioral === 'negative').length;
 
     const vereditoMaioral =
       posCount > negCount
@@ -973,25 +1146,28 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
         ? 'Predomínio de caminhos abertos: sustentar o que abriu e fazer trabalho de limpeza onde o Maioral apontou alerta.'
         : 'Predomínio de bloqueios: primeiro o trabalho de limpeza nas caídas fechadas ([−]), depois qualquer pedido novo.';
 
-    // 7ª caída: fonte única dos dois jogos. A caída mostra a linhagem
-    // e as possibilidades; quem são os ancestrais se confirma jogando
-    // de novo (1º jogo Exu, 2º jogo Pombagira). Só a escolha manual do
-    // Tata vale como confirmada, rotulada assim no WhatsApp/PDF.
+    // 7ª caída (linhagem) + 8ª Caída Extra (Exu Ancestral) + 9ª Caída Extra (Pombagira Ancestral)
     const c7 = targetCaidas.find((c) => c.stepNumber === 7) || targetCaidas[6];
-    const rootGuardians = c7 ? resolveRootGuardians(c7) : null;
-    const exuRaiz = rootGuardians?.exuName || 'A confirmar no 1º jogo';
-    const pombagiraRaiz = rootGuardians?.pombagiraName || 'A confirmar no 2º jogo';
+    const c8 = targetCaidas.find((c) => c.stepNumber === 8);
+    const c9 = targetCaidas.find((c) => c.stepNumber === 9);
+    const rootGuardians = c7
+      ? resolveRootGuardians(c7, { caida8: c8, caida9: c9 })
+      : null;
+    const exuRaiz = rootGuardians?.exuName || 'A confirmar na 8ª caída';
+    const pombagiraRaiz = rootGuardians?.pombagiraName || 'A confirmar na 9ª caída';
     const exuRaizCliente = nomeAncestralRotulado(
       exuRaiz,
       'exu',
       rootGuardians?.exuConfirmedByTata,
-      rootGuardians?.exuIsFreeEdit
+      rootGuardians?.exuIsFreeEdit,
+      rootGuardians?.fromExtraCaidas
     );
     const pombagiraRaizCliente = nomeAncestralRotulado(
       pombagiraRaiz,
       'pombagira',
       rootGuardians?.pombagiraConfirmedByTata,
-      rootGuardians?.pombagiraIsFreeEdit
+      rootGuardians?.pombagiraIsFreeEdit,
+      rootGuardians?.fromExtraCaidas
     );
     const motivoReal = targetReason.trim();
     const c7Ancestry =
@@ -1013,6 +1189,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
             pombagiraConfirmedByTata: rootGuardians.pombagiraConfirmedByTata,
             exuConfirmedFreeEdit: rootGuardians.exuIsFreeEdit,
             pombagiraConfirmedFreeEdit: rootGuardians.pombagiraIsFreeEdit,
+            fromExtraCaidas: rootGuardians.fromExtraCaidas,
           })
         : null;
 
@@ -1028,6 +1205,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
       exuAncestral: exuRaiz,
       pombagiraAncestral: pombagiraRaiz,
       resolvedFromRootGames: true,
+      fromExtraCaidas: rootGuardians?.fromExtraCaidas,
       exuFreeEdit: rootGuardians?.exuIsFreeEdit,
       pombagiraFreeEdit: rootGuardians?.pombagiraIsFreeEdit,
       exuConfirmedByTata: rootGuardians?.exuConfirmedByTata,
@@ -1038,12 +1216,6 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
 
     const portasDeCorte = targetPrescriptions.filter((p) => p.maioral === 'negative');
 
-    // ------------------------------------------------------------------------
-    // 1. MONTAGEM DO RELATÓRIO DO CLIENTE (PROFUNDO, SÉRIO, COERENTE E FIEL AOS 7 REINOS)
-    // ------------------------------------------------------------------------
-    // ------------------------------------------------------------------------
-    // RELATÓRIO LIMPO DO CLIENTE (molde único): visão geral -> 7 caídas diretas -> prática
-    // ------------------------------------------------------------------------
     const AREA_SHORT_CLIENT: Record<number, string> = {
       1: 'Cabeça/Mente',
       2: 'Amor',
@@ -1052,6 +1224,8 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
       5: 'Demandas/Inimigos',
       6: 'Destino',
       7: 'Ancestralidade',
+      8: 'Exu Ancestral (Caída Extra)',
+      9: 'Pombagira Ancestral (Caída Extra)',
     };
     const CAIDA_CLIENT_TITLE: Record<number, string> = {
       1: 'Sua Cabeça, Personalidade e Momento Atual',
@@ -1061,6 +1235,8 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
       5: 'Demandas, Inimigos e Vitórias',
       6: 'Destino e Caminhos Futuros',
       7: 'Ancestralidade e Raiz de Coroa',
+      8: 'Caída Extra 8 — Exu Ancestral que acompanha você',
+      9: 'Caída Extra 9 — Pombagira Ancestral que acompanha você',
     };
     const joinAreaNames = (items: string[]) =>
       items.length === 0
@@ -1068,30 +1244,25 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
         : items.length === 1
           ? items[0]
           : `${items.slice(0, -1).join(', ')} e ${items[items.length - 1]}`;
-    const openAreaNames = targetCaidas
+    const openAreaNames = main7Caidas
       .filter((c) => c.maioral === 'positive')
       .map((c) => AREA_SHORT_CLIENT[c.stepNumber] || `${c.stepNumber}ª caída`);
-    const lockedAreaNames = targetCaidas
+    const lockedAreaNames = main7Caidas
       .filter((c) => c.maioral === 'negative')
       .map((c) => AREA_SHORT_CLIENT[c.stepNumber] || `${c.stepNumber}ª caída`);
     const regraDoMomento = synthesis
       ? `${synthesis.overallVerdictSummary} Comece por aqui: ${synthesis.priorityOrder[0]?.instruction || orientacaoMaioral}`
       : `${vereditoMaioral}. ${orientacaoMaioral}`;
 
-    // Hierarquia do texto: título de cada bloco em negrito e caixa
-    // alta, sozinho na linha, parágrafos curtos e linha em branco
-    // separando os blocos — nada embolado para ler no WhatsApp/PDF.
-    // Mesmo gerador da consulta inteira: abre na 1ª caída, dedup entre
-    // caídas, síntese curta no fim. Identificação antes, guardião
-    // escolhido depois das entidades de cada caída.
     const guardioesCliente: Record<number, string> = {};
     targetPrescriptions.forEach((p) => {
       const entry = targetCaidas.find((c) => c.stepNumber === p.caidaNumero);
       const nome = p.chosenEntityName || entry?.chosenEntity;
       if (nome && nome !== 'Nenhuma entidade possível neste cruzamento') {
         const info = entry ? getEntitiesForCast(castOfEntry(entry)) : null;
+        const poolType = p.caidaNumero === 8 ? 'exu' : p.caidaNumero === 9 ? 'pombagira' : undefined;
         const fora =
-          !!info && !isNameInBridge(nome, info.primaryKingdomKey, info.crossedKingdomKey);
+          !!info && !isNameInBridge(nome, info.primaryKingdomKey, info.crossedKingdomKey, poolType);
         guardioesCliente[p.caidaNumero] = nomeComRotuloEdicaoLivre(
           nome,
           fora || !!entry?.chosenEntityFreeEdit
@@ -1116,19 +1287,20 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
       `*Tata Quimbanda Andyrá — Quimbanda Ypykuéra (Família Ka'auna)*`,
     ];
 
-    // ------------------------------------------------------------------------
     const tataLines: string[] = [
       `RESUMO PRÁTICO DO TATA — ${targetName}`,
       `Data: ${targetDate} · Motivo: ${targetReason}`,
       ...(targetBirth ? [`Nascimento: ${targetBirth}`] : []),
       ...(targetPhone ? [`Contato: ${targetPhone}`] : []),
       ...(targetNotes ? [`Nota do Tata: ${targetNotes}`] : []),
-      `Linhagem (7ª caída): ${exuRaizCliente} · ${pombagiraRaizCliente}. 1º jogo confirma quem é o Exu. 2º jogo confirma quem é a Pombagira.`,
-      `Mesa: ${negCount} pontos de atenção · ${posCount} pontos de sustentação`,
+      rootGuardians?.fromExtraCaidas
+        ? `Entidades Ancestrais (8ª Exu / 9ª Pombagira): ${exuRaizCliente} · ${pombagiraRaizCliente}.`
+        : `Linhagem (7ª caída): ${exuRaizCliente} · ${pombagiraRaizCliente}. 1º jogo confirma quem é o Exu. 2º jogo confirma quem é a Pombagira.`,
+      `Mesa (7 Caídas): ${negCount} pontos de atenção · ${posCount} pontos de sustentação`,
       ...(c7Ancestry
         ? [
             '',
-            'O QUE OS ANCESTRAIS QUEREM DIZER (final da 7ª caída)',
+            'O QUE OS ANCESTRAIS QUEREM DIZER (Raiz e Caídas Extras 8ª/9ª)',
             c7Ancestry.oQueAncestraisQueremDizer.intro,
             ...c7Ancestry.oQueAncestraisQueremDizer.recados.map(
               (r) => `${r.rotulo} — ${r.entity.name} (${r.ponte}): "${r.recado}"`
@@ -1145,7 +1317,8 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
       const entry = targetCaidas.find((c) => c.stepNumber === p.caidaNumero);
       const originKey = normalizeKingdomKey(entry?.rulingKingdomKey || p.reinoKey);
       const originCatalog = catalogKingdoms.find((kingdom) => kingdom.id === originKey);
-      const caidaData = originCatalog?.oracleCaidas7?.find((caida) => caida.caidaNumber === p.caidaNumero);
+      const caidaLookupNum = p.caidaNumero >= 8 ? 7 : p.caidaNumero;
+      const caidaData = originCatalog?.oracleCaidas7?.find((caida) => caida.caidaNumber === caidaLookupNum);
       const getItem = (key: string) =>
         caidaData?.items.find((item) => item.key.toLowerCase().includes(key.toLowerCase()))?.value || '';
       const rawIssue = getItem('Negativo') || getItem('Maioral −') || getItem('Maioral -') || getItem('Derrota');
@@ -1167,7 +1340,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
         `${p.caidaNumero}ª · ${p.caidaTitulo.split(':')[1]?.trim() || p.caidaTitulo}`,
         `O jogo aponta: ${conciseDossierText(issue || p.atoLiturgico, closedReading ? 260 : 180)}`,
         `Orientação: ${conciseDossierText(advice || p.atoLiturgico)}`,
-        `Guardião${p.caidaNumero === 7 ? ' na frente da caída (ancestral confirma nos dois jogos)' : ''}: ${p.chosenEntityName || entry?.chosenEntity || 'Guardião do Reino'}${entityMessage ? ` — ${conciseDossierText(entityMessage, 130)}` : ''}`,
+        `Guardião${p.caidaNumero === 7 ? ' na frente da caída (ancestrais revelam-se na 8ª e 9ª)' : p.caidaNumero === 8 ? ' (Exu Ancestral que acompanha)' : p.caidaNumero === 9 ? ' (Pombagira Ancestral que acompanha)' : ''}: ${p.chosenEntityName || entry?.chosenEntity || 'Guardião do Reino'}${entityMessage ? ` — ${conciseDossierText(entityMessage, 130)}` : ''}`,
         `Prática: ${conciseDossierText(p.atoLiturgico.split(' | Sentença de ')[0])} · ${p.diaDaSemana.split('•')[0].trim()} · ${p.faseDaLua}${herbSummary ? ` · Ervas: ${herbSummary}` : ''}`,
         ...(entry?.sacerdotalNotes ? [`Nota sacerdotal (interna): ${entry.sacerdotalNotes}`] : []),
         ...(entry?.clientNotes?.trim() ? [`Observação ao cliente: ${entry.clientNotes.trim()}`] : [])
@@ -1180,9 +1353,10 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
       positiveItems.forEach((p) => {
         const entry = targetCaidas.find((c) => c.stepNumber === p.caidaNumero);
         const originKey = normalizeKingdomKey(entry?.rulingKingdomKey || p.reinoKey);
+        const caidaLookupNum = p.caidaNumero >= 8 ? 7 : p.caidaNumero;
         const caidaData = catalogKingdoms
           .find((kingdom) => kingdom.id === originKey)
-          ?.oracleCaidas7?.find((caida) => caida.caidaNumber === p.caidaNumero);
+          ?.oracleCaidas7?.find((caida) => caida.caidaNumber === caidaLookupNum);
         const rawIssue = caidaData?.items.find((item) => item.key.toLowerCase().includes('positivo'))?.value || '';
         const closedReading =
           entry?.openCowries === 0
@@ -1218,7 +1392,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
     targetRecord?: TataConsultationRecord,
     customTextOverride?: string
   ) => {
-    const targetCaidas = (targetRecord ? targetRecord.caidas : caidas).map(sanitizeCaidaEntry);
+    const targetCaidas = ensureNineCaidas(targetRecord ? targetRecord.caidas : caidas).map(sanitizeCaidaEntry);
     const targetName = targetRecord ? targetRecord.consultantName : consultantName.trim() || 'Pessoa consultada';
     const targetBirth = targetRecord ? targetRecord.consultantBirthDate : consultantBirthDate.trim();
     const targetPhone = targetRecord ? targetRecord.consultantPhone : consultantPhone.trim();
@@ -1231,22 +1405,29 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
       : new Date().toLocaleDateString('pt-BR');
 
     const c7 = targetCaidas.find((c) => c.stepNumber === 7) || targetCaidas[6];
-    const rootGuardians = c7 ? resolveRootGuardians(c7) : null;
+    const c8 = targetCaidas.find((c) => c.stepNumber === 8);
+    const c9 = targetCaidas.find((c) => c.stepNumber === 9);
+    const rootGuardians = c7
+      ? resolveRootGuardians(c7, { caida8: c8, caida9: c9 })
+      : null;
     const exuRaiz = nomeAncestralRotulado(
-      rootGuardians?.exuName || 'A confirmar no 1º jogo',
+      rootGuardians?.exuName || 'A confirmar na 8ª caída',
       'exu',
       rootGuardians?.exuConfirmedByTata,
-      rootGuardians?.exuIsFreeEdit
+      rootGuardians?.exuIsFreeEdit,
+      rootGuardians?.fromExtraCaidas
     );
     const pombagiraRaiz = nomeAncestralRotulado(
-      rootGuardians?.pombagiraName || 'A confirmar no 2º jogo',
+      rootGuardians?.pombagiraName || 'A confirmar na 9ª caída',
       'pombagira',
       rootGuardians?.pombagiraConfirmedByTata,
-      rootGuardians?.pombagiraIsFreeEdit
+      rootGuardians?.pombagiraIsFreeEdit,
+      rootGuardians?.fromExtraCaidas
     );
 
-    const posCount = targetCaidas.filter((c) => c.maioral === 'positive').length;
-    const negCount = targetCaidas.length - posCount;
+    const main7Caidas = targetCaidas.filter((c) => c.stepNumber <= 7);
+    const posCount = main7Caidas.filter((c) => c.maioral === 'positive').length;
+    const negCount = main7Caidas.length - posCount;
 
     const { clientText, tataText } = buildOrganizedReports(targetRecord);
     const textToRender = customTextOverride || (mode === 'client' ? clientText : tataText);
@@ -1281,13 +1462,13 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
     });
   };
 
-  // Gerar Parecer Sacerdotal de Apoio (Leitura clara e organizada 1ª a 7ª Caída sem bagunça)
+  // Gerar Parecer Sacerdotal de Apoio (1ª a 7ª Caída + 8ª Exu e 9ª Pombagira)
   const buildLocalStructuredSupport = () => {
     const lines: string[] = [
       `RESUMO PRÁTICO DA CONSULTA — ${consultantName.trim() || 'Pessoa consultada'}`,
       `Motivo: ${consultationReason.trim() || 'Consulta geral'}`,
-      `Mesa: ${liveDossier.negCount} pontos pedem atenção; ${liveDossier.posCount} têm sustentação.`,
-      `Linhagem (7ª caída): ${nomeAncestralRotulado(rootExuName, 'exu', rootGuardians?.exuConfirmedByTata, rootGuardians?.exuIsFreeEdit)} e ${nomeAncestralRotulado(rootPombagiraName, 'pombagira', rootGuardians?.pombagiraConfirmedByTata, rootGuardians?.pombagiraIsFreeEdit)}. 1º jogo confirma quem é o Exu. 2º jogo confirma quem é a Pombagira.`,
+      `Mesa (7 Caídas): ${liveDossier.negCount} pontos pedem atenção; ${liveDossier.posCount} têm sustentação.`,
+      `${rootGuardians?.fromExtraCaidas ? 'Entidades Ancestrais (8ª Exu / 9ª Pombagira)' : 'Linhagem (7ª caída)'}: ${nomeAncestralRotulado(rootExuName, 'exu', rootGuardians?.exuConfirmedByTata, rootGuardians?.exuIsFreeEdit, rootGuardians?.fromExtraCaidas)} e ${nomeAncestralRotulado(rootPombagiraName, 'pombagira', rootGuardians?.pombagiraConfirmedByTata, rootGuardians?.pombagiraIsFreeEdit, rootGuardians?.fromExtraCaidas)}.`,
       ...(generalNotes.trim() ? [`Nota do Tata: ${generalNotes.trim()}`] : []),
       '',
       'PONTOS DE ATENÇÃO',
@@ -1302,7 +1483,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
         '',
         `${prescription.caidaNumero}ª ${prescription.caidaTitulo.split(':')[1]?.trim() || prescription.caidaTitulo}: ${issue}`,
         `Orientação: ${advice}`,
-        `Guardião${prescription.caidaNumero === 7 ? ' na frente da caída (ancestral confirma nos dois jogos)' : ''}: ${prescription.chosenEntityName || 'Guardião do Reino'}${guardianMessage ? ` — ${guardianMessage}` : ''}`,
+        `Guardião${prescription.caidaNumero === 7 ? ' na frente da caída (ancestrais revelam-se na 8ª e 9ª)' : prescription.caidaNumero === 8 ? ' (Exu Ancestral que acompanha)' : prescription.caidaNumero === 9 ? ' (Pombagira Ancestral que acompanha)' : ''}: ${prescription.chosenEntityName || 'Guardião do Reino'}${guardianMessage ? ` — ${guardianMessage}` : ''}`,
         `Prática: ${action} · ${day} · ${prescription.faseDaLua}${herbs ? ` · Ervas: ${herbs}` : ''}`
       );
     });
@@ -1338,9 +1519,10 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
           caidas: caidas.map((c) => {
             const p = computeUnifiedPrescription(c);
             const originKey = normalizeKingdomKey(c.rulingKingdomKey);
+            const caidaLookupNum = c.stepNumber >= 8 ? 7 : c.stepNumber;
             const caidaData = catalogKingdoms
               .find((kingdom) => kingdom.id === originKey)
-              ?.oracleCaidas7?.find((caida) => caida.caidaNumber === c.stepNumber);
+              ?.oracleCaidas7?.find((caida) => caida.caidaNumber === caidaLookupNum);
             const getItem = (key: string) =>
               caidaData?.items.find((item) => item.key.toLowerCase().includes(key.toLowerCase()))?.value ||
               '';
@@ -1418,15 +1600,23 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
   };
 
   const caida7Entry = caidas.find((c) => c.stepNumber === 7) || caidas[6];
+  const caida8Entry = caidas.find((c) => c.stepNumber === 8);
+  const caida9Entry = caidas.find((c) => c.stepNumber === 9);
 
-  // FONTE ÚNICA da raiz (dois jogos da 7ª): listas, sugestão, revelação,
-  // síntese, WhatsApp e PDF leem todos desta resolução.
+  // FONTE ÚNICA da raiz e das caídas extras (8ª Exu Ancestral / 9ª Pombagira Ancestral):
+  // listas, sugestão, revelação, síntese, WhatsApp e PDF leem todos desta resolução.
   const rootGuardians = useMemo(
-    () => (caida7Entry ? resolveRootGuardians(sanitizeCaidaEntry(caida7Entry)) : null),
-    [caida7Entry]
+    () =>
+      caida7Entry
+        ? resolveRootGuardians(sanitizeCaidaEntry(caida7Entry), {
+            caida8: caida8Entry ? sanitizeCaidaEntry(caida8Entry) : undefined,
+            caida9: caida9Entry ? sanitizeCaidaEntry(caida9Entry) : undefined,
+          })
+        : null,
+    [caida7Entry, caida8Entry, caida9Entry]
   );
-  const rootExuName = rootGuardians?.exuName || 'Exu a confirmar no 1º jogo';
-  const rootPombagiraName = rootGuardians?.pombagiraName || 'Pombagira a confirmar no 2º jogo';
+  const rootExuName = rootGuardians?.exuName || 'Exu a confirmar na 8ª caída';
+  const rootPombagiraName = rootGuardians?.pombagiraName || 'Pombagira a confirmar na 9ª caída';
   const caida7ExuCrossingLabel = rootGuardians?.exuCrossingLabel || '—';
   const caida7PombagiraCrossingLabel = rootGuardians?.pombagiraCrossingLabel || '—';
 
@@ -1781,102 +1971,10 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
           </div>
         </div>
 
-        {/* LINHAGEM DA 7ª CAÍDA — POSSIBILIDADES A CONFIRMAR NOS DOIS JOGOS; ESCOLHA MANUAL DO TATA VALE COMO CONFIRMADA */}
-        <div className="pt-2 border-t border-zinc-800/80 space-y-2">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-[11px] font-mono uppercase text-amber-300 font-bold flex items-center gap-1.5">
-              <Edit3 className="w-3.5 h-3.5 text-amber-400" />
-              Linhagem e ancestralidade (7ª Caída — dois jogos; confirmação manual se faz na 7ª caída):
-            </span>
-            {(caida7Entry?.customAncestralExu || caida7Entry?.customAncestralPombagira) && (
-              <button
-                type="button"
-                onClick={() => {
-                  updateCaidaStep(7, { customAncestralExu: '', customAncestralExuFreeEdit: false, customAncestralPombagira: '', customAncestralPombagiraFreeEdit: false });
-                  showToast('Confirmações manuais removidas: voltou a ponte mais próxima a confirmar jogando.');
-                }}
-                className="text-[10px] font-mono text-stone-400 hover:text-amber-300 flex items-center gap-1 cursor-pointer"
-              >
-                <RotateCw className="w-3 h-3" />
-                <span>Restaurar Automático da 7ª Caída</span>
-              </button>
-            )}
-          </div>
-
-          <p className="text-xs text-stone-300">
-            A 7ª caída mostra a linhagem e as possibilidades, mas não determina quem são os
-            ancestrais: 1º jogo confirma quem é o Exu. 2º jogo confirma quem é a Pombagira.
-            Possibilidades mais próximas/confirmações:{' '}
-            <strong className="text-red-200">
-              {nomeAncestralRotulado(rootExuName, 'exu', rootGuardians?.exuConfirmedByTata, rootGuardians?.exuIsFreeEdit)}
-            </strong>{' '}
-            e{' '}
-            <strong className="text-purple-200">
-              {nomeAncestralRotulado(rootPombagiraName, 'pombagira', rootGuardians?.pombagiraConfirmedByTata, rootGuardians?.pombagiraIsFreeEdit)}
-            </strong>
-            . Para confirmar à mão, abra a 7ª caída: possibilidades do cruzamento ou edição livre
-            do Tata, num lugar só — escolha manual vale como confirmada pelo Tata.
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-2">
-            <div className="bg-black/60 p-2.5 rounded-xl border border-red-900/40 space-y-2">
-              <p className="text-[10px] font-mono uppercase text-red-300 font-bold">1º jogo — confirmar quem é o Exu (cruzamento)</p>
-              <div className="grid grid-cols-2 gap-2">
-                <select value={caida7Entry?.ancestralExuRulingKingdomKey || ''} onChange={(e)=>{ const k=e.target.value; const name = ({encruzilhada:'Reino das Encruzilhadas',cruzeiro:'Reino dos Cruzeiros',matas:'Reino das Matas',cemiterio:'Reino da Kalunga Pequena (Cemitério)',almas:'Reino das Almas',lira:'Reino da Lira',praia:'Reino da Praia (Kalunga Grande)'} as any)[k]||''; updateCaidaStep(7,{ancestralExuRulingKingdomKey:k, ancestralExuRulingKingdomName:name}); }} className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-2 py-1.5 text-[11px] text-stone-200 focus:border-red-500 outline-none">
-                  <option value="">(origem da 7ª caída)</option>
-                  <option value="encruzilhada">1 - Encruzilhadas</option>
-                  <option value="cruzeiro">2 - Cruzeiro</option>
-                  <option value="matas">3 - Matas</option>
-                  <option value="cemiterio">4 - Cemitério</option>
-                  <option value="almas">5 - Almas</option>
-                  <option value="lira">6 - Lira</option>
-                  <option value="praia">7 - Praia/Kalunga Grande</option>
-                </select>
-                <select value={caida7Entry?.ancestralExuDirectionKey || ''} onChange={(e)=>{ const k=e.target.value; const name = ({encruzilhada:'Reino das Encruzilhadas',cruzeiro:'Reino dos Cruzeiros',matas:'Reino das Matas',cemiterio:'Reino da Kalunga Pequena (Cemitério)',almas:'Reino das Almas',lira:'Reino da Lira',praia:'Reino da Praia (Kalunga Grande)'} as any)[k]||''; updateCaidaStep(7,{ancestralExuDirectionKey:k, ancestralExuDirectionKingdomName:name}); }} className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-2 py-1.5 text-[11px] text-stone-200 focus:border-red-500 outline-none">
-                  <option value="">(direção da 7ª caída)</option>
-                  <option value="encruzilhada">1 - Encruzilhadas</option>
-                  <option value="cruzeiro">2 - Cruzeiro</option>
-                  <option value="matas">3 - Matas</option>
-                  <option value="cemiterio">4 - Cemitério</option>
-                  <option value="almas">5 - Almas</option>
-                  <option value="lira">6 - Lira</option>
-                  <option value="praia">7 - Praia/Kalunga Grande</option>
-                </select>
-              </div>
-              <p className="text-[10px] text-stone-500">Cruzamento do jogo: {caida7ExuCrossingLabel}{rootGuardians?.exuOriginFromSeventh || rootGuardians?.exuDirectionFromSeventh ? ' (lado em branco veio da 7ª caída)' : ''}. Ponte mais próxima (a confirmar no 1º jogo): <span className="text-red-200 font-semibold">{rootGuardians?.exuSuggestedName || '—'}</span></p>
-            </div>
-            <div className="bg-black/60 p-2.5 rounded-xl border border-purple-900/40 space-y-2">
-              <p className="text-[10px] font-mono uppercase text-purple-300 font-bold">2º jogo — confirmar quem é a Pombagira (cruzamento)</p>
-              <div className="grid grid-cols-2 gap-2">
-                <select value={caida7Entry?.ancestralPombagiraRulingKingdomKey || ''} onChange={(e)=>{ const k=e.target.value; const name = ({encruzilhada:'Reino das Encruzilhadas',cruzeiro:'Reino dos Cruzeiros',matas:'Reino das Matas',cemiterio:'Reino da Kalunga Pequena (Cemitério)',almas:'Reino das Almas',lira:'Reino da Lira',praia:'Reino da Praia (Kalunga Grande)'} as any)[k]||''; updateCaidaStep(7,{ancestralPombagiraRulingKingdomKey:k, ancestralPombagiraRulingKingdomName:name}); }} className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-2 py-1.5 text-[11px] text-stone-200 focus:border-purple-500 outline-none">
-                  <option value="">(origem da 7ª caída)</option>
-                  <option value="encruzilhada">1 - Encruzilhadas</option>
-                  <option value="cruzeiro">2 - Cruzeiro</option>
-                  <option value="matas">3 - Matas</option>
-                  <option value="cemiterio">4 - Cemitério</option>
-                  <option value="almas">5 - Almas</option>
-                  <option value="lira">6 - Lira</option>
-                  <option value="praia">7 - Praia/Kalunga Grande</option>
-                </select>
-                <select value={caida7Entry?.ancestralPombagiraDirectionKey || ''} onChange={(e)=>{ const k=e.target.value; const name = ({encruzilhada:'Reino das Encruzilhadas',cruzeiro:'Reino dos Cruzeiros',matas:'Reino das Matas',cemiterio:'Reino da Kalunga Pequena (Cemitério)',almas:'Reino das Almas',lira:'Reino da Lira',praia:'Reino da Praia (Kalunga Grande)'} as any)[k]||''; updateCaidaStep(7,{ancestralPombagiraDirectionKey:k, ancestralPombagiraDirectionKingdomName:name}); }} className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-2 py-1.5 text-[11px] text-stone-200 focus:border-purple-500 outline-none">
-                  <option value="">(direção da 7ª caída)</option>
-                  <option value="encruzilhada">1 - Encruzilhadas</option>
-                  <option value="cruzeiro">2 - Cruzeiro</option>
-                  <option value="matas">3 - Matas</option>
-                  <option value="cemiterio">4 - Cemitério</option>
-                  <option value="almas">5 - Almas</option>
-                  <option value="lira">6 - Lira</option>
-                  <option value="praia">7 - Praia/Kalunga Grande</option>
-                </select>
-              </div>
-              <p className="text-[10px] text-stone-500">Cruzamento do jogo: {caida7PombagiraCrossingLabel}{rootGuardians?.pombagiraOriginFromSeventh || rootGuardians?.pombagiraDirectionFromSeventh ? ' (lado em branco veio da 7ª caída)' : ''}. Ponte mais próxima (a confirmar no 2º jogo): <span className="text-purple-200 font-semibold">{rootGuardians?.pombagiraSuggestedName || '—'}</span></p>
-            </div>
-          </div>
-        </div>
       </div>
 
 
-      {/* 3. ÁREA PRINCIPAL: COLUNA ESQUERDA (TABULEIRO + CAÍDA ATIVA) & COLUNA DIREITA (DOSSIÊ SACERDOTAL FIEL ÀS 7 CAÍDAS) */}
+      {/* 3. ÁREA PRINCIPAL: TABULEIRO + CAÍDA ATIVA & RESUMO PRÁTICO */}
       <div className="grid grid-cols-1 gap-6 items-start">
         {/* ================================================================== */}
         {/* COLUNA ESQUERDA (7 COLS): TABULEIRO 2D + AJUSTE + LEITURA DA CAÍDA */}
@@ -1887,7 +1985,11 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-800 pb-3">
               <div>
                 <span className="text-[10px] font-mono uppercase tracking-widest text-amber-400 font-bold block">
-                  Oráculo • Caída {activeCaida.stepNumber} de 7
+                  {activeCaida.stepNumber <= 7
+                    ? `Oráculo • Caída ${activeCaida.stepNumber} de 7`
+                    : `Oráculo • ${activeCaida.stepNumber}ª Caída Extra (${
+                        activeCaida.stepNumber === 8 ? 'Exu Ancestral' : 'Pombagira Ancestral'
+                      })`}
                 </span>
                 <h3 className="text-lg sm:text-xl font-serif font-bold text-amber-100">
                   {activeCaida.title}
@@ -1903,7 +2005,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
                 >
                   <Dices className="w-4 h-4 text-amber-300" />
                   <span>
-                    {isBoardThrowing ? 'Lançando...' : 'Sortear as 7 Caídas (mesa completa)'}
+                    {isBoardThrowing ? 'Lançando...' : 'Sortear as 9 Caídas (mesa completa)'}
                   </span>
                 </button>
                 <button
@@ -1931,8 +2033,8 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
               hasSubscription={true}
             />
 
-            {/* 2. BARRA DAS 7 CAÍDAS (logo abaixo do Oráculo Interativo) */}
-            <div className="space-y-2.5">
+            {/* 2. BARRA DAS 7 CAÍDAS + 2 CAÍDAS EXTRAS DE ENTIDADES ANCESTRAIS */}
+            <div className="space-y-3.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-mono uppercase text-amber-400 font-bold flex items-center gap-1.5">
                   <Compass className="w-4 h-4 text-amber-400" />
@@ -1943,46 +2045,129 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
                 </span>
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
-                {caidas.map((c) => {
-                  const isSel = c.stepNumber === activeStep;
-                  const isPos = c.maioral === 'positive';
-                  return (
-                    <button
-                      key={c.stepNumber}
-                      type="button"
-                      onClick={() => setActiveStep(c.stepNumber)}
-                      className={`p-3 rounded-2xl border text-left flex flex-col justify-between gap-1 transition-all cursor-pointer ${
-                        isSel
-                          ? 'bg-amber-950/80 border-amber-400 ring-2 ring-amber-500/40 shadow-lg'
-                          : 'bg-black hover:bg-zinc-900 border-zinc-800'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-mono font-bold text-amber-400">
-                          {c.stepNumber}ª CAÍDA
+                {caidas
+                  .filter((c) => c.stepNumber <= 7)
+                  .map((c) => {
+                    const isSel = c.stepNumber === activeStep;
+                    const isPos = c.maioral === 'positive';
+                    return (
+                      <button
+                        key={c.stepNumber}
+                        type="button"
+                        onClick={() => setActiveStep(c.stepNumber)}
+                        className={`p-3 rounded-2xl border text-left flex flex-col justify-between gap-1 transition-all cursor-pointer ${
+                          isSel
+                            ? 'bg-amber-950/80 border-amber-400 ring-2 ring-amber-500/40 shadow-lg'
+                            : 'bg-black hover:bg-zinc-900 border-zinc-800'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between">
+                          <span className="text-[10px] font-mono font-bold text-amber-400">
+                            {c.stepNumber}ª CAÍDA
+                          </span>
+                          <span
+                            className={`text-[9px] font-mono font-bold px-1.5 py-0.2 rounded-full ${
+                              isPos ? 'bg-emerald-950 text-emerald-400' : 'bg-red-950 text-red-400'
+                            }`}
+                          >
+                            {isPos ? '[+]' : '[−]'}
+                          </span>
+                        </div>
+                        <span className="text-xs font-serif font-bold text-stone-100 truncate block">
+                          {c.title.split(':')[1]?.trim() || c.title}
                         </span>
-                        <span
-                          className={`text-[9px] font-mono font-bold px-1.5 py-0.2 rounded-full ${
-                            isPos ? 'bg-emerald-950 text-emerald-400' : 'bg-red-950 text-red-400'
+                        <span className="text-[10px] text-amber-200/90 font-mono truncate block">
+                          {c.openCowries === 0
+                            ? `Todos fechados → ${getKingdomShortName(c.directionKingdomName)}`
+                            : `${getKingdomShortName(c.rulingKingdomName)} ➔ ${getKingdomShortName(c.directionKingdomName)}`}
+                        </span>
+                        <span className="text-[9px] text-stone-400 truncate block">
+                          {c.chosenEntity || 'Legião do Reino'}
+                        </span>
+                      </button>
+                    );
+                  })}
+              </div>
+
+              {/* BARRA DAS 2 CAÍDAS EXTRAS (8ª EXU ANCESTRAL & 9ª POMBAGIRA ANCESTRAL) */}
+              <div className="pt-2 border-t border-zinc-800/80 space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-[11px] font-mono uppercase text-red-300 font-bold flex items-center gap-1.5">
+                    <Compass className="w-3.5 h-3.5 text-amber-400" />
+                    Caídas Extras — Entidades Ancestrais da Pessoa (8ª Exu Ancestral · 9ª Pombagira Ancestral):
+                  </span>
+                  <span className="text-[10px] font-mono text-stone-400">
+                    Jogue aqui para descobrir e confirmar qual Exu e qual Pombagira acompanham a pessoa.
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {caidas
+                    .filter((c) => c.stepNumber >= 8)
+                    .map((c) => {
+                      const isSel = c.stepNumber === activeStep;
+                      const isExu = c.stepNumber === 8;
+                      const isPos = c.maioral === 'positive';
+                      const confirmed = Boolean(c.entityConfirmedByTata);
+                      return (
+                        <button
+                          key={c.stepNumber}
+                          type="button"
+                          onClick={() => setActiveStep(c.stepNumber)}
+                          className={`p-3 rounded-2xl border text-left flex flex-col justify-between gap-1.5 transition-all cursor-pointer ${
+                            isSel
+                              ? isExu
+                                ? 'bg-red-950/70 border-red-400 ring-2 ring-red-500/40 shadow-lg'
+                                : 'bg-purple-950/70 border-purple-400 ring-2 ring-purple-500/40 shadow-lg'
+                              : isExu
+                                ? 'bg-black hover:bg-red-950/30 border-red-900/50'
+                                : 'bg-black hover:bg-purple-950/30 border-purple-900/50'
                           }`}
                         >
-                          {isPos ? '[+]' : '[−]'}
-                        </span>
-                      </div>
-                      <span className="text-xs font-serif font-bold text-stone-100 truncate block">
-                        {c.title.split(':')[1]?.trim() || c.title}
-                      </span>
-                      <span className="text-[10px] text-amber-200/90 font-mono truncate block">
-                        {c.openCowries === 0
-                          ? `Todos fechados → ${getKingdomShortName(c.directionKingdomName)}`
-                          : `${getKingdomShortName(c.rulingKingdomName)} ➔ ${getKingdomShortName(c.directionKingdomName)}`}
-                      </span>
-                      <span className="text-[9px] text-stone-400 truncate block">
-                        {c.chosenEntity || 'Legião do Reino'}
-                      </span>
-                    </button>
-                  );
-                })}
+                          <div className="flex items-center justify-between gap-2">
+                            <span
+                              className={`text-[10px] font-mono font-bold uppercase ${
+                                isExu ? 'text-red-300' : 'text-purple-300'
+                              }`}
+                            >
+                              {isExu
+                                ? '8ª CAÍDA EXTRA · EXU ANCESTRAL'
+                                : '9ª CAÍDA EXTRA · POMBAGIRA ANCESTRAL'}
+                            </span>
+                            <div className="flex items-center gap-1.5">
+                              <span
+                                className={`text-[9px] font-mono font-bold px-1.5 py-0.5 rounded-full ${
+                                  confirmed
+                                    ? 'bg-emerald-950 text-emerald-300 border border-emerald-700/60'
+                                    : 'bg-zinc-900 text-amber-300 border border-amber-700/40'
+                                }`}
+                              >
+                                {confirmed ? 'Confirmado' : 'A confirmar'}
+                              </span>
+                              <span
+                                className={`text-[9px] font-mono font-bold px-1.5 py-0.5 rounded-full ${
+                                  isPos
+                                    ? 'bg-emerald-950 text-emerald-400'
+                                    : 'bg-red-950 text-red-400'
+                                }`}
+                              >
+                                {isPos ? '[+]' : '[−]'}
+                              </span>
+                            </div>
+                          </div>
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="text-xs font-serif font-bold text-stone-100">
+                              {c.chosenEntity || (isExu ? 'Exu a confirmar' : 'Pombagira a confirmar')}
+                            </span>
+                            <span className="text-[10px] text-amber-200/90 font-mono">
+                              {c.openCowries === 0
+                                ? `Todos fechados → ${getKingdomShortName(c.directionKingdomName)}`
+                                : `${getKingdomShortName(c.rulingKingdomName)} ➔ ${getKingdomShortName(c.directionKingdomName)}`}
+                            </span>
+                          </div>
+                        </button>
+                      );
+                    })}
+                </div>
               </div>
             </div>
 
@@ -2214,10 +2399,20 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
             onSelectGuardian={(entityName, entity) =>
               handleSelectGuardianForStep(activeCaida.stepNumber, entityName, entity)
             }
-            onUpdateAncestralExu={(name) => updateActiveCaida({ customAncestralExu: name })}
-            onUpdateAncestralPombagira={(name) =>
-              updateActiveCaida({ customAncestralPombagira: name })
-            }
+            onUpdateAncestralExu={(name) => {
+              updateActiveCaida({ customAncestralExu: name });
+              if (activeCaida.stepNumber === 7) {
+                handleSelectGuardianForStep(8, name);
+              }
+            }}
+            onUpdateAncestralPombagira={(name) => {
+              updateActiveCaida({ customAncestralPombagira: name });
+              if (activeCaida.stepNumber === 7) {
+                handleSelectGuardianForStep(9, name);
+              }
+            }}
+            onJumpToStep={(step) => setActiveStep(step)}
+            entityConfirmedByTata={activeCaida.entityConfirmedByTata}
             step7ExuEntities={rootGuardians?.exuEntities}
             step7PombagiraEntities={rootGuardians?.pombagiraEntities}
             step7ExuCrossingLabel={caida7ExuCrossingLabel}
@@ -2282,7 +2477,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
                         <strong className="text-emerald-300">Orientação:</strong> {advice}
                       </p>
                       <p className="text-[11px] leading-relaxed text-stone-200">
-                        <strong className="text-amber-300">Guardião{prescription.caidaNumero === 7 ? ' na frente da caída (ancestral confirma nos dois jogos)' : ''}:</strong> {prescription.chosenEntityName || 'Guardião do Reino'}
+                        <strong className="text-amber-300">Guardião{prescription.caidaNumero === 7 ? ' na frente da caída (ancestrais revelam-se na 8ª e 9ª)' : prescription.caidaNumero === 8 ? ' (Exu Ancestral que acompanha)' : prescription.caidaNumero === 9 ? ' (Pombagira Ancestral que acompanha)' : ''}:</strong> {prescription.chosenEntityName || 'Guardião do Reino'}
                         {guardianMessage ? ` — ${guardianMessage}` : ''}
                       </p>
                       <p className="text-[11px] leading-relaxed text-stone-300">
@@ -2393,7 +2588,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
                       <span>PDF p/ Cliente</span>
                     </span>
                     <span className="text-[9px] font-semibold text-black/80">
-                      Dossiê das 7 Caídas + Orientação
+                      7 Caídas + Entidades Ancestrais (8ª/9ª)
                     </span>
                   </button>
 
@@ -2501,6 +2696,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
         customAncestralExu={rootExuName}
         customAncestralPombagira={rootPombagiraName}
         resolvedFromRootGames
+        fromExtraCaidas={rootGuardians?.fromExtraCaidas}
         exuFreeEdit={rootGuardians?.exuIsFreeEdit}
         pombagiraFreeEdit={rootGuardians?.pombagiraIsFreeEdit}
         exuConfirmedByTata={rootGuardians?.exuConfirmedByTata}
@@ -2558,7 +2754,7 @@ export const TataConsultationStudio: React.FC<TataConsultationStudioProps> = ({
                     </span>
                   </div>
                   <p className="text-[11px] text-stone-300 mt-1">
-                    Sentença da Mesa, Linhagem da 7ª Caída com o que os ancestrais querem dizer, Leitura das 7 Caídas e Orientações.
+                    Sentença da Mesa, Entidades Ancestrais (8ª Exu e 9ª Pombagira), Leitura das Caídas e Orientações.
                   </p>
                 </button>
 

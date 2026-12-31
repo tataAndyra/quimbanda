@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { CheckCircle2, ChevronDown, ChevronUp, XCircle } from 'lucide-react';
+import { CheckCircle2, ChevronDown, ChevronUp, Eye, XCircle } from 'lucide-react';
 import { FlamingSevenStar } from './FlamingSevenStar';
 import {
   CaidaReading,
@@ -126,6 +126,39 @@ export const CaidaReadingBlock: React.FC<{ reading: CaidaReading }> = ({ reading
         </section>
       );
     }
+    if (blocoLeitura.destaque === 'visao') {
+      const paragrafos = quebrarTextoEmParagrafos(blocoLeitura.texto);
+      return (
+        <section
+          key={i}
+          className="space-y-3 rounded-2xl border border-l-4 border-amber-600/60 border-l-amber-400 bg-gradient-to-br from-zinc-950 via-black to-amber-950/30 p-5 shadow-[0_0_24px_rgba(245,158,11,0.1)] md:p-6"
+        >
+          <h5 className="flex items-center gap-2.5 text-sm font-extrabold uppercase tracking-[0.16em] text-amber-200 md:text-[15px]">
+            <Eye className="h-5 w-5 shrink-0 text-amber-400" aria-hidden />
+            <span>{blocoLeitura.titulo}</span>
+          </h5>
+          <div className="space-y-2.5">
+            {paragrafos.map((paragrafo, idx) => {
+              const isRitmo = /^Ritmo:/i.test(paragrafo);
+              return (
+                <p
+                  key={idx}
+                  className={
+                    isRitmo
+                      ? 'border-t border-amber-500/20 pt-2.5 font-mono text-xs uppercase tracking-[0.08em] text-amber-300 md:text-[13px]'
+                      : idx === 0
+                        ? 'text-[15.5px] font-medium leading-[1.8] text-stone-50 md:text-[16.5px]'
+                        : 'text-[15px] leading-[1.78] text-stone-200 md:text-base'
+                  }
+                >
+                  {paragrafo}
+                </p>
+              );
+            })}
+          </div>
+        </section>
+      );
+    }
     if (blocoLeitura.destaque === 'previsao-bom' || blocoLeitura.destaque === 'previsao-ruim') {
       const bom = blocoLeitura.destaque === 'previsao-bom';
       return (
@@ -217,6 +250,8 @@ export interface PossibleEntitiesBlockProps {
   onChoose?: (ent: AncestralEntity) => void;
   chooseLabel?: string;
   chosenLabel?: string;
+  hideExus?: boolean;
+  hidePombagiras?: boolean;
 }
 
 /**
@@ -243,6 +278,8 @@ export const PossibleEntitiesBlock: React.FC<PossibleEntitiesBlockProps> = ({
   onChoose,
   chooseLabel = 'Escolher nesta caída',
   chosenLabel = 'Escolhido nesta caída',
+  hideExus = false,
+  hidePombagiras = false,
 }) => {
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [busca, setBusca] = useState('');
@@ -463,8 +500,8 @@ export const PossibleEntitiesBlock: React.FC<PossibleEntitiesBlockProps> = ({
           className="w-full max-w-sm bg-zinc-900 border border-zinc-800 rounded-xl px-3.5 py-2 text-sm text-stone-100 placeholder:text-stone-500 focus:border-amber-500 outline-none"
         />
       </div>
-      {grupo(exuGroupTitle, exus, exuPrimaryKey, exuCrossedKey, 'exu')}
-      {grupo(pombagiraGroupTitle, pombagiras, pombagiraPrimaryKey, pombagiraCrossedKey, 'pombagira')}
+      {!hideExus && grupo(exuGroupTitle, exus, exuPrimaryKey, exuCrossedKey, 'exu')}
+      {!hidePombagiras && grupo(pombagiraGroupTitle, pombagiras, pombagiraPrimaryKey, pombagiraCrossedKey, 'pombagira')}
     </div>
   );
 };
@@ -513,9 +550,13 @@ export const SeventhCaidaAncestryBlock: React.FC<{ ancestry: SeventhCaidaAncestr
         : 'Pombagira mais próxima do cruzamento';
     const selo = confirmed
       ? 'Confirmado pelo Tata'
-      : tipo === 'exu'
-        ? 'A confirmar no 1º jogo'
-        : 'A confirmar no 2º jogo';
+      : ancestry.fromExtraCaidas
+        ? tipo === 'exu'
+          ? 'Sugerido · confirmar na 8ª caída'
+          : 'Sugerido · confirmar na 9ª caída'
+        : tipo === 'exu'
+          ? 'A confirmar no 1º jogo'
+          : 'A confirmar no 2º jogo';
     return (
       <div
         className={`bg-black/90 p-5 md:p-7 rounded-2xl border space-y-4 shadow-2xl transition-all ${
@@ -609,8 +650,9 @@ export const SeventhCaidaAncestryBlock: React.FC<{ ancestry: SeventhCaidaAncestr
               Linhagem e Ancestralidade da 7ª Caída
             </h4>
             <p className="text-sm md:text-[15px] leading-relaxed text-stone-200">
-              Cruzamento {ancestry.crossingLabel} · 1º jogo (Exu): {ancestry.exuCrossingLabel} ·
-              2º jogo (Pombagira): {ancestry.pombagiraCrossingLabel}
+              {ancestry.fromExtraCaidas
+                ? `Cruzamento da 7ª: ${ancestry.crossingLabel} · 8ª Caída (Exu Ancestral): ${ancestry.exuCrossingLabel} · 9ª Caída (Pombagira Ancestral): ${ancestry.pombagiraCrossingLabel}`
+                : `Cruzamento ${ancestry.crossingLabel} · 1º jogo (Exu): ${ancestry.exuCrossingLabel} · 2º jogo (Pombagira): ${ancestry.pombagiraCrossingLabel}`}
             </p>
           </div>
         </div>

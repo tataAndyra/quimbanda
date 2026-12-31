@@ -21,6 +21,7 @@ export interface TataCrossedTableSynthesisProps {
   /** Cruzamento efetivo de cada jogo da raiz (origem × direção). */
   exuCrossingLabel?: string;
   pombagiraCrossingLabel?: string;
+  fromExtraCaidas?: boolean;
 }
 
 export const TataCrossedTableSynthesis: React.FC<TataCrossedTableSynthesisProps> = ({
@@ -34,6 +35,7 @@ export const TataCrossedTableSynthesis: React.FC<TataCrossedTableSynthesisProps>
   pombagiraConfirmedByTata,
   exuCrossingLabel,
   pombagiraCrossingLabel,
+  fromExtraCaidas,
 }) => {
   if (!completedCasts || completedCasts.length < 7) return null;
 
@@ -47,6 +49,7 @@ export const TataCrossedTableSynthesis: React.FC<TataCrossedTableSynthesisProps>
     pombagiraConfirmedByTata,
     exuCrossingLabel,
     pombagiraCrossingLabel,
+    fromExtraCaidas,
   });
   if (!synthesis) return null;
 

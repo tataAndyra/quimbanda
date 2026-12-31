@@ -82,7 +82,7 @@ export interface DictionaryEntry {
   originalWriting: string;
   pronunciation: string;
   variations: string[];
-  originLanguage: "Tupi Antigo" | "Tupi-Guarani" | "Kimbundu" | "Kikongo" | "Umbundu" | "Yorùbá" | "Vocabulário Ritual" | "Dicionário Quimbandeiro" | "Palavras Brasileiras Indígenas" | "Palavras Brasileiras Africanas";
+  originLanguage: "Tupi Antigo" | "Tupi-Guarani" | "Kimbundu" | "Kikongo" | "Umbundu" | "Yorùbá" | "Mandinka" | "Vocabulário Ritual" | "Dicionário Quimbandeiro" | "Palavras Brasileiras Indígenas" | "Palavras Brasileiras Africanas";
   literalMeaning: string;
   culturalMeaning: string;
   spiritualMeaning: string;
@@ -116,7 +116,7 @@ export interface AncestralEntity {
 }
 
 export interface TataCaidaEntry {
-  stepNumber: number; // 1 to 7
+  stepNumber: number; // 1 to 9 (1-7 principais + 8 Exu Ancestral + 9 Pombagira Ancestral)
   title: string;
   theme: string;
   isMounted?: boolean;
@@ -135,6 +135,8 @@ export interface TataCaidaEntry {
   // nome fora das possibilidades do cruzamento vale e sobrevive à
   // troca de cast.
   chosenEntityFreeEdit?: boolean;
+  // Nas caídas extras (8 Exu / 9 Pombagira): true só quando o Tata fixou/confirmou manualmente.
+  entityConfirmedByTata?: boolean;
   customAncestralExu?: string;
   customAncestralExuFreeEdit?: boolean;
   customAncestralPombagira?: string;
